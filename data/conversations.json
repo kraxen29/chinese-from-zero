@@ -1,0 +1,301 @@
+{
+  "id": "scripted-conversations",
+  "title": "HSK Conversation Studio",
+  "description": "Curated roleplay lessons with deterministic replies, translations, explanations, and device speech.",
+  "lessons": [
+    {
+      "level": "hsk1",
+      "title": "Meet a New Classmate",
+      "scenario": "You meet a classmate before your first Chinese lesson.",
+      "partnerName": "林安",
+      "partnerRole": "Classmate",
+      "turns": [
+        {
+          "id": "hsk1-conversation-01",
+          "partner": { "hanzi": "你好！你叫什么名字？", "pinyin": "Nǐ hǎo! Nǐ jiào shénme míngzi?", "meaning": "Hello! What is your name?" },
+          "choices": [
+            { "hanzi": "我叫王明。", "pinyin": "Wǒ jiào Wáng Míng.", "meaning": "My name is Wang Ming.", "correct": true },
+            { "hanzi": "我是朋友。", "pinyin": "Wǒ shì péngyou.", "meaning": "I am a friend.", "correct": false },
+            { "hanzi": "他叫老师。", "pinyin": "Tā jiào lǎoshī.", "meaning": "He is called teacher.", "correct": false }
+          ],
+          "explanation": "Use 我叫 plus your name to introduce yourself."
+        },
+        {
+          "id": "hsk1-conversation-02",
+          "partner": { "hanzi": "你是哪国人？", "pinyin": "Nǐ shì nǎ guó rén?", "meaning": "Which country are you from?" },
+          "choices": [
+            { "hanzi": "我是英国人。", "pinyin": "Wǒ shì Yīngguó rén.", "meaning": "I am British.", "correct": true },
+            { "hanzi": "我很好吃。", "pinyin": "Wǒ hěn hǎochī.", "meaning": "I am delicious.", "correct": false },
+            { "hanzi": "我去名字。", "pinyin": "Wǒ qù míngzi.", "meaning": "I go to a name.", "correct": false }
+          ],
+          "explanation": "Use 我是 plus a country and 人 to say your nationality."
+        },
+        {
+          "id": "hsk1-conversation-03",
+          "partner": { "hanzi": "你是学生吗？", "pinyin": "Nǐ shì xuésheng ma?", "meaning": "Are you a student?" },
+          "choices": [
+            { "hanzi": "是，我是学生。", "pinyin": "Shì, wǒ shì xuésheng.", "meaning": "Yes, I am a student.", "correct": true },
+            { "hanzi": "学生是你。", "pinyin": "Xuésheng shì nǐ.", "meaning": "The student is you.", "correct": false },
+            { "hanzi": "我学生吗。", "pinyin": "Wǒ xuésheng ma.", "meaning": "I student question.", "correct": false }
+          ],
+          "explanation": "Answer a 是……吗 question with 是 and repeat the clear statement."
+        },
+        {
+          "id": "hsk1-conversation-04",
+          "partner": { "hanzi": "很高兴认识你！", "pinyin": "Hěn gāoxìng rènshi nǐ!", "meaning": "Nice to meet you!" },
+          "choices": [
+            { "hanzi": "我也很高兴认识你！", "pinyin": "Wǒ yě hěn gāoxìng rènshi nǐ!", "meaning": "I am also happy to meet you!", "correct": true },
+            { "hanzi": "我不叫高兴。", "pinyin": "Wǒ bù jiào Gāoxìng.", "meaning": "I am not called Gaoxing.", "correct": false },
+            { "hanzi": "你是我的名字。", "pinyin": "Nǐ shì wǒ de míngzi.", "meaning": "You are my name.", "correct": false }
+          ],
+          "explanation": "也 means also and naturally returns the same friendly feeling."
+        }
+      ]
+    },
+    {
+      "level": "hsk2",
+      "title": "Plan a Weekend Outing",
+      "scenario": "A friend asks you to make plans for Saturday.",
+      "partnerName": "小雨",
+      "partnerRole": "Friend",
+      "turns": [
+        {
+          "id": "hsk2-conversation-01",
+          "partner": { "hanzi": "周末你想做什么？", "pinyin": "Zhōumò nǐ xiǎng zuò shénme?", "meaning": "What do you want to do this weekend?" },
+          "choices": [
+            { "hanzi": "我想和朋友去公园。", "pinyin": "Wǒ xiǎng hé péngyou qù gōngyuán.", "meaning": "I want to go to the park with friends.", "correct": true },
+            { "hanzi": "公园想去我。", "pinyin": "Gōngyuán xiǎng qù wǒ.", "meaning": "The park wants to go to me.", "correct": false },
+            { "hanzi": "我昨天是周末。", "pinyin": "Wǒ zuótiān shì zhōumò.", "meaning": "I was the weekend yesterday.", "correct": false }
+          ],
+          "explanation": "想 plus a verb expresses what you want to do."
+        },
+        {
+          "id": "hsk2-conversation-02",
+          "partner": { "hanzi": "我们上午十点见，好吗？", "pinyin": "Wǒmen shàngwǔ shí diǎn jiàn, hǎo ma?", "meaning": "Shall we meet at ten in the morning?" },
+          "choices": [
+            { "hanzi": "好，我们十点见。", "pinyin": "Hǎo, wǒmen shí diǎn jiàn.", "meaning": "Okay, see you at ten.", "correct": true },
+            { "hanzi": "十点没有上午。", "pinyin": "Shí diǎn méiyǒu shàngwǔ.", "meaning": "Ten o'clock does not have morning.", "correct": false },
+            { "hanzi": "我见公园十个。", "pinyin": "Wǒ jiàn gōngyuán shí ge.", "meaning": "I meet ten parks.", "correct": false }
+          ],
+          "explanation": "Repeat the agreed time to confirm the plan clearly."
+        },
+        {
+          "id": "hsk2-conversation-03",
+          "partner": { "hanzi": "你怎么去公园？", "pinyin": "Nǐ zěnme qù gōngyuán?", "meaning": "How will you go to the park?" },
+          "choices": [
+            { "hanzi": "我坐公共汽车去。", "pinyin": "Wǒ zuò gōnggòng qìchē qù.", "meaning": "I will go by bus.", "correct": true },
+            { "hanzi": "公共汽车坐我。", "pinyin": "Gōnggòng qìchē zuò wǒ.", "meaning": "The bus rides me.", "correct": false },
+            { "hanzi": "我怎么是公园。", "pinyin": "Wǒ zěnme shì gōngyuán.", "meaning": "How am I the park?", "correct": false }
+          ],
+          "explanation": "坐 plus a vehicle describes travelling by that vehicle."
+        },
+        {
+          "id": "hsk2-conversation-04",
+          "partner": { "hanzi": "今天天气不错。你想走一走吗？", "pinyin": "Jīntiān tiānqì búcuò. Nǐ xiǎng zǒu yi zǒu ma?", "meaning": "The weather is nice today. Would you like to take a walk?" },
+          "choices": [
+            { "hanzi": "好啊，我也想运动一下。", "pinyin": "Hǎo a, wǒ yě xiǎng yùndòng yíxià.", "meaning": "Sure, I also want to get a little exercise.", "correct": true },
+            { "hanzi": "天气在走路。", "pinyin": "Tiānqì zài zǒulù.", "meaning": "The weather is walking.", "correct": false },
+            { "hanzi": "我运动一个天气。", "pinyin": "Wǒ yùndòng yí ge tiānqì.", "meaning": "I exercise one weather.", "correct": false }
+          ],
+          "explanation": "Verb plus 一下 makes the suggested action sound light and natural."
+        }
+      ]
+    },
+    {
+      "level": "hsk3",
+      "title": "Order at a Restaurant",
+      "scenario": "You arrive at a restaurant and order dinner for your group.",
+      "partnerName": "服务员",
+      "partnerRole": "Server",
+      "turns": [
+        {
+          "id": "hsk3-conversation-01",
+          "partner": { "hanzi": "您好，请问你们几位？", "pinyin": "Nín hǎo, qǐngwèn nǐmen jǐ wèi?", "meaning": "Hello, how many people are in your party?" },
+          "choices": [
+            { "hanzi": "我们三位。", "pinyin": "Wǒmen sān wèi.", "meaning": "There are three of us.", "correct": true },
+            { "hanzi": "我们三点。", "pinyin": "Wǒmen sān diǎn.", "meaning": "We are three o'clock.", "correct": false },
+            { "hanzi": "三位吃我们。", "pinyin": "Sān wèi chī wǒmen.", "meaning": "Three people eat us.", "correct": false }
+          ],
+          "explanation": "位 is the polite measure word for people."
+        },
+        {
+          "id": "hsk3-conversation-02",
+          "partner": { "hanzi": "你们想吃点儿什么？", "pinyin": "Nǐmen xiǎng chī diǎnr shénme?", "meaning": "What would you like to eat?" },
+          "choices": [
+            { "hanzi": "我们要一盘饺子和一碗汤。", "pinyin": "Wǒmen yào yì pán jiǎozi hé yì wǎn tāng.", "meaning": "We would like a plate of dumplings and a bowl of soup.", "correct": true },
+            { "hanzi": "饺子喝一盘。", "pinyin": "Jiǎozi hē yì pán.", "meaning": "Dumplings drink a plate.", "correct": false },
+            { "hanzi": "我们是两碗菜单。", "pinyin": "Wǒmen shì liǎng wǎn càidān.", "meaning": "We are two bowls of menu.", "correct": false }
+          ],
+          "explanation": "Use suitable measure words: 盘 for a plate and 碗 for a bowl."
+        },
+        {
+          "id": "hsk3-conversation-03",
+          "partner": { "hanzi": "这个菜有点儿辣，可以吗？", "pinyin": "Zhège cài yǒudiǎnr là, kěyǐ ma?", "meaning": "This dish is a little spicy. Is that okay?" },
+          "choices": [
+            { "hanzi": "可以，但是请少放一点儿辣椒。", "pinyin": "Kěyǐ, dànshì qǐng shǎo fàng yìdiǎnr làjiāo.", "meaning": "Yes, but please use a little less chilli.", "correct": true },
+            { "hanzi": "辣椒觉得我很菜。", "pinyin": "Làjiāo juéde wǒ hěn cài.", "meaning": "The chilli thinks I am very dish.", "correct": false },
+            { "hanzi": "我把可以吃辣。", "pinyin": "Wǒ bǎ kěyǐ chī là.", "meaning": "I ba can eat spicy.", "correct": false }
+          ],
+          "explanation": "但是 introduces your condition after first accepting the dish."
+        },
+        {
+          "id": "hsk3-conversation-04",
+          "partner": { "hanzi": "还需要别的吗？", "pinyin": "Hái xūyào biéde ma?", "meaning": "Do you need anything else?" },
+          "choices": [
+            { "hanzi": "不用了，谢谢。就这些。", "pinyin": "Bú yòng le, xièxie. Jiù zhèxiē.", "meaning": "No, thank you. That is all.", "correct": true },
+            { "hanzi": "别的需要还。", "pinyin": "Biéde xūyào hái.", "meaning": "Anything else need still.", "correct": false },
+            { "hanzi": "谢谢是一道菜。", "pinyin": "Xièxie shì yí dào cài.", "meaning": "Thank you is a dish.", "correct": false }
+          ],
+          "explanation": "不用了 politely declines, and 就这些 confirms the order is complete."
+        }
+      ]
+    },
+    {
+      "level": "hsk4",
+      "title": "Solve a Project Problem",
+      "scenario": "A colleague checks the progress of a team project.",
+      "partnerName": "陈经理",
+      "partnerRole": "Project manager",
+      "turns": [
+        {
+          "id": "hsk4-conversation-01",
+          "partner": { "hanzi": "这个项目进展得怎么样？", "pinyin": "Zhège xiàngmù jìnzhǎn de zěnmeyàng?", "meaning": "How is this project progressing?" },
+          "choices": [
+            { "hanzi": "大部分已经完成了，不过进度比计划慢一点儿。", "pinyin": "Dà bùfen yǐjīng wánchéng le, búguò jìndù bǐ jìhuà màn yìdiǎnr.", "meaning": "Most of it is finished, but progress is a little slower than planned.", "correct": true },
+            { "hanzi": "项目把计划很完成。", "pinyin": "Xiàngmù bǎ jìhuà hěn wánchéng.", "meaning": "The project ba plan very complete.", "correct": false },
+            { "hanzi": "进度正在一个问题。", "pinyin": "Jìndù zhèngzài yí ge wèntí.", "meaning": "Progress is currently a problem.", "correct": false }
+          ],
+          "explanation": "不过 connects a positive update with an important limitation."
+        },
+        {
+          "id": "hsk4-conversation-02",
+          "partner": { "hanzi": "目前遇到了什么问题？", "pinyin": "Mùqián yùdào le shénme wèntí?", "meaning": "What problem have you encountered so far?" },
+          "choices": [
+            { "hanzi": "客户临时改变了要求，所以我们需要调整设计。", "pinyin": "Kèhù línshí gǎibiàn le yāoqiú, suǒyǐ wǒmen xūyào tiáozhěng shèjì.", "meaning": "The client changed the requirements at short notice, so we need to adjust the design.", "correct": true },
+            { "hanzi": "要求临时被我们客户。", "pinyin": "Yāoqiú línshí bèi wǒmen kèhù.", "meaning": "The requirements were temporarily by our client.", "correct": false },
+            { "hanzi": "因为调整，所以没有设计因为。", "pinyin": "Yīnwèi tiáozhěng, suǒyǐ méiyǒu shèjì yīnwèi.", "meaning": "Because adjustment, so no design because.", "correct": false }
+          ],
+          "explanation": "所以 clearly introduces the result caused by the client's change."
+        },
+        {
+          "id": "hsk4-conversation-03",
+          "partner": { "hanzi": "你打算怎么解决？", "pinyin": "Nǐ dǎsuàn zěnme jiějué?", "meaning": "How do you plan to solve it?" },
+          "choices": [
+            { "hanzi": "我打算先确认重点，然后重新安排任务。", "pinyin": "Wǒ dǎsuàn xiān quèrèn zhòngdiǎn, ránhòu chóngxīn ānpái rènwu.", "meaning": "I plan to confirm the priorities first and then rearrange the tasks.", "correct": true },
+            { "hanzi": "我先然后打算重点。", "pinyin": "Wǒ xiān ránhòu dǎsuàn zhòngdiǎn.", "meaning": "I first then plan priorities.", "correct": false },
+            { "hanzi": "任务解决我重新。", "pinyin": "Rènwu jiějué wǒ chóngxīn.", "meaning": "The task solves me again.", "correct": false }
+          ],
+          "explanation": "先……然后…… presents the solution in a clear sequence."
+        },
+        {
+          "id": "hsk4-conversation-04",
+          "partner": { "hanzi": "需要我帮忙联系客户吗？", "pinyin": "Xūyào wǒ bāngmáng liánxì kèhù ma?", "meaning": "Would you like me to help contact the client?" },
+          "choices": [
+            { "hanzi": "那太好了，麻烦您确认一下最后的要求。", "pinyin": "Nà tài hǎo le, máfan nín quèrèn yíxià zuìhòu de yāoqiú.", "meaning": "That would be great. Could you please confirm the final requirements?", "correct": true },
+            { "hanzi": "客户麻烦最后您。", "pinyin": "Kèhù máfan zuìhòu nín.", "meaning": "The client troubles finally you.", "correct": false },
+            { "hanzi": "帮忙被要求联系。", "pinyin": "Bāngmáng bèi yāoqiú liánxì.", "meaning": "Help is required to contact.", "correct": false }
+          ],
+          "explanation": "麻烦您…… is a polite way to accept help and make a specific request."
+        }
+      ]
+    },
+    {
+      "level": "hsk5",
+      "title": "Discuss Remote Work",
+      "scenario": "You exchange opinions about a company's flexible-work policy.",
+      "partnerName": "刘芳",
+      "partnerRole": "Colleague",
+      "turns": [
+        {
+          "id": "hsk5-conversation-01",
+          "partner": { "hanzi": "你认为远程办公最大的优点是什么？", "pinyin": "Nǐ rènwéi yuǎnchéng bàngōng zuì dà de yōudiǎn shì shénme?", "meaning": "What do you think is the greatest advantage of remote work?" },
+          "choices": [
+            { "hanzi": "它能节省通勤时间，让员工更灵活地安排工作。", "pinyin": "Tā néng jiéshěng tōngqín shíjiān, ràng yuángōng gèng línghuó de ānpái gōngzuò.", "meaning": "It saves commuting time and lets employees arrange work more flexibly.", "correct": true },
+            { "hanzi": "因为远程，所以优点被时间节省。", "pinyin": "Yīnwèi yuǎnchéng, suǒyǐ yōudiǎn bèi shíjiān jiéshěng.", "meaning": "Because remote, the advantage is saved by time.", "correct": false },
+            { "hanzi": "员工安排灵活的通勤工作了。", "pinyin": "Yuángōng ānpái línghuó de tōngqín gōngzuò le.", "meaning": "Employees arranged flexible commuting work.", "correct": false }
+          ],
+          "explanation": "让 plus a person plus an action explains the practical benefit clearly."
+        },
+        {
+          "id": "hsk5-conversation-02",
+          "partner": { "hanzi": "但是沟通效率会不会受到影响？", "pinyin": "Dànshì gōutōng xiàolǜ huì bú huì shòudào yǐngxiǎng?", "meaning": "But could communication efficiency be affected?" },
+          "choices": [
+            { "hanzi": "确实有可能，尤其是讨论复杂问题的时候。", "pinyin": "Quèshí yǒu kěnéng, yóuqí shì tǎolùn fùzá wèntí de shíhou.", "meaning": "That is certainly possible, especially when discussing complex issues.", "correct": true },
+            { "hanzi": "效率把沟通可能复杂。", "pinyin": "Xiàolǜ bǎ gōutōng kěnéng fùzá.", "meaning": "Efficiency ba communication possibly complex.", "correct": false },
+            { "hanzi": "受到问题讨论尤其不会。", "pinyin": "Shòudào wèntí tǎolùn yóuqí bú huì.", "meaning": "Affected problem discussion especially will not.", "correct": false }
+          ],
+          "explanation": "确实 acknowledges the concern, while 尤其 highlights the situation where it matters most."
+        },
+        {
+          "id": "hsk5-conversation-03",
+          "partner": { "hanzi": "公司应该怎样保持团队合作？", "pinyin": "Gōngsī yīnggāi zěnyàng bǎochí tuánduì hézuò?", "meaning": "How should a company maintain teamwork?" },
+          "choices": [
+            { "hanzi": "除了定期开会，还应该建立清楚的沟通规则。", "pinyin": "Chúle dìngqī kāihuì, hái yīnggāi jiànlì qīngchu de gōutōng guīzé.", "meaning": "Besides holding regular meetings, it should establish clear communication rules.", "correct": true },
+            { "hanzi": "除了规则，但是团队没有开会。", "pinyin": "Chúle guīzé, dànshì tuánduì méiyǒu kāihuì.", "meaning": "Besides rules, but the team has no meeting.", "correct": false },
+            { "hanzi": "沟通建立公司被合作。", "pinyin": "Gōutōng jiànlì gōngsī bèi hézuò.", "meaning": "Communication establishes company by cooperation.", "correct": false }
+          ],
+          "explanation": "除了……还…… adds a second measure to the first recommendation."
+        },
+        {
+          "id": "hsk5-conversation-04",
+          "partner": { "hanzi": "总的来说，你支持这种工作方式吗？", "pinyin": "Zǒng de lái shuō, nǐ zhīchí zhè zhǒng gōngzuò fāngshì ma?", "meaning": "Overall, do you support this way of working?" },
+          "choices": [
+            { "hanzi": "我支持，但公司需要根据不同岗位灵活实施。", "pinyin": "Wǒ zhīchí, dàn gōngsī xūyào gēnjù bùtóng gǎngwèi línghuó shíshī.", "meaning": "I support it, but companies need to implement it flexibly according to different roles.", "correct": true },
+            { "hanzi": "岗位根据公司实施支持。", "pinyin": "Gǎngwèi gēnjù gōngsī shíshī zhīchí.", "meaning": "Roles according to company implement support.", "correct": false },
+            { "hanzi": "总的工作被方式来说。", "pinyin": "Zǒng de gōngzuò bèi fāngshì lái shuō.", "meaning": "Overall work is by way to speak.", "correct": false }
+          ],
+          "explanation": "但 introduces a balanced condition instead of giving an absolute opinion."
+        }
+      ]
+    },
+    {
+      "level": "hsk6",
+      "title": "Debate Urban Renewal",
+      "scenario": "You speak at a public forum about improving an older district.",
+      "partnerName": "主持人",
+      "partnerRole": "Forum host",
+      "turns": [
+        {
+          "id": "hsk6-conversation-01",
+          "partner": { "hanzi": "在城市更新过程中，最容易被忽视的是什么？", "pinyin": "Zài chéngshì gēngxīn guòchéng zhōng, zuì róngyì bèi hūshì de shì shénme?", "meaning": "During urban renewal, what is most easily overlooked?" },
+          "choices": [
+            { "hanzi": "我认为是原有社区的生活方式和居民之间的联系。", "pinyin": "Wǒ rènwéi shì yuányǒu shèqū de shēnghuó fāngshì hé jūmín zhījiān de liánxì.", "meaning": "I think it is the existing community's way of life and the connections among residents.", "correct": true },
+            { "hanzi": "居民被社区认为更新之间。", "pinyin": "Jūmín bèi shèqū rènwéi gēngxīn zhījiān.", "meaning": "Residents are by community considered between renewal.", "correct": false },
+            { "hanzi": "忽视的过程把城市容易。", "pinyin": "Hūshì de guòchéng bǎ chéngshì róngyì.", "meaning": "The overlooked process ba the city easily.", "correct": false }
+          ],
+          "explanation": "The reply identifies both an intangible culture and the social relationships at risk."
+        },
+        {
+          "id": "hsk6-conversation-02",
+          "partner": { "hanzi": "那么，怎样才能兼顾发展与居民的实际需求？", "pinyin": "Nàme, zěnyàng cái néng jiāngù fāzhǎn yǔ jūmín de shíjì xūqiú?", "meaning": "Then how can development and residents' actual needs both be accommodated?" },
+          "choices": [
+            { "hanzi": "决策前应充分征求居民意见，并公开说明方案的长期影响。", "pinyin": "Juécè qián yīng chōngfèn zhēngqiú jūmín yìjiàn, bìng gōngkāi shuōmíng fāng'àn de chángqī yǐngxiǎng.", "meaning": "Before decisions are made, residents' views should be fully sought and the plan's long-term impact publicly explained.", "correct": true },
+            { "hanzi": "长期影响征求了公开的居民。", "pinyin": "Chángqī yǐngxiǎng zhēngqiú le gōngkāi de jūmín.", "meaning": "The long-term impact solicited public residents.", "correct": false },
+            { "hanzi": "方案应该被实际需求兼顾才意见。", "pinyin": "Fāng'àn yīnggāi bèi shíjì xūqiú jiāngù cái yìjiàn.", "meaning": "The plan should be actual needs balanced only opinion.", "correct": false }
+          ],
+          "explanation": "并 links two equally important measures: consultation and transparency."
+        },
+        {
+          "id": "hsk6-conversation-03",
+          "partner": { "hanzi": "有人认为旧建筑会阻碍经济发展，你怎么看？", "pinyin": "Yǒurén rènwéi jiù jiànzhù huì zǔ'ài jīngjì fāzhǎn, nǐ zěnme kàn?", "meaning": "Some people think old buildings hinder economic development. What is your view?" },
+          "choices": [
+            { "hanzi": "保护与发展并非互相排斥，合理改造反而能形成独特的城市价值。", "pinyin": "Bǎohù yǔ fāzhǎn bìngfēi hùxiāng páichì, hélǐ gǎizào fǎn'ér néng xíngchéng dútè de chéngshì jiàzhí.", "meaning": "Preservation and development are not mutually exclusive; sensible renovation can instead create distinctive urban value.", "correct": true },
+            { "hanzi": "经济反而被建筑排斥合理。", "pinyin": "Jīngjì fǎn'ér bèi jiànzhù páichì hélǐ.", "meaning": "The economy is instead reasonably excluded by buildings.", "correct": false },
+            { "hanzi": "并非保护因为形成了阻碍。", "pinyin": "Bìngfēi bǎohù yīnwèi xíngchéng le zǔ'ài.", "meaning": "It is not preservation because an obstacle formed.", "correct": false }
+          ],
+          "explanation": "并非……反而…… rejects the assumed conflict and presents the opposite possibility."
+        },
+        {
+          "id": "hsk6-conversation-04",
+          "partner": { "hanzi": "你认为判断更新政策是否成功的关键是什么？", "pinyin": "Nǐ rènwéi pànduàn gēngxīn zhèngcè shìfǒu chénggōng de guānjiàn shì shénme?", "meaning": "What do you think is the key to judging whether a renewal policy is successful?" },
+          "choices": [
+            { "hanzi": "关键不只是经济指标，更在于居民能否长期分享发展成果。", "pinyin": "Guānjiàn bù zhǐshì jīngjì zhǐbiāo, gèng zàiyú jūmín néngfǒu chángqī fēnxiǎng fāzhǎn chéngguǒ.", "meaning": "The key is not only economic indicators, but whether residents can share the benefits of development over the long term.", "correct": true },
+            { "hanzi": "成果能否把指标分享居民。", "pinyin": "Chéngguǒ néngfǒu bǎ zhǐbiāo fēnxiǎng jūmín.", "meaning": "Can the results ba indicators share residents.", "correct": false },
+            { "hanzi": "经济不只是在于成功是否。", "pinyin": "Jīngjì bù zhǐshì zàiyú chénggōng shìfǒu.", "meaning": "The economy is not only in whether success.", "correct": false }
+          ],
+          "explanation": "不只是……更在于…… shifts evaluation from a narrow measure to a broader social outcome."
+        }
+      ]
+    }
+  ]
+}

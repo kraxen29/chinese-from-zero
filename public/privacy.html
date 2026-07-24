@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="How Chinese From Zero stores and protects anonymous learner data."
+  />
+  <title>Privacy &amp; Data · Chinese From Zero</title>
+  <link rel="stylesheet" href="/style.css?v=0.31.0" />
+</head>
+<body class="privacy-page-body">
+  <main class="privacy-page">
+    <header class="privacy-hero">
+      <a class="privacy-back-link" href="/">← Return to Chinese From Zero</a>
+      <span class="privacy-seal" aria-hidden="true">私</span>
+      <p class="eyebrow">PRIVACY &amp; DATA</p>
+      <h1>Your learning belongs to you</h1>
+      <p>
+        Chinese From Zero uses a device-based anonymous identity. This notice
+        explains what stays in your browser, what reaches the Express server,
+        and how to remove it.
+      </p>
+      <p class="privacy-effective-date">Effective July 23, 2026</p>
+    </header>
+
+    <section class="privacy-summary-grid" aria-label="Privacy summary">
+      <article>
+        <span aria-hidden="true">机</span>
+        <h2>Browser storage</h2>
+        <p>Your learning path, preferences, progress, mistakes, and saved Scan lessons stay in this browser profile.</p>
+      </article>
+      <article>
+        <span aria-hidden="true">库</span>
+        <h2>Server storage</h2>
+        <p>Completed quiz summaries are stored in SQLite under a random anonymous learner ID.</p>
+      </article>
+      <article>
+        <span aria-hidden="true">图</span>
+        <h2>Photos and text</h2>
+        <p>Scans and pasted Chinese are processed for the requested lesson but are not saved to the database or disk.</p>
+      </article>
+    </section>
+
+    <div class="privacy-content">
+      <section aria-labelledby="privacy-browser-title">
+        <p class="section-kicker">ON YOUR DEVICE</p>
+        <h2 id="privacy-browser-title">Information stored in your browser</h2>
+        <p>The application may store:</p>
+        <ul>
+          <li>Your anonymous learner ID</li>
+          <li>Your learner name, avatar, goal, starting level, study time, focus skill, and interests</li>
+          <li>Completed units, explored words, quiz scores, mistakes, and spaced-review schedules</li>
+          <li>Study Brain lessons that you explicitly choose to save</li>
+        </ul>
+        <p>
+          This information stays in that browser profile. Another device,
+          browser profile, or private window receives a separate identity.
+        </p>
+      </section>
+
+      <section aria-labelledby="privacy-server-title">
+        <p class="section-kicker">ON THE SERVER</p>
+        <h2 id="privacy-server-title">Information stored in SQLite</h2>
+        <p>For each completed quiz session, the server stores:</p>
+        <ul>
+          <li>The anonymous learner ID</li>
+          <li>HSK level, score, question total, practice mode, and practice scope</li>
+          <li>Whether the session was a review and when it was completed</li>
+        </ul>
+        <p>
+          The current beta does not request a real name, email address,
+          password, precise location, contact list, or payment information.
+        </p>
+      </section>
+
+      <section aria-labelledby="privacy-scans-title">
+        <p class="section-kicker">SCAN MATERIAL</p>
+        <h2 id="privacy-scans-title">How photographs and pasted text are handled</h2>
+        <p>
+          A selected photograph is reduced in the browser and sent to the
+          project’s Express server for local Tesseract OCR. Pasted or recognized
+          Chinese is matched against the bundled HSK curriculum. The current
+          version does not send this material to an external AI provider.
+        </p>
+        <p>
+          Photographs and source text are held only long enough to complete the
+          request. They are not written to SQLite or intentionally saved as
+          server files.
+        </p>
+      </section>
+
+      <section aria-labelledby="privacy-delete-title">
+        <p class="section-kicker">YOUR CONTROLS</p>
+        <h2 id="privacy-delete-title">How to remove your information</h2>
+        <ol>
+          <li>
+            Open <strong>Profile → Privacy &amp; Data</strong> and choose
+            <strong>Delete saved practice history</strong> to delete all SQLite
+            quiz sessions connected to the current anonymous learner ID.
+          </li>
+          <li>
+            Choose <strong>Reset this HSK level</strong> to remove the selected
+            level’s learning progress from this browser.
+          </li>
+          <li>
+            Use your browser’s site-data controls to remove all remaining local
+            personalization and saved lessons.
+          </li>
+        </ol>
+        <aside class="privacy-warning">
+          Delete server history before clearing browser storage. Clearing
+          browser storage first removes the anonymous ID that identifies which
+          server history belongs to this browser.
+        </aside>
+      </section>
+
+      <section aria-labelledby="privacy-retention-title">
+        <p class="section-kicker">RETENTION &amp; SECURITY</p>
+        <h2 id="privacy-retention-title">Retention and protection</h2>
+        <p>
+          SQLite quiz history remains until the learner deletes it or the
+          application operator removes the database. The server validates
+          anonymous IDs, separates learner histories, rate-limits write-heavy
+          features, and sends browser security headers. Anonymous IDs separate
+          beta learners but are not secure login accounts.
+        </p>
+      </section>
+
+      <section aria-labelledby="privacy-contact-title">
+        <p class="section-kicker">CONTACT</p>
+        <h2 id="privacy-contact-title">Questions about your data</h2>
+        <p>
+          This local development build does not yet have a public operator
+          contact address. A working privacy contact must be added here before
+          the application is opened to public sign-ups.
+        </p>
+      </section>
+    </div>
+
+    <footer class="privacy-footer">
+      <a class="button primary-button" href="/">Return to my Journey</a>
+    </footer>
+  </main>
+</body>
+</html>

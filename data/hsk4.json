@@ -1,0 +1,4695 @@
+{
+  "id": "traditional-hsk4",
+  "title": "Traditional HSK 4",
+  "description": "The 600 additional words introduced at traditional HSK 4, extending the HSK 3 foundation to 1,200 cumulative words.",
+  "standard": "Traditional six-level HSK",
+  "wordCount": 600,
+  "cumulativeWordCount": 1200,
+  "unitCount": 60,
+  "source": {
+    "name": "Chinese Test Service official HSK 4 cumulative vocabulary list, entries 601–1200",
+    "url": "https://www.chinesetest.cn/userfiles/file/cihui.pdf"
+  },
+  "units": [
+    {
+      "id": "hsk4-unit-01",
+      "order": 1,
+      "title": "Love, Safety, and Protection",
+      "description": "Build useful HSK 4 vocabulary for love, safety, and protection.",
+      "words": [
+        {
+          "id": "hsk4-601",
+          "officialOrder": 601,
+          "hanzi": "爱情",
+          "pinyin": "àiqíng",
+          "meaning": "romance; love (romantic)"
+        },
+        {
+          "id": "hsk4-602",
+          "officialOrder": 602,
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaning": "to arrange; to plan"
+        },
+        {
+          "id": "hsk4-603",
+          "officialOrder": 603,
+          "hanzi": "安全",
+          "pinyin": "ānquán",
+          "meaning": "safe; secure; safety; security"
+        },
+        {
+          "id": "hsk4-604",
+          "officialOrder": 604,
+          "hanzi": "按时",
+          "pinyin": "ànshí",
+          "meaning": "on time; before deadline"
+        },
+        {
+          "id": "hsk4-605",
+          "officialOrder": 605,
+          "hanzi": "按照",
+          "pinyin": "ànzhào",
+          "meaning": "according to; in accordance with"
+        },
+        {
+          "id": "hsk4-606",
+          "officialOrder": 606,
+          "hanzi": "暗",
+          "pinyin": "àn",
+          "meaning": "dark; dim; hidden"
+        },
+        {
+          "id": "hsk4-607",
+          "officialOrder": 607,
+          "hanzi": "包括",
+          "pinyin": "bāokuò",
+          "meaning": "to comprise; to include"
+        },
+        {
+          "id": "hsk4-608",
+          "officialOrder": 608,
+          "hanzi": "保护",
+          "pinyin": "bǎohù",
+          "meaning": "to protect; to defend"
+        },
+        {
+          "id": "hsk4-609",
+          "officialOrder": 609,
+          "hanzi": "保证",
+          "pinyin": "bǎozhèng",
+          "meaning": "guarantee; to guarantee"
+        },
+        {
+          "id": "hsk4-610",
+          "officialOrder": 610,
+          "hanzi": "报道",
+          "pinyin": "bàodào",
+          "meaning": "to report (news); report"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-02",
+      "order": 2,
+      "title": "Registration, Study, and Standards",
+      "description": "Build useful HSK 4 vocabulary for registration, study, and standards.",
+      "words": [
+        {
+          "id": "hsk4-611",
+          "officialOrder": 611,
+          "hanzi": "报名",
+          "pinyin": "bàomíng",
+          "meaning": "to sign up; to enter one's name"
+        },
+        {
+          "id": "hsk4-612",
+          "officialOrder": 612,
+          "hanzi": "抱",
+          "pinyin": "bào",
+          "meaning": "to hold; to carry (in one's arms)"
+        },
+        {
+          "id": "hsk4-613",
+          "officialOrder": 613,
+          "hanzi": "抱歉",
+          "pinyin": "bàoqiàn",
+          "meaning": "to be sorry; to feel apologetic"
+        },
+        {
+          "id": "hsk4-614",
+          "officialOrder": 614,
+          "hanzi": "倍",
+          "pinyin": "bèi",
+          "meaning": "(two, three etc) -fold; times (multiplier)"
+        },
+        {
+          "id": "hsk4-615",
+          "officialOrder": 615,
+          "hanzi": "本来",
+          "pinyin": "běnlái",
+          "meaning": "original; originally"
+        },
+        {
+          "id": "hsk4-616",
+          "officialOrder": 616,
+          "hanzi": "笨",
+          "pinyin": "bèn",
+          "meaning": "stupid; foolish"
+        },
+        {
+          "id": "hsk4-617",
+          "officialOrder": 617,
+          "hanzi": "笔记本",
+          "pinyin": "bǐjìběn",
+          "meaning": "notebook (stationery); notebook (computing)"
+        },
+        {
+          "id": "hsk4-618",
+          "officialOrder": 618,
+          "hanzi": "毕业",
+          "pinyin": "bìyè",
+          "meaning": "graduation; to graduate"
+        },
+        {
+          "id": "hsk4-619",
+          "officialOrder": 619,
+          "hanzi": "遍",
+          "pinyin": "biàn",
+          "meaning": "once; all over; measure word for repetitions"
+        },
+        {
+          "id": "hsk4-620",
+          "officialOrder": 620,
+          "hanzi": "标准",
+          "pinyin": "biāozhǔn",
+          "meaning": "standard; norm; criterion; (adjective) standard"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-03",
+      "order": 3,
+      "title": "Expression and Connections",
+      "description": "Build useful HSK 4 vocabulary for expression and connections.",
+      "words": [
+        {
+          "id": "hsk4-621",
+          "officialOrder": 621,
+          "hanzi": "表达",
+          "pinyin": "biǎodá",
+          "meaning": "to express; to convey"
+        },
+        {
+          "id": "hsk4-622",
+          "officialOrder": 622,
+          "hanzi": "表格",
+          "pinyin": "biǎogé",
+          "meaning": "form; table"
+        },
+        {
+          "id": "hsk4-623",
+          "officialOrder": 623,
+          "hanzi": "表扬",
+          "pinyin": "biǎoyáng",
+          "meaning": "to praise; to commend"
+        },
+        {
+          "id": "hsk4-624",
+          "officialOrder": 624,
+          "hanzi": "饼干",
+          "pinyin": "bǐnggān",
+          "meaning": "biscuit; cracker; cookie"
+        },
+        {
+          "id": "hsk4-625",
+          "officialOrder": 625,
+          "hanzi": "并且",
+          "pinyin": "bìngqiě",
+          "meaning": "and; besides"
+        },
+        {
+          "id": "hsk4-626",
+          "officialOrder": 626,
+          "hanzi": "博士",
+          "pinyin": "bóshì",
+          "meaning": "doctor; court academician (in feudal China)"
+        },
+        {
+          "id": "hsk4-627",
+          "officialOrder": 627,
+          "hanzi": "不但",
+          "pinyin": "bùdàn",
+          "meaning": "not only (... but also ...)"
+        },
+        {
+          "id": "hsk4-628",
+          "officialOrder": 628,
+          "hanzi": "不得不",
+          "pinyin": "bùdébù",
+          "meaning": "have no choice or option but to; cannot but"
+        },
+        {
+          "id": "hsk4-629",
+          "officialOrder": 629,
+          "hanzi": "不管",
+          "pinyin": "bùguǎn",
+          "meaning": "not to be concerned; regardless of"
+        },
+        {
+          "id": "hsk4-630",
+          "officialOrder": 630,
+          "hanzi": "不过",
+          "pinyin": "bùguò",
+          "meaning": "only; merely"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-04",
+      "order": 4,
+      "title": "Materials, Visits, and Landmarks",
+      "description": "Build useful HSK 4 vocabulary for materials, visits, and landmarks.",
+      "words": [
+        {
+          "id": "hsk4-631",
+          "officialOrder": 631,
+          "hanzi": "不仅",
+          "pinyin": "bùjǐn",
+          "meaning": "not just; not limited to; (as a correlative conjunction) not only (..., but also ...)"
+        },
+        {
+          "id": "hsk4-632",
+          "officialOrder": 632,
+          "hanzi": "部分",
+          "pinyin": "bùfen",
+          "meaning": "part; share"
+        },
+        {
+          "id": "hsk4-633",
+          "officialOrder": 633,
+          "hanzi": "擦",
+          "pinyin": "cā",
+          "meaning": "to rub; to scratch; to towel; to wipe with a towel"
+        },
+        {
+          "id": "hsk4-634",
+          "officialOrder": 634,
+          "hanzi": "猜",
+          "pinyin": "cāi",
+          "meaning": "to guess"
+        },
+        {
+          "id": "hsk4-635",
+          "officialOrder": 635,
+          "hanzi": "材料",
+          "pinyin": "cáiliào",
+          "meaning": "(raw) material; data"
+        },
+        {
+          "id": "hsk4-636",
+          "officialOrder": 636,
+          "hanzi": "参观",
+          "pinyin": "cānguān",
+          "meaning": "to look around; to tour"
+        },
+        {
+          "id": "hsk4-637",
+          "officialOrder": 637,
+          "hanzi": "差不多",
+          "pinyin": "chàbuduō",
+          "meaning": "almost; nearly"
+        },
+        {
+          "id": "hsk4-638",
+          "officialOrder": 638,
+          "hanzi": "长城",
+          "pinyin": "chángchéng",
+          "meaning": "the Great Wall"
+        },
+        {
+          "id": "hsk4-639",
+          "officialOrder": 639,
+          "hanzi": "长江",
+          "pinyin": "chángjiāng",
+          "meaning": "Yangtze River, or Chang Jiang"
+        },
+        {
+          "id": "hsk4-640",
+          "officialOrder": 640,
+          "hanzi": "尝",
+          "pinyin": "cháng",
+          "meaning": "to taste; to try (food); to experience"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-05",
+      "order": 5,
+      "title": "Success, Travel, and Reactions",
+      "description": "Build useful HSK 4 vocabulary for success, travel, and reactions.",
+      "words": [
+        {
+          "id": "hsk4-641",
+          "officialOrder": 641,
+          "hanzi": "场",
+          "pinyin": "chǎng",
+          "meaning": "place; site; measure word for events"
+        },
+        {
+          "id": "hsk4-642",
+          "officialOrder": 642,
+          "hanzi": "超过",
+          "pinyin": "chāoguò",
+          "meaning": "to surpass; to exceed"
+        },
+        {
+          "id": "hsk4-643",
+          "officialOrder": 643,
+          "hanzi": "吵",
+          "pinyin": "chǎo",
+          "meaning": "to quarrel; to make a noise"
+        },
+        {
+          "id": "hsk4-644",
+          "officialOrder": 644,
+          "hanzi": "成功",
+          "pinyin": "chénggōng",
+          "meaning": "success; to succeed"
+        },
+        {
+          "id": "hsk4-645",
+          "officialOrder": 645,
+          "hanzi": "成熟",
+          "pinyin": "chéngshú",
+          "meaning": "mature; ripe; to mature; to ripen"
+        },
+        {
+          "id": "hsk4-646",
+          "officialOrder": 646,
+          "hanzi": "成为",
+          "pinyin": "chéngwéi",
+          "meaning": "to become; to turn into"
+        },
+        {
+          "id": "hsk4-647",
+          "officialOrder": 647,
+          "hanzi": "诚实",
+          "pinyin": "chéngshí",
+          "meaning": "honest"
+        },
+        {
+          "id": "hsk4-648",
+          "officialOrder": 648,
+          "hanzi": "乘坐",
+          "pinyin": "chéngzuò",
+          "meaning": "to ride (in a vehicle)"
+        },
+        {
+          "id": "hsk4-649",
+          "officialOrder": 649,
+          "hanzi": "吃惊",
+          "pinyin": "chījīng",
+          "meaning": "to be startled; to be shocked"
+        },
+        {
+          "id": "hsk4-650",
+          "officialOrder": 650,
+          "hanzi": "抽烟",
+          "pinyin": "chōuyān",
+          "meaning": "to smoke (a cigarette, tobacco)"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-06",
+      "order": 6,
+      "title": "Travel, Reference, and Answers",
+      "description": "Build useful HSK 4 vocabulary for travel, reference, and answers.",
+      "words": [
+        {
+          "id": "hsk4-651",
+          "officialOrder": 651,
+          "hanzi": "出差",
+          "pinyin": "chūchāi",
+          "meaning": "to go on an official or business trip"
+        },
+        {
+          "id": "hsk4-652",
+          "officialOrder": 652,
+          "hanzi": "出发",
+          "pinyin": "chūfā",
+          "meaning": "to set off; to start (on a journey)"
+        },
+        {
+          "id": "hsk4-653",
+          "officialOrder": 653,
+          "hanzi": "出生",
+          "pinyin": "chūshēng",
+          "meaning": "to be born"
+        },
+        {
+          "id": "hsk4-654",
+          "officialOrder": 654,
+          "hanzi": "传真",
+          "pinyin": "chuánzhēn",
+          "meaning": "fax; facsimile"
+        },
+        {
+          "id": "hsk4-655",
+          "officialOrder": 655,
+          "hanzi": "窗户",
+          "pinyin": "chuānghu",
+          "meaning": "window"
+        },
+        {
+          "id": "hsk4-656",
+          "officialOrder": 656,
+          "hanzi": "词典",
+          "pinyin": "cídiǎn",
+          "meaning": "dictionary; also written 辞典"
+        },
+        {
+          "id": "hsk4-657",
+          "officialOrder": 657,
+          "hanzi": "从来",
+          "pinyin": "cónglái",
+          "meaning": "always; at all times"
+        },
+        {
+          "id": "hsk4-658",
+          "officialOrder": 658,
+          "hanzi": "粗心",
+          "pinyin": "cūxīn",
+          "meaning": "careless; thoughtless"
+        },
+        {
+          "id": "hsk4-659",
+          "officialOrder": 659,
+          "hanzi": "答案",
+          "pinyin": "dáàn",
+          "meaning": "answer; solution"
+        },
+        {
+          "id": "hsk4-660",
+          "officialOrder": 660,
+          "hanzi": "打扮",
+          "pinyin": "dǎban",
+          "meaning": "to decorate; to dress"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-07",
+      "order": 7,
+      "title": "Services, Health, and Representation",
+      "description": "Build useful HSK 4 vocabulary for services, health, and representation.",
+      "words": [
+        {
+          "id": "hsk4-661",
+          "officialOrder": 661,
+          "hanzi": "打扰",
+          "pinyin": "dǎrǎo",
+          "meaning": "to disturb; to bother"
+        },
+        {
+          "id": "hsk4-662",
+          "officialOrder": 662,
+          "hanzi": "打印",
+          "pinyin": "dǎyìn",
+          "meaning": "to affix a seal; to stamp"
+        },
+        {
+          "id": "hsk4-663",
+          "officialOrder": 663,
+          "hanzi": "打折",
+          "pinyin": "dǎzhé",
+          "meaning": "to give a discount"
+        },
+        {
+          "id": "hsk4-664",
+          "officialOrder": 664,
+          "hanzi": "打针",
+          "pinyin": "dǎzhēn",
+          "meaning": "to give or have an injection"
+        },
+        {
+          "id": "hsk4-665",
+          "officialOrder": 665,
+          "hanzi": "大夫",
+          "pinyin": "dàifu",
+          "meaning": "doctor; physician"
+        },
+        {
+          "id": "hsk4-666",
+          "officialOrder": 666,
+          "hanzi": "大概",
+          "pinyin": "dàgài",
+          "meaning": "roughly; probably"
+        },
+        {
+          "id": "hsk4-667",
+          "officialOrder": 667,
+          "hanzi": "大使馆",
+          "pinyin": "dàshǐguǎn",
+          "meaning": "embassy"
+        },
+        {
+          "id": "hsk4-668",
+          "officialOrder": 668,
+          "hanzi": "大约",
+          "pinyin": "dàyuē",
+          "meaning": "approximately; probably"
+        },
+        {
+          "id": "hsk4-669",
+          "officialOrder": 669,
+          "hanzi": "代表",
+          "pinyin": "dàibiǎo",
+          "meaning": "representative; delegate"
+        },
+        {
+          "id": "hsk4-670",
+          "officialOrder": 670,
+          "hanzi": "代替",
+          "pinyin": "dàitì",
+          "meaning": "to replace; to take the place of"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-08",
+      "order": 8,
+      "title": "Places, Travel, and Apologies",
+      "description": "Build useful HSK 4 vocabulary for places, travel, and apologies.",
+      "words": [
+        {
+          "id": "hsk4-671",
+          "officialOrder": 671,
+          "hanzi": "戴",
+          "pinyin": "dài",
+          "meaning": "to put on or wear (glasses, hat, gloves etc); to respect"
+        },
+        {
+          "id": "hsk4-672",
+          "officialOrder": 672,
+          "hanzi": "弹钢琴",
+          "pinyin": "tángāngqín",
+          "meaning": "to play the piano"
+        },
+        {
+          "id": "hsk4-673",
+          "officialOrder": 673,
+          "hanzi": "当",
+          "pinyin": "dāng",
+          "meaning": "to be; to act as; when; should"
+        },
+        {
+          "id": "hsk4-674",
+          "officialOrder": 674,
+          "hanzi": "当地",
+          "pinyin": "dāngdì",
+          "meaning": "local"
+        },
+        {
+          "id": "hsk4-675",
+          "officialOrder": 675,
+          "hanzi": "当时",
+          "pinyin": "dāngshí",
+          "meaning": "then; at that time"
+        },
+        {
+          "id": "hsk4-676",
+          "officialOrder": 676,
+          "hanzi": "刀",
+          "pinyin": "dāo",
+          "meaning": "knife; blade"
+        },
+        {
+          "id": "hsk4-677",
+          "officialOrder": 677,
+          "hanzi": "导游",
+          "pinyin": "dǎoyóu",
+          "meaning": "tour guide; guidebook"
+        },
+        {
+          "id": "hsk4-678",
+          "officialOrder": 678,
+          "hanzi": "到处",
+          "pinyin": "dàochù",
+          "meaning": "everywhere"
+        },
+        {
+          "id": "hsk4-679",
+          "officialOrder": 679,
+          "hanzi": "到底",
+          "pinyin": "dàodǐ",
+          "meaning": "finally; in the end"
+        },
+        {
+          "id": "hsk4-680",
+          "officialOrder": 680,
+          "hanzi": "道歉",
+          "pinyin": "dàoqiàn",
+          "meaning": "to apologize"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-09",
+      "order": 9,
+      "title": "Confidence, Addresses, and Actions",
+      "description": "Build useful HSK 4 vocabulary for confidence, addresses, and actions.",
+      "words": [
+        {
+          "id": "hsk4-681",
+          "officialOrder": 681,
+          "hanzi": "得意",
+          "pinyin": "déyì",
+          "meaning": "proud of oneself; pleased with oneself"
+        },
+        {
+          "id": "hsk4-682",
+          "officialOrder": 682,
+          "hanzi": "得",
+          "pinyin": "děi",
+          "meaning": "must; have to; to need to"
+        },
+        {
+          "id": "hsk4-683",
+          "officialOrder": 683,
+          "hanzi": "等",
+          "pinyin": "děng",
+          "meaning": "and so on; etc."
+        },
+        {
+          "id": "hsk4-684",
+          "officialOrder": 684,
+          "hanzi": "底",
+          "pinyin": "dǐ",
+          "meaning": "bottom; base; end"
+        },
+        {
+          "id": "hsk4-685",
+          "officialOrder": 685,
+          "hanzi": "地球",
+          "pinyin": "dìqiú",
+          "meaning": "the earth"
+        },
+        {
+          "id": "hsk4-686",
+          "officialOrder": 686,
+          "hanzi": "地址",
+          "pinyin": "dìzhǐ",
+          "meaning": "address"
+        },
+        {
+          "id": "hsk4-687",
+          "officialOrder": 687,
+          "hanzi": "调查",
+          "pinyin": "diàochá",
+          "meaning": "investigation; inquiry"
+        },
+        {
+          "id": "hsk4-688",
+          "officialOrder": 688,
+          "hanzi": "掉",
+          "pinyin": "diào",
+          "meaning": "to fall; to drop"
+        },
+        {
+          "id": "hsk4-689",
+          "officialOrder": 689,
+          "hanzi": "丢",
+          "pinyin": "diū",
+          "meaning": "to lose; to put aside"
+        },
+        {
+          "id": "hsk4-690",
+          "officialOrder": 690,
+          "hanzi": "动作",
+          "pinyin": "dòngzuò",
+          "meaning": "movement; motion; action; to act; to move"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-10",
+      "order": 10,
+      "title": "Traffic, Conversation, and Children",
+      "description": "Build useful HSK 4 vocabulary for traffic, conversation, and children.",
+      "words": [
+        {
+          "id": "hsk4-691",
+          "officialOrder": 691,
+          "hanzi": "堵车",
+          "pinyin": "dǔchē",
+          "meaning": "traffic jam; (of traffic) to get congested"
+        },
+        {
+          "id": "hsk4-692",
+          "officialOrder": 692,
+          "hanzi": "肚子",
+          "pinyin": "dùzi",
+          "meaning": "belly; abdomen"
+        },
+        {
+          "id": "hsk4-693",
+          "officialOrder": 693,
+          "hanzi": "断",
+          "pinyin": "duàn",
+          "meaning": "to break; to snap"
+        },
+        {
+          "id": "hsk4-694",
+          "officialOrder": 694,
+          "hanzi": "对",
+          "pinyin": "duì",
+          "meaning": "correct; right"
+        },
+        {
+          "id": "hsk4-695",
+          "officialOrder": 695,
+          "hanzi": "对话",
+          "pinyin": "duìhuà",
+          "meaning": "to talk (with sb); dialogue; conversation"
+        },
+        {
+          "id": "hsk4-696",
+          "officialOrder": 696,
+          "hanzi": "对面",
+          "pinyin": "duìmiàn",
+          "meaning": "(sitting) opposite; across (the street)"
+        },
+        {
+          "id": "hsk4-697",
+          "officialOrder": 697,
+          "hanzi": "顿",
+          "pinyin": "dùn",
+          "meaning": "to stop; to pause"
+        },
+        {
+          "id": "hsk4-698",
+          "officialOrder": 698,
+          "hanzi": "朵",
+          "pinyin": "duǒ",
+          "meaning": "flower; earlobe"
+        },
+        {
+          "id": "hsk4-699",
+          "officialOrder": 699,
+          "hanzi": "儿童",
+          "pinyin": "értóng",
+          "meaning": "child"
+        },
+        {
+          "id": "hsk4-700",
+          "officialOrder": 700,
+          "hanzi": "而",
+          "pinyin": "ér",
+          "meaning": "and; as well as"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-11",
+      "order": 11,
+      "title": "Development, Law, and Solutions",
+      "description": "Build useful HSK 4 vocabulary for development, law, and solutions.",
+      "words": [
+        {
+          "id": "hsk4-701",
+          "officialOrder": 701,
+          "hanzi": "发",
+          "pinyin": "fā",
+          "meaning": "to send out; to show (one's feeling)"
+        },
+        {
+          "id": "hsk4-702",
+          "officialOrder": 702,
+          "hanzi": "发生",
+          "pinyin": "fāshēng",
+          "meaning": "to happen; to occur; to take place; to break out"
+        },
+        {
+          "id": "hsk4-703",
+          "officialOrder": 703,
+          "hanzi": "发展",
+          "pinyin": "fāzhǎn",
+          "meaning": "development; growth"
+        },
+        {
+          "id": "hsk4-704",
+          "officialOrder": 704,
+          "hanzi": "法律",
+          "pinyin": "fǎlǜ",
+          "meaning": "law"
+        },
+        {
+          "id": "hsk4-705",
+          "officialOrder": 705,
+          "hanzi": "翻译",
+          "pinyin": "fānyì",
+          "meaning": "to translate; to interpret"
+        },
+        {
+          "id": "hsk4-706",
+          "officialOrder": 706,
+          "hanzi": "烦恼",
+          "pinyin": "fánnǎo",
+          "meaning": "to be worried; to be distressed"
+        },
+        {
+          "id": "hsk4-707",
+          "officialOrder": 707,
+          "hanzi": "反对",
+          "pinyin": "fǎnduì",
+          "meaning": "to oppose; to be against; to object to"
+        },
+        {
+          "id": "hsk4-708",
+          "officialOrder": 708,
+          "hanzi": "反映",
+          "pinyin": "fǎnyìng",
+          "meaning": "to mirror; to reflect"
+        },
+        {
+          "id": "hsk4-709",
+          "officialOrder": 709,
+          "hanzi": "范围",
+          "pinyin": "fànwéi",
+          "meaning": "range; scope"
+        },
+        {
+          "id": "hsk4-710",
+          "officialOrder": 710,
+          "hanzi": "方法",
+          "pinyin": "fāngfǎ",
+          "meaning": "method; way"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-12",
+      "order": 12,
+      "title": "Directions, Travel, and Scenery",
+      "description": "Build useful HSK 4 vocabulary for directions, travel, and scenery.",
+      "words": [
+        {
+          "id": "hsk4-711",
+          "officialOrder": 711,
+          "hanzi": "方面",
+          "pinyin": "fāngmiàn",
+          "meaning": "respect; aspect"
+        },
+        {
+          "id": "hsk4-712",
+          "officialOrder": 712,
+          "hanzi": "方向",
+          "pinyin": "fāngxiàng",
+          "meaning": "direction; orientation"
+        },
+        {
+          "id": "hsk4-713",
+          "officialOrder": 713,
+          "hanzi": "访问",
+          "pinyin": "fǎngwèn",
+          "meaning": "to visit; to call on"
+        },
+        {
+          "id": "hsk4-714",
+          "officialOrder": 714,
+          "hanzi": "放弃",
+          "pinyin": "fàngqì",
+          "meaning": "to renounce; to abandon; to give up"
+        },
+        {
+          "id": "hsk4-715",
+          "officialOrder": 715,
+          "hanzi": "放暑假",
+          "pinyin": "fàngshǔjià",
+          "meaning": "to be on summer vacation"
+        },
+        {
+          "id": "hsk4-716",
+          "officialOrder": 716,
+          "hanzi": "分之",
+          "pinyin": "fēnzhī",
+          "meaning": "(indicating a fraction)"
+        },
+        {
+          "id": "hsk4-717",
+          "officialOrder": 717,
+          "hanzi": "份",
+          "pinyin": "fèn",
+          "meaning": "portion; share; measure word for documents and jobs"
+        },
+        {
+          "id": "hsk4-718",
+          "officialOrder": 718,
+          "hanzi": "丰富",
+          "pinyin": "fēngfù",
+          "meaning": "to enrich; rich"
+        },
+        {
+          "id": "hsk4-719",
+          "officialOrder": 719,
+          "hanzi": "风景",
+          "pinyin": "fēngjǐng",
+          "meaning": "scenery; landscape"
+        },
+        {
+          "id": "hsk4-720",
+          "officialOrder": 720,
+          "hanzi": "否则",
+          "pinyin": "fǒuzé",
+          "meaning": "otherwise; if not; or (else)"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-13",
+      "order": 13,
+      "title": "Responsibility, Change, and Celebrations",
+      "description": "Build useful HSK 4 vocabulary for responsibility, change, and celebrations.",
+      "words": [
+        {
+          "id": "hsk4-721",
+          "officialOrder": 721,
+          "hanzi": "符合",
+          "pinyin": "fúhé",
+          "meaning": "in keeping with; in accordance with"
+        },
+        {
+          "id": "hsk4-722",
+          "officialOrder": 722,
+          "hanzi": "父亲",
+          "pinyin": "fùqīn",
+          "meaning": "father; also pr. [fù qin]"
+        },
+        {
+          "id": "hsk4-723",
+          "officialOrder": 723,
+          "hanzi": "负责",
+          "pinyin": "fùzé",
+          "meaning": "to be in charge of; to take responsibility for"
+        },
+        {
+          "id": "hsk4-724",
+          "officialOrder": 724,
+          "hanzi": "复印",
+          "pinyin": "fùyìn",
+          "meaning": "to photocopy; to duplicate a document"
+        },
+        {
+          "id": "hsk4-725",
+          "officialOrder": 725,
+          "hanzi": "复杂",
+          "pinyin": "fùzá",
+          "meaning": "complicated; complex"
+        },
+        {
+          "id": "hsk4-726",
+          "officialOrder": 726,
+          "hanzi": "富",
+          "pinyin": "fù",
+          "meaning": "rich; abundant"
+        },
+        {
+          "id": "hsk4-727",
+          "officialOrder": 727,
+          "hanzi": "改变",
+          "pinyin": "gǎibiàn",
+          "meaning": "to change; to alter"
+        },
+        {
+          "id": "hsk4-728",
+          "officialOrder": 728,
+          "hanzi": "干",
+          "pinyin": "gān",
+          "meaning": "dry; dried"
+        },
+        {
+          "id": "hsk4-729",
+          "officialOrder": 729,
+          "hanzi": "干杯",
+          "pinyin": "gānbēi",
+          "meaning": "to drink a toast; Cheers! (proposing a toast)"
+        },
+        {
+          "id": "hsk4-730",
+          "officialOrder": 730,
+          "hanzi": "干燥",
+          "pinyin": "gānzào",
+          "meaning": "to dry (of weather, paint, cement etc); desiccation"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-14",
+      "order": 14,
+      "title": "Feelings, Quality, and Work",
+      "description": "Build useful HSK 4 vocabulary for feelings, quality, and work.",
+      "words": [
+        {
+          "id": "hsk4-731",
+          "officialOrder": 731,
+          "hanzi": "感动",
+          "pinyin": "gǎndòng",
+          "meaning": "to move (sb); to touch (sb emotionally)"
+        },
+        {
+          "id": "hsk4-732",
+          "officialOrder": 732,
+          "hanzi": "感觉",
+          "pinyin": "gǎnjué",
+          "meaning": "feeling; impression; sensation; to feel; to perceive"
+        },
+        {
+          "id": "hsk4-733",
+          "officialOrder": 733,
+          "hanzi": "感情",
+          "pinyin": "gǎnqíng",
+          "meaning": "emotion; sentiment"
+        },
+        {
+          "id": "hsk4-734",
+          "officialOrder": 734,
+          "hanzi": "感谢",
+          "pinyin": "gǎnxiè",
+          "meaning": "(express) thanks; gratitude"
+        },
+        {
+          "id": "hsk4-735",
+          "officialOrder": 735,
+          "hanzi": "刚刚",
+          "pinyin": "gānggang",
+          "meaning": "just recently; just a moment ago"
+        },
+        {
+          "id": "hsk4-736",
+          "officialOrder": 736,
+          "hanzi": "高级",
+          "pinyin": "gāojí",
+          "meaning": "high level; high grade"
+        },
+        {
+          "id": "hsk4-737",
+          "officialOrder": 737,
+          "hanzi": "个子",
+          "pinyin": "gèzi",
+          "meaning": "height; stature"
+        },
+        {
+          "id": "hsk4-738",
+          "officialOrder": 738,
+          "hanzi": "各",
+          "pinyin": "gè",
+          "meaning": "each; every"
+        },
+        {
+          "id": "hsk4-739",
+          "officialOrder": 739,
+          "hanzi": "工具",
+          "pinyin": "gōngjù",
+          "meaning": "tool; instrument"
+        },
+        {
+          "id": "hsk4-740",
+          "officialOrder": 740,
+          "hanzi": "工资",
+          "pinyin": "gōngzī",
+          "meaning": "wages; pay"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-15",
+      "order": 15,
+      "title": "Shopping, Encouragement, and Customers",
+      "description": "Build useful HSK 4 vocabulary for shopping, encouragement, and customers.",
+      "words": [
+        {
+          "id": "hsk4-741",
+          "officialOrder": 741,
+          "hanzi": "公里",
+          "pinyin": "gōnglǐ",
+          "meaning": "kilometer"
+        },
+        {
+          "id": "hsk4-742",
+          "officialOrder": 742,
+          "hanzi": "共同",
+          "pinyin": "gòngtóng",
+          "meaning": "common; joint"
+        },
+        {
+          "id": "hsk4-743",
+          "officialOrder": 743,
+          "hanzi": "购物",
+          "pinyin": "gòuwù",
+          "meaning": "shopping"
+        },
+        {
+          "id": "hsk4-744",
+          "officialOrder": 744,
+          "hanzi": "够",
+          "pinyin": "gòu",
+          "meaning": "enough (sufficient); enough (too much)"
+        },
+        {
+          "id": "hsk4-745",
+          "officialOrder": 745,
+          "hanzi": "估计",
+          "pinyin": "gūjì",
+          "meaning": "to estimate; to reckon"
+        },
+        {
+          "id": "hsk4-746",
+          "officialOrder": 746,
+          "hanzi": "孤单",
+          "pinyin": "gūdān",
+          "meaning": "lone; lonely"
+        },
+        {
+          "id": "hsk4-747",
+          "officialOrder": 747,
+          "hanzi": "鼓励",
+          "pinyin": "gǔlì",
+          "meaning": "to encourage"
+        },
+        {
+          "id": "hsk4-748",
+          "officialOrder": 748,
+          "hanzi": "鼓掌",
+          "pinyin": "gǔzhǎng",
+          "meaning": "to applaud; to clap"
+        },
+        {
+          "id": "hsk4-749",
+          "officialOrder": 749,
+          "hanzi": "故意",
+          "pinyin": "gùyì",
+          "meaning": "deliberately; on purpose"
+        },
+        {
+          "id": "hsk4-750",
+          "officialOrder": 750,
+          "hanzi": "顾客",
+          "pinyin": "gùkè",
+          "meaning": "customer; client"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-16",
+      "order": 16,
+      "title": "Media, Management, and Rules",
+      "description": "Build useful HSK 4 vocabulary for media, management, and rules.",
+      "words": [
+        {
+          "id": "hsk4-751",
+          "officialOrder": 751,
+          "hanzi": "挂",
+          "pinyin": "guà",
+          "meaning": "to hang or suspend (from a hook etc); to hang up (the phone)"
+        },
+        {
+          "id": "hsk4-752",
+          "officialOrder": 752,
+          "hanzi": "关键",
+          "pinyin": "guānjiàn",
+          "meaning": "crucial point; crux"
+        },
+        {
+          "id": "hsk4-753",
+          "officialOrder": 753,
+          "hanzi": "观众",
+          "pinyin": "guānzhòng",
+          "meaning": "spectators; audience"
+        },
+        {
+          "id": "hsk4-754",
+          "officialOrder": 754,
+          "hanzi": "管理",
+          "pinyin": "guǎnlǐ",
+          "meaning": "to supervise; to manage"
+        },
+        {
+          "id": "hsk4-755",
+          "officialOrder": 755,
+          "hanzi": "光",
+          "pinyin": "guāng",
+          "meaning": "light; ray; bright; shiny"
+        },
+        {
+          "id": "hsk4-756",
+          "officialOrder": 756,
+          "hanzi": "广播",
+          "pinyin": "guǎngbō",
+          "meaning": "broadcast; broadcasting"
+        },
+        {
+          "id": "hsk4-757",
+          "officialOrder": 757,
+          "hanzi": "广告",
+          "pinyin": "guǎnggào",
+          "meaning": "to advertise; a commercial"
+        },
+        {
+          "id": "hsk4-758",
+          "officialOrder": 758,
+          "hanzi": "逛",
+          "pinyin": "guàng",
+          "meaning": "to stroll; to visit"
+        },
+        {
+          "id": "hsk4-759",
+          "officialOrder": 759,
+          "hanzi": "规定",
+          "pinyin": "guīdìng",
+          "meaning": "to stipulate; to specify; to prescribe; to fix (a price); to set (a quota); regulations; rules; provisions; stipulations"
+        },
+        {
+          "id": "hsk4-760",
+          "officialOrder": 760,
+          "hanzi": "国际",
+          "pinyin": "guójì",
+          "meaning": "international"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-17",
+      "order": 17,
+      "title": "Journeys, Holidays, and Benefits",
+      "description": "Build useful HSK 4 vocabulary for journeys, holidays, and benefits.",
+      "words": [
+        {
+          "id": "hsk4-761",
+          "officialOrder": 761,
+          "hanzi": "果然",
+          "pinyin": "guǒrán",
+          "meaning": "really; sure enough"
+        },
+        {
+          "id": "hsk4-762",
+          "officialOrder": 762,
+          "hanzi": "过",
+          "pinyin": "guò",
+          "meaning": "to pass; to cross; to spend time"
+        },
+        {
+          "id": "hsk4-763",
+          "officialOrder": 763,
+          "hanzi": "过程",
+          "pinyin": "guòchéng",
+          "meaning": "course of events; process"
+        },
+        {
+          "id": "hsk4-764",
+          "officialOrder": 764,
+          "hanzi": "海洋",
+          "pinyin": "hǎiyáng",
+          "meaning": "ocean"
+        },
+        {
+          "id": "hsk4-765",
+          "officialOrder": 765,
+          "hanzi": "害羞",
+          "pinyin": "hàixiū",
+          "meaning": "shy; embarrassed"
+        },
+        {
+          "id": "hsk4-766",
+          "officialOrder": 766,
+          "hanzi": "寒假",
+          "pinyin": "hánjià",
+          "meaning": "winter vacation"
+        },
+        {
+          "id": "hsk4-767",
+          "officialOrder": 767,
+          "hanzi": "汗",
+          "pinyin": "hàn",
+          "meaning": "sweat; perspiration"
+        },
+        {
+          "id": "hsk4-768",
+          "officialOrder": 768,
+          "hanzi": "航班",
+          "pinyin": "hángbān",
+          "meaning": "(scheduled) flight; (scheduled) sailing"
+        },
+        {
+          "id": "hsk4-769",
+          "officialOrder": 769,
+          "hanzi": "好处",
+          "pinyin": "hǎochu",
+          "meaning": "benefit; advantage"
+        },
+        {
+          "id": "hsk4-770",
+          "officialOrder": 770,
+          "hanzi": "好像",
+          "pinyin": "hǎoxiàng",
+          "meaning": "as if; to seem like"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-18",
+      "order": 18,
+      "title": "Suitability, Regret, and Cooperation",
+      "description": "Build useful HSK 4 vocabulary for suitability, regret, and cooperation.",
+      "words": [
+        {
+          "id": "hsk4-771",
+          "officialOrder": 771,
+          "hanzi": "号码",
+          "pinyin": "hàomǎ",
+          "meaning": "number"
+        },
+        {
+          "id": "hsk4-772",
+          "officialOrder": 772,
+          "hanzi": "合格",
+          "pinyin": "hégé",
+          "meaning": "to meet the standard required; qualified"
+        },
+        {
+          "id": "hsk4-773",
+          "officialOrder": 773,
+          "hanzi": "合适",
+          "pinyin": "héshì",
+          "meaning": "suitable; fitting"
+        },
+        {
+          "id": "hsk4-774",
+          "officialOrder": 774,
+          "hanzi": "盒子",
+          "pinyin": "hézi",
+          "meaning": "box; case"
+        },
+        {
+          "id": "hsk4-775",
+          "officialOrder": 775,
+          "hanzi": "猴子",
+          "pinyin": "hóuzi",
+          "meaning": "monkey"
+        },
+        {
+          "id": "hsk4-776",
+          "officialOrder": 776,
+          "hanzi": "后悔",
+          "pinyin": "hòuhuǐ",
+          "meaning": "to regret; to feel remorse"
+        },
+        {
+          "id": "hsk4-777",
+          "officialOrder": 777,
+          "hanzi": "后来",
+          "pinyin": "hòulái",
+          "meaning": "afterwards; later; newly arrived"
+        },
+        {
+          "id": "hsk4-778",
+          "officialOrder": 778,
+          "hanzi": "厚",
+          "pinyin": "hòu",
+          "meaning": "thick; deep or profound"
+        },
+        {
+          "id": "hsk4-779",
+          "officialOrder": 779,
+          "hanzi": "忽然",
+          "pinyin": "hūrán",
+          "meaning": "suddenly; all of a sudden"
+        },
+        {
+          "id": "hsk4-780",
+          "officialOrder": 780,
+          "hanzi": "互相",
+          "pinyin": "hùxiāng",
+          "meaning": "each other; mutually"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-19",
+      "order": 19,
+      "title": "Health, Memories, and Foundations",
+      "description": "Build useful HSK 4 vocabulary for health, memories, and foundations.",
+      "words": [
+        {
+          "id": "hsk4-781",
+          "officialOrder": 781,
+          "hanzi": "护士",
+          "pinyin": "hùshi",
+          "meaning": "nurse"
+        },
+        {
+          "id": "hsk4-782",
+          "officialOrder": 782,
+          "hanzi": "怀疑",
+          "pinyin": "huáiyí",
+          "meaning": "to doubt (sth); to be skeptical of"
+        },
+        {
+          "id": "hsk4-783",
+          "officialOrder": 783,
+          "hanzi": "回忆",
+          "pinyin": "huíyì",
+          "meaning": "to recall; memories"
+        },
+        {
+          "id": "hsk4-784",
+          "officialOrder": 784,
+          "hanzi": "活动",
+          "pinyin": "huódòng",
+          "meaning": "to exercise; to move about"
+        },
+        {
+          "id": "hsk4-785",
+          "officialOrder": 785,
+          "hanzi": "活泼",
+          "pinyin": "huópo",
+          "meaning": "lively; vivacious"
+        },
+        {
+          "id": "hsk4-786",
+          "officialOrder": 786,
+          "hanzi": "火",
+          "pinyin": "huǒ",
+          "meaning": "fire; urgent"
+        },
+        {
+          "id": "hsk4-787",
+          "officialOrder": 787,
+          "hanzi": "获得",
+          "pinyin": "huòdé",
+          "meaning": "to obtain; to receive; to get"
+        },
+        {
+          "id": "hsk4-788",
+          "officialOrder": 788,
+          "hanzi": "积极",
+          "pinyin": "jījí",
+          "meaning": "active; energetic"
+        },
+        {
+          "id": "hsk4-789",
+          "officialOrder": 789,
+          "hanzi": "积累",
+          "pinyin": "jīlěi",
+          "meaning": "to accumulate; accumulation"
+        },
+        {
+          "id": "hsk4-790",
+          "officialOrder": 790,
+          "hanzi": "基础",
+          "pinyin": "jīchǔ",
+          "meaning": "base; foundation; basis; basic; fundamental"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-20",
+      "order": 20,
+      "title": "Plans, Technology, and Progress",
+      "description": "Build useful HSK 4 vocabulary for plans, technology, and progress.",
+      "words": [
+        {
+          "id": "hsk4-791",
+          "officialOrder": 791,
+          "hanzi": "激动",
+          "pinyin": "jīdòng",
+          "meaning": "to move emotionally; to stir up (emotions)"
+        },
+        {
+          "id": "hsk4-792",
+          "officialOrder": 792,
+          "hanzi": "及时",
+          "pinyin": "jíshí",
+          "meaning": "timely; at the right time; promptly; without delay"
+        },
+        {
+          "id": "hsk4-793",
+          "officialOrder": 793,
+          "hanzi": "即使",
+          "pinyin": "jíshǐ",
+          "meaning": "even if; even though"
+        },
+        {
+          "id": "hsk4-794",
+          "officialOrder": 794,
+          "hanzi": "极其",
+          "pinyin": "jíqí",
+          "meaning": "extremely"
+        },
+        {
+          "id": "hsk4-795",
+          "officialOrder": 795,
+          "hanzi": "集合",
+          "pinyin": "jíhé",
+          "meaning": "to gather; to assemble; (math.) set"
+        },
+        {
+          "id": "hsk4-796",
+          "officialOrder": 796,
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaning": "plan; project"
+        },
+        {
+          "id": "hsk4-797",
+          "officialOrder": 797,
+          "hanzi": "记者",
+          "pinyin": "jìzhě",
+          "meaning": "reporter; journalist"
+        },
+        {
+          "id": "hsk4-798",
+          "officialOrder": 798,
+          "hanzi": "技术",
+          "pinyin": "jìshù",
+          "meaning": "technology; technique; skill"
+        },
+        {
+          "id": "hsk4-799",
+          "officialOrder": 799,
+          "hanzi": "既然",
+          "pinyin": "jìrán",
+          "meaning": "since; as"
+        },
+        {
+          "id": "hsk4-800",
+          "officialOrder": 800,
+          "hanzi": "继续",
+          "pinyin": "jìxù",
+          "meaning": "to continue; to proceed with"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-21",
+      "order": 21,
+      "title": "Work, Prices, and the Future",
+      "description": "Build useful HSK 4 vocabulary for work, prices, and the future.",
+      "words": [
+        {
+          "id": "hsk4-801",
+          "officialOrder": 801,
+          "hanzi": "寄",
+          "pinyin": "jì",
+          "meaning": "to send; to mail"
+        },
+        {
+          "id": "hsk4-802",
+          "officialOrder": 802,
+          "hanzi": "加班",
+          "pinyin": "jiābān",
+          "meaning": "to work overtime"
+        },
+        {
+          "id": "hsk4-803",
+          "officialOrder": 803,
+          "hanzi": "加油站",
+          "pinyin": "jiāyóuzhàn",
+          "meaning": "gas station"
+        },
+        {
+          "id": "hsk4-804",
+          "officialOrder": 804,
+          "hanzi": "家具",
+          "pinyin": "jiājù",
+          "meaning": "furniture"
+        },
+        {
+          "id": "hsk4-805",
+          "officialOrder": 805,
+          "hanzi": "价格",
+          "pinyin": "jiàgé",
+          "meaning": "price"
+        },
+        {
+          "id": "hsk4-806",
+          "officialOrder": 806,
+          "hanzi": "假",
+          "pinyin": "jiǎ",
+          "meaning": "fake; false; artificial"
+        },
+        {
+          "id": "hsk4-807",
+          "officialOrder": 807,
+          "hanzi": "坚持",
+          "pinyin": "jiānchí",
+          "meaning": "to persevere with; to persist in"
+        },
+        {
+          "id": "hsk4-808",
+          "officialOrder": 808,
+          "hanzi": "减肥",
+          "pinyin": "jiǎnféi",
+          "meaning": "to lose weight"
+        },
+        {
+          "id": "hsk4-809",
+          "officialOrder": 809,
+          "hanzi": "减少",
+          "pinyin": "jiǎnshǎo",
+          "meaning": "to lessen; to decrease; to reduce; to lower"
+        },
+        {
+          "id": "hsk4-810",
+          "officialOrder": 810,
+          "hanzi": "将来",
+          "pinyin": "jiānglái",
+          "meaning": "in the future; future"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-22",
+      "order": 22,
+      "title": "Education, Transport, and Acceptance",
+      "description": "Build useful HSK 4 vocabulary for education, transport, and acceptance.",
+      "words": [
+        {
+          "id": "hsk4-811",
+          "officialOrder": 811,
+          "hanzi": "奖金",
+          "pinyin": "jiǎngjīn",
+          "meaning": "premium; award money"
+        },
+        {
+          "id": "hsk4-812",
+          "officialOrder": 812,
+          "hanzi": "降低",
+          "pinyin": "jiàngdī",
+          "meaning": "to reduce; to lower; to bring down"
+        },
+        {
+          "id": "hsk4-813",
+          "officialOrder": 813,
+          "hanzi": "交",
+          "pinyin": "jiāo",
+          "meaning": "to hand over; to deliver"
+        },
+        {
+          "id": "hsk4-814",
+          "officialOrder": 814,
+          "hanzi": "交流",
+          "pinyin": "jiāoliú",
+          "meaning": "to exchange; exchange"
+        },
+        {
+          "id": "hsk4-815",
+          "officialOrder": 815,
+          "hanzi": "交通",
+          "pinyin": "jiāotōng",
+          "meaning": "to be connected; traffic"
+        },
+        {
+          "id": "hsk4-816",
+          "officialOrder": 816,
+          "hanzi": "骄傲",
+          "pinyin": "jiāoào",
+          "meaning": "pride; arrogance"
+        },
+        {
+          "id": "hsk4-817",
+          "officialOrder": 817,
+          "hanzi": "饺子",
+          "pinyin": "jiǎozi",
+          "meaning": "dumpling; pot-sticker"
+        },
+        {
+          "id": "hsk4-818",
+          "officialOrder": 818,
+          "hanzi": "教授",
+          "pinyin": "jiàoshòu",
+          "meaning": "professor; to instruct"
+        },
+        {
+          "id": "hsk4-819",
+          "officialOrder": 819,
+          "hanzi": "教育",
+          "pinyin": "jiàoyù",
+          "meaning": "to educate; to teach"
+        },
+        {
+          "id": "hsk4-820",
+          "officialOrder": 820,
+          "hanzi": "接受",
+          "pinyin": "jiēshòu",
+          "meaning": "to accept; to receive"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-23",
+      "order": 23,
+      "title": "Results, Rules, and Experience",
+      "description": "Build useful HSK 4 vocabulary for results, rules, and experience.",
+      "words": [
+        {
+          "id": "hsk4-821",
+          "officialOrder": 821,
+          "hanzi": "节约",
+          "pinyin": "jiéyuē",
+          "meaning": "to economize; to conserve (resources)"
+        },
+        {
+          "id": "hsk4-822",
+          "officialOrder": 822,
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaning": "result; outcome"
+        },
+        {
+          "id": "hsk4-823",
+          "officialOrder": 823,
+          "hanzi": "解释",
+          "pinyin": "jiěshì",
+          "meaning": "explanation; to explain"
+        },
+        {
+          "id": "hsk4-824",
+          "officialOrder": 824,
+          "hanzi": "紧张",
+          "pinyin": "jǐnzhāng",
+          "meaning": "nervous; keyed up"
+        },
+        {
+          "id": "hsk4-825",
+          "officialOrder": 825,
+          "hanzi": "尽管",
+          "pinyin": "jǐnguǎn",
+          "meaning": "despite; although"
+        },
+        {
+          "id": "hsk4-826",
+          "officialOrder": 826,
+          "hanzi": "进行",
+          "pinyin": "jìnxíng",
+          "meaning": "to advance; to conduct"
+        },
+        {
+          "id": "hsk4-827",
+          "officialOrder": 827,
+          "hanzi": "禁止",
+          "pinyin": "jìnzhǐ",
+          "meaning": "to prohibit; to forbid"
+        },
+        {
+          "id": "hsk4-828",
+          "officialOrder": 828,
+          "hanzi": "京剧",
+          "pinyin": "jīngjù",
+          "meaning": "Beijing opera"
+        },
+        {
+          "id": "hsk4-829",
+          "officialOrder": 829,
+          "hanzi": "经济",
+          "pinyin": "jīngjì",
+          "meaning": "economy; economic"
+        },
+        {
+          "id": "hsk4-830",
+          "officialOrder": 830,
+          "hanzi": "经历",
+          "pinyin": "jīnglì",
+          "meaning": "experience; to experience"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-24",
+      "order": 24,
+      "title": "Competition, Decisions, and Events",
+      "description": "Build useful HSK 4 vocabulary for competition, decisions, and events.",
+      "words": [
+        {
+          "id": "hsk4-831",
+          "officialOrder": 831,
+          "hanzi": "经验",
+          "pinyin": "jīngyàn",
+          "meaning": "experience; to experience"
+        },
+        {
+          "id": "hsk4-832",
+          "officialOrder": 832,
+          "hanzi": "精彩",
+          "pinyin": "jīngcǎi",
+          "meaning": "wonderful; marvelous"
+        },
+        {
+          "id": "hsk4-833",
+          "officialOrder": 833,
+          "hanzi": "精神",
+          "pinyin": "jīngshén",
+          "meaning": "spirit; mind"
+        },
+        {
+          "id": "hsk4-834",
+          "officialOrder": 834,
+          "hanzi": "警察",
+          "pinyin": "jǐngchá",
+          "meaning": "police; police officer"
+        },
+        {
+          "id": "hsk4-835",
+          "officialOrder": 835,
+          "hanzi": "竞争",
+          "pinyin": "jìngzhēng",
+          "meaning": "to compete; competition"
+        },
+        {
+          "id": "hsk4-836",
+          "officialOrder": 836,
+          "hanzi": "竟然",
+          "pinyin": "jìngrán",
+          "meaning": "unexpectedly; to one's surprise"
+        },
+        {
+          "id": "hsk4-837",
+          "officialOrder": 837,
+          "hanzi": "镜子",
+          "pinyin": "jìngzi",
+          "meaning": "mirror"
+        },
+        {
+          "id": "hsk4-838",
+          "officialOrder": 838,
+          "hanzi": "究竟",
+          "pinyin": "jiūjìng",
+          "meaning": "to go to the bottom of a matter; after all"
+        },
+        {
+          "id": "hsk4-839",
+          "officialOrder": 839,
+          "hanzi": "举办",
+          "pinyin": "jǔbàn",
+          "meaning": "to conduct; to hold"
+        },
+        {
+          "id": "hsk4-840",
+          "officialOrder": 840,
+          "hanzi": "拒绝",
+          "pinyin": "jùjué",
+          "meaning": "to refuse; to decline; to reject"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-25",
+      "order": 25,
+      "title": "Opinions, Science, and Sympathy",
+      "description": "Build useful HSK 4 vocabulary for opinions, science, and sympathy.",
+      "words": [
+        {
+          "id": "hsk4-841",
+          "officialOrder": 841,
+          "hanzi": "距离",
+          "pinyin": "jùlí",
+          "meaning": "distance; to be apart from"
+        },
+        {
+          "id": "hsk4-842",
+          "officialOrder": 842,
+          "hanzi": "开玩笑",
+          "pinyin": "kāiwánxiào",
+          "meaning": "to play a joke; to make fun of"
+        },
+        {
+          "id": "hsk4-843",
+          "officialOrder": 843,
+          "hanzi": "看法",
+          "pinyin": "kànfǎ",
+          "meaning": "way of looking at a thing; view"
+        },
+        {
+          "id": "hsk4-844",
+          "officialOrder": 844,
+          "hanzi": "考虑",
+          "pinyin": "kǎolǜ",
+          "meaning": "to think over; to consider"
+        },
+        {
+          "id": "hsk4-845",
+          "officialOrder": 845,
+          "hanzi": "科学",
+          "pinyin": "kēxué",
+          "meaning": "science; scientific knowledge"
+        },
+        {
+          "id": "hsk4-846",
+          "officialOrder": 846,
+          "hanzi": "棵",
+          "pinyin": "kē",
+          "meaning": "classifier for trees, cabbages, plants etc"
+        },
+        {
+          "id": "hsk4-847",
+          "officialOrder": 847,
+          "hanzi": "咳嗽",
+          "pinyin": "késou",
+          "meaning": "to cough"
+        },
+        {
+          "id": "hsk4-848",
+          "officialOrder": 848,
+          "hanzi": "可怜",
+          "pinyin": "kělián",
+          "meaning": "pitiful; pathetic"
+        },
+        {
+          "id": "hsk4-849",
+          "officialOrder": 849,
+          "hanzi": "可是",
+          "pinyin": "kěshì",
+          "meaning": "but; however; (used for emphasis) indeed"
+        },
+        {
+          "id": "hsk4-850",
+          "officialOrder": 850,
+          "hanzi": "可惜",
+          "pinyin": "kěxī",
+          "meaning": "it is a pity; what a pity"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-26",
+      "order": 26,
+      "title": "Certainty, Difficulty, and Expansion",
+      "description": "Build useful HSK 4 vocabulary for certainty, difficulty, and expansion.",
+      "words": [
+        {
+          "id": "hsk4-851",
+          "officialOrder": 851,
+          "hanzi": "肯定",
+          "pinyin": "kěndìng",
+          "meaning": "to be certain; to be positive"
+        },
+        {
+          "id": "hsk4-852",
+          "officialOrder": 852,
+          "hanzi": "空气",
+          "pinyin": "kōngqì",
+          "meaning": "air; atmosphere"
+        },
+        {
+          "id": "hsk4-853",
+          "officialOrder": 853,
+          "hanzi": "恐怕",
+          "pinyin": "kǒngpà",
+          "meaning": "fear; to dread"
+        },
+        {
+          "id": "hsk4-854",
+          "officialOrder": 854,
+          "hanzi": "苦",
+          "pinyin": "kǔ",
+          "meaning": "bitter; hardship"
+        },
+        {
+          "id": "hsk4-855",
+          "officialOrder": 855,
+          "hanzi": "宽",
+          "pinyin": "kuān",
+          "meaning": "wide; broad"
+        },
+        {
+          "id": "hsk4-856",
+          "officialOrder": 856,
+          "hanzi": "困",
+          "pinyin": "kùn",
+          "meaning": "to trap; to surround"
+        },
+        {
+          "id": "hsk4-857",
+          "officialOrder": 857,
+          "hanzi": "困难",
+          "pinyin": "kùnnan",
+          "meaning": "difficult; challenging"
+        },
+        {
+          "id": "hsk4-858",
+          "officialOrder": 858,
+          "hanzi": "扩大",
+          "pinyin": "kuòdà",
+          "meaning": "to expand; to enlarge"
+        },
+        {
+          "id": "hsk4-859",
+          "officialOrder": 859,
+          "hanzi": "垃圾桶",
+          "pinyin": "lājītǒng",
+          "meaning": "rubbish bin; trash can"
+        },
+        {
+          "id": "hsk4-860",
+          "officialOrder": 860,
+          "hanzi": "拉",
+          "pinyin": "lā",
+          "meaning": "to pull; to play (a bowed instrument)"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-27",
+      "order": 27,
+      "title": "Time, Romance, and Manners",
+      "description": "Build useful HSK 4 vocabulary for time, romance, and manners.",
+      "words": [
+        {
+          "id": "hsk4-861",
+          "officialOrder": 861,
+          "hanzi": "辣",
+          "pinyin": "là",
+          "meaning": "spicy; hot in taste"
+        },
+        {
+          "id": "hsk4-862",
+          "officialOrder": 862,
+          "hanzi": "来不及",
+          "pinyin": "láibují",
+          "meaning": "there's not enough time (to do sth); it's too late (to do sth)"
+        },
+        {
+          "id": "hsk4-863",
+          "officialOrder": 863,
+          "hanzi": "来得及",
+          "pinyin": "láidejí",
+          "meaning": "to have enough time; can do it in time; can still make it"
+        },
+        {
+          "id": "hsk4-864",
+          "officialOrder": 864,
+          "hanzi": "懒",
+          "pinyin": "lǎn",
+          "meaning": "lazy; idle"
+        },
+        {
+          "id": "hsk4-865",
+          "officialOrder": 865,
+          "hanzi": "浪费",
+          "pinyin": "làngfèi",
+          "meaning": "to waste; to squander"
+        },
+        {
+          "id": "hsk4-866",
+          "officialOrder": 866,
+          "hanzi": "浪漫",
+          "pinyin": "làngmàn",
+          "meaning": "romantic"
+        },
+        {
+          "id": "hsk4-867",
+          "officialOrder": 867,
+          "hanzi": "老虎",
+          "pinyin": "lǎohǔ",
+          "meaning": "tiger"
+        },
+        {
+          "id": "hsk4-868",
+          "officialOrder": 868,
+          "hanzi": "冷静",
+          "pinyin": "lěngjìng",
+          "meaning": "calm; cool-headed; dispassionate; (of a place) deserted; quiet"
+        },
+        {
+          "id": "hsk4-869",
+          "officialOrder": 869,
+          "hanzi": "礼貌",
+          "pinyin": "lǐmào",
+          "meaning": "courtesy; politeness; manners; courteous; polite"
+        },
+        {
+          "id": "hsk4-870",
+          "officialOrder": 870,
+          "hanzi": "理发",
+          "pinyin": "lǐfà",
+          "meaning": "to get a haircut; to have one's hair done; to cut (sb's) hair; to give (sb) a haircut"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-28",
+      "order": 28,
+      "title": "Ideas, Strength, and Connections",
+      "description": "Build useful HSK 4 vocabulary for ideas, strength, and connections.",
+      "words": [
+        {
+          "id": "hsk4-871",
+          "officialOrder": 871,
+          "hanzi": "理解",
+          "pinyin": "lǐjiě",
+          "meaning": "to comprehend; to understand"
+        },
+        {
+          "id": "hsk4-872",
+          "officialOrder": 872,
+          "hanzi": "理想",
+          "pinyin": "lǐxiǎng",
+          "meaning": "an ideal; a dream"
+        },
+        {
+          "id": "hsk4-873",
+          "officialOrder": 873,
+          "hanzi": "力气",
+          "pinyin": "lìqi",
+          "meaning": "strength"
+        },
+        {
+          "id": "hsk4-874",
+          "officialOrder": 874,
+          "hanzi": "厉害",
+          "pinyin": "lìhai",
+          "meaning": "(used to describe sb or sth that makes a very strong impression, whether favorable or unfavorable) terrible; intense"
+        },
+        {
+          "id": "hsk4-875",
+          "officialOrder": 875,
+          "hanzi": "例如",
+          "pinyin": "lìrú",
+          "meaning": "for example; for instance; such as"
+        },
+        {
+          "id": "hsk4-876",
+          "officialOrder": 876,
+          "hanzi": "俩",
+          "pinyin": "liǎ",
+          "meaning": "two (colloquial equivalent of 两个); both"
+        },
+        {
+          "id": "hsk4-877",
+          "officialOrder": 877,
+          "hanzi": "连",
+          "pinyin": "lián",
+          "meaning": "to link; to join"
+        },
+        {
+          "id": "hsk4-878",
+          "officialOrder": 878,
+          "hanzi": "联系",
+          "pinyin": "liánxì",
+          "meaning": "to contact; connection; relation"
+        },
+        {
+          "id": "hsk4-879",
+          "officialOrder": 879,
+          "hanzi": "凉快",
+          "pinyin": "liángkuai",
+          "meaning": "nice and cold; pleasantly cool"
+        },
+        {
+          "id": "hsk4-880",
+          "officialOrder": 880,
+          "hanzi": "亮",
+          "pinyin": "liàng",
+          "meaning": "bright; clear"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-29",
+      "order": 29,
+      "title": "Conversation, Study Abroad, and Law",
+      "description": "Build useful HSK 4 vocabulary for conversation, study abroad, and law.",
+      "words": [
+        {
+          "id": "hsk4-881",
+          "officialOrder": 881,
+          "hanzi": "聊天",
+          "pinyin": "liáotiān",
+          "meaning": "to chat; to gossip"
+        },
+        {
+          "id": "hsk4-882",
+          "officialOrder": 882,
+          "hanzi": "另外",
+          "pinyin": "lìngwài",
+          "meaning": "additional; in addition"
+        },
+        {
+          "id": "hsk4-883",
+          "officialOrder": 883,
+          "hanzi": "流泪",
+          "pinyin": "liúlèi",
+          "meaning": "to shed tears"
+        },
+        {
+          "id": "hsk4-884",
+          "officialOrder": 884,
+          "hanzi": "流利",
+          "pinyin": "liúlì",
+          "meaning": "fluent"
+        },
+        {
+          "id": "hsk4-885",
+          "officialOrder": 885,
+          "hanzi": "流行",
+          "pinyin": "liúxíng",
+          "meaning": "(of a contagious disease etc) to spread; to propagate"
+        },
+        {
+          "id": "hsk4-886",
+          "officialOrder": 886,
+          "hanzi": "留",
+          "pinyin": "liú",
+          "meaning": "to stay; to remain; to keep"
+        },
+        {
+          "id": "hsk4-887",
+          "officialOrder": 887,
+          "hanzi": "留学",
+          "pinyin": "liúxué",
+          "meaning": "to study abroad"
+        },
+        {
+          "id": "hsk4-888",
+          "officialOrder": 888,
+          "hanzi": "律师",
+          "pinyin": "lǜshī",
+          "meaning": "lawyer"
+        },
+        {
+          "id": "hsk4-889",
+          "officialOrder": 889,
+          "hanzi": "乱",
+          "pinyin": "luàn",
+          "meaning": "in confusion or disorder; in a confused state of mind"
+        },
+        {
+          "id": "hsk4-890",
+          "officialOrder": 890,
+          "hanzi": "麻烦",
+          "pinyin": "máfan",
+          "meaning": "trouble; inconvenience; inconvenient; troublesome; annoying"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-30",
+      "order": 30,
+      "title": "Appearance, Identity, and Purpose",
+      "description": "Build useful HSK 4 vocabulary for appearance, identity, and purpose.",
+      "words": [
+        {
+          "id": "hsk4-891",
+          "officialOrder": 891,
+          "hanzi": "马虎",
+          "pinyin": "mǎhu",
+          "meaning": "careless; sloppy"
+        },
+        {
+          "id": "hsk4-892",
+          "officialOrder": 892,
+          "hanzi": "满",
+          "pinyin": "mǎn",
+          "meaning": "to fill; full"
+        },
+        {
+          "id": "hsk4-893",
+          "officialOrder": 893,
+          "hanzi": "毛巾",
+          "pinyin": "máojīn",
+          "meaning": "towel"
+        },
+        {
+          "id": "hsk4-894",
+          "officialOrder": 894,
+          "hanzi": "美丽",
+          "pinyin": "měilì",
+          "meaning": "beautiful"
+        },
+        {
+          "id": "hsk4-895",
+          "officialOrder": 895,
+          "hanzi": "梦",
+          "pinyin": "mèng",
+          "meaning": "dream; (bound form) to dream"
+        },
+        {
+          "id": "hsk4-896",
+          "officialOrder": 896,
+          "hanzi": "密码",
+          "pinyin": "mìmǎ",
+          "meaning": "cipher; secret code; password; PIN"
+        },
+        {
+          "id": "hsk4-897",
+          "officialOrder": 897,
+          "hanzi": "免费",
+          "pinyin": "miǎnfèi",
+          "meaning": "free (of charge)"
+        },
+        {
+          "id": "hsk4-898",
+          "officialOrder": 898,
+          "hanzi": "民族",
+          "pinyin": "mínzú",
+          "meaning": "nationality; ethnic group"
+        },
+        {
+          "id": "hsk4-899",
+          "officialOrder": 899,
+          "hanzi": "母亲",
+          "pinyin": "mǔqīn",
+          "meaning": "mother; also pr. [mǔ qin]"
+        },
+        {
+          "id": "hsk4-900",
+          "officialOrder": 900,
+          "hanzi": "目的",
+          "pinyin": "mùdì",
+          "meaning": "purpose; aim; goal; target; objective"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-31",
+      "order": 31,
+      "title": "Patience, Ability, and Home",
+      "description": "Build useful HSK 4 vocabulary for patience, ability, and home.",
+      "words": [
+        {
+          "id": "hsk4-901",
+          "officialOrder": 901,
+          "hanzi": "内",
+          "pinyin": "nèi",
+          "meaning": "inside; inner"
+        },
+        {
+          "id": "hsk4-902",
+          "officialOrder": 902,
+          "hanzi": "内容",
+          "pinyin": "nèiróng",
+          "meaning": "content; substance"
+        },
+        {
+          "id": "hsk4-903",
+          "officialOrder": 903,
+          "hanzi": "耐心",
+          "pinyin": "nàixīn",
+          "meaning": "to be patient; patience"
+        },
+        {
+          "id": "hsk4-904",
+          "officialOrder": 904,
+          "hanzi": "难道",
+          "pinyin": "nándào",
+          "meaning": "don't tell me ...; could it be that...?"
+        },
+        {
+          "id": "hsk4-905",
+          "officialOrder": 905,
+          "hanzi": "难受",
+          "pinyin": "nánshòu",
+          "meaning": "to feel unwell; to suffer pain"
+        },
+        {
+          "id": "hsk4-906",
+          "officialOrder": 906,
+          "hanzi": "能力",
+          "pinyin": "nénglì",
+          "meaning": "capability; ability"
+        },
+        {
+          "id": "hsk4-907",
+          "officialOrder": 907,
+          "hanzi": "年龄",
+          "pinyin": "niánlíng",
+          "meaning": "(a person's) age"
+        },
+        {
+          "id": "hsk4-908",
+          "officialOrder": 908,
+          "hanzi": "农村",
+          "pinyin": "nóngcūn",
+          "meaning": "rural area; village"
+        },
+        {
+          "id": "hsk4-909",
+          "officialOrder": 909,
+          "hanzi": "弄",
+          "pinyin": "nòng",
+          "meaning": "to do; to make; to handle"
+        },
+        {
+          "id": "hsk4-910",
+          "officialOrder": 910,
+          "hanzi": "暖和",
+          "pinyin": "nuǎnhuo",
+          "meaning": "warm; nice and warm"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-32",
+      "order": 32,
+      "title": "Judgment, Emotions, and Sports",
+      "description": "Build useful HSK 4 vocabulary for judgment, emotions, and sports.",
+      "words": [
+        {
+          "id": "hsk4-911",
+          "officialOrder": 911,
+          "hanzi": "偶尔",
+          "pinyin": "ǒuěr",
+          "meaning": "occasionally; once in a while"
+        },
+        {
+          "id": "hsk4-912",
+          "officialOrder": 912,
+          "hanzi": "排列",
+          "pinyin": "páiliè",
+          "meaning": "to arrange in order; (math.) permutation"
+        },
+        {
+          "id": "hsk4-913",
+          "officialOrder": 913,
+          "hanzi": "判断",
+          "pinyin": "pànduàn",
+          "meaning": "to judge; to determine"
+        },
+        {
+          "id": "hsk4-914",
+          "officialOrder": 914,
+          "hanzi": "陪",
+          "pinyin": "péi",
+          "meaning": "to accompany; to keep sb company"
+        },
+        {
+          "id": "hsk4-915",
+          "officialOrder": 915,
+          "hanzi": "批评",
+          "pinyin": "pīpíng",
+          "meaning": "to criticize; criticism"
+        },
+        {
+          "id": "hsk4-916",
+          "officialOrder": 916,
+          "hanzi": "皮肤",
+          "pinyin": "pífū",
+          "meaning": "skin"
+        },
+        {
+          "id": "hsk4-917",
+          "officialOrder": 917,
+          "hanzi": "脾气",
+          "pinyin": "píqi",
+          "meaning": "character; temperament"
+        },
+        {
+          "id": "hsk4-918",
+          "officialOrder": 918,
+          "hanzi": "篇",
+          "pinyin": "piān",
+          "meaning": "sheet; piece of writing"
+        },
+        {
+          "id": "hsk4-919",
+          "officialOrder": 919,
+          "hanzi": "骗",
+          "pinyin": "piàn",
+          "meaning": "to cheat; to swindle"
+        },
+        {
+          "id": "hsk4-920",
+          "officialOrder": 920,
+          "hanzi": "乒乓球",
+          "pinyin": "pīngpāngqiú",
+          "meaning": "table tennis; ping-pong"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-33",
+      "order": 33,
+      "title": "Everyday Life, Travel, and Climate",
+      "description": "Build useful HSK 4 vocabulary for everyday life, travel, and climate.",
+      "words": [
+        {
+          "id": "hsk4-921",
+          "officialOrder": 921,
+          "hanzi": "平时",
+          "pinyin": "píngshí",
+          "meaning": "ordinarily; in normal times"
+        },
+        {
+          "id": "hsk4-922",
+          "officialOrder": 922,
+          "hanzi": "瓶子",
+          "pinyin": "píngzi",
+          "meaning": "bottle"
+        },
+        {
+          "id": "hsk4-923",
+          "officialOrder": 923,
+          "hanzi": "破",
+          "pinyin": "pò",
+          "meaning": "broken; damaged"
+        },
+        {
+          "id": "hsk4-924",
+          "officialOrder": 924,
+          "hanzi": "普遍",
+          "pinyin": "pǔbiàn",
+          "meaning": "universal; general"
+        },
+        {
+          "id": "hsk4-925",
+          "officialOrder": 925,
+          "hanzi": "其次",
+          "pinyin": "qícì",
+          "meaning": "next; secondly"
+        },
+        {
+          "id": "hsk4-926",
+          "officialOrder": 926,
+          "hanzi": "其中",
+          "pinyin": "qízhōng",
+          "meaning": "among; in"
+        },
+        {
+          "id": "hsk4-927",
+          "officialOrder": 927,
+          "hanzi": "起飞",
+          "pinyin": "qǐfēi",
+          "meaning": "(of an aircraft) to take off"
+        },
+        {
+          "id": "hsk4-928",
+          "officialOrder": 928,
+          "hanzi": "起来",
+          "pinyin": "qǐlái",
+          "meaning": "to stand up; to get up"
+        },
+        {
+          "id": "hsk4-929",
+          "officialOrder": 929,
+          "hanzi": "气候",
+          "pinyin": "qìhòu",
+          "meaning": "(meteorology) climate; (fig.) climate; prevailing conditions (in human affairs)"
+        },
+        {
+          "id": "hsk4-930",
+          "officialOrder": 930,
+          "hanzi": "千万",
+          "pinyin": "qiānwàn",
+          "meaning": "ten million; countless"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-34",
+      "order": 34,
+      "title": "Travel, Family, and Situations",
+      "description": "Build useful HSK 4 vocabulary for travel, family, and situations.",
+      "words": [
+        {
+          "id": "hsk4-931",
+          "officialOrder": 931,
+          "hanzi": "签证",
+          "pinyin": "qiānzhèng",
+          "meaning": "visa; to issue a visa"
+        },
+        {
+          "id": "hsk4-932",
+          "officialOrder": 932,
+          "hanzi": "墙",
+          "pinyin": "qiáng",
+          "meaning": "wall"
+        },
+        {
+          "id": "hsk4-933",
+          "officialOrder": 933,
+          "hanzi": "敲",
+          "pinyin": "qiāo",
+          "meaning": "to hit; to strike"
+        },
+        {
+          "id": "hsk4-934",
+          "officialOrder": 934,
+          "hanzi": "桥",
+          "pinyin": "qiáo",
+          "meaning": "bridge"
+        },
+        {
+          "id": "hsk4-935",
+          "officialOrder": 935,
+          "hanzi": "巧克力",
+          "pinyin": "qiǎokèlì",
+          "meaning": "chocolate (loanword)"
+        },
+        {
+          "id": "hsk4-936",
+          "officialOrder": 936,
+          "hanzi": "亲戚",
+          "pinyin": "qīnqi",
+          "meaning": "a relative (i.e. family relation)"
+        },
+        {
+          "id": "hsk4-937",
+          "officialOrder": 937,
+          "hanzi": "轻",
+          "pinyin": "qīng",
+          "meaning": "light; easy"
+        },
+        {
+          "id": "hsk4-938",
+          "officialOrder": 938,
+          "hanzi": "轻松",
+          "pinyin": "qīngsōng",
+          "meaning": "light; gentle"
+        },
+        {
+          "id": "hsk4-939",
+          "officialOrder": 939,
+          "hanzi": "情况",
+          "pinyin": "qíngkuàng",
+          "meaning": "circumstances; state of affairs; situation"
+        },
+        {
+          "id": "hsk4-940",
+          "officialOrder": 940,
+          "hanzi": "请假",
+          "pinyin": "qǐngjià",
+          "meaning": "to request leave of absence"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-35",
+      "order": 35,
+      "title": "Requests, Differences, and Groups",
+      "description": "Build useful HSK 4 vocabulary for requests, differences, and groups.",
+      "words": [
+        {
+          "id": "hsk4-941",
+          "officialOrder": 941,
+          "hanzi": "请客",
+          "pinyin": "qǐngkè",
+          "meaning": "to give a dinner party; to entertain guests"
+        },
+        {
+          "id": "hsk4-942",
+          "officialOrder": 942,
+          "hanzi": "穷",
+          "pinyin": "qióng",
+          "meaning": "poor; destitute"
+        },
+        {
+          "id": "hsk4-943",
+          "officialOrder": 943,
+          "hanzi": "区别",
+          "pinyin": "qūbié",
+          "meaning": "difference; to distinguish"
+        },
+        {
+          "id": "hsk4-944",
+          "officialOrder": 944,
+          "hanzi": "取",
+          "pinyin": "qǔ",
+          "meaning": "to take; to get"
+        },
+        {
+          "id": "hsk4-945",
+          "officialOrder": 945,
+          "hanzi": "全部",
+          "pinyin": "quánbù",
+          "meaning": "whole; all"
+        },
+        {
+          "id": "hsk4-946",
+          "officialOrder": 946,
+          "hanzi": "缺点",
+          "pinyin": "quēdiǎn",
+          "meaning": "weak point; fault"
+        },
+        {
+          "id": "hsk4-947",
+          "officialOrder": 947,
+          "hanzi": "缺少",
+          "pinyin": "quēshǎo",
+          "meaning": "lack; shortage of"
+        },
+        {
+          "id": "hsk4-948",
+          "officialOrder": 948,
+          "hanzi": "却",
+          "pinyin": "què",
+          "meaning": "but; yet; however"
+        },
+        {
+          "id": "hsk4-949",
+          "officialOrder": 949,
+          "hanzi": "确实",
+          "pinyin": "quèshí",
+          "meaning": "indeed; really"
+        },
+        {
+          "id": "hsk4-950",
+          "officialOrder": 950,
+          "hanzi": "群",
+          "pinyin": "qún",
+          "meaning": "group; crowd; measure word for groups"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-36",
+      "order": 36,
+      "title": "Tasks, Money, and Daily Records",
+      "description": "Build useful HSK 4 vocabulary for tasks, money, and daily records.",
+      "words": [
+        {
+          "id": "hsk4-951",
+          "officialOrder": 951,
+          "hanzi": "然而",
+          "pinyin": "ránér",
+          "meaning": "however; yet; but"
+        },
+        {
+          "id": "hsk4-952",
+          "officialOrder": 952,
+          "hanzi": "热闹",
+          "pinyin": "rènao",
+          "meaning": "bustling with noise and excitement; lively"
+        },
+        {
+          "id": "hsk4-953",
+          "officialOrder": 953,
+          "hanzi": "人民币",
+          "pinyin": "rénmínbì",
+          "meaning": "Renminbi (RMB); Chinese Yuan (CNY)"
+        },
+        {
+          "id": "hsk4-954",
+          "officialOrder": 954,
+          "hanzi": "任何",
+          "pinyin": "rènhé",
+          "meaning": "any; whatever"
+        },
+        {
+          "id": "hsk4-955",
+          "officialOrder": 955,
+          "hanzi": "任务",
+          "pinyin": "rènwu",
+          "meaning": "mission; assignment; task; duty; role"
+        },
+        {
+          "id": "hsk4-956",
+          "officialOrder": 956,
+          "hanzi": "扔",
+          "pinyin": "rēng",
+          "meaning": "to throw; to throw away"
+        },
+        {
+          "id": "hsk4-957",
+          "officialOrder": 957,
+          "hanzi": "仍然",
+          "pinyin": "réngrán",
+          "meaning": "still; as before; yet"
+        },
+        {
+          "id": "hsk4-958",
+          "officialOrder": 958,
+          "hanzi": "日记",
+          "pinyin": "rìjì",
+          "meaning": "diary"
+        },
+        {
+          "id": "hsk4-959",
+          "officialOrder": 959,
+          "hanzi": "入口",
+          "pinyin": "rùkǒu",
+          "meaning": "entrance; to import"
+        },
+        {
+          "id": "hsk4-960",
+          "officialOrder": 960,
+          "hanzi": "软",
+          "pinyin": "ruǎn",
+          "meaning": "soft; flexible"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-37",
+      "order": 37,
+      "title": "Nature, Society, and Applications",
+      "description": "Build useful HSK 4 vocabulary for nature, society, and applications.",
+      "words": [
+        {
+          "id": "hsk4-961",
+          "officialOrder": 961,
+          "hanzi": "散步",
+          "pinyin": "sànbù",
+          "meaning": "to take a walk; to go for a walk"
+        },
+        {
+          "id": "hsk4-962",
+          "officialOrder": 962,
+          "hanzi": "森林",
+          "pinyin": "sēnlín",
+          "meaning": "forest"
+        },
+        {
+          "id": "hsk4-963",
+          "officialOrder": 963,
+          "hanzi": "沙发",
+          "pinyin": "shāfā",
+          "meaning": "sofa (loanword); (Internet slang) the first reply or replier to a forum post"
+        },
+        {
+          "id": "hsk4-964",
+          "officialOrder": 964,
+          "hanzi": "伤心",
+          "pinyin": "shāngxīn",
+          "meaning": "to grieve; to be broken-hearted"
+        },
+        {
+          "id": "hsk4-965",
+          "officialOrder": 965,
+          "hanzi": "商量",
+          "pinyin": "shāngliang",
+          "meaning": "to consult; to talk over"
+        },
+        {
+          "id": "hsk4-966",
+          "officialOrder": 966,
+          "hanzi": "稍微",
+          "pinyin": "shāowēi",
+          "meaning": "a little bit"
+        },
+        {
+          "id": "hsk4-967",
+          "officialOrder": 967,
+          "hanzi": "社会",
+          "pinyin": "shèhuì",
+          "meaning": "society"
+        },
+        {
+          "id": "hsk4-968",
+          "officialOrder": 968,
+          "hanzi": "申请",
+          "pinyin": "shēnqǐng",
+          "meaning": "to apply for sth; application form"
+        },
+        {
+          "id": "hsk4-969",
+          "officialOrder": 969,
+          "hanzi": "深",
+          "pinyin": "shēn",
+          "meaning": "deep; profound"
+        },
+        {
+          "id": "hsk4-970",
+          "officialOrder": 970,
+          "hanzi": "甚至",
+          "pinyin": "shènzhì",
+          "meaning": "even; so much so that"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-38",
+      "order": 38,
+      "title": "Life, Failure, and Conditions",
+      "description": "Build useful HSK 4 vocabulary for life, failure, and conditions.",
+      "words": [
+        {
+          "id": "hsk4-971",
+          "officialOrder": 971,
+          "hanzi": "生活",
+          "pinyin": "shēnghuó",
+          "meaning": "to live; life"
+        },
+        {
+          "id": "hsk4-972",
+          "officialOrder": 972,
+          "hanzi": "生命",
+          "pinyin": "shēngmìng",
+          "meaning": "life (as the characteristic of living beings); living being; creature"
+        },
+        {
+          "id": "hsk4-973",
+          "officialOrder": 973,
+          "hanzi": "省",
+          "pinyin": "shěng",
+          "meaning": "province; to save; to economize"
+        },
+        {
+          "id": "hsk4-974",
+          "officialOrder": 974,
+          "hanzi": "剩",
+          "pinyin": "shèng",
+          "meaning": "to remain; to be left"
+        },
+        {
+          "id": "hsk4-975",
+          "officialOrder": 975,
+          "hanzi": "失败",
+          "pinyin": "shībài",
+          "meaning": "to be defeated; to lose"
+        },
+        {
+          "id": "hsk4-976",
+          "officialOrder": 976,
+          "hanzi": "失望",
+          "pinyin": "shīwàng",
+          "meaning": "disappointed; to lose hope"
+        },
+        {
+          "id": "hsk4-977",
+          "officialOrder": 977,
+          "hanzi": "师傅",
+          "pinyin": "shīfu",
+          "meaning": "master; qualified worker"
+        },
+        {
+          "id": "hsk4-978",
+          "officialOrder": 978,
+          "hanzi": "狮子",
+          "pinyin": "shīzi",
+          "meaning": "lion"
+        },
+        {
+          "id": "hsk4-979",
+          "officialOrder": 979,
+          "hanzi": "湿润",
+          "pinyin": "shīrùn",
+          "meaning": "moist"
+        },
+        {
+          "id": "hsk4-980",
+          "officialOrder": 980,
+          "hanzi": "十分",
+          "pinyin": "shífēn",
+          "meaning": "very; completely"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-39",
+      "order": 39,
+      "title": "Reality, Markets, and Adaptation",
+      "description": "Build useful HSK 4 vocabulary for reality, markets, and adaptation.",
+      "words": [
+        {
+          "id": "hsk4-981",
+          "officialOrder": 981,
+          "hanzi": "实际",
+          "pinyin": "shíjì",
+          "meaning": "reality; practice"
+        },
+        {
+          "id": "hsk4-982",
+          "officialOrder": 982,
+          "hanzi": "实在",
+          "pinyin": "shízài",
+          "meaning": "really; actually"
+        },
+        {
+          "id": "hsk4-983",
+          "officialOrder": 983,
+          "hanzi": "食品",
+          "pinyin": "shípǐn",
+          "meaning": "foodstuff; food; provisions"
+        },
+        {
+          "id": "hsk4-984",
+          "officialOrder": 984,
+          "hanzi": "使用",
+          "pinyin": "shǐyòng",
+          "meaning": "to use; to employ"
+        },
+        {
+          "id": "hsk4-985",
+          "officialOrder": 985,
+          "hanzi": "世纪",
+          "pinyin": "shìjì",
+          "meaning": "century"
+        },
+        {
+          "id": "hsk4-986",
+          "officialOrder": 986,
+          "hanzi": "市场",
+          "pinyin": "shìchǎng",
+          "meaning": "marketplace; market (also in abstract)"
+        },
+        {
+          "id": "hsk4-987",
+          "officialOrder": 987,
+          "hanzi": "试",
+          "pinyin": "shì",
+          "meaning": "to test; to try"
+        },
+        {
+          "id": "hsk4-988",
+          "officialOrder": 988,
+          "hanzi": "适合",
+          "pinyin": "shìhé",
+          "meaning": "to fit; to suit"
+        },
+        {
+          "id": "hsk4-989",
+          "officialOrder": 989,
+          "hanzi": "适应",
+          "pinyin": "shìyìng",
+          "meaning": "to adapt; to fit"
+        },
+        {
+          "id": "hsk4-990",
+          "officialOrder": 990,
+          "hanzi": "收",
+          "pinyin": "shōu",
+          "meaning": "to receive; to accept"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-40",
+      "order": 40,
+      "title": "Income, Cities, and Familiarity",
+      "description": "Build useful HSK 4 vocabulary for income, cities, and familiarity.",
+      "words": [
+        {
+          "id": "hsk4-991",
+          "officialOrder": 991,
+          "hanzi": "收入",
+          "pinyin": "shōurù",
+          "meaning": "to take in; income"
+        },
+        {
+          "id": "hsk4-992",
+          "officialOrder": 992,
+          "hanzi": "收拾",
+          "pinyin": "shōushi",
+          "meaning": "to put in order; to tidy up"
+        },
+        {
+          "id": "hsk4-993",
+          "officialOrder": 993,
+          "hanzi": "首都",
+          "pinyin": "shǒudū",
+          "meaning": "capital (city)"
+        },
+        {
+          "id": "hsk4-994",
+          "officialOrder": 994,
+          "hanzi": "首先",
+          "pinyin": "shǒuxiān",
+          "meaning": "first (of all); in the first place"
+        },
+        {
+          "id": "hsk4-995",
+          "officialOrder": 995,
+          "hanzi": "受不了",
+          "pinyin": "shòubùliǎo",
+          "meaning": "unbearable; unable to endure"
+        },
+        {
+          "id": "hsk4-996",
+          "officialOrder": 996,
+          "hanzi": "受到",
+          "pinyin": "shòudào",
+          "meaning": "to receive (praise, an education, punishment etc); to be ...ed (praised, educated, punished etc)"
+        },
+        {
+          "id": "hsk4-997",
+          "officialOrder": 997,
+          "hanzi": "售货员",
+          "pinyin": "shòuhuòyuán",
+          "meaning": "salesperson"
+        },
+        {
+          "id": "hsk4-998",
+          "officialOrder": 998,
+          "hanzi": "输",
+          "pinyin": "shū",
+          "meaning": "to lose; to be beaten; (bound form) to transport"
+        },
+        {
+          "id": "hsk4-999",
+          "officialOrder": 999,
+          "hanzi": "熟悉",
+          "pinyin": "shúxī",
+          "meaning": "to be familiar with; to know well"
+        },
+        {
+          "id": "hsk4-1000",
+          "officialOrder": 1000,
+          "hanzi": "数量",
+          "pinyin": "shùliàng",
+          "meaning": "amount; quantity"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-41",
+      "order": 41,
+      "title": "Numbers, Order, and Speed",
+      "description": "Build useful HSK 4 vocabulary for numbers, order, and speed.",
+      "words": [
+        {
+          "id": "hsk4-1001",
+          "officialOrder": 1001,
+          "hanzi": "数字",
+          "pinyin": "shùzì",
+          "meaning": "numeral; digit"
+        },
+        {
+          "id": "hsk4-1002",
+          "officialOrder": 1002,
+          "hanzi": "帅",
+          "pinyin": "shuài",
+          "meaning": "(bound form) commander-in-chief; (bound form) to lead; to command"
+        },
+        {
+          "id": "hsk4-1003",
+          "officialOrder": 1003,
+          "hanzi": "顺便",
+          "pinyin": "shùnbiàn",
+          "meaning": "conveniently; in passing"
+        },
+        {
+          "id": "hsk4-1004",
+          "officialOrder": 1004,
+          "hanzi": "顺利",
+          "pinyin": "shùnlì",
+          "meaning": "smoothly; without a hitch"
+        },
+        {
+          "id": "hsk4-1005",
+          "officialOrder": 1005,
+          "hanzi": "顺序",
+          "pinyin": "shùnxù",
+          "meaning": "sequence; order"
+        },
+        {
+          "id": "hsk4-1006",
+          "officialOrder": 1006,
+          "hanzi": "说明",
+          "pinyin": "shuōmíng",
+          "meaning": "to explain; to illustrate"
+        },
+        {
+          "id": "hsk4-1007",
+          "officialOrder": 1007,
+          "hanzi": "硕士",
+          "pinyin": "shuòshì",
+          "meaning": "master's degree; person who has a master's degree"
+        },
+        {
+          "id": "hsk4-1008",
+          "officialOrder": 1008,
+          "hanzi": "死",
+          "pinyin": "sǐ",
+          "meaning": "to die; impassable"
+        },
+        {
+          "id": "hsk4-1009",
+          "officialOrder": 1009,
+          "hanzi": "速度",
+          "pinyin": "sùdù",
+          "meaning": "speed; rate"
+        },
+        {
+          "id": "hsk4-1010",
+          "officialOrder": 1010,
+          "hanzi": "塑料袋",
+          "pinyin": "sùliàodài",
+          "meaning": "plastic bag"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-42",
+      "order": 42,
+      "title": "Taste, Change, and Attitudes",
+      "description": "Build useful HSK 4 vocabulary for taste, change, and attitudes.",
+      "words": [
+        {
+          "id": "hsk4-1011",
+          "officialOrder": 1011,
+          "hanzi": "酸",
+          "pinyin": "suān",
+          "meaning": "sour; tart"
+        },
+        {
+          "id": "hsk4-1012",
+          "officialOrder": 1012,
+          "hanzi": "算",
+          "pinyin": "suàn",
+          "meaning": "to regard as; to figure"
+        },
+        {
+          "id": "hsk4-1013",
+          "officialOrder": 1013,
+          "hanzi": "随便",
+          "pinyin": "suíbiàn",
+          "meaning": "as one wishes; as one pleases"
+        },
+        {
+          "id": "hsk4-1014",
+          "officialOrder": 1014,
+          "hanzi": "随着",
+          "pinyin": "suízhe",
+          "meaning": "along with; in the wake of"
+        },
+        {
+          "id": "hsk4-1015",
+          "officialOrder": 1015,
+          "hanzi": "孙子",
+          "pinyin": "sūnzi",
+          "meaning": "grandson; son's son"
+        },
+        {
+          "id": "hsk4-1016",
+          "officialOrder": 1016,
+          "hanzi": "所有",
+          "pinyin": "suǒyǒu",
+          "meaning": "all; to have; to possess; to own"
+        },
+        {
+          "id": "hsk4-1017",
+          "officialOrder": 1017,
+          "hanzi": "台",
+          "pinyin": "tái",
+          "meaning": "platform; stage; measure word for machines"
+        },
+        {
+          "id": "hsk4-1018",
+          "officialOrder": 1018,
+          "hanzi": "抬",
+          "pinyin": "tái",
+          "meaning": "to lift; to raise"
+        },
+        {
+          "id": "hsk4-1019",
+          "officialOrder": 1019,
+          "hanzi": "态度",
+          "pinyin": "tàidu",
+          "meaning": "manner; bearing"
+        },
+        {
+          "id": "hsk4-1020",
+          "officialOrder": 1020,
+          "hanzi": "谈",
+          "pinyin": "tán",
+          "meaning": "to speak; to talk"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-43",
+      "order": 43,
+      "title": "Discussion, Timing, and Reminders",
+      "description": "Build useful HSK 4 vocabulary for discussion, timing, and reminders.",
+      "words": [
+        {
+          "id": "hsk4-1021",
+          "officialOrder": 1021,
+          "hanzi": "汤",
+          "pinyin": "tāng",
+          "meaning": "soup; broth"
+        },
+        {
+          "id": "hsk4-1022",
+          "officialOrder": 1022,
+          "hanzi": "躺",
+          "pinyin": "tǎng",
+          "meaning": "to recline; to lie down"
+        },
+        {
+          "id": "hsk4-1023",
+          "officialOrder": 1023,
+          "hanzi": "趟",
+          "pinyin": "tàng",
+          "meaning": "trip; measure word for journeys"
+        },
+        {
+          "id": "hsk4-1024",
+          "officialOrder": 1024,
+          "hanzi": "讨论",
+          "pinyin": "tǎolùn",
+          "meaning": "to discuss; to talk over"
+        },
+        {
+          "id": "hsk4-1025",
+          "officialOrder": 1025,
+          "hanzi": "讨厌",
+          "pinyin": "tǎoyàn",
+          "meaning": "to dislike; to loathe"
+        },
+        {
+          "id": "hsk4-1026",
+          "officialOrder": 1026,
+          "hanzi": "特点",
+          "pinyin": "tèdiǎn",
+          "meaning": "characteristic (feature); trait"
+        },
+        {
+          "id": "hsk4-1027",
+          "officialOrder": 1027,
+          "hanzi": "提供",
+          "pinyin": "tígōng",
+          "meaning": "to offer; to supply"
+        },
+        {
+          "id": "hsk4-1028",
+          "officialOrder": 1028,
+          "hanzi": "提前",
+          "pinyin": "tíqián",
+          "meaning": "to shift to an earlier date; to do sth ahead of time"
+        },
+        {
+          "id": "hsk4-1029",
+          "officialOrder": 1029,
+          "hanzi": "提醒",
+          "pinyin": "tíxǐng",
+          "meaning": "to remind; to call attention to"
+        },
+        {
+          "id": "hsk4-1030",
+          "officialOrder": 1030,
+          "hanzi": "填空",
+          "pinyin": "tiánkòng",
+          "meaning": "to fill a job vacancy; to fill in a blank (e.g. on questionnaire or exam paper)"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-44",
+      "order": 44,
+      "title": "Conditions, Notifications, and Clothing",
+      "description": "Build useful HSK 4 vocabulary for conditions, notifications, and clothing.",
+      "words": [
+        {
+          "id": "hsk4-1031",
+          "officialOrder": 1031,
+          "hanzi": "条件",
+          "pinyin": "tiáojiàn",
+          "meaning": "condition; circumstance; term; factor; requirement; prerequisite; qualification"
+        },
+        {
+          "id": "hsk4-1032",
+          "officialOrder": 1032,
+          "hanzi": "停止",
+          "pinyin": "tíngzhǐ",
+          "meaning": "to stop; to halt; to cease"
+        },
+        {
+          "id": "hsk4-1033",
+          "officialOrder": 1033,
+          "hanzi": "挺",
+          "pinyin": "tǐng",
+          "meaning": "straight; erect"
+        },
+        {
+          "id": "hsk4-1034",
+          "officialOrder": 1034,
+          "hanzi": "通过",
+          "pinyin": "tōngguò",
+          "meaning": "to pass through; to get through; to adopt (a resolution); to pass (legislation)"
+        },
+        {
+          "id": "hsk4-1035",
+          "officialOrder": 1035,
+          "hanzi": "通知",
+          "pinyin": "tōngzhī",
+          "meaning": "to notify; to inform"
+        },
+        {
+          "id": "hsk4-1036",
+          "officialOrder": 1036,
+          "hanzi": "同情",
+          "pinyin": "tóngqíng",
+          "meaning": "to sympathize with; sympathy"
+        },
+        {
+          "id": "hsk4-1037",
+          "officialOrder": 1037,
+          "hanzi": "推",
+          "pinyin": "tuī",
+          "meaning": "to push; to cut"
+        },
+        {
+          "id": "hsk4-1038",
+          "officialOrder": 1038,
+          "hanzi": "推迟",
+          "pinyin": "tuīchí",
+          "meaning": "to postpone; to put off"
+        },
+        {
+          "id": "hsk4-1039",
+          "officialOrder": 1039,
+          "hanzi": "脱",
+          "pinyin": "tuō",
+          "meaning": "to shed; to take off"
+        },
+        {
+          "id": "hsk4-1040",
+          "officialOrder": 1040,
+          "hanzi": "袜子",
+          "pinyin": "wàzi",
+          "meaning": "socks; stockings"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-45",
+      "order": 45,
+      "title": "Sport, Websites, and Safety",
+      "description": "Build useful HSK 4 vocabulary for sport, websites, and safety.",
+      "words": [
+        {
+          "id": "hsk4-1041",
+          "officialOrder": 1041,
+          "hanzi": "完全",
+          "pinyin": "wánquán",
+          "meaning": "complete; whole; totally; entirely"
+        },
+        {
+          "id": "hsk4-1042",
+          "officialOrder": 1042,
+          "hanzi": "网球",
+          "pinyin": "wǎngqiú",
+          "meaning": "tennis; tennis ball"
+        },
+        {
+          "id": "hsk4-1043",
+          "officialOrder": 1043,
+          "hanzi": "网站",
+          "pinyin": "wǎngzhàn",
+          "meaning": "website; network station"
+        },
+        {
+          "id": "hsk4-1044",
+          "officialOrder": 1044,
+          "hanzi": "往",
+          "pinyin": "wǎng",
+          "meaning": "to go (in a direction); to"
+        },
+        {
+          "id": "hsk4-1045",
+          "officialOrder": 1045,
+          "hanzi": "往往",
+          "pinyin": "wǎngwǎng",
+          "meaning": "usually; in many cases"
+        },
+        {
+          "id": "hsk4-1046",
+          "officialOrder": 1046,
+          "hanzi": "危险",
+          "pinyin": "wēixiǎn",
+          "meaning": "danger; dangerous"
+        },
+        {
+          "id": "hsk4-1047",
+          "officialOrder": 1047,
+          "hanzi": "味道",
+          "pinyin": "wèidao",
+          "meaning": "flavor; taste; (fig.) feeling (of ...); sense (of ...); hint (of ...)"
+        },
+        {
+          "id": "hsk4-1048",
+          "officialOrder": 1048,
+          "hanzi": "温度",
+          "pinyin": "wēndù",
+          "meaning": "temperature"
+        },
+        {
+          "id": "hsk4-1049",
+          "officialOrder": 1049,
+          "hanzi": "文章",
+          "pinyin": "wénzhāng",
+          "meaning": "article; essay"
+        },
+        {
+          "id": "hsk4-1050",
+          "officialOrder": 1050,
+          "hanzi": "握手",
+          "pinyin": "wòshǒu",
+          "meaning": "to shake hands"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-46",
+      "order": 46,
+      "title": "Environment, Home, and Modern Life",
+      "description": "Build useful HSK 4 vocabulary for environment, home, and modern life.",
+      "words": [
+        {
+          "id": "hsk4-1051",
+          "officialOrder": 1051,
+          "hanzi": "污染",
+          "pinyin": "wūrǎn",
+          "meaning": "to pollute; to contaminate (lit. and fig.)"
+        },
+        {
+          "id": "hsk4-1052",
+          "officialOrder": 1052,
+          "hanzi": "无",
+          "pinyin": "wú",
+          "meaning": "not to have; no"
+        },
+        {
+          "id": "hsk4-1053",
+          "officialOrder": 1053,
+          "hanzi": "无聊",
+          "pinyin": "wúliáo",
+          "meaning": "bored; boring"
+        },
+        {
+          "id": "hsk4-1054",
+          "officialOrder": 1054,
+          "hanzi": "无论",
+          "pinyin": "wúlùn",
+          "meaning": "no matter what or how; regardless of whether..."
+        },
+        {
+          "id": "hsk4-1055",
+          "officialOrder": 1055,
+          "hanzi": "误会",
+          "pinyin": "wùhuì",
+          "meaning": "to misunderstand; to mistake"
+        },
+        {
+          "id": "hsk4-1056",
+          "officialOrder": 1056,
+          "hanzi": "西红柿",
+          "pinyin": "xīhóngshì",
+          "meaning": "tomato"
+        },
+        {
+          "id": "hsk4-1057",
+          "officialOrder": 1057,
+          "hanzi": "吸引",
+          "pinyin": "xīyǐn",
+          "meaning": "to attract; to appeal to; to fascinate"
+        },
+        {
+          "id": "hsk4-1058",
+          "officialOrder": 1058,
+          "hanzi": "洗衣机",
+          "pinyin": "xǐyījī",
+          "meaning": "washing machine; washer"
+        },
+        {
+          "id": "hsk4-1059",
+          "officialOrder": 1059,
+          "hanzi": "咸",
+          "pinyin": "xián",
+          "meaning": "all; everyone"
+        },
+        {
+          "id": "hsk4-1060",
+          "officialOrder": 1060,
+          "hanzi": "现代",
+          "pinyin": "xiàndài",
+          "meaning": "modern times; modern age"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-47",
+      "order": 47,
+      "title": "Limits, News, and Stories",
+      "description": "Build useful HSK 4 vocabulary for limits, news, and stories.",
+      "words": [
+        {
+          "id": "hsk4-1061",
+          "officialOrder": 1061,
+          "hanzi": "限制",
+          "pinyin": "xiànzhì",
+          "meaning": "to restrict; to limit"
+        },
+        {
+          "id": "hsk4-1062",
+          "officialOrder": 1062,
+          "hanzi": "羡慕",
+          "pinyin": "xiànmù",
+          "meaning": "to envy; to admire"
+        },
+        {
+          "id": "hsk4-1063",
+          "officialOrder": 1063,
+          "hanzi": "相反",
+          "pinyin": "xiāngfǎn",
+          "meaning": "opposite; contrary"
+        },
+        {
+          "id": "hsk4-1064",
+          "officialOrder": 1064,
+          "hanzi": "香",
+          "pinyin": "xiāng",
+          "meaning": "fragrant; sweet smelling"
+        },
+        {
+          "id": "hsk4-1065",
+          "officialOrder": 1065,
+          "hanzi": "详细",
+          "pinyin": "xiángxì",
+          "meaning": "detailed; in detail"
+        },
+        {
+          "id": "hsk4-1066",
+          "officialOrder": 1066,
+          "hanzi": "响",
+          "pinyin": "xiǎng",
+          "meaning": "echo; sound"
+        },
+        {
+          "id": "hsk4-1067",
+          "officialOrder": 1067,
+          "hanzi": "消息",
+          "pinyin": "xiāoxi",
+          "meaning": "news; information"
+        },
+        {
+          "id": "hsk4-1068",
+          "officialOrder": 1068,
+          "hanzi": "小说",
+          "pinyin": "xiǎoshuō",
+          "meaning": "novel; fiction"
+        },
+        {
+          "id": "hsk4-1069",
+          "officialOrder": 1069,
+          "hanzi": "效果",
+          "pinyin": "xiàoguǒ",
+          "meaning": "result; effect"
+        },
+        {
+          "id": "hsk4-1070",
+          "officialOrder": 1070,
+          "hanzi": "笑话",
+          "pinyin": "xiàohua",
+          "meaning": "joke; jest; to laugh at; to mock"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-48",
+      "order": 48,
+      "title": "Emotions, Trust, and Identity",
+      "description": "Build useful HSK 4 vocabulary for emotions, trust, and identity.",
+      "words": [
+        {
+          "id": "hsk4-1071",
+          "officialOrder": 1071,
+          "hanzi": "心情",
+          "pinyin": "xīnqíng",
+          "meaning": "mood; frame of mind"
+        },
+        {
+          "id": "hsk4-1072",
+          "officialOrder": 1072,
+          "hanzi": "辛苦",
+          "pinyin": "xīnkǔ",
+          "meaning": "exhausting; hard"
+        },
+        {
+          "id": "hsk4-1073",
+          "officialOrder": 1073,
+          "hanzi": "信任",
+          "pinyin": "xìnrèn",
+          "meaning": "to trust; to have confidence in"
+        },
+        {
+          "id": "hsk4-1074",
+          "officialOrder": 1074,
+          "hanzi": "信心",
+          "pinyin": "xìnxīn",
+          "meaning": "confidence; faith (in sb or sth)"
+        },
+        {
+          "id": "hsk4-1075",
+          "officialOrder": 1075,
+          "hanzi": "信用卡",
+          "pinyin": "xìnyòngkǎ",
+          "meaning": "credit card"
+        },
+        {
+          "id": "hsk4-1076",
+          "officialOrder": 1076,
+          "hanzi": "兴奋",
+          "pinyin": "xīngfèn",
+          "meaning": "excited; excitement"
+        },
+        {
+          "id": "hsk4-1077",
+          "officialOrder": 1077,
+          "hanzi": "行",
+          "pinyin": "xíng",
+          "meaning": "okay; capable; to work"
+        },
+        {
+          "id": "hsk4-1078",
+          "officialOrder": 1078,
+          "hanzi": "醒",
+          "pinyin": "xǐng",
+          "meaning": "to wake up; to be awake"
+        },
+        {
+          "id": "hsk4-1079",
+          "officialOrder": 1079,
+          "hanzi": "幸福",
+          "pinyin": "xìngfú",
+          "meaning": "happiness; happy"
+        },
+        {
+          "id": "hsk4-1080",
+          "officialOrder": 1080,
+          "hanzi": "性别",
+          "pinyin": "xìngbié",
+          "meaning": "gender; sex"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-49",
+      "order": 49,
+      "title": "Personality, Health, and Pressure",
+      "description": "Build useful HSK 4 vocabulary for personality, health, and pressure.",
+      "words": [
+        {
+          "id": "hsk4-1081",
+          "officialOrder": 1081,
+          "hanzi": "性格",
+          "pinyin": "xìnggé",
+          "meaning": "nature; disposition"
+        },
+        {
+          "id": "hsk4-1082",
+          "officialOrder": 1082,
+          "hanzi": "修",
+          "pinyin": "xiū",
+          "meaning": "to decorate; to embellish"
+        },
+        {
+          "id": "hsk4-1083",
+          "officialOrder": 1083,
+          "hanzi": "许多",
+          "pinyin": "xǔduō",
+          "meaning": "many; a lot of"
+        },
+        {
+          "id": "hsk4-1084",
+          "officialOrder": 1084,
+          "hanzi": "血",
+          "pinyin": "xuè",
+          "meaning": "blood; colloquial pr. [xiě]"
+        },
+        {
+          "id": "hsk4-1085",
+          "officialOrder": 1085,
+          "hanzi": "压力",
+          "pinyin": "yālì",
+          "meaning": "pressure"
+        },
+        {
+          "id": "hsk4-1086",
+          "officialOrder": 1086,
+          "hanzi": "呀",
+          "pinyin": "ya",
+          "meaning": "(particle equivalent to 啊 after a vowel, expressing surprise or doubt)"
+        },
+        {
+          "id": "hsk4-1087",
+          "officialOrder": 1087,
+          "hanzi": "牙膏",
+          "pinyin": "yágāo",
+          "meaning": "toothpaste"
+        },
+        {
+          "id": "hsk4-1088",
+          "officialOrder": 1088,
+          "hanzi": "亚洲",
+          "pinyin": "yàzhōu",
+          "meaning": "Asia (abbr. for 亚细亚洲)"
+        },
+        {
+          "id": "hsk4-1089",
+          "officialOrder": 1089,
+          "hanzi": "严格",
+          "pinyin": "yángé",
+          "meaning": "strict; stringent"
+        },
+        {
+          "id": "hsk4-1090",
+          "officialOrder": 1090,
+          "hanzi": "严重",
+          "pinyin": "yánzhòng",
+          "meaning": "grave; serious"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-50",
+      "order": 50,
+      "title": "Research, Performance, and Invitations",
+      "description": "Build useful HSK 4 vocabulary for research, performance, and invitations.",
+      "words": [
+        {
+          "id": "hsk4-1091",
+          "officialOrder": 1091,
+          "hanzi": "研究生",
+          "pinyin": "yánjiūshēng",
+          "meaning": "graduate student; postgraduate student"
+        },
+        {
+          "id": "hsk4-1092",
+          "officialOrder": 1092,
+          "hanzi": "盐",
+          "pinyin": "yán",
+          "meaning": "salt"
+        },
+        {
+          "id": "hsk4-1093",
+          "officialOrder": 1093,
+          "hanzi": "演出",
+          "pinyin": "yǎnchū",
+          "meaning": "to act (in a play); to perform"
+        },
+        {
+          "id": "hsk4-1094",
+          "officialOrder": 1094,
+          "hanzi": "演员",
+          "pinyin": "yǎnyuán",
+          "meaning": "actor or actress; performer"
+        },
+        {
+          "id": "hsk4-1095",
+          "officialOrder": 1095,
+          "hanzi": "阳光",
+          "pinyin": "yángguāng",
+          "meaning": "sunshine; (of personality) upbeat; energetic"
+        },
+        {
+          "id": "hsk4-1096",
+          "officialOrder": 1096,
+          "hanzi": "养成",
+          "pinyin": "yǎngchéng",
+          "meaning": "to cultivate; to raise"
+        },
+        {
+          "id": "hsk4-1097",
+          "officialOrder": 1097,
+          "hanzi": "样子",
+          "pinyin": "yàngzi",
+          "meaning": "appearance; manner"
+        },
+        {
+          "id": "hsk4-1098",
+          "officialOrder": 1098,
+          "hanzi": "邀请",
+          "pinyin": "yāoqǐng",
+          "meaning": "to invite; invitation"
+        },
+        {
+          "id": "hsk4-1099",
+          "officialOrder": 1099,
+          "hanzi": "也许",
+          "pinyin": "yěxǔ",
+          "meaning": "perhaps; maybe"
+        },
+        {
+          "id": "hsk4-1100",
+          "officialOrder": 1100,
+          "hanzi": "叶子",
+          "pinyin": "yèzi",
+          "meaning": "leaf; (slang) marijuana"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-51",
+      "order": 51,
+      "title": "Art, Opinions, and Impressions",
+      "description": "Build useful HSK 4 vocabulary for art, opinions, and impressions.",
+      "words": [
+        {
+          "id": "hsk4-1101",
+          "officialOrder": 1101,
+          "hanzi": "页",
+          "pinyin": "yè",
+          "meaning": "page; sheet"
+        },
+        {
+          "id": "hsk4-1102",
+          "officialOrder": 1102,
+          "hanzi": "一切",
+          "pinyin": "yīqiè",
+          "meaning": "everything; every"
+        },
+        {
+          "id": "hsk4-1103",
+          "officialOrder": 1103,
+          "hanzi": "以",
+          "pinyin": "yǐ",
+          "meaning": "to use; by means of; according to"
+        },
+        {
+          "id": "hsk4-1104",
+          "officialOrder": 1104,
+          "hanzi": "亿",
+          "pinyin": "yì",
+          "meaning": "100 million"
+        },
+        {
+          "id": "hsk4-1105",
+          "officialOrder": 1105,
+          "hanzi": "艺术",
+          "pinyin": "yìshù",
+          "meaning": "art"
+        },
+        {
+          "id": "hsk4-1106",
+          "officialOrder": 1106,
+          "hanzi": "意见",
+          "pinyin": "yìjiàn",
+          "meaning": "idea; opinion"
+        },
+        {
+          "id": "hsk4-1107",
+          "officialOrder": 1107,
+          "hanzi": "因此",
+          "pinyin": "yīncǐ",
+          "meaning": "thus; consequently; as a result"
+        },
+        {
+          "id": "hsk4-1108",
+          "officialOrder": 1108,
+          "hanzi": "引起",
+          "pinyin": "yǐnqǐ",
+          "meaning": "to give rise to; to lead to; to cause; to arouse"
+        },
+        {
+          "id": "hsk4-1109",
+          "officialOrder": 1109,
+          "hanzi": "饮料",
+          "pinyin": "yǐnliào",
+          "meaning": "drink; beverage"
+        },
+        {
+          "id": "hsk4-1110",
+          "officialOrder": 1110,
+          "hanzi": "印象",
+          "pinyin": "yìnxiàng",
+          "meaning": "impression (sth that stays in one's mind); a memory"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-52",
+      "order": 52,
+      "title": "Success, Courage, and Humor",
+      "description": "Build useful HSK 4 vocabulary for success, courage, and humor.",
+      "words": [
+        {
+          "id": "hsk4-1111",
+          "officialOrder": 1111,
+          "hanzi": "赢",
+          "pinyin": "yíng",
+          "meaning": "to beat; to win"
+        },
+        {
+          "id": "hsk4-1112",
+          "officialOrder": 1112,
+          "hanzi": "硬",
+          "pinyin": "yìng",
+          "meaning": "hard; stiff; solid; (fig.) strong; firm"
+        },
+        {
+          "id": "hsk4-1113",
+          "officialOrder": 1113,
+          "hanzi": "永远",
+          "pinyin": "yǒngyuǎn",
+          "meaning": "forever; eternal"
+        },
+        {
+          "id": "hsk4-1114",
+          "officialOrder": 1114,
+          "hanzi": "勇敢",
+          "pinyin": "yǒnggǎn",
+          "meaning": "brave; courageous"
+        },
+        {
+          "id": "hsk4-1115",
+          "officialOrder": 1115,
+          "hanzi": "优点",
+          "pinyin": "yōudiǎn",
+          "meaning": "merit; benefit"
+        },
+        {
+          "id": "hsk4-1116",
+          "officialOrder": 1116,
+          "hanzi": "优秀",
+          "pinyin": "yōuxiù",
+          "meaning": "outstanding; excellent"
+        },
+        {
+          "id": "hsk4-1117",
+          "officialOrder": 1117,
+          "hanzi": "幽默",
+          "pinyin": "yōumò",
+          "meaning": "(loanword) humor; humorous"
+        },
+        {
+          "id": "hsk4-1118",
+          "officialOrder": 1118,
+          "hanzi": "尤其",
+          "pinyin": "yóuqí",
+          "meaning": "especially; particularly"
+        },
+        {
+          "id": "hsk4-1119",
+          "officialOrder": 1119,
+          "hanzi": "由",
+          "pinyin": "yóu",
+          "meaning": "to follow; from"
+        },
+        {
+          "id": "hsk4-1120",
+          "officialOrder": 1120,
+          "hanzi": "由于",
+          "pinyin": "yóuyú",
+          "meaning": "due to; as a result of"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-53",
+      "order": 53,
+      "title": "Friendship, Language, and Study",
+      "description": "Build useful HSK 4 vocabulary for friendship, language, and study.",
+      "words": [
+        {
+          "id": "hsk4-1121",
+          "officialOrder": 1121,
+          "hanzi": "友好",
+          "pinyin": "yǒuhǎo",
+          "meaning": "friendly; amicable; close friend"
+        },
+        {
+          "id": "hsk4-1122",
+          "officialOrder": 1122,
+          "hanzi": "友谊",
+          "pinyin": "yǒuyì",
+          "meaning": "companionship; fellowship"
+        },
+        {
+          "id": "hsk4-1123",
+          "officialOrder": 1123,
+          "hanzi": "有趣",
+          "pinyin": "yǒuqù",
+          "meaning": "interesting; fascinating"
+        },
+        {
+          "id": "hsk4-1124",
+          "officialOrder": 1124,
+          "hanzi": "于是",
+          "pinyin": "yúshì",
+          "meaning": "thereupon; as a result; consequently; thus; hence"
+        },
+        {
+          "id": "hsk4-1125",
+          "officialOrder": 1125,
+          "hanzi": "愉快",
+          "pinyin": "yúkuài",
+          "meaning": "cheerful; cheerily"
+        },
+        {
+          "id": "hsk4-1126",
+          "officialOrder": 1126,
+          "hanzi": "与",
+          "pinyin": "yǔ",
+          "meaning": "and; with; to"
+        },
+        {
+          "id": "hsk4-1127",
+          "officialOrder": 1127,
+          "hanzi": "羽毛球",
+          "pinyin": "yǔmáoqiú",
+          "meaning": "shuttlecock; badminton"
+        },
+        {
+          "id": "hsk4-1128",
+          "officialOrder": 1128,
+          "hanzi": "语法",
+          "pinyin": "yǔfǎ",
+          "meaning": "grammar"
+        },
+        {
+          "id": "hsk4-1129",
+          "officialOrder": 1129,
+          "hanzi": "语言",
+          "pinyin": "yǔyán",
+          "meaning": "language"
+        },
+        {
+          "id": "hsk4-1130",
+          "officialOrder": 1130,
+          "hanzi": "预习",
+          "pinyin": "yùxí",
+          "meaning": "to prepare a lesson"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-54",
+      "order": 54,
+      "title": "Reasons, Reading, and Permission",
+      "description": "Build useful HSK 4 vocabulary for reasons, reading, and permission.",
+      "words": [
+        {
+          "id": "hsk4-1131",
+          "officialOrder": 1131,
+          "hanzi": "原来",
+          "pinyin": "yuánlái",
+          "meaning": "original; former"
+        },
+        {
+          "id": "hsk4-1132",
+          "officialOrder": 1132,
+          "hanzi": "原谅",
+          "pinyin": "yuánliàng",
+          "meaning": "to excuse; to forgive"
+        },
+        {
+          "id": "hsk4-1133",
+          "officialOrder": 1133,
+          "hanzi": "原因",
+          "pinyin": "yuányīn",
+          "meaning": "cause; origin"
+        },
+        {
+          "id": "hsk4-1134",
+          "officialOrder": 1134,
+          "hanzi": "圆",
+          "pinyin": "yuán",
+          "meaning": "circle; round"
+        },
+        {
+          "id": "hsk4-1135",
+          "officialOrder": 1135,
+          "hanzi": "约会",
+          "pinyin": "yuēhuì",
+          "meaning": "appointment; engagement"
+        },
+        {
+          "id": "hsk4-1136",
+          "officialOrder": 1136,
+          "hanzi": "钥匙",
+          "pinyin": "yàoshi",
+          "meaning": "key"
+        },
+        {
+          "id": "hsk4-1137",
+          "officialOrder": 1137,
+          "hanzi": "阅读",
+          "pinyin": "yuèdú",
+          "meaning": "to read; reading"
+        },
+        {
+          "id": "hsk4-1138",
+          "officialOrder": 1138,
+          "hanzi": "允许",
+          "pinyin": "yǔnxǔ",
+          "meaning": "to permit; to allow"
+        },
+        {
+          "id": "hsk4-1139",
+          "officialOrder": 1139,
+          "hanzi": "杂志",
+          "pinyin": "zázhì",
+          "meaning": "magazine"
+        },
+        {
+          "id": "hsk4-1140",
+          "officialOrder": 1140,
+          "hanzi": "咱们",
+          "pinyin": "zánmen",
+          "meaning": "we or us (including both the speaker and the person(s) spoken to); (dialect) I or me"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-55",
+      "order": 55,
+      "title": "Responsibility, Growth, and Organization",
+      "description": "Build useful HSK 4 vocabulary for responsibility, growth, and organization.",
+      "words": [
+        {
+          "id": "hsk4-1141",
+          "officialOrder": 1141,
+          "hanzi": "暂时",
+          "pinyin": "zànshí",
+          "meaning": "temporary; provisional"
+        },
+        {
+          "id": "hsk4-1142",
+          "officialOrder": 1142,
+          "hanzi": "脏",
+          "pinyin": "zāng",
+          "meaning": "dirty; filthy"
+        },
+        {
+          "id": "hsk4-1143",
+          "officialOrder": 1143,
+          "hanzi": "责任",
+          "pinyin": "zérèn",
+          "meaning": "responsibility; blame"
+        },
+        {
+          "id": "hsk4-1144",
+          "officialOrder": 1144,
+          "hanzi": "增长",
+          "pinyin": "zēngzhǎng",
+          "meaning": "to grow; to increase"
+        },
+        {
+          "id": "hsk4-1145",
+          "officialOrder": 1145,
+          "hanzi": "增加",
+          "pinyin": "zēngjiā",
+          "meaning": "to raise; to increase"
+        },
+        {
+          "id": "hsk4-1146",
+          "officialOrder": 1146,
+          "hanzi": "窄",
+          "pinyin": "zhǎi",
+          "meaning": "narrow; narrow-minded"
+        },
+        {
+          "id": "hsk4-1147",
+          "officialOrder": 1147,
+          "hanzi": "招聘",
+          "pinyin": "zhāopìn",
+          "meaning": "to invite applications for a job; to recruit"
+        },
+        {
+          "id": "hsk4-1148",
+          "officialOrder": 1148,
+          "hanzi": "真正",
+          "pinyin": "zhēnzhèng",
+          "meaning": "genuine; real; true; really; indeed"
+        },
+        {
+          "id": "hsk4-1149",
+          "officialOrder": 1149,
+          "hanzi": "整理",
+          "pinyin": "zhěnglǐ",
+          "meaning": "to arrange; to tidy up"
+        },
+        {
+          "id": "hsk4-1150",
+          "officialOrder": 1150,
+          "hanzi": "整齐",
+          "pinyin": "zhěngqí",
+          "meaning": "orderly; neat"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-56",
+      "order": 56,
+      "title": "Accuracy, Support, and Knowledge",
+      "description": "Build useful HSK 4 vocabulary for accuracy, support, and knowledge.",
+      "words": [
+        {
+          "id": "hsk4-1151",
+          "officialOrder": 1151,
+          "hanzi": "正常",
+          "pinyin": "zhèngcháng",
+          "meaning": "regular; normal"
+        },
+        {
+          "id": "hsk4-1152",
+          "officialOrder": 1152,
+          "hanzi": "正好",
+          "pinyin": "zhènghǎo",
+          "meaning": "just (in time); just right"
+        },
+        {
+          "id": "hsk4-1153",
+          "officialOrder": 1153,
+          "hanzi": "正确",
+          "pinyin": "zhèngquè",
+          "meaning": "correct; sound; right; proper"
+        },
+        {
+          "id": "hsk4-1154",
+          "officialOrder": 1154,
+          "hanzi": "正式",
+          "pinyin": "zhèngshì",
+          "meaning": "formal; official"
+        },
+        {
+          "id": "hsk4-1155",
+          "officialOrder": 1155,
+          "hanzi": "证明",
+          "pinyin": "zhèngmíng",
+          "meaning": "proof; certificate"
+        },
+        {
+          "id": "hsk4-1156",
+          "officialOrder": 1156,
+          "hanzi": "之",
+          "pinyin": "zhī",
+          "meaning": "literary possessive particle like 的; him; her; it"
+        },
+        {
+          "id": "hsk4-1157",
+          "officialOrder": 1157,
+          "hanzi": "支持",
+          "pinyin": "zhīchí",
+          "meaning": "to be in favor of; to support"
+        },
+        {
+          "id": "hsk4-1158",
+          "officialOrder": 1158,
+          "hanzi": "知识",
+          "pinyin": "zhīshi",
+          "meaning": "knowledge; intellectual"
+        },
+        {
+          "id": "hsk4-1159",
+          "officialOrder": 1159,
+          "hanzi": "直接",
+          "pinyin": "zhíjiē",
+          "meaning": "direct (opposite: indirect 间接); immediate"
+        },
+        {
+          "id": "hsk4-1160",
+          "officialOrder": 1160,
+          "hanzi": "值得",
+          "pinyin": "zhíde",
+          "meaning": "to be worth; to deserve"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-57",
+      "order": 57,
+      "title": "Careers, Quality, and Chinese",
+      "description": "Build useful HSK 4 vocabulary for careers, quality, and chinese.",
+      "words": [
+        {
+          "id": "hsk4-1161",
+          "officialOrder": 1161,
+          "hanzi": "职业",
+          "pinyin": "zhíyè",
+          "meaning": "occupation; profession; vocation; professional"
+        },
+        {
+          "id": "hsk4-1162",
+          "officialOrder": 1162,
+          "hanzi": "植物",
+          "pinyin": "zhíwù",
+          "meaning": "plant; vegetation"
+        },
+        {
+          "id": "hsk4-1163",
+          "officialOrder": 1163,
+          "hanzi": "只",
+          "pinyin": "zhī",
+          "meaning": "measure word for animals, birds, and certain objects"
+        },
+        {
+          "id": "hsk4-1164",
+          "officialOrder": 1164,
+          "hanzi": "只好",
+          "pinyin": "zhǐhǎo",
+          "meaning": "to have no other option but to ...; to have to; to be forced to"
+        },
+        {
+          "id": "hsk4-1165",
+          "officialOrder": 1165,
+          "hanzi": "只要",
+          "pinyin": "zhǐyào",
+          "meaning": "if only; so long as"
+        },
+        {
+          "id": "hsk4-1166",
+          "officialOrder": 1166,
+          "hanzi": "指",
+          "pinyin": "zhǐ",
+          "meaning": "finger; to point at or to"
+        },
+        {
+          "id": "hsk4-1167",
+          "officialOrder": 1167,
+          "hanzi": "至少",
+          "pinyin": "zhìshǎo",
+          "meaning": "at least; (to say the) least"
+        },
+        {
+          "id": "hsk4-1168",
+          "officialOrder": 1168,
+          "hanzi": "制造",
+          "pinyin": "zhìzào",
+          "meaning": "to manufacture; to make"
+        },
+        {
+          "id": "hsk4-1169",
+          "officialOrder": 1169,
+          "hanzi": "质量",
+          "pinyin": "zhìliàng",
+          "meaning": "quality; (physics) mass"
+        },
+        {
+          "id": "hsk4-1170",
+          "officialOrder": 1170,
+          "hanzi": "中文",
+          "pinyin": "zhōngwén",
+          "meaning": "Chinese language"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-58",
+      "order": 58,
+      "title": "Priorities, Initiative, and Recognition",
+      "description": "Build useful HSK 4 vocabulary for priorities, initiative, and recognition.",
+      "words": [
+        {
+          "id": "hsk4-1171",
+          "officialOrder": 1171,
+          "hanzi": "重点",
+          "pinyin": "zhòngdiǎn",
+          "meaning": "key point; focus; priority"
+        },
+        {
+          "id": "hsk4-1172",
+          "officialOrder": 1172,
+          "hanzi": "重视",
+          "pinyin": "zhòngshì",
+          "meaning": "to attach importance to sth; to value"
+        },
+        {
+          "id": "hsk4-1173",
+          "officialOrder": 1173,
+          "hanzi": "重新",
+          "pinyin": "chóngxīn",
+          "meaning": "again; once more; re-"
+        },
+        {
+          "id": "hsk4-1174",
+          "officialOrder": 1174,
+          "hanzi": "周围",
+          "pinyin": "zhōuwéi",
+          "meaning": "environs; surroundings; periphery"
+        },
+        {
+          "id": "hsk4-1175",
+          "officialOrder": 1175,
+          "hanzi": "猪",
+          "pinyin": "zhū",
+          "meaning": "hog; pig"
+        },
+        {
+          "id": "hsk4-1176",
+          "officialOrder": 1176,
+          "hanzi": "逐渐",
+          "pinyin": "zhújiàn",
+          "meaning": "gradually"
+        },
+        {
+          "id": "hsk4-1177",
+          "officialOrder": 1177,
+          "hanzi": "主动",
+          "pinyin": "zhǔdòng",
+          "meaning": "to take the initiative; to do sth of one's own accord"
+        },
+        {
+          "id": "hsk4-1178",
+          "officialOrder": 1178,
+          "hanzi": "主意",
+          "pinyin": "zhǔyi",
+          "meaning": "plan; idea"
+        },
+        {
+          "id": "hsk4-1179",
+          "officialOrder": 1179,
+          "hanzi": "祝贺",
+          "pinyin": "zhùhè",
+          "meaning": "to congratulate; congratulations"
+        },
+        {
+          "id": "hsk4-1180",
+          "officialOrder": 1180,
+          "hanzi": "著名",
+          "pinyin": "zhùmíng",
+          "meaning": "famous; noted"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-59",
+      "order": 59,
+      "title": "Specialization, Accuracy, and Nature",
+      "description": "Build useful HSK 4 vocabulary for specialization, accuracy, and nature.",
+      "words": [
+        {
+          "id": "hsk4-1181",
+          "officialOrder": 1181,
+          "hanzi": "专门",
+          "pinyin": "zhuānmén",
+          "meaning": "specialist; specialized"
+        },
+        {
+          "id": "hsk4-1182",
+          "officialOrder": 1182,
+          "hanzi": "专业",
+          "pinyin": "zhuānyè",
+          "meaning": "specialty; specialized field"
+        },
+        {
+          "id": "hsk4-1183",
+          "officialOrder": 1183,
+          "hanzi": "赚",
+          "pinyin": "zhuàn",
+          "meaning": "to earn; to make a profit"
+        },
+        {
+          "id": "hsk4-1184",
+          "officialOrder": 1184,
+          "hanzi": "撞",
+          "pinyin": "zhuàng",
+          "meaning": "to knock against; to bump into"
+        },
+        {
+          "id": "hsk4-1185",
+          "officialOrder": 1185,
+          "hanzi": "准确",
+          "pinyin": "zhǔnquè",
+          "meaning": "accurate; exact; precise"
+        },
+        {
+          "id": "hsk4-1186",
+          "officialOrder": 1186,
+          "hanzi": "准时",
+          "pinyin": "zhǔnshí",
+          "meaning": "on time; punctual"
+        },
+        {
+          "id": "hsk4-1187",
+          "officialOrder": 1187,
+          "hanzi": "仔细",
+          "pinyin": "zǐxì",
+          "meaning": "careful; attentive; cautious; to be careful; to look out"
+        },
+        {
+          "id": "hsk4-1188",
+          "officialOrder": 1188,
+          "hanzi": "自然",
+          "pinyin": "zìrán",
+          "meaning": "nature; natural"
+        },
+        {
+          "id": "hsk4-1189",
+          "officialOrder": 1189,
+          "hanzi": "总结",
+          "pinyin": "zǒngjié",
+          "meaning": "to sum up; to conclude"
+        },
+        {
+          "id": "hsk4-1190",
+          "officialOrder": 1190,
+          "hanzi": "租",
+          "pinyin": "zū",
+          "meaning": "to hire; to rent"
+        }
+      ]
+    },
+    {
+      "id": "hsk4-unit-60",
+      "order": 60,
+      "title": "Organization, Respect, and Business",
+      "description": "Build useful HSK 4 vocabulary for organization, respect, and business.",
+      "words": [
+        {
+          "id": "hsk4-1191",
+          "officialOrder": 1191,
+          "hanzi": "组成",
+          "pinyin": "zǔchéng",
+          "meaning": "to form; to make up"
+        },
+        {
+          "id": "hsk4-1192",
+          "officialOrder": 1192,
+          "hanzi": "组织",
+          "pinyin": "zǔzhī",
+          "meaning": "to organize; organization"
+        },
+        {
+          "id": "hsk4-1193",
+          "officialOrder": 1193,
+          "hanzi": "嘴",
+          "pinyin": "zuǐ",
+          "meaning": "mouth; beak"
+        },
+        {
+          "id": "hsk4-1194",
+          "officialOrder": 1194,
+          "hanzi": "最好",
+          "pinyin": "zuìhǎo",
+          "meaning": "best; (you) had better (do what we suggest)"
+        },
+        {
+          "id": "hsk4-1195",
+          "officialOrder": 1195,
+          "hanzi": "最后",
+          "pinyin": "zuìhòu",
+          "meaning": "final; last"
+        },
+        {
+          "id": "hsk4-1196",
+          "officialOrder": 1196,
+          "hanzi": "尊重",
+          "pinyin": "zūnzhòng",
+          "meaning": "to esteem; to respect"
+        },
+        {
+          "id": "hsk4-1197",
+          "officialOrder": 1197,
+          "hanzi": "作者",
+          "pinyin": "zuòzhě",
+          "meaning": "author; writer"
+        },
+        {
+          "id": "hsk4-1198",
+          "officialOrder": 1198,
+          "hanzi": "座",
+          "pinyin": "zuò",
+          "meaning": "seat; base"
+        },
+        {
+          "id": "hsk4-1199",
+          "officialOrder": 1199,
+          "hanzi": "座位",
+          "pinyin": "zuòwèi",
+          "meaning": "seat"
+        },
+        {
+          "id": "hsk4-1200",
+          "officialOrder": 1200,
+          "hanzi": "做生意",
+          "pinyin": "zuòshēngyì",
+          "meaning": "to do business"
+        }
+      ]
+    }
+  ]
+}

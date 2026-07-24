@@ -1,0 +1,1442 @@
+{
+  "id": "traditional-hsk1",
+  "title": "Traditional HSK 1",
+  "description": "A beginner pathway covering the official 150-word traditional HSK 1 vocabulary set.",
+  "standard": "Traditional six-level HSK",
+  "wordCount": 150,
+  "unitCount": 15,
+  "source": {
+    "name": "Chinese Test Service official HSK 1 vocabulary list",
+    "url": "https://www.chinesetest.cn/userfiles/file/cihui.pdf"
+  },
+  "units": [
+    {
+      "id": "unit-01",
+      "order": 1,
+      "title": "Meet and Greet",
+      "description": "Introduce yourself and meet someone new.",
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear the greeting before reading it",
+          "instruction": "Listen for the whole phrase first. Meaning becomes easier when the sound has somewhere to live.",
+          "phrases": [
+            {
+              "id": "greeting",
+              "hanzi": "你好！",
+              "pinyin": "Nǐ hǎo!",
+              "meaning": "Hello!"
+            },
+            {
+              "id": "ask-name",
+              "hanzi": "你叫什么名字？",
+              "pinyin": "Nǐ jiào shénme míngzi?",
+              "meaning": "What is your name?"
+            },
+            {
+              "id": "nice-to-meet",
+              "hanzi": "很高兴认识你。",
+              "pinyin": "Hěn gāoxìng rènshi nǐ.",
+              "meaning": "Nice to meet you."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build the people-and-names toolkit",
+          "instruction": "Learn the ten unit words through sound, meaning, and the sentence where each one becomes useful."
+        },
+        "pattern": {
+          "title": "Say what someone is called",
+          "instruction": "Notice where 叫 sits, then compare three introductions before building your own.",
+          "formula": "Person + 叫 + name",
+          "explanation": "叫 connects a person to the name they use. Chinese does not need a separate word for 'am' in this pattern.",
+          "confirmation": "I understand how 叫 connects a person and name",
+          "examples": [
+            {
+              "hanzi": "我叫王明。",
+              "pinyin": "Wǒ jiào Wáng Míng.",
+              "meaning": "My name is Wang Ming."
+            },
+            {
+              "hanzi": "她叫李月。",
+              "pinyin": "Tā jiào Lǐ Yuè.",
+              "meaning": "Her name is Li Yue."
+            },
+            {
+              "hanzi": "你叫什么名字？",
+              "pinyin": "Nǐ jiào shénme míngzi?",
+              "meaning": "What is your name?"
+            }
+          ]
+        },
+        "build": {
+          "title": "Build the sentence yourself",
+          "instruction": "Tap the pieces in natural Chinese order. Use the meaning as your guide.",
+          "exercises": [
+            {
+              "id": "introduce-self",
+              "meaning": "My name is Wang Ming.",
+              "tokens": ["王明", "我", "。", "叫"],
+              "answer": ["我", "叫", "王明", "。"],
+              "sentence": "我叫王明。",
+              "hint": "Start with the person, then 叫, then the name."
+            },
+            {
+              "id": "ask-someone-name",
+              "meaning": "What is your name?",
+              "tokens": ["名字", "什么", "你", "？", "叫"],
+              "answer": ["你", "叫", "什么", "名字", "？"],
+              "sentence": "你叫什么名字？",
+              "hint": "Start with 你, then 叫, followed by 什么名字."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Meet someone at the village gate",
+          "instruction": "Read the situation and choose the reply that introduces you naturally.",
+          "settingLabel": "VILLAGE GATE ROLEPLAY",
+          "settingSeal": "门",
+          "scenario": "A new classmate greets you and asks your name.",
+          "lines": [
+            {
+              "speaker": "New classmate",
+              "hanzi": "你好！你叫什么名字？",
+              "pinyin": "Nǐ hǎo! Nǐ jiào shénme míngzi?",
+              "meaning": "Hello! What is your name?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "我叫安娜。很高兴认识你。",
+              "pinyin": "Wǒ jiào Ānnà. Hěn gāoxìng rènshi nǐ.",
+              "meaning": "My name is Anna. Nice to meet you."
+            }
+          ],
+          "question": "Which reply introduces you and keeps the conversation natural?",
+          "options": [
+            "我叫安娜。很高兴认识你。",
+            "她是我的朋友。",
+            "我们叫名字。",
+            "你很高兴。"
+          ],
+          "answer": "我叫安娜。很高兴认识你。",
+          "explanation": "我叫… introduces your name, and 很高兴认识你 completes a natural first meeting.",
+          "retryHint": "That reply does not introduce you naturally. Look for 我叫 followed by a name."
+        },
+        "produce": {
+          "title": "Create your own introduction",
+          "prompt": "Write your name in the frame, then say the complete introduction aloud.",
+          "frame": "我叫____。很高兴认识你。",
+          "model": "我叫美玲。很高兴认识你。",
+          "inputLabel": "Write your introduction",
+          "placeholder": "我叫……。很高兴认识你。",
+          "requiredText": ["我叫"],
+          "minimumLength": 4,
+          "readinessHint": "Use 我叫, add your name, and complete both speaking checks.",
+          "checklist": [
+            "I used 我叫 before my name.",
+            "I said or read the complete introduction aloud."
+          ]
+        }
+      },
+      "words": [
+        { "id": "hsk1-074", "officialOrder": 74, "hanzi": "你", "pinyin": "nǐ", "meaning": "you", "example": { "hanzi": "你好吗？", "pinyin": "Nǐ hǎo ma?", "meaning": "How are you?" } },
+        { "id": "hsk1-112", "officialOrder": 112, "hanzi": "我", "pinyin": "wǒ", "meaning": "I; me", "example": { "hanzi": "我是学生。", "pinyin": "Wǒ shì xuésheng.", "meaning": "I am a student." } },
+        { "id": "hsk1-113", "officialOrder": 113, "hanzi": "我们", "pinyin": "wǒmen", "meaning": "we; us", "example": { "hanzi": "我们是朋友。", "pinyin": "Wǒmen shì péngyou.", "meaning": "We are friends." } },
+        { "id": "hsk1-106", "officialOrder": 106, "hanzi": "他", "pinyin": "tā", "meaning": "he; him", "example": { "hanzi": "他是我的老师。", "pinyin": "Tā shì wǒ de lǎoshī.", "meaning": "He is my teacher." } },
+        { "id": "hsk1-047", "officialOrder": 47, "hanzi": "她", "pinyin": "tā", "meaning": "she; her", "example": { "hanzi": "她叫李月。", "pinyin": "Tā jiào Lǐ Yuè.", "meaning": "Her name is Li Yue." } },
+        { "id": "hsk1-046", "officialOrder": 46, "hanzi": "叫", "pinyin": "jiào", "meaning": "to be called; to call", "example": { "hanzi": "我叫王明。", "pinyin": "Wǒ jiào Wáng Míng.", "meaning": "My name is Wang Ming." } },
+        { "id": "hsk1-068", "officialOrder": 68, "hanzi": "名字", "pinyin": "míngzi", "meaning": "name", "example": { "hanzi": "你叫什么名字？", "pinyin": "Nǐ jiào shénme míngzi?", "meaning": "What is your name?" } },
+        { "id": "hsk1-087", "officialOrder": 87, "hanzi": "认识", "pinyin": "rènshi", "meaning": "to know; to meet", "example": { "hanzi": "很高兴认识你。", "pinyin": "Hěn gāoxìng rènshi nǐ.", "meaning": "Nice to meet you." } },
+        { "id": "hsk1-077", "officialOrder": 77, "hanzi": "朋友", "pinyin": "péngyou", "meaning": "friend", "example": { "hanzi": "他是我的朋友。", "pinyin": "Tā shì wǒ de péngyou.", "meaning": "He is my friend." } },
+        { "id": "hsk1-031", "officialOrder": 31, "hanzi": "高兴", "pinyin": "gāoxìng", "meaning": "happy; pleased", "example": { "hanzi": "认识你，我很高兴。", "pinyin": "Rènshi nǐ, wǒ hěn gāoxìng.", "meaning": "I am happy to meet you." } }
+      ]
+    },
+    {
+      "id": "unit-02",
+      "order": 2,
+      "title": "People and Family",
+      "description": "Talk about family, teachers, and classmates.",
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear how people are introduced",
+          "instruction": "Listen for the person first, then notice the relationship or role at the end.",
+          "phrases": [
+            {
+              "id": "introduce-mother",
+              "hanzi": "这是我妈妈。",
+              "pinyin": "Zhè shì wǒ māma.",
+              "meaning": "This is my mother."
+            },
+            {
+              "id": "teacher-role",
+              "hanzi": "他是老师。",
+              "pinyin": "Tā shì lǎoshī.",
+              "meaning": "He is a teacher."
+            },
+            {
+              "id": "classmate-relationship",
+              "hanzi": "她是我的同学。",
+              "pinyin": "Tā shì wǒ de tóngxué.",
+              "meaning": "She is my classmate."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build your people circle",
+          "instruction": "Explore ten family and school words through sound and meaning before using them in sentences."
+        },
+        "pattern": {
+          "title": "Identify a person or their role",
+          "instruction": "Compare how 是 links a person to a role and how 我的 shows your relationship to someone.",
+          "formula": "Person + 是 + role / Person + 是 + 我的 + relationship",
+          "explanation": "是 links a person to an identity or role. Add 我的 before a relationship word when you mean 'my'.",
+          "confirmation": "I understand how 是 identifies people and 我的 shows a relationship",
+          "examples": [
+            {
+              "hanzi": "他是老师。",
+              "pinyin": "Tā shì lǎoshī.",
+              "meaning": "He is a teacher."
+            },
+            {
+              "hanzi": "她是学生。",
+              "pinyin": "Tā shì xuésheng.",
+              "meaning": "She is a student."
+            },
+            {
+              "hanzi": "她是我的同学。",
+              "pinyin": "Tā shì wǒ de tóngxué.",
+              "meaning": "She is my classmate."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build clear people sentences",
+          "instruction": "Put the person first, then connect them to the correct role or relationship.",
+          "exercises": [
+            {
+              "id": "identify-teacher",
+              "meaning": "He is a teacher.",
+              "tokens": ["老师", "他", "。", "是"],
+              "answer": ["他", "是", "老师", "。"],
+              "sentence": "他是老师。",
+              "hint": "Start with 他, place 是 in the middle, and finish with 老师."
+            },
+            {
+              "id": "identify-classmate",
+              "meaning": "She is my classmate.",
+              "tokens": ["同学", "我的", "。", "她", "是"],
+              "answer": ["她", "是", "我的", "同学", "。"],
+              "sentence": "她是我的同学。",
+              "hint": "Use 她 + 是 first, then 我的 before 同学."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Introduce someone from your class",
+          "instruction": "Choose the reply that answers who the person is and explains your relationship.",
+          "settingLabel": "TEA HOUSE ROLEPLAY",
+          "settingSeal": "茶",
+          "scenario": "A friend notices someone from your class and asks who she is.",
+          "lines": [
+            {
+              "speaker": "Friend",
+              "hanzi": "她是谁？",
+              "pinyin": "Tā shì shéi?",
+              "meaning": "Who is she?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "她是我的同学。",
+              "pinyin": "Tā shì wǒ de tóngxué.",
+              "meaning": "She is my classmate."
+            }
+          ],
+          "question": "Which reply answers the question naturally?",
+          "options": [
+            "她是我的同学。",
+            "我叫同学。",
+            "她很高兴。",
+            "我们是名字。"
+          ],
+          "answer": "她是我的同学。",
+          "explanation": "她 is the person, 是 links her to the identity, and 我的同学 explains your relationship.",
+          "retryHint": "Choose the sentence that begins with 她是 and ends with a real relationship."
+        },
+        "produce": {
+          "title": "Introduce a person you know",
+          "prompt": "Use one family or school word to write a complete introduction, then read it aloud.",
+          "frame": "他/她是我的____。 / 他/她是____。",
+          "model": "她是我的同学。她是学生。",
+          "inputLabel": "Write about one person",
+          "placeholder": "她是我的同学。",
+          "requiredAny": ["爸爸", "妈妈", "儿子", "女儿", "先生", "小姐", "老师", "学生", "同学", "人"],
+          "minimumLength": 4,
+          "readinessHint": "Use at least one Unit 2 people word and complete both speaking checks.",
+          "checklist": [
+            "I used 是 to identify the person or their role.",
+            "I said or read the complete sentence aloud."
+          ]
+        }
+      },
+      "words": [
+        { "id": "hsk1-003", "officialOrder": 3, "hanzi": "爸爸", "pinyin": "bàba", "meaning": "father; dad" },
+        { "id": "hsk1-061", "officialOrder": 61, "hanzi": "妈妈", "pinyin": "māma", "meaning": "mother; mom" },
+        { "id": "hsk1-026", "officialOrder": 26, "hanzi": "儿子", "pinyin": "érzi", "meaning": "son" },
+        { "id": "hsk1-076", "officialOrder": 76, "hanzi": "女儿", "pinyin": "nǚ'ér", "meaning": "daughter" },
+        { "id": "hsk1-119", "officialOrder": 119, "hanzi": "先生", "pinyin": "xiānsheng", "meaning": "Mr.; husband; gentleman" },
+        { "id": "hsk1-123", "officialOrder": 123, "hanzi": "小姐", "pinyin": "xiǎojiě", "meaning": "Miss; young lady" },
+        { "id": "hsk1-055", "officialOrder": 55, "hanzi": "老师", "pinyin": "lǎoshī", "meaning": "teacher" },
+        { "id": "hsk1-128", "officialOrder": 128, "hanzi": "学生", "pinyin": "xuésheng", "meaning": "student" },
+        { "id": "hsk1-110", "officialOrder": 110, "hanzi": "同学", "pinyin": "tóngxué", "meaning": "classmate" },
+        { "id": "hsk1-086", "officialOrder": 86, "hanzi": "人", "pinyin": "rén", "meaning": "person; people" }
+      ]
+    },
+    {
+      "id": "unit-03",
+      "order": 3,
+      "title": "Numbers 0–9",
+      "description": "Build the number foundation used throughout HSK 1.",
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear numbers as connected sound",
+          "instruction": "Listen to each short sequence twice. Focus on the tones before looking at individual characters.",
+          "phrases": [
+            {
+              "id": "number-sequence-one-three",
+              "hanzi": "一、二、三。",
+              "pinyin": "Yī, èr, sān.",
+              "meaning": "One, two, three."
+            },
+            {
+              "id": "number-sequence-four-six",
+              "hanzi": "四、五、六。",
+              "pinyin": "Sì, wǔ, liù.",
+              "meaning": "Four, five, six."
+            },
+            {
+              "id": "number-sequence-seven-zero",
+              "hanzi": "七、八、九、零。",
+              "pinyin": "Qī, bā, jiǔ, líng.",
+              "meaning": "Seven, eight, nine, zero."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build the ten-number toolkit",
+          "instruction": "Hear every character and connect its shape, tone, and digit before testing the pairs."
+        },
+        "pattern": {
+          "title": "Match every digit to its character",
+          "instruction": "Choose a digit, then find the Chinese character that carries the same value.",
+          "activityType": "number-match",
+          "formula": "Digit ↔ Hanzi ↔ Sound",
+          "explanation": "A Chinese number has three forms to connect: the digit you recognise, the character you read, and the sound you hear.",
+          "confirmation": "I can connect every digit, character, and sound",
+          "pairs": [
+            { "digit": "0", "hanzi": "零", "pinyin": "líng" },
+            { "digit": "1", "hanzi": "一", "pinyin": "yī" },
+            { "digit": "2", "hanzi": "二", "pinyin": "èr" },
+            { "digit": "3", "hanzi": "三", "pinyin": "sān" },
+            { "digit": "4", "hanzi": "四", "pinyin": "sì" },
+            { "digit": "5", "hanzi": "五", "pinyin": "wǔ" },
+            { "digit": "6", "hanzi": "六", "pinyin": "liù" },
+            { "digit": "7", "hanzi": "七", "pinyin": "qī" },
+            { "digit": "8", "hanzi": "八", "pinyin": "bā" },
+            { "digit": "9", "hanzi": "九", "pinyin": "jiǔ" }
+          ],
+          "hanziOptions": ["三", "八", "零", "六", "一", "九", "四", "七", "二", "五"],
+          "examples": [
+            { "hanzi": "二", "pinyin": "èr", "meaning": "2" },
+            { "hanzi": "六", "pinyin": "liù", "meaning": "6" },
+            { "hanzi": "九", "pinyin": "jiǔ", "meaning": "9" }
+          ]
+        },
+        "build": {
+          "title": "Place numbers in sequence",
+          "instruction": "Use value—not character shape—to arrange each sequence correctly.",
+          "exercises": [
+            {
+              "id": "sequence-one-five",
+              "meaning": "Arrange 1–5 from smallest to largest.",
+              "tokens": ["三", "一", "五", "二", "四"],
+              "answer": ["一", "二", "三", "四", "五"],
+              "sentence": "一二三四五",
+              "emptyPrompt": "Tap the characters in ascending order.",
+              "checkLabel": "Check sequence",
+              "successTitle": "Sequence complete ✓",
+              "success": "一、二、三、四、五 — the values rise from 1 to 5.",
+              "hint": "Begin with 一, then follow the digit order up to 五."
+            },
+            {
+              "id": "sequence-nine-five",
+              "meaning": "Arrange 9–5 from largest to smallest.",
+              "tokens": ["六", "九", "五", "八", "七"],
+              "answer": ["九", "八", "七", "六", "五"],
+              "sentence": "九八七六五",
+              "emptyPrompt": "Tap the characters in descending order.",
+              "checkLabel": "Check sequence",
+              "successTitle": "Countdown complete ✓",
+              "success": "九、八、七、六、五 — the values fall from 9 to 5.",
+              "hint": "Start with 九 and count backwards until 五."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Catch a number sequence by ear",
+          "instruction": "Listen to the short number message and choose the digits in the same order.",
+          "settingLabel": "LANTERN HOUSE LISTENING",
+          "settingSeal": "号",
+          "scenario": "A friend tells you the four-digit number used at the lantern house.",
+          "lines": [
+            {
+              "speaker": "Friend",
+              "hanzi": "二、零、八、九。",
+              "pinyin": "Èr, líng, bā, jiǔ.",
+              "meaning": "Two, zero, eight, nine."
+            },
+            {
+              "speaker": "You",
+              "hanzi": "二零八九。",
+              "pinyin": "Èr líng bā jiǔ.",
+              "meaning": "2089."
+            }
+          ],
+          "question": "Which digit sequence did your friend say?",
+          "options": ["2089", "2809", "2098", "8209"],
+          "answer": "2089",
+          "explanation": "二 is 2, 零 is 0, 八 is 8, and 九 is 9, so the sequence is 2089.",
+          "retryHint": "Keep the order exactly as you hear it: 二, then 零, then 八, then 九."
+        },
+        "produce": {
+          "title": "Create and say a number code",
+          "prompt": "Write a three- to six-character Chinese number sequence, then read every number aloud in order.",
+          "frame": "我的号码：____",
+          "model": "我的号码：三八零六。",
+          "inputLabel": "Write your Chinese number sequence",
+          "placeholder": "例如：三八零六",
+          "requiredAny": ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"],
+          "requiredCharacters": ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"],
+          "minimumCharacterCount": 3,
+          "minimumLength": 3,
+          "readinessHint": "Use at least three Chinese number characters and complete both speaking checks.",
+          "readyMessage": "Your number sequence is ready. The adaptive checkpoint will now test character, sound, and meaning.",
+          "checklist": [
+            "I used at least three Chinese number characters.",
+            "I read the complete sequence aloud without changing the order."
+          ]
+        }
+      },
+      "words": [
+        { "id": "hsk1-059", "officialOrder": 59, "hanzi": "零", "pinyin": "líng", "meaning": "zero" },
+        { "id": "hsk1-131", "officialOrder": 131, "hanzi": "一", "pinyin": "yī", "meaning": "one" },
+        { "id": "hsk1-027", "officialOrder": 27, "hanzi": "二", "pinyin": "èr", "meaning": "two" },
+        { "id": "hsk1-089", "officialOrder": 89, "hanzi": "三", "pinyin": "sān", "meaning": "three" },
+        { "id": "hsk1-104", "officialOrder": 104, "hanzi": "四", "pinyin": "sì", "meaning": "four" },
+        { "id": "hsk1-114", "officialOrder": 114, "hanzi": "五", "pinyin": "wǔ", "meaning": "five" },
+        { "id": "hsk1-060", "officialOrder": 60, "hanzi": "六", "pinyin": "liù", "meaning": "six" },
+        { "id": "hsk1-080", "officialOrder": 80, "hanzi": "七", "pinyin": "qī", "meaning": "seven" },
+        { "id": "hsk1-002", "officialOrder": 2, "hanzi": "八", "pinyin": "bā", "meaning": "eight" },
+        { "id": "hsk1-049", "officialOrder": 49, "hanzi": "九", "pinyin": "jiǔ", "meaning": "nine" }
+      ]
+    },
+    {
+      "id": "unit-04",
+      "order": 4,
+      "title": "Counting and Time",
+      "description": "Ask quantities and express basic dates and times.",
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear time, duration, and date",
+          "instruction": "Listen for the number first, then the time or calendar word that tells you what the number means.",
+          "phrases": [
+            {
+              "id": "clock-three",
+              "hanzi": "现在三点。",
+              "pinyin": "Xiànzài sān diǎn.",
+              "meaning": "It is three o'clock now."
+            },
+            {
+              "id": "duration-ten-minutes",
+              "hanzi": "十分钟。",
+              "pinyin": "Shí fēnzhōng.",
+              "meaning": "Ten minutes."
+            },
+            {
+              "id": "date-may-eight",
+              "hanzi": "二零二六年五月八日。",
+              "pinyin": "Èr líng èr liù nián wǔ yuè bā rì.",
+              "meaning": "May 8, 2026."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build the time-and-calendar toolkit",
+          "instruction": "Explore ten words for quantity, age, dates, weeks, clock time, and duration before using them together."
+        },
+        "pattern": {
+          "title": "Read clocks in Chinese",
+          "instruction": "Choose an analogue clock, then match the Chinese time that describes it.",
+          "activityType": "time-match",
+          "formula": "hour + 点 + minutes + 分",
+          "explanation": "Chinese gives the hour before 点, followed by the number of minutes and 分. At an exact hour, the minute part can be omitted.",
+          "confirmation": "I can connect a clock face to Chinese time",
+          "pairs": [
+            {
+              "clock": "3:00",
+              "hour": 3,
+              "minute": 0,
+              "hanzi": "三点",
+              "pinyin": "sān diǎn"
+            },
+            {
+              "clock": "6:30",
+              "hour": 6,
+              "minute": 30,
+              "hanzi": "六点三十分",
+              "pinyin": "liù diǎn sānshí fēn"
+            },
+            {
+              "clock": "8:05",
+              "hour": 8,
+              "minute": 5,
+              "hanzi": "八点五分",
+              "pinyin": "bā diǎn wǔ fēn"
+            },
+            {
+              "clock": "9:15",
+              "hour": 9,
+              "minute": 15,
+              "hanzi": "九点十五分",
+              "pinyin": "jiǔ diǎn shíwǔ fēn"
+            }
+          ],
+          "hanziOptions": ["八点五分", "三点", "九点十五分", "六点三十分"],
+          "usageNotes": [
+            {
+              "title": "几 · a small expected number",
+              "body": "Use 几 when the answer is expected to be a small, countable number.",
+              "example": "你几岁？ · How old are you?"
+            },
+            {
+              "title": "多少 · an open quantity",
+              "body": "Use 多少 when the possible quantity is more open or unknown.",
+              "example": "多少人？ · How many people?"
+            }
+          ],
+          "examples": [
+            {
+              "hanzi": "三点",
+              "pinyin": "sān diǎn",
+              "meaning": "3:00"
+            },
+            {
+              "hanzi": "十分钟",
+              "pinyin": "shí fēnzhōng",
+              "meaning": "ten minutes"
+            },
+            {
+              "hanzi": "五月八日",
+              "pinyin": "wǔ yuè bā rì",
+              "meaning": "May 8"
+            }
+          ]
+        },
+        "build": {
+          "title": "Build time and date in Chinese order",
+          "instruction": "Chinese dates move from the largest unit to the smallest; clock time moves from hour to minute.",
+          "exercises": [
+            {
+              "id": "build-three-ten",
+              "meaning": "3:10",
+              "tokens": ["十分", "三点"],
+              "answer": ["三点", "十分"],
+              "sentence": "三点十分",
+              "emptyPrompt": "Place the hour before the minutes.",
+              "checkLabel": "Check time",
+              "successTitle": "Time complete ✓",
+              "success": "三点十分 — hour first, then the ten-minute part.",
+              "hint": "Begin with 三点 and place 十分 after it."
+            },
+            {
+              "id": "build-date-may-eight",
+              "meaning": "May 8, 2026",
+              "tokens": ["八日", "五月", "二零二六年"],
+              "answer": ["二零二六年", "五月", "八日"],
+              "sentence": "二零二六年五月八日",
+              "emptyPrompt": "Arrange the date from largest unit to smallest.",
+              "checkLabel": "Check date",
+              "successTitle": "Date complete ✓",
+              "success": "二零二六年五月八日 — year, then month, then day.",
+              "hint": "Chinese dates use 年 first, 月 second, and 日 last."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Answer a simple age question",
+          "instruction": "Choose the answer that uses a number with 岁, not a clock or date expression.",
+          "settingLabel": "FAMILY COURTYARD ROLEPLAY",
+          "settingSeal": "岁",
+          "scenario": "A family friend asks a child how old they are.",
+          "lines": [
+            {
+              "speaker": "Family friend",
+              "hanzi": "你几岁？",
+              "pinyin": "Nǐ jǐ suì?",
+              "meaning": "How old are you?"
+            },
+            {
+              "speaker": "Child",
+              "hanzi": "我九岁。",
+              "pinyin": "Wǒ jiǔ suì.",
+              "meaning": "I am nine years old."
+            }
+          ],
+          "question": "Which reply answers the age question naturally?",
+          "options": ["我九岁。", "我九点。", "我九月。", "我九分钟。"],
+          "answer": "我九岁。",
+          "explanation": "A person's age uses a number followed by 岁, so 九岁 means nine years old.",
+          "retryHint": "Look for the reply where the number is followed by 岁."
+        },
+        "produce": {
+          "title": "Write a date and time",
+          "prompt": "Write one complete Chinese date and one clock time, then read both aloud from the largest unit to the smallest.",
+          "frame": "____年____月____日，____点____分。",
+          "model": "二零二六年五月八日，三点十分。",
+          "inputLabel": "Write your date and time",
+          "placeholder": "二零二六年五月八日，三点十分。",
+          "requiredText": ["年", "月", "日", "点", "分"],
+          "minimumLength": 10,
+          "readinessHint": "Include 年, 月, 日, 点, and 分, then complete both speaking checks.",
+          "readyMessage": "Your date and time are ready. The adaptive checkpoint will test quantities, calendar order, and clock reading.",
+          "checklist": [
+            "I wrote the date in 年 → 月 → 日 order.",
+            "I read the date and time aloud without changing the order."
+          ]
+        }
+      },
+      "words": [
+        { "id": "hsk1-094", "officialOrder": 94, "hanzi": "十", "pinyin": "shí", "meaning": "ten" },
+        { "id": "hsk1-025", "officialOrder": 25, "hanzi": "多少", "pinyin": "duōshao", "meaning": "how many; how much" },
+        { "id": "hsk1-044", "officialOrder": 44, "hanzi": "几", "pinyin": "jǐ", "meaning": "how many; several" },
+        { "id": "hsk1-105", "officialOrder": 105, "hanzi": "岁", "pinyin": "suì", "meaning": "years old" },
+        { "id": "hsk1-075", "officialOrder": 75, "hanzi": "年", "pinyin": "nián", "meaning": "year" },
+        { "id": "hsk1-137", "officialOrder": 137, "hanzi": "月", "pinyin": "yuè", "meaning": "month; moon" },
+        { "id": "hsk1-088", "officialOrder": 88, "hanzi": "日", "pinyin": "rì", "meaning": "day; date; sun" },
+        { "id": "hsk1-127", "officialOrder": 127, "hanzi": "星期", "pinyin": "xīngqī", "meaning": "week" },
+        { "id": "hsk1-016", "officialOrder": 16, "hanzi": "点", "pinyin": "diǎn", "meaning": "o'clock; point" },
+        { "id": "hsk1-030", "officialOrder": 30, "hanzi": "分钟", "pinyin": "fēnzhōng", "meaning": "minute" }
+      ]
+    },
+    {
+      "id": "unit-05",
+      "order": 5,
+      "title": "Days and Weather",
+      "description": "Describe when something happens and the basic weather.",
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear when the weather happens",
+          "instruction": "Listen for the time word at the beginning, then notice what the weather does.",
+          "phrases": [
+            {
+              "id": "weather-now-rain",
+              "hanzi": "现在下雨。",
+              "pinyin": "Xiànzài xiàyǔ.",
+              "meaning": "It is raining now."
+            },
+            {
+              "id": "weather-today-good",
+              "hanzi": "今天天气很好。",
+              "pinyin": "Jīntiān tiānqì hěn hǎo.",
+              "meaning": "The weather is very good today."
+            },
+            {
+              "id": "weather-tomorrow-afternoon",
+              "hanzi": "明天下午下雨。",
+              "pinyin": "Míngtiān xiàwǔ xiàyǔ.",
+              "meaning": "It will rain tomorrow afternoon."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build your three-day weather toolkit",
+          "instruction": "Connect each day and part of the day to its sound before using the words in a forecast."
+        },
+        "pattern": {
+          "title": "Put time before the weather",
+          "instruction": "Choose a day on the timeline, then match the complete Chinese forecast for that day.",
+          "activityType": "weather-timeline",
+          "formula": "Time + weather",
+          "explanation": "Chinese usually places the time first. Start with yesterday, today, or tomorrow, then say what the weather is doing.",
+          "confirmation": "I can place the time before the weather",
+          "pairs": [
+            {
+              "dayId": "yesterday",
+              "dayHanzi": "昨天",
+              "dayPinyin": "zuótiān",
+              "dayMeaning": "yesterday",
+              "phrase": "昨天上午下雨。",
+              "phrasePinyin": "Zuótiān shàngwǔ xiàyǔ.",
+              "meaning": "It rained yesterday morning.",
+              "icon": "雨"
+            },
+            {
+              "dayId": "today",
+              "dayHanzi": "今天",
+              "dayPinyin": "jīntiān",
+              "dayMeaning": "today",
+              "phrase": "今天天气很好。",
+              "phrasePinyin": "Jīntiān tiānqì hěn hǎo.",
+              "meaning": "The weather is very good today.",
+              "icon": "晴"
+            },
+            {
+              "dayId": "tomorrow",
+              "dayHanzi": "明天",
+              "dayPinyin": "míngtiān",
+              "dayMeaning": "tomorrow",
+              "phrase": "明天下午下雨。",
+              "phrasePinyin": "Míngtiān xiàwǔ xiàyǔ.",
+              "meaning": "It will rain tomorrow afternoon.",
+              "icon": "雨"
+            }
+          ],
+          "phraseOptions": [
+            "明天下午下雨。",
+            "昨天上午下雨。",
+            "今天天气很好。"
+          ],
+          "examples": [
+            {
+              "hanzi": "昨天上午下雨。",
+              "pinyin": "Zuótiān shàngwǔ xiàyǔ.",
+              "meaning": "It rained yesterday morning."
+            },
+            {
+              "hanzi": "今天天气很好。",
+              "pinyin": "Jīntiān tiānqì hěn hǎo.",
+              "meaning": "The weather is very good today."
+            },
+            {
+              "hanzi": "明天下午下雨。",
+              "pinyin": "Míngtiān xiàwǔ xiàyǔ.",
+              "meaning": "It will rain tomorrow afternoon."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build a clear forecast",
+          "instruction": "Put the day first, then arrange the weather information in natural Chinese order.",
+          "exercises": [
+            {
+              "id": "build-today-weather",
+              "meaning": "The weather is very good today.",
+              "tokens": ["很好", "今天", "。", "天气"],
+              "answer": ["今天", "天气", "很好", "。"],
+              "sentence": "今天天气很好。",
+              "hint": "Begin with 今天, then describe 天气."
+            },
+            {
+              "id": "build-tomorrow-rain",
+              "meaning": "It will rain tomorrow afternoon.",
+              "tokens": ["下雨", "下午", "。", "明天"],
+              "answer": ["明天", "下午", "下雨", "。"],
+              "sentence": "明天下午下雨。",
+              "hint": "Move from the broad day to the part of the day, then the weather."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Plan around tomorrow's weather",
+          "instruction": "Read the forecast question and choose the reply that answers both when and what.",
+          "settingLabel": "WEATHER PAVILION ROLEPLAY",
+          "settingSeal": "雨",
+          "scenario": "A friend wants to make plans and asks about tomorrow's weather.",
+          "lines": [
+            {
+              "speaker": "Friend",
+              "hanzi": "明天天气怎么样？",
+              "pinyin": "Míngtiān tiānqì zěnmeyàng?",
+              "meaning": "How will the weather be tomorrow?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "明天下午下雨。",
+              "pinyin": "Míngtiān xiàwǔ xiàyǔ.",
+              "meaning": "It will rain tomorrow afternoon."
+            }
+          ],
+          "question": "Which reply answers the forecast question naturally?",
+          "options": [
+            "明天下午下雨。",
+            "今天天气很好。",
+            "现在是上午。",
+            "昨天是中午。"
+          ],
+          "answer": "明天下午下雨。",
+          "explanation": "明天 answers which day, 下午 makes the time more precise, and 下雨 gives the weather.",
+          "retryHint": "Look for the reply that begins with 明天 and gives tomorrow's weather."
+        },
+        "produce": {
+          "title": "Create a three-day forecast",
+          "prompt": "Write one short idea for yesterday, today, and tomorrow, then read the complete forecast aloud.",
+          "frame": "昨天____。今天____。明天____。",
+          "model": "昨天上午下雨。今天天气很好。明天下午下雨。",
+          "inputLabel": "Write your three-day forecast",
+          "placeholder": "昨天……。今天……。明天……。",
+          "requiredText": ["昨天", "今天", "明天"],
+          "minimumLength": 10,
+          "readinessHint": "Include 昨天, 今天, and 明天, then complete both speaking checks.",
+          "checklist": [
+            "I put each time word before its weather information.",
+            "I said or read the complete three-day forecast aloud."
+          ]
+        }
+      },
+      "words": [
+        { "id": "hsk1-048", "officialOrder": 48, "hanzi": "今天", "pinyin": "jīntiān", "meaning": "today" },
+        { "id": "hsk1-069", "officialOrder": 69, "hanzi": "明天", "pinyin": "míngtiān", "meaning": "tomorrow" },
+        { "id": "hsk1-148", "officialOrder": 148, "hanzi": "昨天", "pinyin": "zuótiān", "meaning": "yesterday" },
+        { "id": "hsk1-120", "officialOrder": 120, "hanzi": "现在", "pinyin": "xiànzài", "meaning": "now" },
+        { "id": "hsk1-096", "officialOrder": 96, "hanzi": "时候", "pinyin": "shíhou", "meaning": "time; moment" },
+        { "id": "hsk1-092", "officialOrder": 92, "hanzi": "上午", "pinyin": "shàngwǔ", "meaning": "morning" },
+        { "id": "hsk1-144", "officialOrder": 144, "hanzi": "中午", "pinyin": "zhōngwǔ", "meaning": "noon" },
+        { "id": "hsk1-117", "officialOrder": 117, "hanzi": "下午", "pinyin": "xiàwǔ", "meaning": "afternoon" },
+        { "id": "hsk1-108", "officialOrder": 108, "hanzi": "天气", "pinyin": "tiānqì", "meaning": "weather" },
+        { "id": "hsk1-118", "officialOrder": 118, "hanzi": "下雨", "pinyin": "xiàyǔ", "meaning": "to rain" }
+      ]
+    },
+    {
+      "id": "unit-06",
+      "order": 6,
+      "title": "Food and Drink",
+      "description": "Order simple food and talk about everyday drinks.",
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear the action before the menu item",
+          "instruction": "Listen for 吃 or 喝 first. That action tells you whether food or a drink should follow.",
+          "phrases": [
+            {
+              "id": "menu-drink-water",
+              "hanzi": "我喝水。",
+              "pinyin": "Wǒ hē shuǐ.",
+              "meaning": "I drink water."
+            },
+            {
+              "id": "menu-drink-tea",
+              "hanzi": "我喝茶。",
+              "pinyin": "Wǒ hē chá.",
+              "meaning": "I drink tea."
+            },
+            {
+              "id": "menu-eat-rice-dish",
+              "hanzi": "我吃米饭和菜。",
+              "pinyin": "Wǒ chī mǐfàn hé cài.",
+              "meaning": "I eat rice and a dish."
+            }
+          ]
+        },
+        "words": {
+          "title": "Explore the Tea House menu",
+          "instruction": "Hear every food, drink, and restaurant word before using the menu to build a natural order."
+        },
+        "pattern": {
+          "title": "Choose the right action for every item",
+          "instruction": "Choose 吃 or 喝, then select a menu item that naturally follows that action.",
+          "activityType": "tea-house-menu",
+          "formula": "吃 + food / 喝 + drink",
+          "explanation": "Use 吃 before food and 喝 before drinks. The action comes before the thing you consume.",
+          "confirmation": "I can choose 吃 for food and 喝 for drinks",
+          "verbs": [
+            {
+              "id": "eat",
+              "hanzi": "吃",
+              "pinyin": "chī",
+              "meaning": "eat",
+              "seal": "食"
+            },
+            {
+              "id": "drink",
+              "hanzi": "喝",
+              "pinyin": "hē",
+              "meaning": "drink",
+              "seal": "飲"
+            }
+          ],
+          "pairs": [
+            {
+              "itemId": "menu-rice",
+              "verbId": "eat",
+              "hanzi": "米饭",
+              "pinyin": "mǐfàn",
+              "meaning": "cooked rice",
+              "icon": "飯"
+            },
+            {
+              "itemId": "menu-dish",
+              "verbId": "eat",
+              "hanzi": "菜",
+              "pinyin": "cài",
+              "meaning": "dish",
+              "icon": "菜"
+            },
+            {
+              "itemId": "menu-fruit",
+              "verbId": "eat",
+              "hanzi": "水果",
+              "pinyin": "shuǐguǒ",
+              "meaning": "fruit",
+              "icon": "果"
+            },
+            {
+              "itemId": "menu-apple",
+              "verbId": "eat",
+              "hanzi": "苹果",
+              "pinyin": "píngguǒ",
+              "meaning": "apple",
+              "icon": "蘋"
+            },
+            {
+              "itemId": "menu-water",
+              "verbId": "drink",
+              "hanzi": "水",
+              "pinyin": "shuǐ",
+              "meaning": "water",
+              "icon": "水"
+            },
+            {
+              "itemId": "menu-tea",
+              "verbId": "drink",
+              "hanzi": "茶",
+              "pinyin": "chá",
+              "meaning": "tea",
+              "icon": "茶"
+            }
+          ],
+          "examples": [
+            {
+              "hanzi": "我吃米饭。",
+              "pinyin": "Wǒ chī mǐfàn.",
+              "meaning": "I eat rice."
+            },
+            {
+              "hanzi": "我喝茶。",
+              "pinyin": "Wǒ hē chá.",
+              "meaning": "I drink tea."
+            },
+            {
+              "hanzi": "我吃水果。",
+              "pinyin": "Wǒ chī shuǐguǒ.",
+              "meaning": "I eat fruit."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build your Tea House order",
+          "instruction": "Place the person first, then the correct eating or drinking action, followed by the menu item.",
+          "exercises": [
+            {
+              "id": "build-drink-tea",
+              "meaning": "I drink tea.",
+              "tokens": ["茶", "我", "。", "喝"],
+              "answer": ["我", "喝", "茶", "。"],
+              "sentence": "我喝茶。",
+              "hint": "Start with 我, then use 喝 before the drink."
+            },
+            {
+              "id": "build-eat-rice-dish",
+              "meaning": "I eat rice and a dish.",
+              "tokens": ["和", "菜", "我", "。", "米饭", "吃"],
+              "answer": ["我", "吃", "米饭", "和", "菜", "。"],
+              "sentence": "我吃米饭和菜。",
+              "hint": "Use 吃 before the food, then 和 to connect the two items."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Order at the village Tea House",
+          "instruction": "Choose the reply that uses eating and drinking actions naturally.",
+          "settingLabel": "TEA HOUSE ROLEPLAY",
+          "settingSeal": "茶",
+          "scenario": "You are at a restaurant. The server asks what you want to eat and drink.",
+          "lines": [
+            {
+              "speaker": "Server",
+              "hanzi": "你吃什么？喝什么？",
+              "pinyin": "Nǐ chī shénme? Hē shénme?",
+              "meaning": "What will you eat? What will you drink?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "我吃米饭和菜，喝茶。",
+              "pinyin": "Wǒ chī mǐfàn hé cài, hē chá.",
+              "meaning": "I will eat rice and a dish, and drink tea."
+            }
+          ],
+          "question": "Which reply makes a natural complete order?",
+          "options": [
+            "我吃米饭和菜，喝茶。",
+            "我喝米饭，吃茶。",
+            "我吃杯子和水。",
+            "我是饭馆。"
+          ],
+          "answer": "我吃米饭和菜，喝茶。",
+          "explanation": "米饭 and 菜 follow 吃 because they are food. 茶 follows 喝 because it is a drink.",
+          "retryHint": "Look for the reply that uses 吃 with food and 喝 with tea."
+        },
+        "produce": {
+          "title": "Create your own complete order",
+          "prompt": "Choose at least one food and one drink, write your order, then say it aloud.",
+          "frame": "我吃____，喝____。",
+          "model": "我吃米饭和菜，喝茶。",
+          "inputLabel": "Write your Tea House order",
+          "placeholder": "我吃……，喝……。",
+          "requiredText": ["吃", "喝"],
+          "requiredGroups": [
+            ["米饭", "菜", "水果", "苹果"],
+            ["水", "茶"]
+          ],
+          "minimumLength": 6,
+          "readinessHint": "Use 吃 with at least one food, 喝 with water or tea, and complete both speaking checks.",
+          "checklist": [
+            "I used 吃 for food and 喝 for a drink.",
+            "I said or read the complete order aloud."
+          ]
+        }
+      },
+      "words": [
+        { "id": "hsk1-011", "officialOrder": 11, "hanzi": "吃", "pinyin": "chī", "meaning": "to eat" },
+        { "id": "hsk1-037", "officialOrder": 37, "hanzi": "喝", "pinyin": "hē", "meaning": "to drink" },
+        { "id": "hsk1-100", "officialOrder": 100, "hanzi": "水", "pinyin": "shuǐ", "meaning": "water" },
+        { "id": "hsk1-010", "officialOrder": 10, "hanzi": "茶", "pinyin": "chá", "meaning": "tea" },
+        { "id": "hsk1-067", "officialOrder": 67, "hanzi": "米饭", "pinyin": "mǐfàn", "meaning": "cooked rice; meal" },
+        { "id": "hsk1-009", "officialOrder": 9, "hanzi": "菜", "pinyin": "cài", "meaning": "dish; vegetable" },
+        { "id": "hsk1-101", "officialOrder": 101, "hanzi": "水果", "pinyin": "shuǐguǒ", "meaning": "fruit" },
+        { "id": "hsk1-079", "officialOrder": 79, "hanzi": "苹果", "pinyin": "píngguǒ", "meaning": "apple" },
+        { "id": "hsk1-028", "officialOrder": 28, "hanzi": "饭馆", "pinyin": "fànguǎn", "meaning": "restaurant" },
+        { "id": "hsk1-004", "officialOrder": 4, "hanzi": "杯子", "pinyin": "bēizi", "meaning": "cup; glass" }
+      ]
+    },
+    {
+      "id": "unit-07",
+      "order": 7,
+      "title": "Places and Travel",
+      "description": "Recognize common places and basic transport.",
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear destinations inside complete journeys",
+          "instruction": "Listen for the place at the end of each sentence and the travel word that helps someone reach it.",
+          "phrases": [
+            {
+              "id": "route-live-beijing",
+              "hanzi": "我住在北京。",
+              "pinyin": "Wǒ zhù zài Běijīng.",
+              "meaning": "I live in Beijing."
+            },
+            {
+              "id": "route-school-shop",
+              "hanzi": "学校在商店后面。",
+              "pinyin": "Xuéxiào zài shāngdiàn hòumiàn.",
+              "meaning": "The school is behind the shop."
+            },
+            {
+              "id": "route-taxi-station",
+              "hanzi": "我们坐出租车去火车站。",
+              "pinyin": "Wǒmen zuò chūzūchē qù huǒchēzhàn.",
+              "meaning": "We take a taxi to the train station."
+            }
+          ]
+        },
+        "words": {
+          "title": "Open the Jade Route map",
+          "instruction": "Hear every place and transport word before connecting destinations to real journey purposes."
+        },
+        "pattern": {
+          "title": "Choose the right stop for each journey",
+          "instruction": "Choose a journey purpose, then match the Chinese place or transport that solves it.",
+          "activityType": "travel-route-map",
+          "formula": "Purpose → place / journey → transport",
+          "explanation": "Places answer where you need to go. Transport words explain how you can make the journey.",
+          "confirmation": "I can connect journey purposes, places, and transport",
+          "pairs": [
+            {
+              "routeId": "route-school",
+              "seal": "学",
+              "clueTitle": "Study",
+              "clueText": "Where do students learn?",
+              "target": "学校",
+              "targetPinyin": "xuéxiào",
+              "meaning": "school",
+              "kind": "PLACE"
+            },
+            {
+              "routeId": "route-hospital",
+              "seal": "医",
+              "clueTitle": "See a doctor",
+              "clueText": "Where do you go for medical help?",
+              "target": "医院",
+              "targetPinyin": "yīyuàn",
+              "meaning": "hospital",
+              "kind": "PLACE"
+            },
+            {
+              "routeId": "route-shop",
+              "seal": "买",
+              "clueTitle": "Buy something",
+              "clueText": "Where can you find everyday things?",
+              "target": "商店",
+              "targetPinyin": "shāngdiàn",
+              "meaning": "shop",
+              "kind": "PLACE"
+            },
+            {
+              "routeId": "route-station",
+              "seal": "站",
+              "clueTitle": "Catch a train",
+              "clueText": "Where does a train journey begin?",
+              "target": "火车站",
+              "targetPinyin": "huǒchēzhàn",
+              "meaning": "train station",
+              "kind": "PLACE"
+            },
+            {
+              "routeId": "route-airplane",
+              "seal": "飞",
+              "clueTitle": "Fly far away",
+              "clueText": "Which transport travels through the sky?",
+              "target": "飞机",
+              "targetPinyin": "fēijī",
+              "meaning": "airplane",
+              "kind": "TRANSPORT"
+            },
+            {
+              "routeId": "route-taxi",
+              "seal": "车",
+              "clueTitle": "Ride across town",
+              "clueText": "Which transport can take you door to door?",
+              "target": "出租车",
+              "targetPinyin": "chūzūchē",
+              "meaning": "taxi",
+              "kind": "TRANSPORT"
+            }
+          ],
+          "targetOptions": [
+            "出租车",
+            "学校",
+            "飞机",
+            "商店",
+            "医院",
+            "火车站"
+          ],
+          "examples": [
+            {
+              "hanzi": "我在学校。",
+              "pinyin": "Wǒ zài xuéxiào.",
+              "meaning": "I am at school."
+            },
+            {
+              "hanzi": "她去医院。",
+              "pinyin": "Tā qù yīyuàn.",
+              "meaning": "She goes to the hospital."
+            },
+            {
+              "hanzi": "我们坐出租车去火车站。",
+              "pinyin": "Wǒmen zuò chūzūchē qù huǒchēzhàn.",
+              "meaning": "We take a taxi to the train station."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build a home and travel sentence",
+          "instruction": "Put the person first, then use 住在 for a home or 坐…去… for a journey.",
+          "exercises": [
+            {
+              "id": "build-live-beijing",
+              "meaning": "I live in Beijing.",
+              "tokens": ["北京", "我", "。", "住在"],
+              "answer": ["我", "住在", "北京", "。"],
+              "sentence": "我住在北京。",
+              "hint": "Start with 我, use 住在 together, then name the place."
+            },
+            {
+              "id": "build-taxi-station",
+              "meaning": "We take a taxi to the train station.",
+              "tokens": ["出租车", "去", "我们", "。", "火车站", "坐"],
+              "answer": ["我们", "坐", "出租车", "去", "火车站", "。"],
+              "sentence": "我们坐出租车去火车站。",
+              "hint": "Use person → 坐 → transport → 去 → destination."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Tell a new friend where you live",
+          "instruction": "Choose the reply that answers a location question with 住在 and a real place.",
+          "settingLabel": "JADE GATE ROLEPLAY",
+          "settingSeal": "京",
+          "scenario": "A new friend asks where you live.",
+          "lines": [
+            {
+              "speaker": "New friend",
+              "hanzi": "你住在哪儿？",
+              "pinyin": "Nǐ zhù zài nǎr?",
+              "meaning": "Where do you live?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "我住在北京。",
+              "pinyin": "Wǒ zhù zài Běijīng.",
+              "meaning": "I live in Beijing."
+            }
+          ],
+          "question": "Which reply answers the question naturally?",
+          "options": [
+            "我住在北京。",
+            "我是出租车。",
+            "我喝学校。",
+            "北京住我。"
+          ],
+          "answer": "我住在北京。",
+          "explanation": "我 is the person, 住在 means live in, and 北京 is the place.",
+          "retryHint": "Look for the sentence that begins with 我住在 and ends with a place."
+        },
+        "produce": {
+          "title": "Create your own Jade Route",
+          "prompt": "Write a sample home and journey using one place, one form of transport, and one destination.",
+          "frame": "我住在____。我坐____去____。",
+          "model": "我住在北京。我坐出租车去学校。",
+          "inputLabel": "Write your home and journey",
+          "placeholder": "我住在……。我坐……去……。",
+          "requiredText": ["住在", "坐", "去"],
+          "requiredGroups": [
+            ["北京", "中国"],
+            ["飞机", "出租车"],
+            ["家", "学校", "医院", "商店", "火车站"]
+          ],
+          "minimumLength": 10,
+          "readinessHint": "Include 住在, a transport word, and a destination, then complete both speaking checks.",
+          "checklist": [
+            "I used 住在 for a home and 坐…去… for a journey.",
+            "I said or read both complete sentences aloud."
+          ]
+        }
+      },
+      "words": [
+        { "id": "hsk1-005", "officialOrder": 5, "hanzi": "北京", "pinyin": "Běijīng", "meaning": "Beijing" },
+        { "id": "hsk1-143", "officialOrder": 143, "hanzi": "中国", "pinyin": "Zhōngguó", "meaning": "China" },
+        { "id": "hsk1-045", "officialOrder": 45, "hanzi": "家", "pinyin": "jiā", "meaning": "home; family" },
+        { "id": "hsk1-130", "officialOrder": 130, "hanzi": "学校", "pinyin": "xuéxiào", "meaning": "school" },
+        { "id": "hsk1-134", "officialOrder": 134, "hanzi": "医院", "pinyin": "yīyuàn", "meaning": "hospital" },
+        { "id": "hsk1-090", "officialOrder": 90, "hanzi": "商店", "pinyin": "shāngdiàn", "meaning": "shop; store" },
+        { "id": "hsk1-043", "officialOrder": 43, "hanzi": "火车站", "pinyin": "huǒchēzhàn", "meaning": "train station" },
+        { "id": "hsk1-029", "officialOrder": 29, "hanzi": "飞机", "pinyin": "fēijī", "meaning": "airplane" },
+        { "id": "hsk1-012", "officialOrder": 12, "hanzi": "出租车", "pinyin": "chūzūchē", "meaning": "taxi" },
+        { "id": "hsk1-145", "officialOrder": 145, "hanzi": "住", "pinyin": "zhù", "meaning": "to live; to stay" }
+      ]
+    },
+    {
+      "id": "unit-08",
+      "order": 8,
+      "title": "Everyday Objects",
+      "description": "Name familiar objects, media, and money.",
+      "words": [
+        { "id": "hsk1-020", "officialOrder": 20, "hanzi": "东西", "pinyin": "dōngxi", "meaning": "thing; stuff" },
+        { "id": "hsk1-098", "officialOrder": 98, "hanzi": "书", "pinyin": "shū", "meaning": "book" },
+        { "id": "hsk1-147", "officialOrder": 147, "hanzi": "字", "pinyin": "zì", "meaning": "written character; word" },
+        { "id": "hsk1-132", "officialOrder": 132, "hanzi": "衣服", "pinyin": "yīfu", "meaning": "clothes" },
+        { "id": "hsk1-146", "officialOrder": 146, "hanzi": "桌子", "pinyin": "zhuōzi", "meaning": "table; desk" },
+        { "id": "hsk1-135", "officialOrder": 135, "hanzi": "椅子", "pinyin": "yǐzi", "meaning": "chair" },
+        { "id": "hsk1-017", "officialOrder": 17, "hanzi": "电脑", "pinyin": "diànnǎo", "meaning": "computer" },
+        { "id": "hsk1-018", "officialOrder": 18, "hanzi": "电视", "pinyin": "diànshì", "meaning": "television" },
+        { "id": "hsk1-019", "officialOrder": 19, "hanzi": "电影", "pinyin": "diànyǐng", "meaning": "movie" },
+        { "id": "hsk1-082", "officialOrder": 82, "hanzi": "钱", "pinyin": "qián", "meaning": "money" }
+      ]
+    },
+    {
+      "id": "unit-09",
+      "order": 9,
+      "title": "Daily Actions",
+      "description": "Study, work, communicate, and rest.",
+      "words": [
+        { "id": "hsk1-033", "officialOrder": 33, "hanzi": "工作", "pinyin": "gōngzuò", "meaning": "to work; job" },
+        { "id": "hsk1-129", "officialOrder": 129, "hanzi": "学习", "pinyin": "xuéxí", "meaning": "to study; to learn" },
+        { "id": "hsk1-022", "officialOrder": 22, "hanzi": "读", "pinyin": "dú", "meaning": "to read" },
+        { "id": "hsk1-125", "officialOrder": 125, "hanzi": "写", "pinyin": "xiě", "meaning": "to write" },
+        { "id": "hsk1-051", "officialOrder": 51, "hanzi": "看", "pinyin": "kàn", "meaning": "to look; to watch; to read" },
+        { "id": "hsk1-052", "officialOrder": 52, "hanzi": "看见", "pinyin": "kànjiàn", "meaning": "to see" },
+        { "id": "hsk1-109", "officialOrder": 109, "hanzi": "听", "pinyin": "tīng", "meaning": "to listen; to hear" },
+        { "id": "hsk1-103", "officialOrder": 103, "hanzi": "说话", "pinyin": "shuōhuà", "meaning": "to speak; to talk" },
+        { "id": "hsk1-102", "officialOrder": 102, "hanzi": "睡觉", "pinyin": "shuìjiào", "meaning": "to sleep" },
+        { "id": "hsk1-013", "officialOrder": 13, "hanzi": "打电话", "pinyin": "dǎ diànhuà", "meaning": "to make a phone call" }
+      ]
+    },
+    {
+      "id": "unit-10",
+      "order": 10,
+      "title": "Movement and Position",
+      "description": "Move between places and describe simple positions.",
+      "words": [
+        { "id": "hsk1-054", "officialOrder": 54, "hanzi": "来", "pinyin": "lái", "meaning": "to come" },
+        { "id": "hsk1-084", "officialOrder": 84, "hanzi": "去", "pinyin": "qù", "meaning": "to go" },
+        { "id": "hsk1-041", "officialOrder": 41, "hanzi": "回", "pinyin": "huí", "meaning": "to return" },
+        { "id": "hsk1-149", "officialOrder": 149, "hanzi": "坐", "pinyin": "zuò", "meaning": "to sit; to travel by" },
+        { "id": "hsk1-050", "officialOrder": 50, "hanzi": "开", "pinyin": "kāi", "meaning": "to open; to drive; to turn on" },
+        { "id": "hsk1-091", "officialOrder": 91, "hanzi": "上", "pinyin": "shàng", "meaning": "up; on; above" },
+        { "id": "hsk1-116", "officialOrder": 116, "hanzi": "下", "pinyin": "xià", "meaning": "down; under; below" },
+        { "id": "hsk1-057", "officialOrder": 57, "hanzi": "里", "pinyin": "lǐ", "meaning": "inside; in" },
+        { "id": "hsk1-081", "officialOrder": 81, "hanzi": "前面", "pinyin": "qiánmiàn", "meaning": "in front; ahead" },
+        { "id": "hsk1-040", "officialOrder": 40, "hanzi": "后面", "pinyin": "hòumiàn", "meaning": "behind; at the back" }
+      ]
+    },
+    {
+      "id": "unit-11",
+      "order": 11,
+      "title": "Questions and Sentences",
+      "description": "Build simple questions and identify people and things.",
+      "words": [
+        { "id": "hsk1-095", "officialOrder": 95, "hanzi": "什么", "pinyin": "shénme", "meaning": "what" },
+        { "id": "hsk1-099", "officialOrder": 99, "hanzi": "谁", "pinyin": "shéi", "meaning": "who" },
+        { "id": "hsk1-070", "officialOrder": 70, "hanzi": "哪（哪儿）", "pinyin": "nǎ (nǎr)", "meaning": "which; where" },
+        { "id": "hsk1-140", "officialOrder": 140, "hanzi": "怎么", "pinyin": "zěnme", "meaning": "how" },
+        { "id": "hsk1-141", "officialOrder": 141, "hanzi": "怎么样", "pinyin": "zěnmeyàng", "meaning": "how about; how is it" },
+        { "id": "hsk1-062", "officialOrder": 62, "hanzi": "吗", "pinyin": "ma", "meaning": "yes-no question particle" },
+        { "id": "hsk1-072", "officialOrder": 72, "hanzi": "呢", "pinyin": "ne", "meaning": "question or continuation particle" },
+        { "id": "hsk1-097", "officialOrder": 97, "hanzi": "是", "pinyin": "shì", "meaning": "to be; yes" },
+        { "id": "hsk1-015", "officialOrder": 15, "hanzi": "的", "pinyin": "de", "meaning": "possessive or descriptive particle" },
+        { "id": "hsk1-139", "officialOrder": 139, "hanzi": "在", "pinyin": "zài", "meaning": "to be at; in; on" }
+      ]
+    },
+    {
+      "id": "unit-12",
+      "order": 12,
+      "title": "Useful Verbs",
+      "description": "Express likes, wants, abilities, and everyday actions.",
+      "words": [
+        { "id": "hsk1-001", "officialOrder": 1, "hanzi": "爱", "pinyin": "ài", "meaning": "to love" },
+        { "id": "hsk1-115", "officialOrder": 115, "hanzi": "喜欢", "pinyin": "xǐhuan", "meaning": "to like" },
+        { "id": "hsk1-121", "officialOrder": 121, "hanzi": "想", "pinyin": "xiǎng", "meaning": "to want; to think" },
+        { "id": "hsk1-136", "officialOrder": 136, "hanzi": "有", "pinyin": "yǒu", "meaning": "to have; there is" },
+        { "id": "hsk1-063", "officialOrder": 63, "hanzi": "买", "pinyin": "mǎi", "meaning": "to buy" },
+        { "id": "hsk1-150", "officialOrder": 150, "hanzi": "做", "pinyin": "zuò", "meaning": "to do; to make" },
+        { "id": "hsk1-042", "officialOrder": 42, "hanzi": "会", "pinyin": "huì", "meaning": "can; to know how to" },
+        { "id": "hsk1-073", "officialOrder": 73, "hanzi": "能", "pinyin": "néng", "meaning": "can; to be able to" },
+        { "id": "hsk1-083", "officialOrder": 83, "hanzi": "请", "pinyin": "qǐng", "meaning": "please; to invite" },
+        { "id": "hsk1-111", "officialOrder": 111, "hanzi": "喂", "pinyin": "wèi / wéi", "meaning": "hello (on the phone); hey" }
+      ]
+    },
+    {
+      "id": "unit-13",
+      "order": 13,
+      "title": "Descriptions",
+      "description": "Describe size, amount, appearance, and temperature.",
+      "words": [
+        { "id": "hsk1-014", "officialOrder": 14, "hanzi": "大", "pinyin": "dà", "meaning": "big; large" },
+        { "id": "hsk1-122", "officialOrder": 122, "hanzi": "小", "pinyin": "xiǎo", "meaning": "small; little" },
+        { "id": "hsk1-024", "officialOrder": 24, "hanzi": "多", "pinyin": "duō", "meaning": "many; much" },
+        { "id": "hsk1-093", "officialOrder": 93, "hanzi": "少", "pinyin": "shǎo", "meaning": "few; little" },
+        { "id": "hsk1-036", "officialOrder": 36, "hanzi": "好", "pinyin": "hǎo", "meaning": "good; well" },
+        { "id": "hsk1-078", "officialOrder": 78, "hanzi": "漂亮", "pinyin": "piàoliang", "meaning": "beautiful; pretty" },
+        { "id": "hsk1-056", "officialOrder": 56, "hanzi": "冷", "pinyin": "lěng", "meaning": "cold" },
+        { "id": "hsk1-085", "officialOrder": 85, "hanzi": "热", "pinyin": "rè", "meaning": "hot" },
+        { "id": "hsk1-039", "officialOrder": 39, "hanzi": "很", "pinyin": "hěn", "meaning": "very" },
+        { "id": "hsk1-107", "officialOrder": 107, "hanzi": "太", "pinyin": "tài", "meaning": "too; extremely" }
+      ]
+    },
+    {
+      "id": "unit-14",
+      "order": 14,
+      "title": "Building Blocks",
+      "description": "Use essential measure words, connectors, and particles.",
+      "words": [
+        { "id": "hsk1-032", "officialOrder": 32, "hanzi": "个", "pinyin": "gè", "meaning": "general measure word" },
+        { "id": "hsk1-006", "officialOrder": 6, "hanzi": "本", "pinyin": "běn", "meaning": "measure word for books" },
+        { "id": "hsk1-053", "officialOrder": 53, "hanzi": "块", "pinyin": "kuài", "meaning": "piece; yuan (informal)" },
+        { "id": "hsk1-124", "officialOrder": 124, "hanzi": "些", "pinyin": "xiē", "meaning": "some; a few" },
+        { "id": "hsk1-021", "officialOrder": 21, "hanzi": "都", "pinyin": "dōu", "meaning": "all; both" },
+        { "id": "hsk1-038", "officialOrder": 38, "hanzi": "和", "pinyin": "hé", "meaning": "and; with" },
+        { "id": "hsk1-007", "officialOrder": 7, "hanzi": "不", "pinyin": "bù", "meaning": "not; no" },
+        { "id": "hsk1-065", "officialOrder": 65, "hanzi": "没", "pinyin": "méi", "meaning": "not have; did not" },
+        { "id": "hsk1-058", "officialOrder": 58, "hanzi": "了", "pinyin": "le", "meaning": "completed-action or change particle" },
+        { "id": "hsk1-071", "officialOrder": 71, "hanzi": "那（那儿）", "pinyin": "nà (nàr)", "meaning": "that; there" }
+      ]
+    },
+    {
+      "id": "unit-15",
+      "order": 15,
+      "title": "Courtesy and Essentials",
+      "description": "Finish HSK 1 with polite expressions and useful essentials.",
+      "words": [
+        { "id": "hsk1-126", "officialOrder": 126, "hanzi": "谢谢", "pinyin": "xièxie", "meaning": "thank you" },
+        { "id": "hsk1-008", "officialOrder": 8, "hanzi": "不客气", "pinyin": "bú kèqi", "meaning": "you're welcome" },
+        { "id": "hsk1-023", "officialOrder": 23, "hanzi": "对不起", "pinyin": "duìbuqǐ", "meaning": "sorry" },
+        { "id": "hsk1-066", "officialOrder": 66, "hanzi": "没关系", "pinyin": "méi guānxi", "meaning": "it doesn't matter; that's okay" },
+        { "id": "hsk1-138", "officialOrder": 138, "hanzi": "再见", "pinyin": "zàijiàn", "meaning": "goodbye" },
+        { "id": "hsk1-133", "officialOrder": 133, "hanzi": "医生", "pinyin": "yīshēng", "meaning": "doctor" },
+        { "id": "hsk1-035", "officialOrder": 35, "hanzi": "汉语", "pinyin": "Hànyǔ", "meaning": "Chinese language" },
+        { "id": "hsk1-034", "officialOrder": 34, "hanzi": "狗", "pinyin": "gǒu", "meaning": "dog" },
+        { "id": "hsk1-064", "officialOrder": 64, "hanzi": "猫", "pinyin": "māo", "meaning": "cat" },
+        { "id": "hsk1-142", "officialOrder": 142, "hanzi": "这（这儿）", "pinyin": "zhè (zhèr)", "meaning": "this; here" }
+      ]
+    }
+  ]
+}

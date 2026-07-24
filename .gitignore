@@ -1,0 +1,11 @@
+data/progress.db
+data/progress.db-shm
+data/progress.db-wal
+node_modules/
+.env
+.env.*
+*.log
+.Rhistory
+chi_sim.traineddata
+artifacts/
+hellochinese-reference-screenshots/

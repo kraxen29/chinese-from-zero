@@ -1,0 +1,322 @@
+{
+  "id": "mandarin-foundations",
+  "title": "Mandarin Foundations",
+  "description": "Four complete beginner lessons that prepare a learner for the HSK 1 path.",
+  "level": "hsk1",
+  "stageOrder": [
+    "understand",
+    "words",
+    "pattern",
+    "dialogue",
+    "practice",
+    "produce"
+  ],
+  "lessons": [
+    {
+      "id": "foundation-01",
+      "order": 1,
+      "title": "Sounds and your first greeting",
+      "shortTitle": "Sounds and tones",
+      "description": "Hear the four tone shapes and greet someone with 你好.",
+      "durationMinutes": 8,
+      "goal": "Recognize the four tone movements and confidently say 你好.",
+      "skills": ["Listening", "Speaking"],
+      "wordIds": ["hsk1-074", "hsk1-036"],
+      "understand": {
+        "title": "A tone belongs to every Mandarin syllable",
+        "body": "A tone is a pitch movement, not an added emotion. Changing the tone can change the word, so learn the syllable and tone together.",
+        "tip": "Listen first. Then copy the whole pitch movement instead of reading each letter separately.",
+        "examples": [
+          { "hanzi": "妈", "pinyin": "mā", "meaning": "first tone · high and level", "audioText": "妈" },
+          { "hanzi": "麻", "pinyin": "má", "meaning": "second tone · rising", "audioText": "麻" },
+          { "hanzi": "马", "pinyin": "mǎ", "meaning": "third tone · low dip", "audioText": "马" },
+          { "hanzi": "骂", "pinyin": "mà", "meaning": "fourth tone · sharp fall", "audioText": "骂" }
+        ]
+      },
+      "words": [
+        {
+          "id": "hsk1-074",
+          "hanzi": "你",
+          "pinyin": "nǐ",
+          "meaning": "you",
+          "example": { "hanzi": "你好！", "pinyin": "Nǐ hǎo!", "meaning": "Hello!" }
+        },
+        {
+          "id": "hsk1-036",
+          "hanzi": "好",
+          "pinyin": "hǎo",
+          "meaning": "good; well",
+          "example": { "hanzi": "我很好。", "pinyin": "Wǒ hěn hǎo.", "meaning": "I am very well." }
+        }
+      ],
+      "pattern": {
+        "label": "USEFUL CHUNK",
+        "formula": "你 + 好 → 你好",
+        "title": "Learn greetings as complete sound chunks",
+        "explanation": "你好 literally combines ‘you’ and ‘good’, but it functions as the everyday greeting ‘hello’. Say it as one natural phrase.",
+        "examples": [
+          { "hanzi": "你好！", "pinyin": "Nǐ hǎo!", "meaning": "Hello!" },
+          { "hanzi": "你好，我叫林安。", "pinyin": "Nǐ hǎo, wǒ jiào Lín Ān.", "meaning": "Hello, my name is Lin An." }
+        ],
+        "note": "In natural speech, the first third tone in 你好 rises. The written tone marks remain nǐ hǎo."
+      },
+      "dialogue": {
+        "scenario": "Two classmates meet before class.",
+        "lines": [
+          { "speaker": "林安", "hanzi": "你好！", "pinyin": "Nǐ hǎo!", "meaning": "Hello!" },
+          { "speaker": "你", "hanzi": "你好！", "pinyin": "Nǐ hǎo!", "meaning": "Hello!" }
+        ]
+      },
+      "practice": [
+        {
+          "id": "foundation-01-check-01",
+          "prompt": "Which description matches the fourth tone?",
+          "support": "Think about the direction of the pitch.",
+          "options": ["High and level", "Rising", "Sharp fall"],
+          "answer": "Sharp fall",
+          "explanation": "The fourth tone starts high and falls quickly and firmly."
+        },
+        {
+          "id": "foundation-01-check-02",
+          "prompt": "What does 你好 mean as a complete expression?",
+          "support": "Choose the natural meaning, not a word-for-word translation.",
+          "options": ["Goodbye", "Hello", "Thank you"],
+          "answer": "Hello",
+          "explanation": "你好 is the standard beginner greeting for ‘hello’."
+        }
+      ],
+      "production": {
+        "prompt": "Imagine you have just met a new classmate. Greet them clearly.",
+        "frame": "你好！",
+        "sample": "你好！",
+        "checklist": ["I copied the full tone movement.", "I said the phrase without reading the English."]
+      },
+      "culture": {
+        "title": "A small greeting is enough",
+        "body": "你好 is polite and useful when meeting someone. Friends may also greet one another by asking where they are going or whether they have eaten, depending on the situation."
+      }
+    },
+    {
+      "id": "foundation-02",
+      "order": 2,
+      "title": "Greetings and names",
+      "shortTitle": "Greetings and names",
+      "description": "Introduce yourself and ask another person’s name.",
+      "durationMinutes": 10,
+      "goal": "Say your name and understand the question 你叫什么名字？",
+      "skills": ["Speaking", "Grammar"],
+      "wordIds": ["hsk1-112", "hsk1-046", "hsk1-068", "hsk1-095"],
+      "understand": {
+        "title": "Mandarin usually states the topic before the information",
+        "body": "To introduce yourself, begin with 我, then use 叫 and your name. The order stays stable and makes the sentence easy to rebuild.",
+        "tip": "Do not translate one English word at a time. Remember the frame 我叫…… as one reusable tool.",
+        "examples": [
+          { "hanzi": "我叫王明。", "pinyin": "Wǒ jiào Wáng Míng.", "meaning": "My name is Wang Ming.", "audioText": "我叫王明" },
+          { "hanzi": "你叫什么名字？", "pinyin": "Nǐ jiào shénme míngzi?", "meaning": "What is your name?", "audioText": "你叫什么名字" }
+        ]
+      },
+      "words": [
+        { "id": "hsk1-112", "hanzi": "我", "pinyin": "wǒ", "meaning": "I; me", "example": { "hanzi": "我是学生。", "pinyin": "Wǒ shì xuésheng.", "meaning": "I am a student." } },
+        { "id": "hsk1-046", "hanzi": "叫", "pinyin": "jiào", "meaning": "to be called; to call", "example": { "hanzi": "我叫王明。", "pinyin": "Wǒ jiào Wáng Míng.", "meaning": "My name is Wang Ming." } },
+        { "id": "hsk1-068", "hanzi": "名字", "pinyin": "míngzi", "meaning": "name", "example": { "hanzi": "你的名字是什么？", "pinyin": "Nǐ de míngzi shì shénme?", "meaning": "What is your name?" } },
+        { "id": "hsk1-095", "hanzi": "什么", "pinyin": "shénme", "meaning": "what", "example": { "hanzi": "你叫什么？", "pinyin": "Nǐ jiào shénme?", "meaning": "What are you called?" } }
+      ],
+      "pattern": {
+        "label": "SENTENCE FRAME",
+        "formula": "person + 叫 + name",
+        "title": "Use 叫 to give a name",
+        "explanation": "The person comes first, 叫 connects that person to the name, and the name comes last. A question word stays where the missing information belongs.",
+        "examples": [
+          { "hanzi": "我叫安娜。", "pinyin": "Wǒ jiào Ānnà.", "meaning": "My name is Anna." },
+          { "hanzi": "你叫什么名字？", "pinyin": "Nǐ jiào shénme míngzi?", "meaning": "What is your name?" }
+        ],
+        "note": "A question containing 什么 does not also need 吗."
+      },
+      "dialogue": {
+        "scenario": "You meet a classmate on the first day of school.",
+        "lines": [
+          { "speaker": "林安", "hanzi": "你好！你叫什么名字？", "pinyin": "Nǐ hǎo! Nǐ jiào shénme míngzi?", "meaning": "Hello! What is your name?" },
+          { "speaker": "你", "hanzi": "你好！我叫安娜。", "pinyin": "Nǐ hǎo! Wǒ jiào Ānnà.", "meaning": "Hello! My name is Anna." },
+          { "speaker": "林安", "hanzi": "很高兴认识你。", "pinyin": "Hěn gāoxìng rènshi nǐ.", "meaning": "Nice to meet you." }
+        ]
+      },
+      "practice": [
+        {
+          "id": "foundation-02-check-01",
+          "prompt": "Someone asks 你叫什么名字？ Which reply is natural?",
+          "support": "Use the sentence frame from this lesson.",
+          "options": ["我叫安娜。", "我什么安娜。", "叫我名字？"],
+          "answer": "我叫安娜。",
+          "explanation": "我叫 + name is the natural way to introduce yourself."
+        },
+        {
+          "id": "foundation-02-check-02",
+          "prompt": "Which sentence correctly asks ‘What is your name?’",
+          "support": "什么 stays in the position of the missing name.",
+          "options": ["你叫什么名字？", "什么你叫名字？", "你叫什么名字吗？"],
+          "answer": "你叫什么名字？",
+          "explanation": "Use 你 + 叫 + 什么名字. Do not add 吗 to a 什么 question."
+        }
+      ],
+      "production": {
+        "prompt": "Say hello, give your real name, and ask the other person’s name.",
+        "frame": "你好！我叫……。你叫什么名字？",
+        "sample": "你好！我叫安娜。你叫什么名字？",
+        "checklist": ["I replaced the dots with my real name.", "I asked the question without adding 吗."]
+      },
+      "culture": {
+        "title": "Family name usually comes first",
+        "body": "In a Chinese name such as 王明, 王 is normally the family name and 明 is the given name."
+      }
+    },
+    {
+      "id": "foundation-03",
+      "order": 3,
+      "title": "Numbers and simple questions",
+      "shortTitle": "Numbers and questions",
+      "description": "Count small quantities and ask how many with 几.",
+      "durationMinutes": 10,
+      "goal": "Count from one to three and ask about a small number of people or things.",
+      "skills": ["Vocabulary", "Grammar"],
+      "wordIds": ["hsk1-131", "hsk1-027", "hsk1-089", "hsk1-044", "hsk1-032", "hsk1-136"],
+      "understand": {
+        "title": "Chinese numbers combine in a regular order",
+        "body": "For small quantities, put the number before a measure word such as 个, then place the noun last.",
+        "tip": "Treat number + measure word as a pair: 一个, 二个, 三个. In everyday Mandarin, 两个 is more natural than 二个 for ‘two’ before 个.",
+        "examples": [
+          { "hanzi": "一个人", "pinyin": "yí ge rén", "meaning": "one person", "audioText": "一个人" },
+          { "hanzi": "三个人", "pinyin": "sān ge rén", "meaning": "three people", "audioText": "三个人" }
+        ]
+      },
+      "words": [
+        { "id": "hsk1-131", "hanzi": "一", "pinyin": "yī", "meaning": "one", "example": { "hanzi": "一个人", "pinyin": "yí ge rén", "meaning": "one person" } },
+        { "id": "hsk1-027", "hanzi": "二", "pinyin": "èr", "meaning": "two", "example": { "hanzi": "一、二、三", "pinyin": "yī, èr, sān", "meaning": "one, two, three" } },
+        { "id": "hsk1-089", "hanzi": "三", "pinyin": "sān", "meaning": "three", "example": { "hanzi": "三个人", "pinyin": "sān ge rén", "meaning": "three people" } },
+        { "id": "hsk1-044", "hanzi": "几", "pinyin": "jǐ", "meaning": "how many; several", "example": { "hanzi": "你有几个朋友？", "pinyin": "Nǐ yǒu jǐ ge péngyou?", "meaning": "How many friends do you have?" } },
+        { "id": "hsk1-032", "hanzi": "个", "pinyin": "gè", "meaning": "general measure word", "example": { "hanzi": "一个朋友", "pinyin": "yí ge péngyou", "meaning": "one friend" } },
+        { "id": "hsk1-136", "hanzi": "有", "pinyin": "yǒu", "meaning": "to have; there is", "example": { "hanzi": "我有三个朋友。", "pinyin": "Wǒ yǒu sān ge péngyou.", "meaning": "I have three friends." } }
+      ],
+      "pattern": {
+        "label": "QUANTITY FRAME",
+        "formula": "number / 几 + measure word + noun",
+        "title": "Put a measure word between the number and noun",
+        "explanation": "个 is a common general measure word. Replace the number with 几 when asking about a small, expected quantity.",
+        "examples": [
+          { "hanzi": "我有三个朋友。", "pinyin": "Wǒ yǒu sān ge péngyou.", "meaning": "I have three friends." },
+          { "hanzi": "你有几个朋友？", "pinyin": "Nǐ yǒu jǐ ge péngyou?", "meaning": "How many friends do you have?" }
+        ],
+        "note": "Use 两 rather than 二 before most measure words in ordinary speech: 两个人."
+      },
+      "dialogue": {
+        "scenario": "Two learners talk about friends in their class.",
+        "lines": [
+          { "speaker": "林安", "hanzi": "你有几个中国朋友？", "pinyin": "Nǐ yǒu jǐ ge Zhōngguó péngyou?", "meaning": "How many Chinese friends do you have?" },
+          { "speaker": "你", "hanzi": "我有三个中国朋友。", "pinyin": "Wǒ yǒu sān ge Zhōngguó péngyou.", "meaning": "I have three Chinese friends." }
+        ]
+      },
+      "practice": [
+        {
+          "id": "foundation-03-check-01",
+          "prompt": "Which phrase correctly means ‘three people’?",
+          "support": "Remember the measure word between the number and noun.",
+          "options": ["三个人人", "三个人", "个三人"],
+          "answer": "三个人",
+          "explanation": "The regular order is number + measure word + noun: 三 + 个 + 人."
+        },
+        {
+          "id": "foundation-03-check-02",
+          "prompt": "How do you ask ‘How many friends do you have?’",
+          "support": "Replace the unknown number with 几.",
+          "options": ["你几有朋友？", "你有朋友几个？", "你有几个朋友？"],
+          "answer": "你有几个朋友？",
+          "explanation": "Use 你 + 有 + 几个 + 朋友."
+        }
+      ],
+      "production": {
+        "prompt": "Say how many friends you have, then ask your partner the same question.",
+        "frame": "我有……个朋友。你有几个朋友？",
+        "sample": "我有三个朋友。你有几个朋友？",
+        "checklist": ["I placed 个 between the number and noun.", "I used 几 in the question position."]
+      },
+      "culture": {
+        "title": "Numbers travel with measure words",
+        "body": "Chinese normally uses a measure word between a number and a noun. Learning the measure word together with each noun makes later sentences much easier."
+      }
+    },
+    {
+      "id": "foundation-04",
+      "order": 4,
+      "title": "Your first complete sentences",
+      "shortTitle": "Your first sentences",
+      "description": "Make identity statements and turn them into yes-no questions with 吗.",
+      "durationMinutes": 12,
+      "goal": "Say what someone is and ask a clear yes-no question.",
+      "skills": ["Grammar", "Speaking"],
+      "wordIds": ["hsk1-097", "hsk1-007", "hsk1-062", "hsk1-128", "hsk1-055"],
+      "understand": {
+        "title": "Mandarin statements often follow a stable subject-first order",
+        "body": "For identity and classification, say the person first, then 是, then the noun. Add 吗 at the end to ask whether the statement is true.",
+        "tip": "Keep the statement unchanged and add 吗. You do not need to reverse the word order as English sometimes does.",
+        "examples": [
+          { "hanzi": "我是学生。", "pinyin": "Wǒ shì xuésheng.", "meaning": "I am a student.", "audioText": "我是学生" },
+          { "hanzi": "你是学生吗？", "pinyin": "Nǐ shì xuésheng ma?", "meaning": "Are you a student?", "audioText": "你是学生吗" }
+        ]
+      },
+      "words": [
+        { "id": "hsk1-097", "hanzi": "是", "pinyin": "shì", "meaning": "to be; yes", "example": { "hanzi": "她是老师。", "pinyin": "Tā shì lǎoshī.", "meaning": "She is a teacher." } },
+        { "id": "hsk1-007", "hanzi": "不", "pinyin": "bù", "meaning": "not; no", "example": { "hanzi": "我不是老师。", "pinyin": "Wǒ bú shì lǎoshī.", "meaning": "I am not a teacher." } },
+        { "id": "hsk1-062", "hanzi": "吗", "pinyin": "ma", "meaning": "yes-no question particle", "example": { "hanzi": "你是学生吗？", "pinyin": "Nǐ shì xuésheng ma?", "meaning": "Are you a student?" } },
+        { "id": "hsk1-128", "hanzi": "学生", "pinyin": "xuésheng", "meaning": "student", "example": { "hanzi": "我是学生。", "pinyin": "Wǒ shì xuésheng.", "meaning": "I am a student." } },
+        { "id": "hsk1-055", "hanzi": "老师", "pinyin": "lǎoshī", "meaning": "teacher", "example": { "hanzi": "她是老师。", "pinyin": "Tā shì lǎoshī.", "meaning": "She is a teacher." } }
+      ],
+      "pattern": {
+        "label": "YES-NO FRAME",
+        "formula": "statement + 吗？",
+        "title": "Add 吗 to turn a statement into a yes-no question",
+        "explanation": "The statement keeps its original order. Place 吗 at the end and use a questioning tone.",
+        "examples": [
+          { "hanzi": "你是学生。", "pinyin": "Nǐ shì xuésheng.", "meaning": "You are a student." },
+          { "hanzi": "你是学生吗？", "pinyin": "Nǐ shì xuésheng ma?", "meaning": "Are you a student?" }
+        ],
+        "note": "Answer positively with 是 or negatively with 不是, then repeat the useful statement when clarity helps."
+      },
+      "dialogue": {
+        "scenario": "A teacher checks who has joined the class.",
+        "lines": [
+          { "speaker": "王老师", "hanzi": "你是学生吗？", "pinyin": "Nǐ shì xuésheng ma?", "meaning": "Are you a student?" },
+          { "speaker": "你", "hanzi": "是，我是学生。", "pinyin": "Shì, wǒ shì xuésheng.", "meaning": "Yes, I am a student." },
+          { "speaker": "王老师", "hanzi": "她也是学生吗？", "pinyin": "Tā yě shì xuésheng ma?", "meaning": "Is she also a student?" },
+          { "speaker": "你", "hanzi": "不是，她是老师。", "pinyin": "Bú shì, tā shì lǎoshī.", "meaning": "No, she is a teacher." }
+        ]
+      },
+      "practice": [
+        {
+          "id": "foundation-04-check-01",
+          "prompt": "Which sentence asks ‘Are you a student?’",
+          "support": "Keep the statement order and put 吗 at the end.",
+          "options": ["吗你是学生？", "你是学生吗？", "你吗是学生？"],
+          "answer": "你是学生吗？",
+          "explanation": "The complete statement 你是学生 stays together, then 吗 makes it a yes-no question."
+        },
+        {
+          "id": "foundation-04-check-02",
+          "prompt": "How do you say ‘She is not a teacher’?",
+          "support": "Negate 是 by putting 不 immediately before it.",
+          "options": ["她不老师。", "她是不老师。", "她不是老师。"],
+          "answer": "她不是老师。",
+          "explanation": "不是 is the standard negative form of 是."
+        }
+      ],
+      "production": {
+        "prompt": "Say what you are, then ask another person whether they are a student.",
+        "frame": "我是……。你是学生吗？",
+        "sample": "我是学生。你是学生吗？",
+        "checklist": ["I used 是 between the person and identity.", "I placed 吗 at the very end of the question."]
+      },
+      "culture": {
+        "title": "Titles commonly follow the family name",
+        "body": "A teacher named 王 may be addressed as 王老师: family name first, followed by the title 老师."
+      }
+    }
+  ]
+}

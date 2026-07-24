@@ -1,0 +1,376 @@
+{
+  "version": "1.0.0",
+  "questions": [
+    {
+      "id": "hsk1-vocabulary-1",
+      "skill": "vocabulary",
+      "hskLevel": 1,
+      "prompt": "What does 什么 mean?",
+      "support": "Choose the closest English meaning.",
+      "options": ["who", "what", "where", "when"],
+      "answerIndex": 1,
+      "explanation": "什么 (shénme) means “what.”"
+    },
+    {
+      "id": "hsk1-listening-1",
+      "skill": "listening",
+      "hskLevel": 1,
+      "prompt": "Listen and choose what the speaker says.",
+      "support": "You may replay the audio.",
+      "audio": "我叫林安。",
+      "options": ["I am a teacher.", "My name is Lin An.", "I live in Beijing.", "I am very busy."],
+      "answerIndex": 1,
+      "explanation": "我叫林安 means “My name is Lin An.”"
+    },
+    {
+      "id": "hsk1-reading-1",
+      "skill": "reading",
+      "hskLevel": 1,
+      "prompt": "她是我的老师。",
+      "support": "Choose the natural meaning.",
+      "options": ["She is my teacher.", "He is my friend.", "She likes my school.", "My teacher is here."],
+      "answerIndex": 0,
+      "explanation": "她 is “she,” 是 is “is,” and 我的老师 is “my teacher.”"
+    },
+    {
+      "id": "hsk1-grammar-1",
+      "skill": "grammar",
+      "hskLevel": 1,
+      "prompt": "Which sentence is grammatically correct?",
+      "support": "Look for natural basic word order.",
+      "options": ["我不学生是。", "我不是学生。", "不是我学生。", "我学生不是。"],
+      "answerIndex": 1,
+      "explanation": "Negate 是 with 不是: 我不是学生。"
+    },
+    {
+      "id": "hsk1-hanzi-1",
+      "skill": "hanzi",
+      "hskLevel": 1,
+      "prompt": "Which pinyin matches 学习?",
+      "support": "Choose the pronunciation.",
+      "options": ["xuéxí", "xiūxi", "xuéxiào", "xǐhuan"],
+      "answerIndex": 0,
+      "explanation": "学习 is pronounced xuéxí and means “to study.”"
+    },
+    {
+      "id": "hsk1-production-1",
+      "skill": "production",
+      "hskLevel": 1,
+      "prompt": "Someone asks: 你好吗？",
+      "support": "Choose the most natural complete response.",
+      "options": ["我是吗。", "我很好，谢谢。", "你叫很好。", "不老师。"],
+      "answerIndex": 1,
+      "explanation": "我很好，谢谢 is a natural response meaning “I’m well, thank you.”"
+    },
+
+    {
+      "id": "hsk2-vocabulary-1",
+      "skill": "vocabulary",
+      "hskLevel": 2,
+      "prompt": "What does 已经 mean?",
+      "support": "Choose the closest meaning.",
+      "options": ["already", "again", "together", "perhaps"],
+      "answerIndex": 0,
+      "explanation": "已经 (yǐjīng) means “already.”"
+    },
+    {
+      "id": "hsk2-listening-1",
+      "skill": "listening",
+      "hskLevel": 2,
+      "prompt": "How does the speaker usually travel to work?",
+      "support": "Listen before answering.",
+      "audio": "我每天坐公共汽车去上班。",
+      "options": ["By bicycle", "By bus", "By train", "On foot"],
+      "answerIndex": 1,
+      "explanation": "坐公共汽车 means “take the bus.”"
+    },
+    {
+      "id": "hsk2-reading-1",
+      "skill": "reading",
+      "hskLevel": 2,
+      "prompt": "他比我高一点儿。",
+      "support": "Which statement is true?",
+      "options": ["I am much taller than him.", "He is a little taller than me.", "We are the same height.", "He is younger than me."],
+      "answerIndex": 1,
+      "explanation": "A 比 B + adjective means A is more adjective than B; 一点儿 makes the difference small."
+    },
+    {
+      "id": "hsk2-grammar-1",
+      "skill": "grammar",
+      "hskLevel": 2,
+      "prompt": "Which sentence correctly describes past experience?",
+      "support": "Look for the experiential particle 过.",
+      "options": ["我吃过北京烤鸭。", "我过吃北京烤鸭。", "我北京烤鸭吃过吗了。", "过我吃北京烤鸭。"],
+      "answerIndex": 0,
+      "explanation": "Place 过 after the verb: 我吃过北京烤鸭。"
+    },
+    {
+      "id": "hsk2-hanzi-1",
+      "skill": "hanzi",
+      "hskLevel": 2,
+      "prompt": "Which pinyin matches 帮助?",
+      "support": "Choose the pronunciation.",
+      "options": ["bāngzhù", "pángbiān", "bànfǎ", "bāozi"],
+      "answerIndex": 0,
+      "explanation": "帮助 is pronounced bāngzhù and means “to help.”"
+    },
+    {
+      "id": "hsk2-production-1",
+      "skill": "production",
+      "hskLevel": 2,
+      "prompt": "Choose the natural sentence order.",
+      "support": "Meaning: “I get up at seven every day.”",
+      "options": ["我七点每天起床。", "每天我起床七点。", "我每天七点起床。", "七点起床我每天。"],
+      "answerIndex": 2,
+      "explanation": "A natural order is subject + frequency + time + verb: 我每天七点起床。"
+    },
+
+    {
+      "id": "hsk3-vocabulary-1",
+      "skill": "vocabulary",
+      "hskLevel": 3,
+      "prompt": "What does 决定 mean?",
+      "support": "Choose the closest meaning.",
+      "options": ["to discuss", "to decide", "to discover", "to explain"],
+      "answerIndex": 1,
+      "explanation": "决定 (juédìng) means “to decide” or “a decision.”"
+    },
+    {
+      "id": "hsk3-listening-1",
+      "skill": "listening",
+      "hskLevel": 3,
+      "prompt": "How long ago did the meeting start?",
+      "support": "Listen for the duration.",
+      "audio": "会议已经开始十分钟了。",
+      "options": ["It starts in ten minutes.", "It started ten minutes ago.", "It lasts ten minutes.", "It ended ten minutes ago."],
+      "answerIndex": 1,
+      "explanation": "开始十分钟了 describes a state that began ten minutes ago and continues now."
+    },
+    {
+      "id": "hsk3-reading-1",
+      "skill": "reading",
+      "hskLevel": 3,
+      "prompt": "她一边听音乐，一边做作业。",
+      "support": "What is she doing?",
+      "options": ["She listens to music before doing homework.", "She does homework and listens to music at the same time.", "She stops studying to listen to music.", "She finishes her homework without music."],
+      "answerIndex": 1,
+      "explanation": "一边…一边… connects two actions happening at the same time."
+    },
+    {
+      "id": "hsk3-grammar-1",
+      "skill": "grammar",
+      "hskLevel": 3,
+      "prompt": "Which sentence correctly expresses cause and result?",
+      "support": "Use 因为…所以… naturally.",
+      "options": ["因为今天下雨，所以我们没去公园。", "所以今天下雨，因为我们没去公园。", "因为所以今天下雨我们公园。", "今天因为所以没去下雨。"],
+      "answerIndex": 0,
+      "explanation": "因为 introduces the cause and 所以 introduces the result."
+    },
+    {
+      "id": "hsk3-hanzi-1",
+      "skill": "hanzi",
+      "hskLevel": 3,
+      "prompt": "Which pinyin matches 环境?",
+      "support": "Choose the pronunciation.",
+      "options": ["huānyíng", "huánjìng", "huángjīn", "huànxiǎng"],
+      "answerIndex": 1,
+      "explanation": "环境 is pronounced huánjìng and means “environment.”"
+    },
+    {
+      "id": "hsk3-production-1",
+      "skill": "production",
+      "hskLevel": 3,
+      "prompt": "Choose the most natural complete sentence.",
+      "support": "Meaning: “Besides Chinese, I can also speak English.”",
+      "options": ["除了汉语以外，我还会说英语。", "我以外汉语除了英语还说。", "除了我还英语，汉语会。", "汉语以外会说我除了英语。"],
+      "answerIndex": 0,
+      "explanation": "除了 A 以外，还 B means “besides A, also B.”"
+    },
+
+    {
+      "id": "hsk4-vocabulary-1",
+      "skill": "vocabulary",
+      "hskLevel": 4,
+      "prompt": "What does 负责 mean?",
+      "support": "Choose the closest meaning.",
+      "options": ["to be responsible for", "to be satisfied with", "to be familiar with", "to be surprised by"],
+      "answerIndex": 0,
+      "explanation": "负责 (fùzé) means “to be responsible for.”"
+    },
+    {
+      "id": "hsk4-listening-1",
+      "skill": "listening",
+      "hskLevel": 4,
+      "prompt": "Who will arrange the activity?",
+      "support": "Listen for who is responsible.",
+      "audio": "这次活动由学生会负责安排。",
+      "options": ["The teachers", "The student union", "The visitors", "The local government"],
+      "answerIndex": 1,
+      "explanation": "由学生会负责安排 means “will be arranged by the student union.”"
+    },
+    {
+      "id": "hsk4-reading-1",
+      "skill": "reading",
+      "hskLevel": 4,
+      "prompt": "这本小说不仅情节有趣，而且语言也很生动。",
+      "support": "Why does the writer like the novel?",
+      "options": ["It is short and easy.", "Its plot is interesting and its language is vivid.", "Its author is famous.", "It contains many pictures."],
+      "answerIndex": 1,
+      "explanation": "不仅…而且… means “not only…but also…”."
+    },
+    {
+      "id": "hsk4-grammar-1",
+      "skill": "grammar",
+      "hskLevel": 4,
+      "prompt": "Which 把 sentence is correct?",
+      "support": "The object should follow 把 and precede the verb phrase.",
+      "options": ["请把桌上的文件交给王老师。", "请桌上的把文件王老师交给。", "把请交给桌上王老师文件。", "请交给把王老师桌上文件。"],
+      "answerIndex": 0,
+      "explanation": "The natural pattern is subject + 把 + object + verb phrase."
+    },
+    {
+      "id": "hsk4-hanzi-1",
+      "skill": "hanzi",
+      "hskLevel": 4,
+      "prompt": "Which pinyin matches 经验?",
+      "support": "Choose the pronunciation.",
+      "options": ["jīngyàn", "jìngrán", "jǐngsè", "jìnxíng"],
+      "answerIndex": 0,
+      "explanation": "经验 is pronounced jīngyàn and means “experience.”"
+    },
+    {
+      "id": "hsk4-production-1",
+      "skill": "production",
+      "hskLevel": 4,
+      "prompt": "Choose the natural sentence.",
+      "support": "Express contrast with 尽管…还是….",
+      "options": ["尽管时间很紧，我们还是按时完成了任务。", "还是时间尽管很紧，任务我们按时。", "我们尽管还是任务完成时间。", "时间按时尽管，我们完成还是。"],
+      "answerIndex": 0,
+      "explanation": "尽管 introduces the concession; 还是 introduces the result that remains true."
+    },
+
+    {
+      "id": "hsk5-vocabulary-1",
+      "skill": "vocabulary",
+      "hskLevel": 5,
+      "prompt": "What does 缓解 mean?",
+      "support": "Choose the closest meaning.",
+      "options": ["to worsen", "to predict", "to relieve or ease", "to replace"],
+      "answerIndex": 2,
+      "explanation": "缓解 (huǎnjiě) means “to relieve, ease, or alleviate.”"
+    },
+    {
+      "id": "hsk5-listening-1",
+      "skill": "listening",
+      "hskLevel": 5,
+      "prompt": "What does the expert recommend?",
+      "support": "Listen for the action before making a decision.",
+      "audio": "专家建议在作出决定之前，应该充分考虑可能产生的后果。",
+      "options": ["Make the decision immediately.", "Ask someone else to decide.", "Fully consider the possible consequences first.", "Avoid making any decisions."],
+      "answerIndex": 2,
+      "explanation": "充分考虑可能产生的后果 means “fully consider the consequences that may arise.”"
+    },
+    {
+      "id": "hsk5-reading-1",
+      "skill": "reading",
+      "hskLevel": 5,
+      "prompt": "与其一味追求速度，不如先保证工作的质量。",
+      "support": "What does the writer recommend?",
+      "options": ["Work as quickly as possible.", "Protect quality before blindly pursuing speed.", "Reduce both speed and quality.", "Let someone else check the work."],
+      "answerIndex": 1,
+      "explanation": "与其 A，不如 B expresses that B is preferable to A."
+    },
+    {
+      "id": "hsk5-grammar-1",
+      "skill": "grammar",
+      "hskLevel": 5,
+      "prompt": "Which sentence correctly uses 无论…都…?",
+      "support": "Express that the result remains true in every condition.",
+      "options": ["无论遇到什么困难，他都没有放弃。", "都无论困难，他什么遇到放弃。", "他都困难无论没有遇到什么。", "无论他都放弃什么困难遇到。"],
+      "answerIndex": 0,
+      "explanation": "无论 introduces any condition and 都 marks the result that always holds."
+    },
+    {
+      "id": "hsk5-hanzi-1",
+      "skill": "hanzi",
+      "hskLevel": 5,
+      "prompt": "Which pinyin matches 资源?",
+      "support": "Choose the pronunciation.",
+      "options": ["zìrán", "zīyuán", "zhìyuàn", "zīliào"],
+      "answerIndex": 1,
+      "explanation": "资源 is pronounced zīyuán and means “resources.”"
+    },
+    {
+      "id": "hsk5-production-1",
+      "skill": "production",
+      "hskLevel": 5,
+      "prompt": "Which sentence correctly uses 之所以…是因为…?",
+      "support": "The first clause gives the result; the second gives the reason.",
+      "options": ["他之所以取得进步，是因为每天坚持练习。", "是因为他之所以每天，进步练习。", "他每天因为进步，之所以取得练习。", "取得是因为之所以他进步每天。"],
+      "answerIndex": 0,
+      "explanation": "之所以 introduces the result and 是因为 introduces its cause."
+    },
+
+    {
+      "id": "hsk6-vocabulary-1",
+      "skill": "vocabulary",
+      "hskLevel": 6,
+      "prompt": "What does 权衡 mean?",
+      "support": "Choose the closest meaning.",
+      "options": ["to authorize", "to weigh competing factors", "to calculate precisely", "to criticize publicly"],
+      "answerIndex": 1,
+      "explanation": "权衡 (quánhéng) means to weigh or balance competing considerations."
+    },
+    {
+      "id": "hsk6-listening-1",
+      "skill": "listening",
+      "hskLevel": 6,
+      "prompt": "What is crucial to the reform's progress?",
+      "support": "Listen for the condition the speaker emphasizes.",
+      "audio": "这项改革能否顺利推进，在很大程度上取决于各方能否达成共识。",
+      "options": ["Whether funding increases", "Whether all sides can reach consensus", "Whether the plan is announced early", "Whether the public ignores disagreements"],
+      "answerIndex": 1,
+      "explanation": "取决于各方能否达成共识 means “depends on whether all parties can reach consensus.”"
+    },
+    {
+      "id": "hsk6-reading-1",
+      "skill": "reading",
+      "hskLevel": 6,
+      "prompt": "表面上看，这两种方案截然不同，实际上它们的核心思路不谋而合。",
+      "support": "What relationship exists between the two plans?",
+      "options": ["They look similar but are fundamentally opposed.", "They look different but share the same core idea.", "They were written by the same person.", "Neither plan has a clear central idea."],
+      "answerIndex": 1,
+      "explanation": "截然不同 means completely different, while 不谋而合 means agreeing without prior consultation."
+    },
+    {
+      "id": "hsk6-grammar-1",
+      "skill": "grammar",
+      "hskLevel": 6,
+      "prompt": "Which sentence uses 与其…不如… naturally?",
+      "support": "Choose the preferred alternative.",
+      "options": ["与其反复猜测，不如直接核实事实。", "不如与其事实，直接反复猜测。", "与其不如核实，反复事实直接。", "事实与其猜测，不如反复直接。"],
+      "answerIndex": 0,
+      "explanation": "与其 A，不如 B means “rather than A, it is better to B.”"
+    },
+    {
+      "id": "hsk6-hanzi-1",
+      "skill": "hanzi",
+      "hskLevel": 6,
+      "prompt": "Which pinyin matches 潜移默化?",
+      "support": "Choose the pronunciation.",
+      "options": ["qián yí mò huà", "qiǎn yì mò huá", "qiān yǐ mò huà", "qián yì mó huā"],
+      "answerIndex": 0,
+      "explanation": "潜移默化 is pronounced qián yí mò huà and describes a subtle, gradual influence."
+    },
+    {
+      "id": "hsk6-production-1",
+      "skill": "production",
+      "hskLevel": 6,
+      "prompt": "Choose the most natural complete sentence.",
+      "support": "Express a cautious conclusion with 即使…也….",
+      "options": ["即使证据尚不充分，我们也不能轻易排除这种可能性。", "也即使证据可能性，不能排除我们尚不。", "证据不能即使充分，也我们轻易尚。", "这种排除可能性，即使也证据不能。"],
+      "answerIndex": 0,
+      "explanation": "即使 introduces the condition; 也 introduces the result that still holds."
+    }
+  ]
+}

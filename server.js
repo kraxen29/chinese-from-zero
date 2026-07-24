@@ -1,0 +1,792 @@
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const express = require("express");
+const { buildAssessment, scoreAssessment } = require("./assessment");
+const { createBrainAnalyzer } = require("./brain");
+const { createOcrService } = require("./ocr");
+const {
+  deleteQuizResults,
+  getProgressSummary,
+  listQuizResults,
+  saveQuizResult
+} = require("./database");
+
+const app = express();
+const port = process.env.PORT || 3000;
+const host = process.env.HOST || "0.0.0.0";
+const learnerIdPattern =
+  /^learner_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const rateLimitWindowMs = readPositiveInteger(
+  process.env.RATE_LIMIT_WINDOW_MS,
+  10 * 60 * 1000
+);
+const resultWriteLimiter = createRateLimiter({
+  maximum: readPositiveInteger(process.env.RESULT_RATE_LIMIT_MAX, 120),
+  windowMs: rateLimitWindowMs,
+  message: "Too many quiz-result requests. Please wait and try again."
+});
+const brainAnalyzeLimiter = createRateLimiter({
+  maximum: readPositiveInteger(process.env.BRAIN_RATE_LIMIT_MAX, 60),
+  windowMs: rateLimitWindowMs,
+  message: "Too many study-analysis requests. Please wait and try again."
+});
+const brainOcrLimiter = createRateLimiter({
+  maximum: readPositiveInteger(process.env.OCR_RATE_LIMIT_MAX, 20),
+  windowMs: rateLimitWindowMs,
+  message: "Too many photo-reading requests. Please wait before scanning again."
+});
+const publicFolder = path.join(__dirname, "public");
+const curriculumPath = path.join(__dirname, "data", "hsk1.json");
+const hsk2CurriculumPath = path.join(__dirname, "data", "hsk2.json");
+const hsk3CurriculumPath = path.join(__dirname, "data", "hsk3.json");
+const hsk4CurriculumPath = path.join(__dirname, "data", "hsk4.json");
+const hsk5CurriculumPath = path.join(__dirname, "data", "hsk5.json");
+const hsk6CurriculumPath = path.join(__dirname, "data", "hsk6.json");
+const grammarPath = path.join(__dirname, "data", "grammar.json");
+const foundationsPath = path.join(__dirname, "data", "foundations.json");
+const conversationsPath = path.join(
+  __dirname,
+  "data",
+  "conversations.json"
+);
+const hsk1Curriculum = JSON.parse(fs.readFileSync(curriculumPath, "utf8"));
+const hsk2Curriculum = JSON.parse(
+  fs.readFileSync(hsk2CurriculumPath, "utf8")
+);
+const hsk3Curriculum = JSON.parse(
+  fs.readFileSync(hsk3CurriculumPath, "utf8")
+);
+const hsk4Curriculum = JSON.parse(
+  fs.readFileSync(hsk4CurriculumPath, "utf8")
+);
+const hsk5Curriculum = JSON.parse(
+  fs.readFileSync(hsk5CurriculumPath, "utf8")
+);
+const hsk6Curriculum = JSON.parse(
+  fs.readFileSync(hsk6CurriculumPath, "utf8")
+);
+const grammarCurriculum = JSON.parse(fs.readFileSync(grammarPath, "utf8"));
+const foundationCurriculum = JSON.parse(
+  fs.readFileSync(foundationsPath, "utf8")
+);
+const conversationCurriculum = JSON.parse(
+  fs.readFileSync(conversationsPath, "utf8")
+);
+const analyzeBrainText = createBrainAnalyzer([
+  hsk1Curriculum,
+  hsk2Curriculum,
+  hsk3Curriculum,
+  hsk4Curriculum,
+  hsk5Curriculum,
+  hsk6Curriculum
+]);
+const ocrService = createOcrService();
+
+app.disable("x-powered-by");
+
+if (process.env.TRUST_PROXY === "1") {
+  app.set("trust proxy", 1);
+}
+
+app.use(addSecurityHeaders);
+app.use(express.json({ limit: "9mb" }));
+
+app.get("/api/health", function (request, response) {
+  response.json({ status: "ok" });
+});
+
+app.get("/api/assessment", function (request, response) {
+  response.json(
+    buildAssessment({
+      path: request.query.path,
+      startLevel: request.query.level
+    })
+  );
+});
+
+app.post("/api/assessment/score", function (request, response) {
+  const body =
+    request.body && typeof request.body === "object" ? request.body : {};
+
+  if (!Array.isArray(body.answers)) {
+    response.status(400).json({ error: "answers must be an array" });
+    return;
+  }
+
+  if (body.answers.length > 24) {
+    response.status(400).json({ error: "answers must contain 24 items or fewer" });
+    return;
+  }
+
+  response.json(
+    scoreAssessment({
+      path: body.path,
+      startLevel: body.startLevel,
+      dailyMinutes: body.dailyMinutes,
+      historySessions: body.historySessions,
+      answers: body.answers
+    })
+  );
+});
+
+app.post("/api/results", resultWriteLimiter, function (request, response) {
+  const learnerId = requireLearnerId(request, response);
+
+  if (!learnerId) {
+    return;
+  }
+
+  const validation = validateQuizResult(request.body);
+
+  if (!validation.valid) {
+    response.status(400).json({ error: validation.error });
+    return;
+  }
+
+  const result = saveQuizResult({
+    ...validation.value,
+    learnerId: learnerId
+  });
+  response.status(201).json({ success: true, result: result });
+});
+
+app.get("/api/results", function (request, response) {
+  const learnerId = requireLearnerId(request, response);
+
+  if (!learnerId) {
+    return;
+  }
+
+  const requestedLimit = Number.parseInt(request.query.limit, 10);
+  const limit = Number.isInteger(requestedLimit)
+    ? Math.min(Math.max(requestedLimit, 1), 100)
+    : 50;
+
+  response.json(listQuizResults(learnerId, limit));
+});
+
+app.delete("/api/results", resultWriteLimiter, function (request, response) {
+  const learnerId = requireLearnerId(request, response);
+
+  if (!learnerId) {
+    return;
+  }
+
+  response.json({
+    success: true,
+    deletedCount: deleteQuizResults(learnerId)
+  });
+});
+
+app.get("/api/progress/summary", function (request, response) {
+  const learnerId = requireLearnerId(request, response);
+
+  if (!learnerId) {
+    return;
+  }
+
+  response.json(getProgressSummary(learnerId));
+});
+
+app.post("/api/brain/analyze", brainAnalyzeLimiter, function (request, response) {
+  const body = request.body && typeof request.body === "object" ? request.body : {};
+  const text = typeof body.text === "string" ? body.text.trim() : "";
+
+  if (!text) {
+    response.status(400).json({ error: "text is required" });
+    return;
+  }
+
+  if (text.length > 5000) {
+    response.status(413).json({ error: "text must be 5,000 characters or fewer" });
+    return;
+  }
+
+  response.json(analyzeBrainText(text, body.knownWordIds));
+});
+
+app.post("/api/brain/ocr", brainOcrLimiter, async function (request, response) {
+  const body = request.body && typeof request.body === "object" ? request.body : {};
+
+  try {
+    const result = await ocrService.recognizeImage(body.image);
+    response.json(result);
+  } catch (error) {
+    const status = Number.isInteger(error.status) ? error.status : 500;
+    response.status(status).json({
+      error: status === 500
+        ? "The local OCR engine could not read this image"
+        : error.message
+    });
+  }
+});
+
+app.get("/api/hsk1", function (request, response) {
+  response.json(hsk1Curriculum);
+});
+
+app.get("/api/hsk1/units", function (request, response) {
+  const units = hsk1Curriculum.units.map(function (unit) {
+    return {
+      id: unit.id,
+      order: unit.order,
+      title: unit.title,
+      description: unit.description,
+      wordCount: unit.words.length
+    };
+  });
+
+  response.json(units);
+});
+
+app.get("/api/hsk1/units/:unitId", function (request, response) {
+  const unit = hsk1Curriculum.units.find(function (candidate) {
+    return candidate.id === request.params.unitId;
+  });
+
+  if (!unit) {
+    response.status(404).json({ error: "HSK 1 unit not found" });
+    return;
+  }
+
+  response.json(unit);
+});
+
+app.get("/api/hsk1/words", function (request, response) {
+  const query = String(request.query.q || "").trim().toLowerCase();
+  const words = hsk1Curriculum.units.flatMap(function (unit) {
+    return unit.words.map(function (word) {
+      return { ...word, unitId: unit.id, unitTitle: unit.title };
+    });
+  });
+
+  if (!query) {
+    response.json(words);
+    return;
+  }
+
+  response.json(
+    words.filter(function (word) {
+      return (
+        word.hanzi.includes(query) ||
+        word.pinyin.toLowerCase().includes(query) ||
+        word.meaning.toLowerCase().includes(query)
+      );
+    })
+  );
+});
+
+app.get("/api/hsk2", function (request, response) {
+  response.json(hsk2Curriculum);
+});
+
+app.get("/api/hsk2/units", function (request, response) {
+  const units = hsk2Curriculum.units.map(function (unit) {
+    return {
+      id: unit.id,
+      order: unit.order,
+      title: unit.title,
+      description: unit.description,
+      wordCount: unit.words.length
+    };
+  });
+
+  response.json(units);
+});
+
+app.get("/api/hsk2/units/:unitId", function (request, response) {
+  const unit = hsk2Curriculum.units.find(function (candidate) {
+    return candidate.id === request.params.unitId;
+  });
+
+  if (!unit) {
+    response.status(404).json({ error: "HSK 2 unit not found" });
+    return;
+  }
+
+  response.json(unit);
+});
+
+app.get("/api/hsk2/words", function (request, response) {
+  const query = String(request.query.q || "").trim().toLowerCase();
+  const words = hsk2Curriculum.units.flatMap(function (unit) {
+    return unit.words.map(function (word) {
+      return { ...word, unitId: unit.id, unitTitle: unit.title };
+    });
+  });
+
+  if (!query) {
+    response.json(words);
+    return;
+  }
+
+  response.json(
+    words.filter(function (word) {
+      return (
+        word.hanzi.includes(query) ||
+        word.pinyin.toLowerCase().includes(query) ||
+        word.meaning.toLowerCase().includes(query)
+      );
+    })
+  );
+});
+
+app.get("/api/hsk3", function (request, response) {
+  response.json(hsk3Curriculum);
+});
+
+app.get("/api/hsk3/units", function (request, response) {
+  const units = hsk3Curriculum.units.map(function (unit) {
+    return {
+      id: unit.id,
+      order: unit.order,
+      title: unit.title,
+      description: unit.description,
+      wordCount: unit.words.length
+    };
+  });
+
+  response.json(units);
+});
+
+app.get("/api/hsk3/units/:unitId", function (request, response) {
+  const unit = hsk3Curriculum.units.find(function (candidate) {
+    return candidate.id === request.params.unitId;
+  });
+
+  if (!unit) {
+    response.status(404).json({ error: "HSK 3 unit not found" });
+    return;
+  }
+
+  response.json(unit);
+});
+
+app.get("/api/hsk3/words", function (request, response) {
+  const query = String(request.query.q || "").trim().toLowerCase();
+  const words = hsk3Curriculum.units.flatMap(function (unit) {
+    return unit.words.map(function (word) {
+      return { ...word, unitId: unit.id, unitTitle: unit.title };
+    });
+  });
+
+  if (!query) {
+    response.json(words);
+    return;
+  }
+
+  response.json(
+    words.filter(function (word) {
+      return (
+        word.hanzi.includes(query) ||
+        word.pinyin.toLowerCase().includes(query) ||
+        word.meaning.toLowerCase().includes(query)
+      );
+    })
+  );
+});
+
+app.get("/api/hsk4", function (request, response) {
+  response.json(hsk4Curriculum);
+});
+
+app.get("/api/hsk4/units", function (request, response) {
+  const units = hsk4Curriculum.units.map(function (unit) {
+    return {
+      id: unit.id,
+      order: unit.order,
+      title: unit.title,
+      description: unit.description,
+      wordCount: unit.words.length
+    };
+  });
+
+  response.json(units);
+});
+
+app.get("/api/hsk4/units/:unitId", function (request, response) {
+  const unit = hsk4Curriculum.units.find(function (candidate) {
+    return candidate.id === request.params.unitId;
+  });
+
+  if (!unit) {
+    response.status(404).json({ error: "HSK 4 unit not found" });
+    return;
+  }
+
+  response.json(unit);
+});
+
+app.get("/api/hsk4/words", function (request, response) {
+  const query = String(request.query.q || "").trim().toLowerCase();
+  const words = hsk4Curriculum.units.flatMap(function (unit) {
+    return unit.words.map(function (word) {
+      return { ...word, unitId: unit.id, unitTitle: unit.title };
+    });
+  });
+
+  if (!query) {
+    response.json(words);
+    return;
+  }
+
+  response.json(
+    words.filter(function (word) {
+      return (
+        word.hanzi.includes(query) ||
+        word.pinyin.toLowerCase().includes(query) ||
+        word.meaning.toLowerCase().includes(query)
+      );
+    })
+  );
+});
+
+registerCurriculumRoutes("hsk5", "HSK 5", hsk5Curriculum);
+registerCurriculumRoutes("hsk6", "HSK 6", hsk6Curriculum);
+
+app.get("/api/grammar", function (request, response) {
+  const level = String(request.query.level || "").trim().toLowerCase();
+  const allowedLevels = new Set([
+    "hsk1",
+    "hsk2",
+    "hsk3",
+    "hsk4",
+    "hsk5",
+    "hsk6"
+  ]);
+
+  if (!allowedLevels.has(level)) {
+    response.status(400).json({
+      error: "level must be hsk1, hsk2, hsk3, hsk4, hsk5, or hsk6"
+    });
+    return;
+  }
+
+  const band = grammarCurriculum.bands.find(function (candidate) {
+    return candidate.levels.includes(level);
+  });
+
+  response.json({
+    id: grammarCurriculum.id,
+    title: grammarCurriculum.title,
+    description: grammarCurriculum.description,
+    questionsPerSession: grammarCurriculum.questionsPerSession,
+    level: level,
+    band: {
+      id: band.id,
+      label: band.label
+    },
+    exercises: band.exercises
+  });
+});
+
+app.get("/api/foundations", function (request, response) {
+  response.json(foundationCurriculum);
+});
+
+app.get("/api/foundations/:lessonId", function (request, response) {
+  const lesson = foundationCurriculum.lessons.find(function (candidate) {
+    return candidate.id === request.params.lessonId;
+  });
+
+  if (!lesson) {
+    response.status(404).json({ error: "Foundation lesson not found" });
+    return;
+  }
+
+  response.json(lesson);
+});
+
+app.get("/api/conversations/:level", function (request, response) {
+  const level = String(request.params.level || "").trim().toLowerCase();
+  const lesson = conversationCurriculum.lessons.find(function (candidate) {
+    return candidate.level === level;
+  });
+
+  if (!lesson) {
+    response.status(404).json({
+      error: "Conversation lesson not found for this HSK level"
+    });
+    return;
+  }
+
+  response.json({
+    id: conversationCurriculum.id,
+    title: conversationCurriculum.title,
+    description: conversationCurriculum.description,
+    lesson: lesson
+  });
+});
+
+app.use("/api", function (request, response) {
+  response.status(404).json({ error: "API endpoint not found" });
+});
+
+app.use(express.static(publicFolder));
+
+app.use(function (request, response) {
+  response.status(404).sendFile(path.join(publicFolder, "404.html"));
+});
+
+app.use(function (error, request, response, next) {
+  if (response.headersSent) {
+    next(error);
+    return;
+  }
+
+  if (error && error.type === "entity.too.large") {
+    response.status(413).json({ error: "Request body is too large" });
+    return;
+  }
+
+  if (
+    error instanceof SyntaxError &&
+    error.status === 400 &&
+    Object.prototype.hasOwnProperty.call(error, "body")
+  ) {
+    response.status(400).json({ error: "Request body must be valid JSON" });
+    return;
+  }
+
+  console.error("Unhandled request error:", error);
+
+  if (request.path.startsWith("/api/")) {
+    response.status(500).json({ error: "The server could not complete this request" });
+    return;
+  }
+
+  response.status(500).type("text").send("The application could not load.");
+});
+
+function registerCurriculumRoutes(levelId, levelLabel, data) {
+  app.get("/api/" + levelId, function (request, response) {
+    response.json(data);
+  });
+
+  app.get("/api/" + levelId + "/units", function (request, response) {
+    response.json(
+      data.units.map(function (unit) {
+        return {
+          id: unit.id,
+          order: unit.order,
+          title: unit.title,
+          description: unit.description,
+          wordCount: unit.words.length
+        };
+      })
+    );
+  });
+
+  app.get("/api/" + levelId + "/units/:unitId", function (request, response) {
+    const unit = data.units.find(function (candidate) {
+      return candidate.id === request.params.unitId;
+    });
+
+    if (!unit) {
+      response.status(404).json({ error: levelLabel + " unit not found" });
+      return;
+    }
+
+    response.json(unit);
+  });
+
+  app.get("/api/" + levelId + "/words", function (request, response) {
+    const query = String(request.query.q || "").trim().toLowerCase();
+    const words = data.units.flatMap(function (unit) {
+      return unit.words.map(function (word) {
+        return { ...word, unitId: unit.id, unitTitle: unit.title };
+      });
+    });
+
+    response.json(
+      query
+        ? words.filter(function (word) {
+            return (
+              word.hanzi.includes(query) ||
+              word.pinyin.toLowerCase().includes(query) ||
+              word.meaning.toLowerCase().includes(query)
+            );
+          })
+        : words
+    );
+  });
+}
+
+function requireLearnerId(request, response) {
+  const learnerId = String(request.get("X-Learner-Id") || "").trim();
+
+  if (!learnerIdPattern.test(learnerId)) {
+    response.status(400).json({
+      error: "X-Learner-Id must contain a valid anonymous learner ID"
+    });
+    return null;
+  }
+
+  response.set("Cache-Control", "private, no-store");
+  return learnerId;
+}
+
+function addSecurityHeaders(request, response, next) {
+  response.set({
+    "Content-Security-Policy":
+      "default-src 'self'; base-uri 'self'; connect-src 'self'; " +
+      "font-src 'self' data:; form-action 'self'; frame-ancestors 'none'; " +
+      "img-src 'self' data: blob:; object-src 'none'; script-src 'self'; " +
+      "style-src 'self' 'unsafe-inline'; worker-src 'self' blob:",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "Permissions-Policy":
+      "geolocation=(), microphone=(), payment=(), usb=()",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY"
+  });
+
+  if (process.env.NODE_ENV === "production") {
+    response.set(
+      "Strict-Transport-Security",
+      "max-age=31536000; includeSubDomains"
+    );
+  }
+
+  if (request.path.startsWith("/api/")) {
+    response.set("Cache-Control", "no-store");
+  }
+
+  next();
+}
+
+function createRateLimiter(options) {
+  const clients = new Map();
+  let requestsSinceCleanup = 0;
+
+  return function rateLimitRequest(request, response, next) {
+    const now = Date.now();
+    const key = getRequestClientKey(request);
+    let state = clients.get(key);
+
+    if (!state || state.resetAt <= now) {
+      state = { count: 0, resetAt: now + options.windowMs };
+      clients.set(key, state);
+    }
+
+    state.count += 1;
+    requestsSinceCleanup += 1;
+
+    response.set({
+      "RateLimit-Limit": String(options.maximum),
+      "RateLimit-Remaining": String(
+        Math.max(options.maximum - state.count, 0)
+      ),
+      "RateLimit-Reset": String(Math.ceil(state.resetAt / 1000))
+    });
+
+    if (state.count > options.maximum) {
+      response.set(
+        "Retry-After",
+        String(Math.max(Math.ceil((state.resetAt - now) / 1000), 1))
+      );
+      response.status(429).json({ error: options.message });
+      return;
+    }
+
+    if (requestsSinceCleanup >= 100) {
+      clients.forEach(function (clientState, clientKey) {
+        if (clientState.resetAt <= now) {
+          clients.delete(clientKey);
+        }
+      });
+      requestsSinceCleanup = 0;
+    }
+
+    next();
+  };
+}
+
+function getRequestClientKey(request) {
+  const learnerId = String(request.get("X-Learner-Id") || "").trim();
+
+  if (learnerIdPattern.test(learnerId)) {
+    return learnerId;
+  }
+
+  return request.ip || request.socket.remoteAddress || "unknown";
+}
+
+function readPositiveInteger(value, fallback) {
+  const parsed = Number.parseInt(value, 10);
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
+}
+
+function validateQuizResult(body) {
+  const allowedLevels = new Set([
+    "hsk1",
+    "hsk2",
+    "hsk3",
+    "hsk4",
+    "hsk5",
+    "hsk6"
+  ]);
+  const allowedModes = new Set([
+    "meaning",
+    "hanzi",
+    "pinyin",
+    "mixed",
+    "grammar"
+  ]);
+  const value = body && typeof body === "object" ? body : {};
+  const scope = typeof value.scope === "string" ? value.scope.trim() : "";
+
+  if (!allowedLevels.has(value.level)) {
+    return {
+      valid: false,
+      error: "level must be hsk1, hsk2, hsk3, hsk4, hsk5, or hsk6"
+    };
+  }
+
+  if (!Number.isInteger(value.score) || !Number.isInteger(value.total)) {
+    return { valid: false, error: "score and total must be whole numbers" };
+  }
+
+  if (value.total < 1 || value.total > 100) {
+    return { valid: false, error: "total must be between 1 and 100" };
+  }
+
+  if (value.score < 0 || value.score > value.total) {
+    return { valid: false, error: "score must be between 0 and total" };
+  }
+
+  if (!allowedModes.has(value.mode)) {
+    return {
+      valid: false,
+      error: "mode must be meaning, hanzi, pinyin, mixed, or grammar"
+    };
+  }
+
+  if (!scope || scope.length > 100) {
+    return { valid: false, error: "scope must be 1 to 100 characters" };
+  }
+
+  return {
+    valid: true,
+    value: {
+      level: value.level,
+      score: value.score,
+      total: value.total,
+      mode: value.mode,
+      scope: scope,
+      review: Boolean(value.review)
+    }
+  };
+}
+
+app.listen(port, host, function () {
+  console.log(
+    "Chinese From Zero server running at http://" +
+      (host === "0.0.0.0" ? "localhost" : host) +
+      ":" +
+      port
+  );
+});

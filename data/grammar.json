@@ -1,0 +1,317 @@
+{
+  "id": "grammar-mistake-lab",
+  "title": "Find the Grammar Mistake",
+  "description": "Choose the incorrect sentence, then study its correction and a short rule explanation.",
+  "questionsPerSession": 10,
+  "bands": [
+    {
+      "id": "beginner",
+      "label": "Beginner foundations",
+      "levels": ["hsk1", "hsk2"],
+      "exercises": [
+        {
+          "id": "grammar-b01",
+          "focus": "Time expressions",
+          "options": ["我今天去学校。", "我去学校今天。", "今天我去学校。"],
+          "answer": "我去学校今天。",
+          "correction": "我今天去学校。",
+          "explanation": "A time expression normally appears before the verb phrase, or at the beginning of the sentence."
+        },
+        {
+          "id": "grammar-b02",
+          "focus": "Negating 有",
+          "options": ["我没有词典。", "我不有词典。", "他没有时间。"],
+          "answer": "我不有词典。",
+          "correction": "我没有词典。",
+          "explanation": "Use 没有, not 不有, to say that someone does not have something."
+        },
+        {
+          "id": "grammar-b03",
+          "focus": "Adjective predicates",
+          "options": ["她是老师。", "她很忙。", "她是很忙。"],
+          "answer": "她是很忙。",
+          "correction": "她很忙。",
+          "explanation": "A simple adjective predicate normally does not use 是 before the adjective."
+        },
+        {
+          "id": "grammar-b04",
+          "focus": "Measure words",
+          "options": ["我买了三本书。", "桌上有两个杯子。", "我买了三书。"],
+          "answer": "我买了三书。",
+          "correction": "我买了三本书。",
+          "explanation": "A number normally needs an appropriate measure word before the noun; books use 本."
+        },
+        {
+          "id": "grammar-b05",
+          "focus": "Question words",
+          "options": ["你叫什么名字？", "你叫什么名字吗？", "你是学生吗？"],
+          "answer": "你叫什么名字吗？",
+          "correction": "你叫什么名字？",
+          "explanation": "A sentence containing a question word such as 什么 does not also need 吗."
+        },
+        {
+          "id": "grammar-b06",
+          "focus": "Modal verb order",
+          "options": ["我想去北京。", "他会说中文。", "我去想北京。"],
+          "answer": "我去想北京。",
+          "correction": "我想去北京。",
+          "explanation": "A modal or intention verb such as 想 normally comes before the main action."
+        },
+        {
+          "id": "grammar-b07",
+          "focus": "Completed action 了",
+          "options": ["我吃了饭。", "他看了电影。", "我了吃饭。"],
+          "answer": "我了吃饭。",
+          "correction": "我吃了饭。",
+          "explanation": "The completed-action marker 了 follows the verb; it does not come before it."
+        },
+        {
+          "id": "grammar-b08",
+          "focus": "Position of 都",
+          "options": ["我们都喜欢汉语。", "他们都在家。", "我们喜欢都汉语。"],
+          "answer": "我们喜欢都汉语。",
+          "correction": "我们都喜欢汉语。",
+          "explanation": "都 normally appears after the subject and before the verb or adjective."
+        },
+        {
+          "id": "grammar-b09",
+          "focus": "Using 和",
+          "options": ["我喜欢茶，他喜欢咖啡。", "我和朋友去学校。", "我喜欢茶和他喜欢咖啡。"],
+          "answer": "我喜欢茶和他喜欢咖啡。",
+          "correction": "我喜欢茶，而他喜欢咖啡。",
+          "explanation": "和 usually connects nouns or noun phrases. Use a conjunction such as 而 to contrast two clauses."
+        },
+        {
+          "id": "grammar-b10",
+          "focus": "Degree before adjectives",
+          "options": ["天气很冷。", "这本书很好。", "天气冷很。"],
+          "answer": "天气冷很。",
+          "correction": "天气很冷。",
+          "explanation": "A degree adverb such as 很 comes before the adjective."
+        },
+        {
+          "id": "grammar-b11",
+          "focus": "Location before the action",
+          "options": ["我在图书馆学习。", "他在家吃饭。", "我学习在图书馆。"],
+          "answer": "我学习在图书馆。",
+          "correction": "我在图书馆学习。",
+          "explanation": "A 在 location phrase normally appears before the action it describes."
+        },
+        {
+          "id": "grammar-b12",
+          "focus": "Basic verb-object order",
+          "options": ["我学习汉语。", "她每天看书。", "我汉语学习。"],
+          "answer": "我汉语学习。",
+          "correction": "我学习汉语。",
+          "explanation": "In a basic statement, the verb normally comes before its object."
+        }
+      ]
+    },
+    {
+      "id": "intermediate",
+      "label": "Intermediate structures",
+      "levels": ["hsk3", "hsk4"],
+      "exercises": [
+        {
+          "id": "grammar-i01",
+          "focus": "The 把 construction",
+          "options": ["我把作业做完了。", "请把门关上。", "我做把作业完了。"],
+          "answer": "我做把作业完了。",
+          "correction": "我把作业做完了。",
+          "explanation": "In a 把 sentence, 把 and its object come before the action and result."
+        },
+        {
+          "id": "grammar-i02",
+          "focus": "The 被 construction",
+          "options": ["我的自行车被偷了。", "窗户被风吹开了。", "我的自行车偷了被。"],
+          "answer": "我的自行车偷了被。",
+          "correction": "我的自行车被偷了。",
+          "explanation": "被 appears before the verb phrase that describes what happened to the subject."
+        },
+        {
+          "id": "grammar-i03",
+          "focus": "Comparisons with 比",
+          "options": ["他比我高。", "今天比昨天冷。", "他比我很高。"],
+          "answer": "他比我很高。",
+          "correction": "他比我高。",
+          "explanation": "A basic 比 comparison does not normally use 很 before the adjective."
+        },
+        {
+          "id": "grammar-i04",
+          "focus": "Although and contrast",
+          "options": ["虽然下雨，但是我们还是出发了。", "虽然很累，他还是完成了工作。", "虽然下雨，所以我们还是出发了。"],
+          "answer": "虽然下雨，所以我们还是出发了。",
+          "correction": "虽然下雨，但是我们还是出发了。",
+          "explanation": "虽然 introduces a concession and normally pairs with 但是 or 可是, not 所以."
+        },
+        {
+          "id": "grammar-i05",
+          "focus": "越来越",
+          "options": ["天气越来越冷了。", "他的中文越来越好。", "天气越冷越来越。"],
+          "answer": "天气越冷越来越。",
+          "correction": "天气越来越冷了。",
+          "explanation": "越来越 comes directly before the adjective or verb describing the continuing change."
+        },
+        {
+          "id": "grammar-i06",
+          "focus": "除了……以外",
+          "options": ["除了小王以外，大家都来了。", "除了中文以外，她还会日语。", "除了小王以外，大家来了都。"],
+          "answer": "除了小王以外，大家来了都。",
+          "correction": "除了小王以外，大家都来了。",
+          "explanation": "In this exclusion pattern, 都 comes before the verb phrase: 大家都来了. Use 还 or 也 when 除了……以外 means “besides.”"
+        },
+        {
+          "id": "grammar-i07",
+          "focus": "一边……一边",
+          "options": ["他一边听音乐，一边学习。", "她一边走路，一边打电话。", "他一边听音乐，所以一边学习。"],
+          "answer": "他一边听音乐，所以一边学习。",
+          "correction": "他一边听音乐，一边学习。",
+          "explanation": "Use 一边 before each of two simultaneous actions; 所以 does not belong inside the pair."
+        },
+        {
+          "id": "grammar-i08",
+          "focus": "才 and 就",
+          "options": ["我八点才起床。", "他五分钟就做完了。", "我五分钟就才做完了作业。"],
+          "answer": "我五分钟就才做完了作业。",
+          "correction": "我只用了五分钟就做完作业了。",
+          "explanation": "Do not stack 就 and 才 before the same action. 就 presents the completion as early or quick; 才 presents it as late or delayed."
+        },
+        {
+          "id": "grammar-i09",
+          "focus": "对……感兴趣",
+          "options": ["我对中国历史很感兴趣。", "她对音乐不感兴趣。", "我很感兴趣中国历史。"],
+          "answer": "我很感兴趣中国历史。",
+          "correction": "我对中国历史很感兴趣。",
+          "explanation": "The topic of interest is introduced with 对 before 感兴趣."
+        },
+        {
+          "id": "grammar-i10",
+          "focus": "The 是……的 pattern",
+          "options": ["我是昨天来到北京的。", "这本书是老师推荐的。", "我是来到昨天北京的。"],
+          "answer": "我是来到昨天北京的。",
+          "correction": "我是昨天来到北京的。",
+          "explanation": "In 是……的, place the emphasized time or manner after 是 and before the action: 是 + 昨天 + 来到北京 + 的."
+        },
+        {
+          "id": "grammar-i11",
+          "focus": "Result complements",
+          "options": ["我看完了这本书。", "他听懂了老师的话。", "我看了完这本书。"],
+          "answer": "我看了完这本书。",
+          "correction": "我看完了这本书。",
+          "explanation": "A result complement such as 完 follows the verb directly; 了 comes after the completed verb-result phrase."
+        },
+        {
+          "id": "grammar-i12",
+          "focus": "连……都",
+          "options": ["连老师都不知道答案。", "这个问题连他都不会。", "老师连不知道这个答案。"],
+          "answer": "老师连不知道这个答案。",
+          "correction": "连老师都不知道这个答案。",
+          "explanation": "连 introduces the surprising item and normally pairs with 都 or 也 before the predicate."
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "label": "Advanced connectors",
+      "levels": ["hsk5", "hsk6"],
+      "exercises": [
+        {
+          "id": "grammar-a01",
+          "focus": "无论……都",
+          "options": ["无论下不下雨，我们都要出发。", "无论遇到什么困难，他都不放弃。", "无论下不下雨，所以我们要出发。"],
+          "answer": "无论下不下雨，所以我们要出发。",
+          "correction": "无论下不下雨，我们都要出发。",
+          "explanation": "无论 introduces an unconditional situation and normally pairs with 都, not 所以."
+        },
+        {
+          "id": "grammar-a02",
+          "focus": "与其……不如",
+          "options": ["与其抱怨，不如马上行动。", "与其坐车，不如走路去。", "与其抱怨，所以不如行动。"],
+          "answer": "与其抱怨，所以不如行动。",
+          "correction": "与其抱怨，不如行动。",
+          "explanation": "与其……不如 forms one comparison pattern and does not take 所以 between its two parts."
+        },
+        {
+          "id": "grammar-a03",
+          "focus": "尽管 and contrast",
+          "options": ["尽管很累，他还是继续工作。", "尽管价格很高，但是质量很好。", "尽管很累，所以他继续工作。"],
+          "answer": "尽管很累，所以他继续工作。",
+          "correction": "尽管很累，他还是继续工作。",
+          "explanation": "尽管 introduces a concession, so the following clause normally uses 还是, 但是, or 可是 rather than the cause-and-effect connector 所以."
+        },
+        {
+          "id": "grammar-a04",
+          "focus": "既然……就",
+          "options": ["既然你已经决定了，就去做吧。", "既然大家都同意，我们就开始。", "既然你已经决定了，但是就去做吧。"],
+          "answer": "既然你已经决定了，但是就去做吧。",
+          "correction": "既然你已经决定了，就去做吧。",
+          "explanation": "既然 presents an accepted fact and normally pairs directly with 就; 但是 creates a conflicting structure here."
+        },
+        {
+          "id": "grammar-a05",
+          "focus": "只有……才",
+          "options": ["只有认真准备，才可能成功。", "只要坚持，就会进步。", "只要认真准备，才可能成功。"],
+          "answer": "只要认真准备，才可能成功。",
+          "correction": "只有认真准备，才可能成功。",
+          "explanation": "只有 pairs with 才 for a necessary condition. 只要 normally pairs with 就 for a sufficient condition."
+        },
+        {
+          "id": "grammar-a06",
+          "focus": "即使……也",
+          "options": ["即使下雨，比赛也会继续。", "即使失败了，他也不会后悔。", "即使下雨，所以比赛也会继续。"],
+          "answer": "即使下雨，所以比赛也会继续。",
+          "correction": "即使下雨，比赛也会继续。",
+          "explanation": "即使 introduces a hypothetical concession and pairs with 也; 所以 is not used in the middle of this pattern."
+        },
+        {
+          "id": "grammar-a07",
+          "focus": "之所以……是因为",
+          "options": ["他之所以成功，是因为他一直很努力。", "我之所以迟到，是因为路上堵车。", "他之所以成功，所以他一直很努力。"],
+          "answer": "他之所以成功，所以他一直很努力。",
+          "correction": "他之所以成功，是因为他一直很努力。",
+          "explanation": "之所以 introduces the result and pairs with 是因为 to introduce its reason."
+        },
+        {
+          "id": "grammar-a08",
+          "focus": "宁可……也不",
+          "options": ["我宁可走路，也不坐出租车。", "他宁可重新开始，也不愿意放弃。", "我宁可走路，所以不坐出租车。"],
+          "answer": "我宁可走路，所以不坐出租车。",
+          "correction": "我宁可走路，也不坐出租车。",
+          "explanation": "The fixed preference pattern is 宁可……也不…… or 宁可……也不愿意……. 所以 does not complete the pair."
+        },
+        {
+          "id": "grammar-a09",
+          "focus": "并非……而是",
+          "options": ["问题并非钱，而是时间。", "他并非不努力，而是方法不对。", "问题并非钱，但是时间。"],
+          "answer": "问题并非钱，但是时间。",
+          "correction": "问题并非钱，而是时间。",
+          "explanation": "并非……而是 corrects one interpretation and replaces it with another; 但是 does not complete that pattern."
+        },
+        {
+          "id": "grammar-a10",
+          "focus": "越……越",
+          "options": ["天气越冷，来公园的人越少。", "他越练习，说得越流利。", "他练习越，说得越流利。"],
+          "answer": "他练习越，说得越流利。",
+          "correction": "他越练习，说得越流利。",
+          "explanation": "In 越 A 越 B, each 越 comes before the verb or adjective whose degree changes."
+        },
+        {
+          "id": "grammar-a11",
+          "focus": "一方面……另一方面",
+          "options": ["一方面价格很高，另一方面质量也很一般。", "一方面要提高效率，另一方面要保证质量。", "一方面价格很高，所以另一方面质量一般。"],
+          "answer": "一方面价格很高，所以另一方面质量一般。",
+          "correction": "一方面价格很高，另一方面质量也很一般。",
+          "explanation": "一方面……另一方面 presents two sides in parallel; 所以 does not connect the two halves of the pattern."
+        },
+        {
+          "id": "grammar-a12",
+          "focus": "除非……否则",
+          "options": ["除非你现在出发，否则会迟到。", "除非得到允许，否则不能进去。", "除非你现在出发，所以会迟到。"],
+          "answer": "除非你现在出发，所以会迟到。",
+          "correction": "除非你现在出发，否则会迟到。",
+          "explanation": "除非 introduces the only condition that avoids a result and normally pairs with 否则 or 不然."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "id": "traditional-hsk2",
+  "title": "Traditional HSK 2",
+  "description": "The 150 additional words introduced at traditional HSK 2, extending the HSK 1 foundation to 300 cumulative words.",
+  "standard": "Traditional six-level HSK",
+  "wordCount": 150,
+  "cumulativeWordCount": 300,
+  "unitCount": 15,
+  "source": {
+    "name": "Chinese Test Service official HSK 2 cumulative vocabulary list, entries 151–300",
+    "url": "https://www.chinesetest.cn/userfiles/file/cihui.pdf"
+  },
+  "units": [
+    {
+      "id": "hsk2-unit-01",
+      "order": 1,
+      "title": "Core Descriptions and Actions",
+      "description": "Use essential descriptions, comparisons, help, and everyday actions.",
+      "words": [
+        { "id": "hsk2-151", "officialOrder": 151, "hanzi": "吧", "pinyin": "ba", "meaning": "modal particle for suggestions or assumptions" },
+        { "id": "hsk2-152", "officialOrder": 152, "hanzi": "白", "pinyin": "bái", "meaning": "white" },
+        { "id": "hsk2-153", "officialOrder": 153, "hanzi": "百", "pinyin": "bǎi", "meaning": "hundred" },
+        { "id": "hsk2-154", "officialOrder": 154, "hanzi": "帮助", "pinyin": "bāngzhù", "meaning": "to help; assistance" },
+        { "id": "hsk2-155", "officialOrder": 155, "hanzi": "报纸", "pinyin": "bàozhǐ", "meaning": "newspaper" },
+        { "id": "hsk2-156", "officialOrder": 156, "hanzi": "比", "pinyin": "bǐ", "meaning": "to compare; compared with" },
+        { "id": "hsk2-157", "officialOrder": 157, "hanzi": "便宜", "pinyin": "piányi", "meaning": "cheap; inexpensive" },
+        { "id": "hsk2-158", "officialOrder": 158, "hanzi": "别", "pinyin": "bié", "meaning": "do not; other" },
+        { "id": "hsk2-159", "officialOrder": 159, "hanzi": "长", "pinyin": "cháng", "meaning": "long" },
+        { "id": "hsk2-160", "officialOrder": 160, "hanzi": "唱歌", "pinyin": "chànggē", "meaning": "to sing" }
+      ]
+    },
+    {
+      "id": "hsk2-unit-02",
+      "order": 2,
+      "title": "Movement and Connections",
+      "description": "Go out, travel, connect ideas, and describe where actions lead.",
+      "words": [
+        { "id": "hsk2-161", "officialOrder": 161, "hanzi": "出", "pinyin": "chū", "meaning": "to go out; to come out" },
+        { "id": "hsk2-162", "officialOrder": 162, "hanzi": "穿", "pinyin": "chuān", "meaning": "to wear; to put on" },
+        { "id": "hsk2-163", "officialOrder": 163, "hanzi": "船", "pinyin": "chuán", "meaning": "boat; ship" },
+        { "id": "hsk2-164", "officialOrder": 164, "hanzi": "次", "pinyin": "cì", "meaning": "time; occurrence" },
+        { "id": "hsk2-165", "officialOrder": 165, "hanzi": "从", "pinyin": "cóng", "meaning": "from; since" },
+        { "id": "hsk2-166", "officialOrder": 166, "hanzi": "错", "pinyin": "cuò", "meaning": "wrong; mistake" },
+        { "id": "hsk2-167", "officialOrder": 167, "hanzi": "打篮球", "pinyin": "dǎ lánqiú", "meaning": "to play basketball" },
+        { "id": "hsk2-168", "officialOrder": 168, "hanzi": "大家", "pinyin": "dàjiā", "meaning": "everyone" },
+        { "id": "hsk2-169", "officialOrder": 169, "hanzi": "但是", "pinyin": "dànshì", "meaning": "but; however" },
+        { "id": "hsk2-170", "officialOrder": 170, "hanzi": "到", "pinyin": "dào", "meaning": "to arrive; to reach" }
+      ]
+    },
+    {
+      "id": "hsk2-unit-03",
+      "order": 3,
+      "title": "Grammar, People, and Places",
+      "description": "Build fuller sentences and talk about people, rooms, and service.",
+      "words": [
+        { "id": "hsk2-171", "officialOrder": 171, "hanzi": "得", "pinyin": "de", "meaning": "particle linking a verb with a complement" },
+        { "id": "hsk2-172", "officialOrder": 172, "hanzi": "等", "pinyin": "děng", "meaning": "to wait" },
+        { "id": "hsk2-173", "officialOrder": 173, "hanzi": "弟弟", "pinyin": "dìdi", "meaning": "younger brother" },
+        { "id": "hsk2-174", "officialOrder": 174, "hanzi": "第一", "pinyin": "dì-yī", "meaning": "first; number one" },
+        { "id": "hsk2-175", "officialOrder": 175, "hanzi": "懂", "pinyin": "dǒng", "meaning": "to understand" },
+        { "id": "hsk2-176", "officialOrder": 176, "hanzi": "对", "pinyin": "duì", "meaning": "correct; right; toward" },
+        { "id": "hsk2-177", "officialOrder": 177, "hanzi": "房间", "pinyin": "fángjiān", "meaning": "room" },
+        { "id": "hsk2-178", "officialOrder": 178, "hanzi": "非常", "pinyin": "fēicháng", "meaning": "very; extremely" },
+        { "id": "hsk2-179", "officialOrder": 179, "hanzi": "服务员", "pinyin": "fúwùyuán", "meaning": "waiter; attendant" },
+        { "id": "hsk2-180", "officialOrder": 180, "hanzi": "高", "pinyin": "gāo", "meaning": "tall; high" }
+      ]
+    },
+    {
+      "id": "hsk2-unit-04",
+      "order": 4,
+      "title": "Work and Everyday Life",
+      "description": "Communicate with family and handle transport, work, prices, and food.",
+      "words": [
+        { "id": "hsk2-181", "officialOrder": 181, "hanzi": "告诉", "pinyin": "gàosu", "meaning": "to tell; to inform" },
+        { "id": "hsk2-182", "officialOrder": 182, "hanzi": "哥哥", "pinyin": "gēge", "meaning": "older brother" },
+        { "id": "hsk2-183", "officialOrder": 183, "hanzi": "给", "pinyin": "gěi", "meaning": "to give; for" },
+        { "id": "hsk2-184", "officialOrder": 184, "hanzi": "公共汽车", "pinyin": "gōnggòng qìchē", "meaning": "bus" },
+        { "id": "hsk2-185", "officialOrder": 185, "hanzi": "公斤", "pinyin": "gōngjīn", "meaning": "kilogram" },
+        { "id": "hsk2-186", "officialOrder": 186, "hanzi": "公司", "pinyin": "gōngsī", "meaning": "company" },
+        { "id": "hsk2-187", "officialOrder": 187, "hanzi": "贵", "pinyin": "guì", "meaning": "expensive" },
+        { "id": "hsk2-188", "officialOrder": 188, "hanzi": "过", "pinyin": "guo", "meaning": "experiential aspect particle; to pass" },
+        { "id": "hsk2-189", "officialOrder": 189, "hanzi": "孩子", "pinyin": "háizi", "meaning": "child" },
+        { "id": "hsk2-190", "officialOrder": 190, "hanzi": "好吃", "pinyin": "hǎochī", "meaning": "delicious" }
+      ]
+    },
+    {
+      "id": "hsk2-unit-05",
+      "order": 5,
+      "title": "Welcome, Places, and Objects",
+      "description": "Welcome people, answer questions, and name common places and objects.",
+      "words": [
+        { "id": "hsk2-191", "officialOrder": 191, "hanzi": "号", "pinyin": "hào", "meaning": "number; date" },
+        { "id": "hsk2-192", "officialOrder": 192, "hanzi": "黑", "pinyin": "hēi", "meaning": "black" },
+        { "id": "hsk2-193", "officialOrder": 193, "hanzi": "红", "pinyin": "hóng", "meaning": "red" },
+        { "id": "hsk2-194", "officialOrder": 194, "hanzi": "欢迎", "pinyin": "huānyíng", "meaning": "to welcome" },
+        { "id": "hsk2-195", "officialOrder": 195, "hanzi": "还", "pinyin": "hái", "meaning": "still; also" },
+        { "id": "hsk2-196", "officialOrder": 196, "hanzi": "回答", "pinyin": "huídá", "meaning": "to answer; reply" },
+        { "id": "hsk2-197", "officialOrder": 197, "hanzi": "机场", "pinyin": "jīchǎng", "meaning": "airport" },
+        { "id": "hsk2-198", "officialOrder": 198, "hanzi": "鸡蛋", "pinyin": "jīdàn", "meaning": "egg" },
+        { "id": "hsk2-199", "officialOrder": 199, "hanzi": "件", "pinyin": "jiàn", "meaning": "measure word for clothes and items" },
+        { "id": "hsk2-200", "officialOrder": 200, "hanzi": "教室", "pinyin": "jiàoshì", "meaning": "classroom" }
+      ]
+    },
+    {
+      "id": "hsk2-unit-06",
+      "order": 6,
+      "title": "Learning and Possibility",
+      "description": "Introduce people, describe distance, and talk about study and possibility.",
+      "words": [
+        { "id": "hsk2-201", "officialOrder": 201, "hanzi": "姐姐", "pinyin": "jiějie", "meaning": "older sister" },
+        { "id": "hsk2-202", "officialOrder": 202, "hanzi": "介绍", "pinyin": "jièshào", "meaning": "to introduce" },
+        { "id": "hsk2-203", "officialOrder": 203, "hanzi": "近", "pinyin": "jìn", "meaning": "near; close" },
+        { "id": "hsk2-204", "officialOrder": 204, "hanzi": "进", "pinyin": "jìn", "meaning": "to enter" },
+        { "id": "hsk2-205", "officialOrder": 205, "hanzi": "就", "pinyin": "jiù", "meaning": "then; right away" },
+        { "id": "hsk2-206", "officialOrder": 206, "hanzi": "觉得", "pinyin": "juéde", "meaning": "to feel; to think" },
+        { "id": "hsk2-207", "officialOrder": 207, "hanzi": "咖啡", "pinyin": "kāfēi", "meaning": "coffee" },
+        { "id": "hsk2-208", "officialOrder": 208, "hanzi": "开始", "pinyin": "kāishǐ", "meaning": "to begin; start" },
+        { "id": "hsk2-209", "officialOrder": 209, "hanzi": "考试", "pinyin": "kǎoshì", "meaning": "exam; to take a test" },
+        { "id": "hsk2-210", "officialOrder": 210, "hanzi": "可能", "pinyin": "kěnéng", "meaning": "possible; maybe" }
+      ]
+    },
+    {
+      "id": "hsk2-unit-07",
+      "order": 7,
+      "title": "Ability, Pace, and Travel",
+      "description": "Express ability, speed, distance, travel, and buying or selling.",
+      "words": [
+        { "id": "hsk2-211", "officialOrder": 211, "hanzi": "可以", "pinyin": "kěyǐ", "meaning": "can; may" },
+        { "id": "hsk2-212", "officialOrder": 212, "hanzi": "课", "pinyin": "kè", "meaning": "class; lesson" },
+        { "id": "hsk2-213", "officialOrder": 213, "hanzi": "快", "pinyin": "kuài", "meaning": "fast; quick" },
+        { "id": "hsk2-214", "officialOrder": 214, "hanzi": "快乐", "pinyin": "kuàilè", "meaning": "happy; joyful" },
+        { "id": "hsk2-215", "officialOrder": 215, "hanzi": "累", "pinyin": "lèi", "meaning": "tired" },
+        { "id": "hsk2-216", "officialOrder": 216, "hanzi": "离", "pinyin": "lí", "meaning": "to be away from; from" },
+        { "id": "hsk2-217", "officialOrder": 217, "hanzi": "两", "pinyin": "liǎng", "meaning": "two" },
+        { "id": "hsk2-218", "officialOrder": 218, "hanzi": "路", "pinyin": "lù", "meaning": "road; route" },
+        { "id": "hsk2-219", "officialOrder": 219, "hanzi": "旅游", "pinyin": "lǚyóu", "meaning": "to travel; tourism" },
+        { "id": "hsk2-220", "officialOrder": 220, "hanzi": "卖", "pinyin": "mài", "meaning": "to sell" }
+      ]
+    },
+    {
+      "id": "hsk2-unit-08",
+      "order": 8,
+      "title": "Daily Life and People",
+      "description": "Describe pace, schedules, family, food, and nearby positions.",
+      "words": [
+        { "id": "hsk2-221", "officialOrder": 221, "hanzi": "慢", "pinyin": "màn", "meaning": "slow" },
+        { "id": "hsk2-222", "officialOrder": 222, "hanzi": "忙", "pinyin": "máng", "meaning": "busy" },
+        { "id": "hsk2-223", "officialOrder": 223, "hanzi": "每", "pinyin": "měi", "meaning": "every; each" },
+        { "id": "hsk2-224", "officialOrder": 224, "hanzi": "妹妹", "pinyin": "mèimei", "meaning": "younger sister" },
+        { "id": "hsk2-225", "officialOrder": 225, "hanzi": "门", "pinyin": "mén", "meaning": "door" },
+        { "id": "hsk2-226", "officialOrder": 226, "hanzi": "男人", "pinyin": "nánrén", "meaning": "man" },
+        { "id": "hsk2-227", "officialOrder": 227, "hanzi": "您", "pinyin": "nín", "meaning": "you, polite" },
+        { "id": "hsk2-228", "officialOrder": 228, "hanzi": "牛奶", "pinyin": "niúnǎi", "meaning": "milk" },
+        { "id": "hsk2-229", "officialOrder": 229, "hanzi": "女人", "pinyin": "nǚrén", "meaning": "woman" },
+        { "id": "hsk2-230", "officialOrder": 230, "hanzi": "旁边", "pinyin": "pángbiān", "meaning": "beside; next to" }
+      ]
+    },
+    {
+      "id": "hsk2-unit-09",
+      "order": 9,
+      "title": "Health, Dates, and Routines",
+      "description": "Talk about exercise, tickets, family, weather, work, and health.",
+      "words": [
+        { "id": "hsk2-231", "officialOrder": 231, "hanzi": "跑步", "pinyin": "pǎobù", "meaning": "to run; jog" },
+        { "id": "hsk2-232", "officialOrder": 232, "hanzi": "票", "pinyin": "piào", "meaning": "ticket" },
+        { "id": "hsk2-233", "officialOrder": 233, "hanzi": "妻子", "pinyin": "qīzi", "meaning": "wife" },
+        { "id": "hsk2-234", "officialOrder": 234, "hanzi": "起床", "pinyin": "qǐchuáng", "meaning": "to get up" },
+        { "id": "hsk2-235", "officialOrder": 235, "hanzi": "千", "pinyin": "qiān", "meaning": "thousand" },
+        { "id": "hsk2-236", "officialOrder": 236, "hanzi": "晴", "pinyin": "qíng", "meaning": "clear; sunny" },
+        { "id": "hsk2-237", "officialOrder": 237, "hanzi": "去年", "pinyin": "qùnián", "meaning": "last year" },
+        { "id": "hsk2-238", "officialOrder": 238, "hanzi": "让", "pinyin": "ràng", "meaning": "to let; allow" },
+        { "id": "hsk2-239", "officialOrder": 239, "hanzi": "上班", "pinyin": "shàngbān", "meaning": "to go to work" },
+        { "id": "hsk2-240", "officialOrder": 240, "hanzi": "身体", "pinyin": "shēntǐ", "meaning": "body; health" }
+      ]
+    },
+    {
+      "id": "hsk2-unit-10",
+      "order": 10,
+      "title": "Time, Objects, and Reasons",
+      "description": "Discuss health, events, devices, reasons, and sports.",
+      "words": [
+        { "id": "hsk2-241", "officialOrder": 241, "hanzi": "生病", "pinyin": "shēngbìng", "meaning": "to become ill" },
+        { "id": "hsk2-242", "officialOrder": 242, "hanzi": "生日", "pinyin": "shēngrì", "meaning": "birthday" },
+        { "id": "hsk2-243", "officialOrder": 243, "hanzi": "时间", "pinyin": "shíjiān", "meaning": "time" },
+        { "id": "hsk2-244", "officialOrder": 244, "hanzi": "事情", "pinyin": "shìqing", "meaning": "matter; thing" },
+        { "id": "hsk2-245", "officialOrder": 245, "hanzi": "手表", "pinyin": "shǒubiǎo", "meaning": "wristwatch" },
+        { "id": "hsk2-246", "officialOrder": 246, "hanzi": "手机", "pinyin": "shǒujī", "meaning": "mobile phone" },
+        { "id": "hsk2-247", "officialOrder": 247, "hanzi": "送", "pinyin": "sòng", "meaning": "to give; deliver; see off" },
+        { "id": "hsk2-248", "officialOrder": 248, "hanzi": "所以", "pinyin": "suǒyǐ", "meaning": "so; therefore" },
+        { "id": "hsk2-249", "officialOrder": 249, "hanzi": "它", "pinyin": "tā", "meaning": "it" },
+        { "id": "hsk2-250", "officialOrder": 250, "hanzi": "踢足球", "pinyin": "tī zúqiú", "meaning": "to play football; to play soccer" }
+      ]
+    },
+    {
+      "id": "hsk2-unit-11",
+      "order": 11,
+      "title": "Activities and Questions",
+      "description": "Finish tasks, enjoy activities, and ask useful questions.",
+      "words": [
+        { "id": "hsk2-251", "officialOrder": 251, "hanzi": "题", "pinyin": "tí", "meaning": "question; exercise" },
+        { "id": "hsk2-252", "officialOrder": 252, "hanzi": "跳舞", "pinyin": "tiàowǔ", "meaning": "to dance" },
+        { "id": "hsk2-253", "officialOrder": 253, "hanzi": "外", "pinyin": "wài", "meaning": "outside" },
+        { "id": "hsk2-254", "officialOrder": 254, "hanzi": "完", "pinyin": "wán", "meaning": "to finish" },
+        { "id": "hsk2-255", "officialOrder": 255, "hanzi": "玩", "pinyin": "wán", "meaning": "to play; have fun" },
+        { "id": "hsk2-256", "officialOrder": 256, "hanzi": "晚上", "pinyin": "wǎnshang", "meaning": "evening" },
+        { "id": "hsk2-257", "officialOrder": 257, "hanzi": "为什么", "pinyin": "wèishénme", "meaning": "why" },
+        { "id": "hsk2-258", "officialOrder": 258, "hanzi": "问", "pinyin": "wèn", "meaning": "to ask" },
+        { "id": "hsk2-259", "officialOrder": 259, "hanzi": "问题", "pinyin": "wèntí", "meaning": "question; problem" },
+        { "id": "hsk2-260", "officialOrder": 260, "hanzi": "西瓜", "pinyin": "xīguā", "meaning": "watermelon" }
+      ]
+    },
+    {
+      "id": "hsk2-unit-12",
+      "order": 12,
+      "title": "Plans and Descriptions",
+      "description": "Express hopes, directions, duration, identity, rest, weather, and color.",
+      "words": [
+        { "id": "hsk2-261", "officialOrder": 261, "hanzi": "希望", "pinyin": "xīwàng", "meaning": "to hope; wish" },
+        { "id": "hsk2-262", "officialOrder": 262, "hanzi": "洗", "pinyin": "xǐ", "meaning": "to wash" },
+        { "id": "hsk2-263", "officialOrder": 263, "hanzi": "向", "pinyin": "xiàng", "meaning": "toward; in the direction of" },
+        { "id": "hsk2-264", "officialOrder": 264, "hanzi": "小时", "pinyin": "xiǎoshí", "meaning": "hour" },
+        { "id": "hsk2-265", "officialOrder": 265, "hanzi": "笑", "pinyin": "xiào", "meaning": "to laugh; smile" },
+        { "id": "hsk2-266", "officialOrder": 266, "hanzi": "新", "pinyin": "xīn", "meaning": "new" },
+        { "id": "hsk2-267", "officialOrder": 267, "hanzi": "姓", "pinyin": "xìng", "meaning": "surname; to be surnamed" },
+        { "id": "hsk2-268", "officialOrder": 268, "hanzi": "休息", "pinyin": "xiūxi", "meaning": "to rest" },
+        { "id": "hsk2-269", "officialOrder": 269, "hanzi": "雪", "pinyin": "xuě", "meaning": "snow" },
+        { "id": "hsk2-270", "officialOrder": 270, "hanzi": "颜色", "pinyin": "yánsè", "meaning": "color" }
+      ]
+    },
+    {
+      "id": "hsk2-unit-13",
+      "order": 13,
+      "title": "Body, Food, and Connections",
+      "description": "Talk about the body, food, medicine, needs, reasons, and weather.",
+      "words": [
+        { "id": "hsk2-271", "officialOrder": 271, "hanzi": "眼睛", "pinyin": "yǎnjing", "meaning": "eye" },
+        { "id": "hsk2-272", "officialOrder": 272, "hanzi": "羊肉", "pinyin": "yángròu", "meaning": "mutton" },
+        { "id": "hsk2-273", "officialOrder": 273, "hanzi": "药", "pinyin": "yào", "meaning": "medicine" },
+        { "id": "hsk2-274", "officialOrder": 274, "hanzi": "要", "pinyin": "yào", "meaning": "to want; need; will" },
+        { "id": "hsk2-275", "officialOrder": 275, "hanzi": "也", "pinyin": "yě", "meaning": "also; too" },
+        { "id": "hsk2-276", "officialOrder": 276, "hanzi": "一起", "pinyin": "yìqǐ", "meaning": "together" },
+        { "id": "hsk2-277", "officialOrder": 277, "hanzi": "已经", "pinyin": "yǐjīng", "meaning": "already" },
+        { "id": "hsk2-278", "officialOrder": 278, "hanzi": "意思", "pinyin": "yìsi", "meaning": "meaning; idea" },
+        { "id": "hsk2-279", "officialOrder": 279, "hanzi": "因为", "pinyin": "yīnwèi", "meaning": "because" },
+        { "id": "hsk2-280", "officialOrder": 280, "hanzi": "阴", "pinyin": "yīn", "meaning": "cloudy; overcast" }
+      ]
+    },
+    {
+      "id": "hsk2-unit-14",
+      "order": 14,
+      "title": "Movement and Direction",
+      "description": "Move, exercise, describe directions and distance, and talk about family.",
+      "words": [
+        { "id": "hsk2-281", "officialOrder": 281, "hanzi": "游泳", "pinyin": "yóuyǒng", "meaning": "to swim" },
+        { "id": "hsk2-282", "officialOrder": 282, "hanzi": "右边", "pinyin": "yòubian", "meaning": "right side" },
+        { "id": "hsk2-283", "officialOrder": 283, "hanzi": "鱼", "pinyin": "yú", "meaning": "fish" },
+        { "id": "hsk2-284", "officialOrder": 284, "hanzi": "元", "pinyin": "yuán", "meaning": "yuan; unit of currency" },
+        { "id": "hsk2-285", "officialOrder": 285, "hanzi": "远", "pinyin": "yuǎn", "meaning": "far" },
+        { "id": "hsk2-286", "officialOrder": 286, "hanzi": "运动", "pinyin": "yùndòng", "meaning": "exercise; sports" },
+        { "id": "hsk2-287", "officialOrder": 287, "hanzi": "再", "pinyin": "zài", "meaning": "again" },
+        { "id": "hsk2-288", "officialOrder": 288, "hanzi": "早上", "pinyin": "zǎoshang", "meaning": "morning" },
+        { "id": "hsk2-289", "officialOrder": 289, "hanzi": "张", "pinyin": "zhāng", "meaning": "measure word for flat objects" },
+        { "id": "hsk2-290", "officialOrder": 290, "hanzi": "丈夫", "pinyin": "zhàngfu", "meaning": "husband" }
+      ]
+    },
+    {
+      "id": "hsk2-unit-15",
+      "order": 15,
+      "title": "Knowledge and Completion",
+      "description": "Find information, describe ongoing actions, prepare, and finish the level.",
+      "words": [
+        { "id": "hsk2-291", "officialOrder": 291, "hanzi": "找", "pinyin": "zhǎo", "meaning": "to look for" },
+        { "id": "hsk2-292", "officialOrder": 292, "hanzi": "真", "pinyin": "zhēn", "meaning": "really; true" },
+        { "id": "hsk2-293", "officialOrder": 293, "hanzi": "正在", "pinyin": "zhèngzài", "meaning": "in the process of" },
+        { "id": "hsk2-294", "officialOrder": 294, "hanzi": "知道", "pinyin": "zhīdào", "meaning": "to know" },
+        { "id": "hsk2-295", "officialOrder": 295, "hanzi": "准备", "pinyin": "zhǔnbèi", "meaning": "to prepare" },
+        { "id": "hsk2-296", "officialOrder": 296, "hanzi": "着", "pinyin": "zhe", "meaning": "aspect particle indicating an ongoing state" },
+        { "id": "hsk2-297", "officialOrder": 297, "hanzi": "自行车", "pinyin": "zìxíngchē", "meaning": "bicycle" },
+        { "id": "hsk2-298", "officialOrder": 298, "hanzi": "走", "pinyin": "zǒu", "meaning": "to walk; leave" },
+        { "id": "hsk2-299", "officialOrder": 299, "hanzi": "最", "pinyin": "zuì", "meaning": "most" },
+        { "id": "hsk2-300", "officialOrder": 300, "hanzi": "左边", "pinyin": "zuǒbian", "meaning": "left side" }
+      ]
+    }
+  ]
+}
