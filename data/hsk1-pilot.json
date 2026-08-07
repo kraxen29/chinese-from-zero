@@ -1,0 +1,358 @@
+{
+  "version": "hsk1-pilot-2",
+  "reviewStatus": "editorial",
+  "provenance": "Chinese From Zero HSK 1 Units 1–5 editorial pilot aligned to the official 2015 HSK 1 membership; requires independent qualified-teacher review",
+  "units": {
+    "unit-01": {
+      "scenario": "You arrive at Jade Village and meet a new classmate at the gate.",
+      "learningObjectives": [
+        "Greet someone and ask their name",
+        "Introduce yourself with 我叫…",
+        "Close a first meeting politely"
+      ],
+      "words": {
+        "hsk1-073": {
+          "collocation": "你好",
+          "usageNote": "你 is the everyday singular “you.” Use 您 when you want to sound more respectful.",
+          "register": "everyday",
+          "confusedWith": "你 means one person; 你们 means more than one person."
+        },
+        "hsk1-111": {
+          "collocation": "我的名字",
+          "usageNote": "Use 我 as the subject for “I” and before 的 for “my.”",
+          "register": "everyday",
+          "confusedWith": "我 means I or me; 我的 means my or mine."
+        },
+        "hsk1-112": {
+          "collocation": "我们一起",
+          "usageNote": "我们 includes the speaker and at least one other person.",
+          "register": "everyday",
+          "confusedWith": "我 is singular; 我们 is plural."
+        },
+        "hsk1-104": {
+          "collocation": "他是",
+          "usageNote": "他 refers to a male person. In standard Mandarin, 他 and 她 sound the same.",
+          "register": "everyday",
+          "confusedWith": "他 is written for “he”; 她 is written for “she.”"
+        },
+        "hsk1-105": {
+          "collocation": "她叫",
+          "usageNote": "她 refers to a female person. Its pronunciation is the same as 他.",
+          "register": "everyday",
+          "confusedWith": "她 and 他 are distinguished in writing, not in speech."
+        },
+        "hsk1-046": {
+          "collocation": "我叫…",
+          "usageNote": "Use 叫 between a person and their name: 我叫安娜.",
+          "register": "everyday",
+          "confusedWith": "叫 gives a name here; 是 identifies a person or role."
+        },
+        "hsk1-066": {
+          "collocation": "叫什么名字",
+          "usageNote": "名字 is a person’s name. It normally follows 什么 when asking someone’s name.",
+          "register": "everyday",
+          "confusedWith": "姓 is a family name; 名字 is the person’s full or given name."
+        },
+        "hsk1-086": {
+          "collocation": "认识你",
+          "usageNote": "认识 means to know or become acquainted with a person, place, or character.",
+          "register": "everyday",
+          "confusedWith": "认识 is knowing someone; 知道 is knowing a fact."
+        },
+        "hsk1-076": {
+          "collocation": "好朋友",
+          "usageNote": "Place a description before 朋友, as in 好朋友 or 中国朋友.",
+          "register": "everyday",
+          "confusedWith": "朋友 is a friend; 同学 is specifically a classmate."
+        },
+        "hsk1-031": {
+          "collocation": "很高兴",
+          "usageNote": "高兴 describes feeling happy or pleased. 很 often connects the subject and adjective naturally.",
+          "register": "everyday",
+          "confusedWith": "高兴 is a feeling; 好 is a broader word meaning good or well."
+        }
+      }
+    },
+    "unit-02": {
+      "scenario": "A classmate shows you a family photo and introduces people from school.",
+      "learningObjectives": [
+        "Name close family members",
+        "Identify a person’s role with 是",
+        "Explain a relationship with 我的…"
+      ],
+      "words": {
+        "hsk1-003": {
+          "collocation": "我爸爸",
+          "usageNote": "In close family expressions, Chinese often omits 的: 我爸爸 is natural.",
+          "register": "everyday",
+          "confusedWith": "爸爸 is dad; 父亲 is the more formal word for father."
+        },
+        "hsk1-059": {
+          "collocation": "我妈妈",
+          "usageNote": "妈妈 is the normal spoken word for mom. 我妈妈 is natural without 的.",
+          "register": "everyday",
+          "confusedWith": "妈妈 is everyday; 母亲 is more formal."
+        },
+        "hsk1-026": {
+          "collocation": "他的儿子",
+          "usageNote": "Use 儿子 for someone’s son, normally after a possessor such as 我的 or 他的.",
+          "register": "everyday",
+          "confusedWith": "儿子 is son; 女儿 is daughter."
+        },
+        "hsk1-075": {
+          "collocation": "她的女儿",
+          "usageNote": "The apostrophe in nǚ’ér separates the two syllables clearly in pinyin.",
+          "register": "everyday",
+          "confusedWith": "女儿 is daughter; 女人 means woman."
+        },
+        "hsk1-118": {
+          "collocation": "王先生",
+          "usageNote": "Place 先生 after a family name for “Mr.” It can also mean husband in some contexts.",
+          "register": "polite",
+          "confusedWith": "先生 is a title; 老师 is used for a teacher."
+        },
+        "hsk1-122": {
+          "collocation": "李小姐",
+          "usageNote": "Place 小姐 after a family name for “Miss.” Its social nuance varies by region and situation.",
+          "register": "polite; context-sensitive",
+          "confusedWith": "小姐 is a title; 女儿 means daughter."
+        },
+        "hsk1-054": {
+          "collocation": "中文老师",
+          "usageNote": "Use 老师 after a subject or family name: 中文老师, 王老师.",
+          "register": "respectful everyday",
+          "confusedWith": "老师 is teacher; 先生 is Mr. or gentleman."
+        },
+        "hsk1-127": {
+          "collocation": "中国学生",
+          "usageNote": "学生 names the learner role. Use 是 to identify someone as a student.",
+          "register": "neutral",
+          "confusedWith": "学生 is student; 同学 is a fellow classmate."
+        },
+        "hsk1-109": {
+          "collocation": "我的同学",
+          "usageNote": "同学 means someone who studies in the same class or school.",
+          "register": "everyday",
+          "confusedWith": "同学 is a classmate; 朋友 can be any friend."
+        },
+        "hsk1-085": {
+          "collocation": "三个人",
+          "usageNote": "Use the measure word 个 between most numbers and 人: 三个人.",
+          "register": "neutral",
+          "confusedWith": "人 means person or people; 个人 means an individual when used as a word."
+        }
+      }
+    },
+    "unit-03": {
+      "scenario": "You hear number codes while helping at the village lantern house.",
+      "learningObjectives": [
+        "Recognise 零 through 九 by sound and character",
+        "Keep number sequences in the correct order",
+        "Say a short code clearly"
+      ],
+      "words": {
+        "hsk1-131": {
+          "collocation": "一点儿水",
+          "usageNote": "Use 一点儿 before an uncounted thing to mean a little or a small amount.",
+          "register": "everyday",
+          "confusedWith": "一点儿 describes a small amount; 一 is the number one and normally needs a measure word before a noun."
+        },
+        "hsk1-130": {
+          "collocation": "一个人",
+          "usageNote": "一 is “one.” Its spoken tone can change before another syllable, although dictionaries show yī.",
+          "register": "neutral",
+          "confusedWith": "一 is one; 衣 is a different character with the same basic sound."
+        },
+        "hsk1-027": {
+          "collocation": "二月",
+          "usageNote": "Use 二 in counting, dates, and number sequences. 两 is common before measure words.",
+          "register": "neutral",
+          "confusedWith": "二 is used in 二月 and codes; 两 is natural in 两个人."
+        },
+        "hsk1-087": {
+          "collocation": "三个人",
+          "usageNote": "Use 三 before a measure word or in a number sequence.",
+          "register": "neutral",
+          "confusedWith": "三 is 3; 山 means mountain and has a different tone."
+        },
+        "hsk1-102": {
+          "collocation": "四点",
+          "usageNote": "四 can count objects or name a clock hour, date, floor, or digit.",
+          "register": "neutral",
+          "confusedWith": "四 is 4; 十 is 10."
+        },
+        "hsk1-113": {
+          "collocation": "五月",
+          "usageNote": "五 can stand alone in a sequence or come before a measure or time word.",
+          "register": "neutral",
+          "confusedWith": "五 is 5; 午 appears in time words such as 上午 and 下午."
+        },
+        "hsk1-058": {
+          "collocation": "六点",
+          "usageNote": "六 is used for the number 6 in quantities, time, and codes.",
+          "register": "neutral",
+          "confusedWith": "六 is 6; 流 is a different word pronounced liú."
+        },
+        "hsk1-079": {
+          "collocation": "七个人",
+          "usageNote": "七 is used before measure words and in number sequences.",
+          "register": "neutral",
+          "confusedWith": "七 is 7; 九 is 9."
+        },
+        "hsk1-002": {
+          "collocation": "八月",
+          "usageNote": "八 can name a quantity, date, hour, or digit in a code.",
+          "register": "neutral",
+          "confusedWith": "八 is 8; 爸 in 爸爸 has a different tone."
+        },
+        "hsk1-048": {
+          "collocation": "九岁",
+          "usageNote": "九 is used before measure and time words or as a digit in a sequence.",
+          "register": "neutral",
+          "confusedWith": "九 is 9; 久 means a long time and has a different tone."
+        }
+      }
+    },
+    "unit-04": {
+      "scenario": "You read a village timetable and answer questions about ages, dates, and times.",
+      "learningObjectives": [
+        "Ask small and open quantities",
+        "Read a date from year to day",
+        "Say clock time and duration"
+      ],
+      "words": {
+        "hsk1-094": {
+          "collocation": "十分钟",
+          "usageNote": "十 is ten. Place another digit before or after it to form numbers such as 二十 or 十五.",
+          "register": "neutral",
+          "confusedWith": "十 is 10; 四 is 4."
+        },
+        "hsk1-025": {
+          "collocation": "多少钱",
+          "usageNote": "Use 多少 when the possible quantity is open or not expected to be small.",
+          "register": "everyday",
+          "confusedWith": "多少 asks an open quantity; 几 usually expects a small number."
+        },
+        "hsk1-044": {
+          "collocation": "几岁",
+          "usageNote": "Use 几 when you expect a small count. A measure word normally follows it.",
+          "register": "everyday",
+          "confusedWith": "几 often expects a small number; 多少 is more open."
+        },
+        "hsk1-103": {
+          "collocation": "九岁",
+          "usageNote": "Put 岁 directly after a number to state someone’s age.",
+          "register": "everyday",
+          "confusedWith": "岁 measures age; 年 counts calendar years or duration."
+        },
+        "hsk1-074": {
+          "collocation": "二零二六年",
+          "usageNote": "In a date, 年 follows the year number. Chinese dates move from large units to small ones.",
+          "register": "neutral",
+          "confusedWith": "年 is year; 岁 is years old."
+        },
+        "hsk1-137": {
+          "collocation": "五月",
+          "usageNote": "In dates, place the month number before 月: 五月.",
+          "register": "neutral",
+          "confusedWith": "月 is month in dates and moon in other contexts."
+        },
+        "hsk1-037": {
+          "collocation": "五月八号",
+          "usageNote": "Use 号 after the day number in ordinary spoken dates.",
+          "register": "everyday spoken",
+          "confusedWith": "号 is common in conversation; 日 is more formal and appears more often in written dates."
+        },
+        "hsk1-126": {
+          "collocation": "星期三",
+          "usageNote": "Add 一 through 六 after 星期 for Monday through Saturday; 星期日 or 星期天 is Sunday.",
+          "register": "everyday",
+          "confusedWith": "星期 is a week or weekday label; 周 is another common word for week."
+        },
+        "hsk1-016": {
+          "collocation": "三点",
+          "usageNote": "Put 点 after the hour number. At an exact hour, no minute phrase is needed.",
+          "register": "everyday",
+          "confusedWith": "三点 is 3:00; 三个 counts three items."
+        },
+        "hsk1-030": {
+          "collocation": "十分钟",
+          "usageNote": "分钟 measures a duration in minutes. In clock time, 分 can be used after the minute number.",
+          "register": "neutral",
+          "confusedWith": "十分钟 is a ten-minute duration; 三点十分 is the clock time 3:10."
+        }
+      }
+    },
+    "unit-05": {
+      "scenario": "You check the weather pavilion before making plans for three different days.",
+      "learningObjectives": [
+        "Place a day or time before an event",
+        "Describe simple weather",
+        "Compare yesterday, today, and tomorrow"
+      ],
+      "words": {
+        "hsk1-047": {
+          "collocation": "今天下午",
+          "usageNote": "Place 今天 near the beginning of the sentence before what happens today.",
+          "register": "everyday",
+          "confusedWith": "今天 is today; 现在 is right now."
+        },
+        "hsk1-067": {
+          "collocation": "明天上午",
+          "usageNote": "Mandarin can use context to show future time, so 明天 often makes “will” unnecessary.",
+          "register": "everyday",
+          "confusedWith": "明天 is tomorrow; 昨天 is yesterday."
+        },
+        "hsk1-148": {
+          "collocation": "昨天下午",
+          "usageNote": "昨天 establishes past time. The sentence may still need 了 when a completed change matters.",
+          "register": "everyday",
+          "confusedWith": "昨天 is yesterday; 明天 is tomorrow."
+        },
+        "hsk1-119": {
+          "collocation": "现在几点",
+          "usageNote": "现在 points to the present moment and usually comes before the action or description.",
+          "register": "everyday",
+          "confusedWith": "现在 means now; 今天 covers the whole current day."
+        },
+        "hsk1-095": {
+          "collocation": "什么时候",
+          "usageNote": "时候 means a time or moment. Use 什么时候 to ask when something happens.",
+          "register": "everyday",
+          "confusedWith": "时候 is a time or moment; 时间 is time as a resource or duration."
+        },
+        "hsk1-090": {
+          "collocation": "今天上午",
+          "usageNote": "上午 is the period before noon. Put the broader day before it: 今天上午.",
+          "register": "everyday",
+          "confusedWith": "上午 is morning before noon; 中午 is around noon."
+        },
+        "hsk1-144": {
+          "collocation": "今天中午",
+          "usageNote": "中午 refers to the middle of the day, especially around lunchtime.",
+          "register": "everyday",
+          "confusedWith": "中午 is noon; 下午 is afternoon."
+        },
+        "hsk1-116": {
+          "collocation": "明天下午",
+          "usageNote": "下午 covers the period after noon. Put the day before it.",
+          "register": "everyday",
+          "confusedWith": "下午 is afternoon; 上午 is morning."
+        },
+        "hsk1-107": {
+          "collocation": "今天天气",
+          "usageNote": "天气 is the general weather condition and is commonly followed by an adjective.",
+          "register": "everyday",
+          "confusedWith": "天气 is weather; 下雨 describes the event of raining."
+        },
+        "hsk1-117": {
+          "collocation": "明天下雨",
+          "usageNote": "下雨 works as a verb phrase, so Chinese does not need 是 before it.",
+          "register": "everyday",
+          "confusedWith": "Say 今天下雨, not 今天是下雨."
+        }
+      }
+    }
+  },
+  "curriculumRevision": "hsk-2015-aligned-v1"
+}

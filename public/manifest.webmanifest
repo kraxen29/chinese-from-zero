@@ -1,0 +1,38 @@
+{
+  "id": "/",
+  "name": "Chinese From Zero",
+  "short_name": "CFZ Chinese",
+  "description": "A personalized HSK 1–6 Chinese learning path with lessons, practice, review, and material scanning.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fff8e8",
+  "theme_color": "#0f7a55",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Continue learning",
+      "short_name": "Learn",
+      "url": "/?view=learn"
+    },
+    {
+      "name": "Review mistakes",
+      "short_name": "Review",
+      "url": "/?view=practice"
+    },
+    {
+      "name": "Scan material",
+      "short_name": "Scan",
+      "url": "/?view=scan"
+    }
+  ]
+}

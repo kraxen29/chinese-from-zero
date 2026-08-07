@@ -24,27 +24,14 @@ const SKILL_WEIGHTS = {
 
 function buildAssessment(options) {
   const settings = normalizeOptions(options);
-  const levels = getAssessmentLevels(settings.path, settings.startLevel);
-  const questions = [];
-
-  levels.forEach(function (level) {
-    SKILLS.forEach(function (skill) {
-      const question = assessmentData.questions.find(function (candidate) {
-        return candidate.hskLevel === level && candidate.skill === skill;
-      });
-
-      if (question) {
-        questions.push(toPublicQuestion(question));
-      }
-    });
-  });
 
   return {
     version: assessmentData.version,
+    mode: settings.mode,
     path: settings.path,
     startLevel: settings.startLevel,
-    estimatedMinutes: settings.path === "beginner" ? 5 : 7,
-    questions: interleaveQuestions(questions)
+    estimatedMinutes: settings.mode === "diagnostic" ? 12 : 4,
+    questions: selectAssessmentQuestions(settings)
   };
 }
 
@@ -74,6 +61,7 @@ function scoreAssessment(options) {
     })
   );
   const skillScores = {};
+  const skillEvidence = {};
   const levelEvidence = {};
   const missedQuestions = [];
 
@@ -83,9 +71,13 @@ function scoreAssessment(options) {
     });
     const result = calculateWeightedScore(questions, answerByQuestionId);
     skillScores[skill] = result.score;
+    skillEvidence[skill] = {
+      answeredCount: result.answeredCount,
+      questionCount: result.questionCount
+    };
   });
 
-  getAssessmentLevels(settings.path, settings.startLevel).forEach(
+  getScoredLevels(settings).forEach(
     function (level) {
       const questions = assessmentData.questions.filter(function (question) {
         return permittedIds.has(question.id) && question.hskLevel === level;
@@ -123,12 +115,15 @@ function scoreAssessment(options) {
       return total + skillScores[skill] * SKILL_WEIGHTS[skill];
     }, 0)
   );
-  const estimatedLevel = estimateLevel({
-    path: settings.path,
-    startLevel: settings.startLevel,
-    overall: overall,
-    levelEvidence: levelEvidence
-  });
+  const estimatedLevel =
+    settings.mode === "diagnostic"
+      ? estimateDiagnosticLevel(settings, levelEvidence)
+      : estimateLevel({
+          path: settings.path,
+          startLevel: settings.startLevel,
+          overall: overall,
+          levelEvidence: levelEvidence
+        });
   const sortedSkills = SKILLS.slice().sort(function (left, right) {
     return skillScores[right] - skillScores[left];
   });
@@ -143,7 +138,8 @@ function scoreAssessment(options) {
   const confidence = getConfidence(
     answeredCount,
     permitted.length,
-    historySessions
+    historySessions,
+    settings.mode
   );
   const dailyMinutes = [5, 10, 20].includes(Number(options && options.dailyMinutes))
     ? Number(options.dailyMinutes)
@@ -151,6 +147,7 @@ function scoreAssessment(options) {
 
   return {
     version: assessmentData.version,
+    mode: settings.mode,
     completedAt: new Date().toISOString(),
     path: settings.path,
     startLevel: "hsk" + settings.startLevel,
@@ -163,6 +160,7 @@ function scoreAssessment(options) {
     answeredCount: answeredCount,
     questionCount: permitted.length,
     skillScores: skillScores,
+    skillEvidence: skillEvidence,
     strongestSkill: strongestSkill,
     weakestSkill: weakestSkill,
     recommendedStartingPoint:
@@ -175,7 +173,9 @@ function scoreAssessment(options) {
       formula:
         "Vocabulary and listening are 20% each. Reading, grammar, Hanzi, and production are 15% each. Every score uses only answered assessment items.",
       estimateRule:
-        "The starting estimate moves up, stays level, or moves down according to total accuracy and performance on the hardest questions shown."
+        settings.mode === "diagnostic"
+          ? "The diagnostic checks all six skills at each relevant HSK level. A level is reached only when its score and the cumulative evidence below it both pass the threshold."
+          : "The starting estimate moves up, stays level, or moves down according to total accuracy and performance on the hardest questions shown."
     },
     sevenDayPlan: buildSevenDayPlan(weakestSkill, dailyMinutes, estimatedLevel),
     thirtyDayTarget: buildThirtyDayTarget(
@@ -190,10 +190,15 @@ function scoreAssessment(options) {
 function calculateWeightedScore(questions, answers) {
   let earned = 0;
   let possible = 0;
+  let answeredCount = 0;
 
   questions.forEach(function (question) {
     const difficultyWeight = 0.7 + question.hskLevel * 0.1;
     possible += difficultyWeight;
+
+    if (answers.has(question.id)) {
+      answeredCount += 1;
+    }
 
     if (answers.get(question.id) === question.answerIndex) {
       earned += difficultyWeight;
@@ -201,7 +206,9 @@ function calculateWeightedScore(questions, answers) {
   });
 
   return {
-    score: possible ? Math.round((earned / possible) * 100) : 0
+    score: possible ? Math.round((earned / possible) * 100) : 0,
+    answeredCount: answeredCount,
+    questionCount: questions.length
   };
 }
 
@@ -231,20 +238,100 @@ function estimateLevel(options) {
     : Math.max(options.startLevel - 2, 1);
 }
 
+function estimateDiagnosticLevel(settings, levelEvidence) {
+  const levels = getScoredLevels(settings);
+  let reachedLevel = 0;
+  let cumulative = 0;
+
+  for (let index = 0; index < levels.length; index += 1) {
+    const level = levels[index];
+    const score = levelEvidence["hsk" + level] || 0;
+    cumulative += score;
+    const cumulativeAverage = cumulative / (index + 1);
+
+    if (level === 1 && score < 45) {
+      return 0;
+    }
+
+    if (score >= 50 && cumulativeAverage >= 58) {
+      reachedLevel = level;
+    }
+  }
+
+  return reachedLevel;
+}
+
+function selectAssessmentQuestions(settings) {
+  if (settings.mode === "diagnostic") {
+    const levels = getScoredLevels(settings);
+
+    return interleaveQuestions(
+      assessmentData.questions
+        .filter(function (question) {
+          return levels.includes(question.hskLevel);
+        })
+        .map(toPublicQuestion)
+    );
+  }
+
+  const coreLevel = settings.path === "beginner" ? 1 : settings.startLevel;
+  const selected = SKILLS.map(function (skill) {
+    return findQuestion(coreLevel, skill);
+  });
+  const calibrationSkills = ["vocabulary", "listening", "reading", "grammar"];
+
+  if (settings.path === "beginner") {
+    calibrationSkills.forEach(function (skill) {
+      selected.push(findQuestion(2, skill));
+    });
+  } else if (coreLevel === 1 || coreLevel === 6) {
+    const calibrationLevel = coreLevel === 1 ? 2 : 5;
+
+    calibrationSkills.forEach(function (skill) {
+      selected.push(findQuestion(calibrationLevel, skill));
+    });
+  } else {
+    ["vocabulary", "listening"].forEach(function (skill) {
+      selected.push(findQuestion(coreLevel - 1, skill));
+    });
+    ["reading", "grammar"].forEach(function (skill) {
+      selected.push(findQuestion(coreLevel + 1, skill));
+    });
+  }
+
+  return interleaveQuestions(
+    selected.filter(Boolean).map(toPublicQuestion)
+  ).slice(0, 10);
+}
+
+function findQuestion(level, skill) {
+  return assessmentData.questions.find(function (question) {
+    return question.hskLevel === level && question.skill === skill;
+  });
+}
+
 function getAssessmentLevels(pathValue, startLevel) {
   if (pathValue === "beginner") {
     return [1, 2];
   }
 
-  if (startLevel <= 2) {
-    return [1, 2, 3];
+  if (startLevel === 1) {
+    return [1, 2];
   }
 
-  if (startLevel >= 5) {
-    return [4, 5, 6];
+  if (startLevel === 6) {
+    return [5, 6];
   }
 
   return [startLevel - 1, startLevel, startLevel + 1];
+}
+
+function getScoredLevels(settings) {
+  if (settings.mode === "diagnostic") {
+    return settings.path === "beginner" ? [1, 2] : [1, 2, 3, 4, 5, 6];
+  }
+
+  return getAssessmentLevels(settings.path, settings.startLevel);
 }
 
 function normalizeOptions(options) {
@@ -254,6 +341,7 @@ function normalizeOptions(options) {
   const parsedLevel = Number.parseInt(rawLevel.replace("hsk", ""), 10);
 
   return {
+    mode: source.mode === "diagnostic" ? "diagnostic" : "quick",
     path: pathValue,
     startLevel:
       Number.isInteger(parsedLevel) && parsedLevel >= 1 && parsedLevel <= 6
@@ -282,25 +370,27 @@ function interleaveQuestions(questions) {
   );
 
   return questions.slice().sort(function (left, right) {
-    const skillDifference =
-      skillOrder.get(left.skill) - skillOrder.get(right.skill);
+    const levelDifference = left.hskLevel - right.hskLevel;
 
-    if (skillDifference !== 0) {
-      return skillDifference;
+    if (levelDifference !== 0) {
+      return levelDifference;
     }
 
-    return left.hskLevel - right.hskLevel;
+    return skillOrder.get(left.skill) - skillOrder.get(right.skill);
   });
 }
 
-function getConfidence(answeredCount, questionCount, historySessions) {
+function getConfidence(answeredCount, questionCount, historySessions, mode) {
   const completion = questionCount ? answeredCount / questionCount : 0;
 
   if (completion < 0.75) {
     return "Low";
   }
 
-  if (historySessions >= 5) {
+  if (
+    historySessions >= 5 ||
+    (mode === "diagnostic" && questionCount >= 24 && completion >= 0.9)
+  ) {
     return "High";
   }
 

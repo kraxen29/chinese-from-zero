@@ -97,6 +97,126 @@ const GRAMMAR_PATTERNS = [
     }
   },
   {
+    id: "although-but",
+    label: "Acknowledging a contrast",
+    form: "虽然…但是 / 可是…",
+    explanation:
+      "虽然 introduces the situation that creates one expectation. 但是 or 可是 introduces the contrasting reality.",
+    test: function (text) {
+      return text.includes("虽然") && (text.includes("但是") || text.includes("可是"));
+    }
+  },
+  {
+    id: "except-besides",
+    label: "Adding or excluding information",
+    form: "除了…以外，…都 / 还 / 也…",
+    explanation:
+      "除了…以外 creates an exception or adds another item. 都 normally excludes; 还 or 也 normally adds.",
+    test: function (text) {
+      return text.includes("除了") && text.includes("以外");
+    }
+  },
+  {
+    id: "simultaneous",
+    label: "Two simultaneous actions",
+    form: "一边…一边…",
+    explanation:
+      "一边…一边… connects two actions performed by the same subject during the same period.",
+    test: function (text) {
+      return (text.match(/一边/gu) || []).length >= 2;
+    }
+  },
+  {
+    id: "increasing-change",
+    label: "A continuing change",
+    form: "越来越 + quality / action",
+    explanation:
+      "越来越 presents a quality or action as changing progressively over time.",
+    test: function (text) {
+      return text.includes("越来越");
+    }
+  },
+  {
+    id: "condition-result",
+    label: "A sufficient condition",
+    form: "只要…就…",
+    explanation:
+      "只要 introduces the condition that is sufficient for the result introduced by 就.",
+    test: function (text) {
+      return text.includes("只要") && text.includes("就");
+    }
+  },
+  {
+    id: "addition",
+    label: "Adding a stronger point",
+    form: "不但…而且…",
+    explanation:
+      "不但 introduces one true point and 而且 adds another, often stronger, point.",
+    test: function (text) {
+      return text.includes("不但") && text.includes("而且");
+    }
+  },
+  {
+    id: "preference",
+    label: "Choosing the better option",
+    form: "与其…不如…",
+    explanation:
+      "与其 presents the less desirable option; 不如 introduces the preferred alternative.",
+    test: function (text) {
+      return text.includes("与其") && text.includes("不如");
+    }
+  },
+  {
+    id: "concession",
+    label: "A result despite a condition",
+    form: "即使…也…",
+    explanation:
+      "即使 introduces an extreme or hypothetical condition and 也 shows that the result still holds.",
+    test: function (text) {
+      return text.includes("即使") && text.includes("也");
+    }
+  },
+  {
+    id: "unconditional",
+    label: "A result under every condition",
+    form: "无论…都 / 也…",
+    explanation:
+      "无论 introduces alternatives or changing conditions; 都 or 也 presents the result that stays the same.",
+    test: function (text) {
+      return text.includes("无论") && (text.includes("都") || text.includes("也"));
+    }
+  },
+  {
+    id: "reason-emphasis",
+    label: "Emphasising the reason",
+    form: "之所以…是因为…",
+    explanation:
+      "之所以 marks the result being explained; 是因为 introduces its reason.",
+    test: function (text) {
+      return text.includes("之所以") && text.includes("是因为");
+    }
+  },
+  {
+    id: "given-condition",
+    label: "Acting on an accepted fact",
+    form: "既然…就…",
+    explanation:
+      "既然 treats a condition as already accepted, then 就 introduces the natural decision or conclusion.",
+    test: function (text) {
+      return text.includes("既然") && text.includes("就");
+    }
+  },
+  {
+    id: "means-method",
+    label: "Explaining a method",
+    form: "通过 + method + result",
+    explanation:
+      "通过 introduces the method, channel, or process used to reach a result.",
+    test: function (text) {
+      return text.includes("通过");
+    }
+  },
+  {
     id: "question-ma",
     label: "Yes-or-no question",
     form: "statement + 吗？",
@@ -260,7 +380,14 @@ function createBrainAnalyzer(curricula) {
         suggestion: buildReviewSuggestion(newConcepts.length, grammar.length, sentences.length)
       },
       unknownCharacters: Array.from(unknownCharacters).slice(0, 60),
-      method: "offline-structured-hsk-analysis-v2"
+      quality: {
+        vocabularyMatching: "longest known HSK word first",
+        grammarPatternsAvailable: GRAMMAR_PATTERNS.length,
+        translationMode: "vocabulary gloss, not automatic full-sentence translation",
+        limitation:
+          "Offline analysis cannot reliably judge every unfamiliar grammar pattern, natural translation, or open-ended sentence."
+      },
+      method: "offline-structured-hsk-analysis-v3"
     };
   };
 }

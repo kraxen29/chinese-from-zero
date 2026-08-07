@@ -1,0 +1,554 @@
+/* Version 0.67.0 — premium adaptive journey and visible personalization */
+
+.ui-v67 {
+  --v67-ink: #12382e;
+  --v67-jade: #0b7352;
+  --v67-jade-deep: #063f32;
+  --v67-lime: #d9f563;
+  --v67-gold: #d5a744;
+  --v67-paper: #fffaf0;
+  --v67-coral: #d66b49;
+  --v67-ease: cubic-bezier(0.2, 0.78, 0.2, 1);
+}
+
+/* Home: make the living world and the adaptive decision feel connected. */
+
+.ui-v67 .jade-village-home {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(217, 245, 99, 0.12), transparent 24rem),
+    linear-gradient(180deg, #eaf4db 0%, #fff7e7 42%, #f4edda 100%);
+}
+
+.ui-v67 .village-welcome {
+  border-color: rgba(235, 201, 107, 0.42);
+  box-shadow:
+    0 34px 78px rgba(13, 61, 44, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+.ui-v67 .village-welcome::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(6, 48, 36, 0.08), transparent 34%),
+    linear-gradient(0deg, rgba(7, 47, 35, 0.3), transparent 38%);
+  content: "";
+  pointer-events: none;
+}
+
+.ui-v67 .village-greeting-bar,
+.ui-v67 .village-status-ribbon,
+.ui-v67 .village-active-plan,
+.ui-v67 .long-guide-bubble {
+  z-index: 1;
+}
+
+.ui-v67 .village-greeting-bar h2 {
+  max-width: 570px;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(255, 253, 228, 0.46);
+}
+
+.ui-v67 .village-avatar-button {
+  border: 2px solid rgba(255, 242, 181, 0.9);
+  background:
+    radial-gradient(circle at 36% 22%, rgba(225, 247, 114, 0.7), transparent 34%),
+    linear-gradient(145deg, #17865f, #074c3a);
+  box-shadow:
+    0 0 0 6px rgba(255, 246, 199, 0.17),
+    0 16px 30px rgba(4, 50, 36, 0.28);
+}
+
+.ui-v67 .village-status-ribbon {
+  border-color: rgba(255, 255, 255, 0.46);
+  background: rgba(255, 252, 228, 0.82);
+  box-shadow:
+    0 18px 36px rgba(6, 54, 38, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px) saturate(1.15);
+}
+
+.ui-v67 .village-status-ribbon > div:not(:last-child) {
+  border-right-color: rgba(34, 101, 73, 0.13);
+}
+
+.ui-v67 .village-active-plan {
+  border-color: rgba(229, 200, 109, 0.48);
+  background:
+    radial-gradient(circle at 5% 0%, rgba(218, 245, 100, 0.19), transparent 8rem),
+    linear-gradient(135deg, rgba(5, 69, 51, 0.96), rgba(7, 89, 62, 0.92));
+  box-shadow:
+    0 16px 34px rgba(5, 59, 43, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(14px);
+}
+
+.ui-v67 .village-active-plan small,
+.ui-v67 .village-active-plan strong,
+.ui-v67 .village-active-plan b {
+  color: #fffceb;
+}
+
+.ui-v67 .village-active-plan > span:first-child {
+  color: var(--v67-jade-deep);
+  background: linear-gradient(145deg, #e7f889, #b9e54f);
+  box-shadow: 0 7px 18px rgba(3, 43, 31, 0.22);
+}
+
+.ui-v67 .long-guide-bubble {
+  border-color: rgba(230, 200, 110, 0.42);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(218, 245, 99, 0.22), transparent 10rem),
+    rgba(255, 250, 230, 0.91);
+  box-shadow:
+    0 19px 40px rgba(6, 52, 38, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
+}
+
+.ui-v67 .long-guide-bubble .long-dragon-portrait {
+  border: 3px solid rgba(255, 247, 201, 0.96);
+  box-shadow:
+    0 0 0 4px rgba(23, 126, 86, 0.15),
+    0 10px 20px rgba(7, 63, 44, 0.2);
+}
+
+/* Today's choice: evidence, fit and consequence are visible before the CTA. */
+
+.ui-v67 .adaptive-today-plan {
+  overflow: visible;
+  border-color: rgba(122, 83, 30, 0.26);
+  background:
+    radial-gradient(circle at 96% 0%, rgba(217, 245, 99, 0.2), transparent 18rem),
+    linear-gradient(155deg, rgba(255, 252, 236, 0.99), rgba(246, 232, 197, 0.98));
+  box-shadow:
+    0 34px 72px rgba(24, 61, 43, 0.2),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.42);
+}
+
+.ui-v67 .adaptive-today-plan::before {
+  right: 30px;
+  left: 30px;
+  height: 11px;
+  border-color: rgba(88, 61, 24, 0.32);
+  background: linear-gradient(180deg, #efd887, #b77c31);
+  box-shadow:
+    0 5px 12px rgba(68, 45, 20, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.52);
+}
+
+.ui-v67 .adaptive-plan-heading > div:first-child > span {
+  display: inline-flex;
+  padding: 5px 9px;
+  border: 1px solid rgba(11, 115, 82, 0.14);
+  border-radius: 999px;
+  background: rgba(225, 242, 191, 0.62);
+}
+
+.ui-v67 .adaptive-plan-heading h2 {
+  max-width: 580px;
+  text-wrap: balance;
+}
+
+.ui-v67 .adaptive-plan-score {
+  border-color: rgba(213, 167, 68, 0.35);
+  background: linear-gradient(145deg, rgba(255, 252, 225, 0.96), rgba(225, 242, 190, 0.9));
+  box-shadow:
+    0 12px 24px rgba(48, 78, 46, 0.1),
+    inset 0 1px 0 #fff;
+}
+
+.ui-v67 .adaptive-plan-progress {
+  height: 8px;
+  margin-bottom: 13px;
+  border: 0;
+  background: rgba(31, 87, 60, 0.12);
+}
+
+.ui-v67 .adaptive-plan-progress span {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #d3a641, #d9f563 42%, #0c7b57);
+}
+
+.ui-v67 .adaptive-plan-progress span::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 15%, rgba(255, 255, 255, 0.62), transparent 78%);
+  content: "";
+  animation: v67-shimmer 2.8s ease-in-out infinite;
+}
+
+.ui-v67 .personalization-proof-grid {
+  display: grid;
+  margin: 0 0 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ui-v67 .personalization-proof-grid article {
+  position: relative;
+  min-width: 0;
+  padding: 11px 12px 10px;
+  overflow: hidden;
+  border: 1px solid rgba(31, 99, 68, 0.13);
+  border-radius: 16px;
+  background: rgba(255, 254, 244, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ui-v67 .personalization-proof-grid article::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--v67-gold), var(--v67-lime), var(--v67-jade));
+  content: "";
+}
+
+.ui-v67 .personalization-proof-grid span {
+  display: block;
+  margin-bottom: 4px;
+  color: #668070;
+  font-size: 0.46rem;
+  font-weight: 950;
+  letter-spacing: 0.12em;
+}
+
+.ui-v67 .personalization-proof-grid strong {
+  display: -webkit-box;
+  min-height: 2.35em;
+  overflow: hidden;
+  color: var(--v67-ink);
+  font-size: 0.67rem;
+  line-height: 1.2;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ui-v67 .personalization-proof-grid p {
+  display: -webkit-box;
+  min-height: 2.5em;
+  margin: 4px 0 0;
+  overflow: hidden;
+  color: #627369;
+  font-size: 0.54rem;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ui-v67 .adaptive-plan-list::before {
+  display: none;
+}
+
+.ui-v67 .adaptive-mission-card.focus-mission {
+  isolation: isolate;
+  min-height: 166px;
+  overflow: hidden;
+  border-color: rgba(229, 210, 118, 0.4);
+  background:
+    radial-gradient(circle at 95% 0%, rgba(217, 245, 99, 0.21), transparent 14rem),
+    radial-gradient(circle at 5% 100%, rgba(42, 149, 103, 0.19), transparent 13rem),
+    linear-gradient(145deg, #0b6b4c, #063c31);
+  box-shadow:
+    0 21px 40px rgba(4, 60, 42, 0.27),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+}
+
+.ui-v67 .adaptive-mission-card.focus-mission::before {
+  position: absolute;
+  z-index: -1;
+  top: -90px;
+  right: -70px;
+  width: 210px;
+  height: 210px;
+  border: 1px solid rgba(228, 245, 167, 0.11);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 22px rgba(228, 245, 167, 0.035),
+    0 0 0 44px rgba(228, 245, 167, 0.025);
+  content: "";
+}
+
+.ui-v67 .adaptive-mission-card.focus-mission[data-mission-action="repair"] {
+  background:
+    radial-gradient(circle at 95% 0%, rgba(244, 187, 95, 0.24), transparent 14rem),
+    linear-gradient(145deg, #165f47, #573b29);
+}
+
+.ui-v67 .adaptive-mission-step > span {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 25%, #e7f991, #9bc746 56%, #558f36);
+  box-shadow:
+    0 0 0 5px rgba(218, 245, 99, 0.1),
+    0 9px 20px rgba(2, 45, 31, 0.28);
+}
+
+.ui-v67 .adaptive-mission-step small {
+  max-width: 48px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.ui-v67 .adaptive-mission-copy h3 {
+  max-width: 430px;
+  font-size: clamp(1.12rem, 3.5vw, 1.42rem);
+  text-wrap: balance;
+}
+
+.ui-v67 .focus-mission .adaptive-mission-action {
+  min-height: 48px;
+  border: 1px solid rgba(242, 255, 178, 0.7);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #e5fa82, #bfe957);
+  box-shadow:
+    0 5px 0 #739d31,
+    0 10px 24px rgba(2, 37, 27, 0.22);
+  font-size: 0.74rem;
+}
+
+.ui-v67 .adaptive-plan-completion {
+  color: #536d5d;
+}
+
+/* Personalization: turn selected choices into confident commitments. */
+
+.ui-v67 .calibration-panel {
+  position: relative;
+  background:
+    radial-gradient(circle at 95% 4%, rgba(217, 245, 99, 0.24), transparent 19rem),
+    radial-gradient(circle at 4% 100%, rgba(216, 168, 68, 0.13), transparent 22rem),
+    linear-gradient(150deg, #fffdf5, #f4e7c9);
+}
+
+.ui-v67 .calibration-panel::before {
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(201, 160, 74, 0.16);
+  border-radius: 30px;
+  content: "";
+  pointer-events: none;
+}
+
+.ui-v67 .calibration-progress-track {
+  height: 10px;
+  border: 1px solid rgba(22, 92, 63, 0.08);
+  background: rgba(12, 81, 57, 0.1);
+  box-shadow: inset 0 2px 4px rgba(8, 58, 40, 0.07);
+}
+
+.ui-v67 .calibration-progress-track i {
+  background: linear-gradient(90deg, #0a7351, #81c34f 55%, #d9f563);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.25) inset,
+    0 0 18px rgba(85, 181, 94, 0.32);
+}
+
+.ui-v67 .calibration-heading h2 {
+  max-width: 720px;
+  text-wrap: balance;
+}
+
+.ui-v67 .calibration-steps .personalization-option {
+  border-color: rgba(42, 94, 67, 0.14);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(250, 246, 226, 0.82));
+  box-shadow:
+    0 11px 24px rgba(39, 75, 53, 0.07),
+    inset 0 1px 0 #fff;
+}
+
+.ui-v67 .calibration-steps .personalization-option.selected {
+  border-color: rgba(208, 168, 67, 0.56);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(218, 245, 99, 0.4), transparent 10rem),
+    linear-gradient(145deg, #e8f5cd, #fff6cf);
+  box-shadow:
+    0 0 0 3px rgba(20, 128, 86, 0.1),
+    0 18px 34px rgba(24, 93, 61, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.ui-v67 .calibration-steps .personalization-option.selected b {
+  color: #fffced;
+  background:
+    radial-gradient(circle at 32% 22%, rgba(218, 245, 99, 0.4), transparent 32%),
+    linear-gradient(145deg, #18845e, #07503c);
+  box-shadow: 0 9px 18px rgba(8, 78, 54, 0.2);
+}
+
+.ui-v67 .calibration-summary {
+  padding: 12px 14px;
+  border: 1px solid rgba(218, 245, 99, 0.19);
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(218, 245, 99, 0.18), transparent 9rem),
+    linear-gradient(145deg, #0b694d, #073d31);
+  box-shadow: 0 14px 28px rgba(5, 55, 40, 0.17);
+}
+
+.ui-v67 .calibration-summary span {
+  color: #d9f563;
+}
+
+.ui-v67 .calibration-summary strong {
+  color: #fffbe7;
+}
+
+/* Progress: separate gains, attention and action at a glance. */
+
+.ui-v67 .jade-insights-overview {
+  overflow: hidden;
+  border-color: rgba(210, 170, 73, 0.34);
+  background:
+    linear-gradient(180deg, rgba(234, 248, 212, 0.92), rgba(255, 247, 222, 0.97)),
+    url("assets/remake/profile-awakening.jpg") center top / cover no-repeat;
+}
+
+.ui-v67 .jade-insights-overview > header h2 {
+  max-width: 720px;
+  text-wrap: balance;
+}
+
+.ui-v67 .insight-story-grid article {
+  overflow: hidden;
+  border: 1px solid rgba(28, 100, 69, 0.14);
+  background: rgba(255, 254, 241, 0.84);
+  box-shadow:
+    0 14px 30px rgba(30, 73, 51, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.ui-v67 .insight-story-grid article.improved {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(218, 245, 99, 0.25), transparent 10rem),
+    linear-gradient(145deg, rgba(223, 245, 204, 0.94), rgba(255, 254, 235, 0.94));
+}
+
+.ui-v67 .insight-story-grid article.attention {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(235, 132, 81, 0.18), transparent 10rem),
+    linear-gradient(145deg, rgba(255, 238, 216, 0.96), rgba(255, 253, 235, 0.94));
+}
+
+.ui-v67 .insight-next-step {
+  border-color: rgba(229, 202, 117, 0.4);
+  color: #fffceb;
+  background:
+    radial-gradient(circle at 92% 0%, rgba(218, 245, 99, 0.19), transparent 13rem),
+    linear-gradient(145deg, #0d7653, #063e31);
+  box-shadow: 0 22px 42px rgba(6, 61, 43, 0.22);
+}
+
+.ui-v67 .insight-next-step small {
+  color: #d9f563;
+}
+
+.ui-v67 .insight-next-step strong {
+  color: #fffced;
+}
+
+.ui-v67 .insight-next-step p {
+  color: rgba(248, 250, 228, 0.75);
+}
+
+.ui-v67 .insight-next-step img {
+  border: 3px solid rgba(255, 245, 187, 0.9);
+  box-shadow:
+    0 0 0 5px rgba(218, 245, 99, 0.09),
+    0 10px 22px rgba(2, 43, 30, 0.26);
+}
+
+.ui-v67 .insight-next-step .button {
+  color: var(--v67-jade-deep);
+  background: linear-gradient(180deg, #e4f982, #bae452);
+  box-shadow:
+    0 5px 0 #71972f,
+    0 10px 22px rgba(2, 40, 28, 0.22);
+}
+
+.ui-v67 #progress-view {
+  padding-bottom: 34px;
+}
+
+@keyframes v67-shimmer {
+  0%,
+  28% {
+    transform: translateX(-115%);
+  }
+  74%,
+  100% {
+    transform: translateX(115%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-v67 .village-active-plan:hover,
+  .ui-v67 .calibration-steps .personalization-option:hover {
+    transform: translateY(-4px);
+  }
+
+  .ui-v67 .focus-mission .adaptive-mission-action:hover {
+    filter: brightness(1.04) saturate(1.05);
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 620px) {
+  .ui-v67 .personalization-proof-grid {
+    gap: 6px;
+  }
+
+  .ui-v67 .personalization-proof-grid article {
+    padding: 10px 8px 9px;
+    border-radius: 14px;
+  }
+
+  .ui-v67 .personalization-proof-grid strong {
+    font-size: 0.6rem;
+  }
+
+  .ui-v67 .personalization-proof-grid p {
+    font-size: 0.49rem;
+  }
+
+  .ui-v67 .adaptive-mission-card.focus-mission {
+    min-height: 174px;
+  }
+
+  .ui-v67 .calibration-panel::before {
+    inset: 8px;
+    border-radius: 22px;
+  }
+
+  .ui-v67 .calibration-summary {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ui-v67 .personalization-proof-grid article:nth-child(3) {
+    display: none;
+  }
+
+  .ui-v67 .personalization-proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-v67 .adaptive-plan-progress span::after {
+    animation: none;
+  }
+
+  .ui-v67 .village-active-plan,
+  .ui-v67 .calibration-steps .personalization-option,
+  .ui-v67 .focus-mission .adaptive-mission-action {
+    transition: none;
+  }
+}

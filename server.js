@@ -3,13 +3,36 @@
 const fs = require("fs");
 const path = require("path");
 const express = require("express");
+const environmentPath = path.join(__dirname, ".env");
+
+if (fs.existsSync(environmentPath) && typeof process.loadEnvFile === "function") {
+  try {
+    process.loadEnvFile(environmentPath);
+  } catch (error) {
+    console.warn("The local .env file could not be loaded.");
+  }
+}
+
 const { buildAssessment, scoreAssessment } = require("./assessment");
+const { createTutorService } = require("./ai-tutor");
 const { createBrainAnalyzer } = require("./brain");
+const { createContentStudio } = require("./content-studio");
+const { enrichCurriculum } = require("./lesson-engine");
 const { createOcrService } = require("./ocr");
 const {
+  createPronunciationService
+} = require("./pronunciation-service");
+const { createSpeechService } = require("./speech-service");
+const learnerModel = require("./public/learner-model");
+const learnerProfileStore = require("./public/learner-profile-store");
+const {
   deleteQuizResults,
+  getLearnerProfile,
   getProgressSummary,
+  listLearningEvents,
   listQuizResults,
+  saveLearnerProfile,
+  saveLearningEvents,
   saveQuizResult
 } = require("./database");
 
@@ -37,7 +60,34 @@ const brainOcrLimiter = createRateLimiter({
   windowMs: rateLimitWindowMs,
   message: "Too many photo-reading requests. Please wait before scanning again."
 });
+const tutorLimiter = createRateLimiter({
+  maximum: readPositiveInteger(process.env.TUTOR_RATE_LIMIT_MAX, 20),
+  windowMs: rateLimitWindowMs,
+  message: "Too many tutor requests. Please wait before asking again."
+});
+const speechLimiter = createRateLimiter({
+  maximum: readPositiveInteger(process.env.SPEECH_RATE_LIMIT_MAX, 120),
+  windowMs: rateLimitWindowMs,
+  message: "Too many speech requests. Please wait before playing more audio."
+});
+const pronunciationLimiter = createRateLimiter({
+  maximum: readPositiveInteger(
+    process.env.SPEECH_ASSESSMENT_RATE_LIMIT_MAX,
+    30
+  ),
+  windowMs: rateLimitWindowMs,
+  message:
+    "Too many pronunciation assessments. Please practise locally, then try again."
+});
+const contentStudioLimiter = createRateLimiter({
+  maximum: readPositiveInteger(process.env.CONTENT_AI_RATE_LIMIT_MAX, 6),
+  windowMs: rateLimitWindowMs,
+  message:
+    "Too many Content Studio generation requests. Review the current draft before trying again."
+});
 const publicFolder = path.join(__dirname, "public");
+const studioFolder = path.join(__dirname, "studio");
+const contentDraftFolder = path.join(__dirname, "content-drafts");
 const curriculumPath = path.join(__dirname, "data", "hsk1.json");
 const hsk2CurriculumPath = path.join(__dirname, "data", "hsk2.json");
 const hsk3CurriculumPath = path.join(__dirname, "data", "hsk3.json");
@@ -51,21 +101,29 @@ const conversationsPath = path.join(
   "data",
   "conversations.json"
 );
-const hsk1Curriculum = JSON.parse(fs.readFileSync(curriculumPath, "utf8"));
-const hsk2Curriculum = JSON.parse(
-  fs.readFileSync(hsk2CurriculumPath, "utf8")
+const hsk1Curriculum = enrichCurriculum(
+  "hsk1",
+  JSON.parse(fs.readFileSync(curriculumPath, "utf8"))
 );
-const hsk3Curriculum = JSON.parse(
-  fs.readFileSync(hsk3CurriculumPath, "utf8")
+const hsk2Curriculum = enrichCurriculum(
+  "hsk2",
+  JSON.parse(fs.readFileSync(hsk2CurriculumPath, "utf8"))
 );
-const hsk4Curriculum = JSON.parse(
-  fs.readFileSync(hsk4CurriculumPath, "utf8")
+const hsk3Curriculum = enrichCurriculum(
+  "hsk3",
+  JSON.parse(fs.readFileSync(hsk3CurriculumPath, "utf8"))
 );
-const hsk5Curriculum = JSON.parse(
-  fs.readFileSync(hsk5CurriculumPath, "utf8")
+const hsk4Curriculum = enrichCurriculum(
+  "hsk4",
+  JSON.parse(fs.readFileSync(hsk4CurriculumPath, "utf8"))
 );
-const hsk6Curriculum = JSON.parse(
-  fs.readFileSync(hsk6CurriculumPath, "utf8")
+const hsk5Curriculum = enrichCurriculum(
+  "hsk5",
+  JSON.parse(fs.readFileSync(hsk5CurriculumPath, "utf8"))
+);
+const hsk6Curriculum = enrichCurriculum(
+  "hsk6",
+  JSON.parse(fs.readFileSync(hsk6CurriculumPath, "utf8"))
 );
 const grammarCurriculum = JSON.parse(fs.readFileSync(grammarPath, "utf8"));
 const foundationCurriculum = JSON.parse(
@@ -83,6 +141,13 @@ const analyzeBrainText = createBrainAnalyzer([
   hsk6Curriculum
 ]);
 const ocrService = createOcrService();
+const tutorService = createTutorService();
+const speechService = createSpeechService();
+const pronunciationService = createPronunciationService();
+const contentStudio = createContentStudio({
+  units: hsk3Curriculum.units,
+  draftFolder: contentDraftFolder
+});
 
 app.disable("x-powered-by");
 
@@ -100,6 +165,7 @@ app.get("/api/health", function (request, response) {
 app.get("/api/assessment", function (request, response) {
   response.json(
     buildAssessment({
+      mode: request.query.mode,
       path: request.query.path,
       startLevel: request.query.level
     })
@@ -115,18 +181,43 @@ app.post("/api/assessment/score", function (request, response) {
     return;
   }
 
-  if (body.answers.length > 24) {
-    response.status(400).json({ error: "answers must contain 24 items or fewer" });
+  const assessmentOptions = {
+    mode: body.mode,
+    path: body.path,
+    startLevel: body.startLevel
+  };
+  const assessment = buildAssessment(assessmentOptions);
+  const normalizedAnswers = Array.from(
+    new Map(
+      body.answers
+        .filter(function (answer) {
+          return answer && typeof answer.questionId === "string";
+        })
+        .map(function (answer) {
+          return [answer.questionId, answer];
+        })
+    ).values()
+  );
+
+  if (
+    body.answers.length > assessment.questions.length * 2 ||
+    normalizedAnswers.length > assessment.questions.length
+  ) {
+    response.status(400).json({
+      error:
+        "answers must contain " +
+        assessment.questions.length +
+        " items or fewer for this assessment"
+    });
     return;
   }
 
   response.json(
     scoreAssessment({
-      path: body.path,
-      startLevel: body.startLevel,
+      ...assessmentOptions,
       dailyMinutes: body.dailyMinutes,
       historySessions: body.historySessions,
-      answers: body.answers
+      answers: normalizedAnswers
     })
   );
 });
@@ -187,7 +278,272 @@ app.get("/api/progress/summary", function (request, response) {
     return;
   }
 
-  response.json(getProgressSummary(learnerId));
+  const level = normalizeOptionalLevel(request.query.level);
+
+  if (request.query.level && !level) {
+    response.status(400).json({
+      error: "level must be one of hsk1, hsk2, hsk3, hsk4, hsk5, or hsk6"
+    });
+    return;
+  }
+
+  response.json(getProgressSummary(learnerId, level));
+});
+
+app.get("/api/learner/profile", function (request, response) {
+  const learnerId = requireLearnerId(request, response);
+
+  if (!learnerId) {
+    return;
+  }
+
+  response.json({
+    profile: getLearnerProfile(learnerId)
+  });
+});
+
+app.put("/api/learner/profile", resultWriteLimiter, function (request, response) {
+  const learnerId = requireLearnerId(request, response);
+
+  if (!learnerId) {
+    return;
+  }
+
+  const validation = validateLearnerProfile(request.body);
+
+  if (!validation.valid) {
+    response.status(400).json({ error: validation.error });
+    return;
+  }
+
+  response.json({
+    success: true,
+    profile: saveLearnerProfile(learnerId, validation.value)
+  });
+});
+
+app.get("/api/learner/events", function (request, response) {
+  const learnerId = requireLearnerId(request, response);
+
+  if (!learnerId) {
+    return;
+  }
+
+  const requestedLimit = Number.parseInt(request.query.limit, 10);
+  const limit = Number.isInteger(requestedLimit)
+    ? Math.min(Math.max(requestedLimit, 1), 300)
+    : 100;
+  const level = normalizeOptionalLevel(request.query.level);
+
+  if (request.query.level && !level) {
+    response.status(400).json({
+      error: "level must be one of hsk1, hsk2, hsk3, hsk4, hsk5, or hsk6"
+    });
+    return;
+  }
+
+  response.json({
+    events: listLearningEvents(learnerId, limit, level)
+  });
+});
+
+app.post("/api/learner/events", resultWriteLimiter, function (request, response) {
+  const learnerId = requireLearnerId(request, response);
+
+  if (!learnerId) {
+    return;
+  }
+
+  const validation = validateLearningEvents(request.body);
+
+  if (!validation.valid) {
+    response.status(400).json({ error: validation.error });
+    return;
+  }
+
+  response.status(201).json({
+    success: true,
+    ...saveLearningEvents(learnerId, validation.value)
+  });
+});
+
+app.get("/api/learner/state", function (request, response) {
+  const learnerId = requireLearnerId(request, response);
+
+  if (!learnerId) {
+    return;
+  }
+
+  const level = normalizeOptionalLevel(request.query.level);
+
+  if (request.query.level && !level) {
+    response.status(400).json({
+      error: "level must be one of hsk1, hsk2, hsk3, hsk4, hsk5, or hsk6"
+    });
+    return;
+  }
+
+  response.json({
+    schemaVersion: learnerProfileStore.SCHEMA_VERSION,
+    profile: getLearnerProfile(learnerId),
+    progress: getProgressSummary(learnerId, level),
+    recentEvents: listLearningEvents(learnerId, 100, level)
+  });
+});
+
+app.post("/api/learner/recommendation", function (request, response) {
+  const learnerId = requireLearnerId(request, response);
+
+  if (!learnerId) {
+    return;
+  }
+
+  const validation = validateRecommendationRequest(request.body);
+
+  if (!validation.valid) {
+    response.status(400).json({ error: validation.error });
+    return;
+  }
+
+  response.json({
+    recommendation: learnerModel.buildSnapshot({
+      currentLevel: validation.value.profile.pathway.selectedLevel,
+      personalization: {
+        displayName: validation.value.profile.identity.displayName,
+        learningGoal: validation.value.profile.goal.type,
+        dailyMinutes: validation.value.profile.preferences.dailyMinutes,
+        focusSkill: validation.value.profile.preferences.focusSkill,
+        interest: validation.value.profile.preferences.interests[0],
+        targetLevel: validation.value.profile.goal.targetLevel,
+        examDate: validation.value.profile.goal.examDate
+      },
+      assessment: validation.value.profile.placement,
+      localAnalytics: validation.value.analytics,
+      backendSessions: [],
+      dueCount: validation.value.dueCount,
+      course: {}
+    }).recommendation
+  });
+});
+
+app.get("/api/speech/status", function (request, response) {
+  response.json({
+    ...speechService.getStatus(),
+    assessment: pronunciationService.getStatus()
+  });
+});
+
+app.post("/api/speech/tts", speechLimiter, async function (request, response) {
+  try {
+    const result = await speechService.synthesize(request.body);
+
+    response
+      .status(200)
+      .set({
+        "Content-Type": result.contentType,
+        "Cache-Control": "private, max-age=86400",
+        "X-Speech-Provider": result.provider,
+        "X-Speech-Voice": result.voice,
+        "X-Speech-Cache": result.cacheHit ? "hit" : "miss"
+      })
+      .send(result.audio);
+  } catch (error) {
+    const code = String(error && error.code ? error.code : "");
+    const statusCode =
+      code === "SPEECH_INVALID_INPUT"
+        ? 400
+        : code === "SPEECH_DISABLED"
+          ? 503
+          : code === "SPEECH_UPSTREAM_ERROR" ||
+              code === "SPEECH_INVALID_RESPONSE"
+            ? 502
+            : code === "SPEECH_TIMEOUT"
+              ? 504
+              : 503;
+
+    response.status(statusCode).json({
+      error:
+        error && error.message
+          ? error.message
+          : "Mandarin speech is currently unavailable.",
+      code: code || "SPEECH_UNAVAILABLE"
+    });
+  }
+});
+
+app.post(
+  "/api/speech/pronunciation",
+  pronunciationLimiter,
+  async function (request, response) {
+    try {
+      const result = await pronunciationService.assess(request.body);
+
+      response.status(200).set({
+        "Cache-Control": "no-store",
+        "X-Speech-Provider": result.provider
+      }).json(result);
+    } catch (error) {
+      const code = String(error && error.code ? error.code : "");
+      const statusCode =
+        code === "PRONUNCIATION_INVALID_INPUT" ||
+        code === "PRONUNCIATION_INVALID_AUDIO"
+          ? 400
+          : code === "PRONUNCIATION_NO_SPEECH"
+            ? 422
+            : code === "PRONUNCIATION_DISABLED"
+              ? 503
+              : code === "PRONUNCIATION_UPSTREAM_ERROR" ||
+                  code === "PRONUNCIATION_INVALID_RESPONSE"
+                ? 502
+                : code === "PRONUNCIATION_TIMEOUT"
+                  ? 504
+                  : 503;
+
+      response.status(statusCode).set({
+        "Cache-Control": "no-store"
+      }).json({
+        error:
+          error && error.message
+            ? error.message
+            : "Pronunciation assessment is currently unavailable.",
+        code: code || "PRONUNCIATION_UNAVAILABLE"
+      });
+    }
+  }
+);
+
+app.get("/api/tutor/status", function (request, response) {
+  response.json(tutorService.getStatus());
+});
+
+app.post("/api/tutor/correct", tutorLimiter, async function (request, response) {
+  const validation = validateTutorRequest(request.body);
+
+  if (!validation.valid) {
+    response.status(400).json({ error: validation.error });
+    return;
+  }
+
+  try {
+    const result = await tutorService.correctSentence(validation.value);
+    response.json(result);
+  } catch (error) {
+    const errorCode = String(error && error.code ? error.code : "");
+    const statusCode =
+      errorCode === "AI_TUTOR_TIMEOUT"
+        ? 504
+        : errorCode === "AI_TUTOR_INVALID_RESPONSE"
+          ? 502
+          : 503;
+
+    response.status(statusCode).json({
+      error:
+        error && error.message
+          ? error.message
+          : "The optional AI tutor is currently unavailable.",
+      code: errorCode || "AI_TUTOR_UNAVAILABLE"
+    });
+  }
 });
 
 app.post("/api/brain/analyze", brainAnalyzeLimiter, function (request, response) {
@@ -520,6 +876,118 @@ app.get("/api/conversations/:level", function (request, response) {
   });
 });
 
+app.get(
+  ["/content-studio", "/content-studio/"],
+  requireLocalContentStudio,
+  function (request, response) {
+    response.sendFile(path.join(studioFolder, "index.html"));
+  }
+);
+
+app.get(
+  "/content-studio.css",
+  requireLocalContentStudio,
+  function (request, response) {
+    response.sendFile(path.join(studioFolder, "content-studio.css"));
+  }
+);
+
+app.get(
+  "/content-studio.js",
+  requireLocalContentStudio,
+  function (request, response) {
+    response.sendFile(path.join(studioFolder, "content-studio.js"));
+  }
+);
+
+app.get(
+  "/api/content-studio/status",
+  requireLocalContentStudio,
+  async function (request, response) {
+    response.json(await contentStudio.getLiveStatus());
+  }
+);
+
+app.get(
+  "/api/content-studio/units",
+  requireLocalContentStudio,
+  function (request, response) {
+    try {
+      response.json(contentStudio.listUnits());
+    } catch (error) {
+      sendContentStudioError(response, error);
+    }
+  }
+);
+
+app.get(
+  "/api/content-studio/units/:unitId",
+  requireLocalContentStudio,
+  function (request, response) {
+    try {
+      response.json(
+        contentStudio.getUnitWorkspace(
+          request.params.unitId,
+          request.query.source
+        )
+      );
+    } catch (error) {
+      sendContentStudioError(response, error);
+    }
+  }
+);
+
+app.post(
+  "/api/content-studio/units/:unitId/validate",
+  requireLocalContentStudio,
+  function (request, response) {
+    const draft = readContentStudioDraft(request, response);
+
+    if (!draft) {
+      return;
+    }
+
+    try {
+      response.json(contentStudio.auditDraft(request.params.unitId, draft));
+    } catch (error) {
+      sendContentStudioError(response, error);
+    }
+  }
+);
+
+app.post(
+  "/api/content-studio/units/:unitId/draft",
+  requireLocalContentStudio,
+  function (request, response) {
+    const draft = readContentStudioDraft(request, response);
+
+    if (!draft) {
+      return;
+    }
+
+    try {
+      response.json(contentStudio.saveDraft(request.params.unitId, draft));
+    } catch (error) {
+      sendContentStudioError(response, error);
+    }
+  }
+);
+
+app.post(
+  "/api/content-studio/units/:unitId/generate",
+  requireLocalContentStudio,
+  contentStudioLimiter,
+  async function (request, response) {
+    try {
+      response.json(
+        await contentStudio.generateDraft(request.params.unitId)
+      );
+    } catch (error) {
+      sendContentStudioError(response, error);
+    }
+  }
+);
+
 app.use("/api", function (request, response) {
   response.status(404).json({ error: "API endpoint not found" });
 });
@@ -628,17 +1096,85 @@ function requireLearnerId(request, response) {
   return learnerId;
 }
 
+function requireLocalContentStudio(request, response, next) {
+  const remoteAddress = String(request.socket.remoteAddress || "").toLowerCase();
+  const isLoopback =
+    remoteAddress === "127.0.0.1" ||
+    remoteAddress === "::1" ||
+    remoteAddress === "::ffff:127.0.0.1";
+
+  response.set("Cache-Control", "no-store");
+
+  if (process.env.NODE_ENV === "production") {
+    response.status(404).json({ error: "Content Studio is not available" });
+    return;
+  }
+
+  if (!isLoopback) {
+    response.status(403).json({
+      error: "Content Studio can be opened only from this computer"
+    });
+    return;
+  }
+
+  next();
+}
+
+function readContentStudioDraft(request, response) {
+  const draft = request.body && request.body.draft;
+
+  if (!draft || typeof draft !== "object" || Array.isArray(draft)) {
+    response.status(400).json({ error: "draft must be a JSON object" });
+    return null;
+  }
+
+  if (Buffer.byteLength(JSON.stringify(draft), "utf8") > 1024 * 1024) {
+    response.status(413).json({
+      error: "The Content Studio draft must be smaller than 1 MB"
+    });
+    return null;
+  }
+
+  return draft;
+}
+
+function sendContentStudioError(response, error) {
+  const code = String((error && error.code) || "");
+  const statusByCode = {
+    CONTENT_UNIT_NOT_FOUND: 404,
+    CONTENT_DRAFT_INVALID: 422,
+    CONTENT_DRAFT_CORRUPT: 500,
+    CONTENT_AI_DISABLED: 503,
+    CONTENT_AI_TIMEOUT: 504,
+    CONTENT_AI_INVALID_RESPONSE: 502,
+    CONTENT_AI_UNAVAILABLE: 503
+  };
+  const status = statusByCode[code] || 500;
+  const payload = {
+    error:
+      error && error.message
+        ? error.message
+        : "The Content Studio could not complete this request"
+  };
+
+  if (error && error.audit) {
+    payload.audit = error.audit;
+  }
+
+  response.status(status).json(payload);
+}
+
 function addSecurityHeaders(request, response, next) {
   response.set({
     "Content-Security-Policy":
       "default-src 'self'; base-uri 'self'; connect-src 'self'; " +
       "font-src 'self' data:; form-action 'self'; frame-ancestors 'none'; " +
-      "img-src 'self' data: blob:; object-src 'none'; script-src 'self'; " +
+      "img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; script-src 'self'; " +
       "style-src 'self' 'unsafe-inline'; worker-src 'self' blob:",
     "Cross-Origin-Opener-Policy": "same-origin",
     "Cross-Origin-Resource-Policy": "same-origin",
     "Permissions-Policy":
-      "geolocation=(), microphone=(), payment=(), usb=()",
+      "geolocation=(), microphone=(self), payment=(), usb=()",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY"
@@ -720,6 +1256,11 @@ function readPositiveInteger(value, fallback) {
   return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
 }
 
+function normalizeOptionalLevel(value) {
+  const level = String(value || "").trim().toLowerCase();
+  return /^hsk[1-6]$/.test(level) ? level : null;
+}
+
 function validateQuizResult(body) {
   const allowedLevels = new Set([
     "hsk1",
@@ -778,6 +1319,159 @@ function validateQuizResult(body) {
       mode: value.mode,
       scope: scope,
       review: Boolean(value.review)
+    }
+  };
+}
+
+function validateLearnerProfile(body) {
+  const value = body && typeof body === "object" ? body : {};
+
+  if (Number(value.schemaVersion) !== learnerProfileStore.SCHEMA_VERSION) {
+    return {
+      valid: false,
+      error: "schemaVersion must be " + learnerProfileStore.SCHEMA_VERSION
+    };
+  }
+
+  if (JSON.stringify(value).length > 50000) {
+    return {
+      valid: false,
+      error: "learner profile is too large"
+    };
+  }
+
+  return {
+    valid: true,
+    value: learnerProfileStore.normalizeProfile(value)
+  };
+}
+
+function validateLearningEvents(body) {
+  const value = body && typeof body === "object" ? body : {};
+
+  if (!Array.isArray(value.events) || !value.events.length) {
+    return {
+      valid: false,
+      error: "events must contain at least one learning event"
+    };
+  }
+
+  if (value.events.length > 100) {
+    return {
+      valid: false,
+      error: "events must contain no more than 100 learning events"
+    };
+  }
+
+  const events = value.events.map(function (event) {
+    return learnerProfileStore.normalizeLearningEvent(event);
+  });
+
+  if (events.some(function (event) { return !event; })) {
+    return {
+      valid: false,
+      error: "every event must contain a recognized learning skill"
+    };
+  }
+
+  return {
+    valid: true,
+    value: events
+  };
+}
+
+function validateRecommendationRequest(body) {
+  const value = body && typeof body === "object" ? body : {};
+  const analytics = Array.isArray(value.analytics) ? value.analytics : [];
+
+  if (analytics.length > learnerProfileStore.VALID_SKILLS.length) {
+    return {
+      valid: false,
+      error: "analytics must contain no more than six skill summaries"
+    };
+  }
+
+  if (
+    analytics.some(function (item) {
+      return (
+        !item ||
+        !learnerProfileStore.VALID_SKILLS.includes(item.skill) ||
+        Number(item.attempts) < 0 ||
+        Number(item.attempts) > 100000
+      );
+    })
+  ) {
+    return {
+      valid: false,
+      error: "analytics contains an invalid skill summary"
+    };
+  }
+
+  return {
+    valid: true,
+    value: {
+      profile: learnerProfileStore.normalizeProfile(
+        value.profile || learnerProfileStore.createDefaultProfile()
+      ),
+      analytics: analytics,
+      dueCount: Math.min(Math.max(Number(value.dueCount) || 0, 0), 100000)
+    }
+  };
+}
+
+function validateTutorRequest(body) {
+  const value = body && typeof body === "object" ? body : {};
+  const text = typeof value.text === "string" ? value.text.trim() : "";
+  const level = String(value.level || "").trim().toLowerCase();
+  const grammarFocus =
+    typeof value.grammarFocus === "string" ? value.grammarFocus.trim() : "";
+  const targetVocabulary = Array.isArray(value.targetVocabulary)
+    ? value.targetVocabulary
+    : [];
+
+  if (!text || text.length > 600) {
+    return {
+      valid: false,
+      error: "text must contain 1 to 600 characters"
+    };
+  }
+
+  if (!/^hsk[1-6]$/.test(level)) {
+    return {
+      valid: false,
+      error: "level must be hsk1, hsk2, hsk3, hsk4, hsk5, or hsk6"
+    };
+  }
+
+  if (grammarFocus.length > 160) {
+    return {
+      valid: false,
+      error: "grammarFocus must contain 160 characters or fewer"
+    };
+  }
+
+  if (
+    targetVocabulary.length > 12 ||
+    targetVocabulary.some(function (word) {
+      return typeof word !== "string" || !word.trim() || word.trim().length > 30;
+    })
+  ) {
+    return {
+      valid: false,
+      error:
+        "targetVocabulary must contain no more than 12 short vocabulary strings"
+    };
+  }
+
+  return {
+    valid: true,
+    value: {
+      text,
+      level,
+      grammarFocus,
+      targetVocabulary: targetVocabulary.map(function (word) {
+        return word.trim();
+      })
     }
   };
 }

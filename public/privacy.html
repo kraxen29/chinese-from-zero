@@ -8,7 +8,7 @@
     content="How Chinese From Zero stores and protects anonymous learner data."
   />
   <title>Privacy &amp; Data · Chinese From Zero</title>
-  <link rel="stylesheet" href="/style.css?v=0.31.0" />
+  <link rel="stylesheet" href="/style.css?v=0.65.0" />
 </head>
 <body class="privacy-page-body">
   <main class="privacy-page">
@@ -22,7 +22,7 @@
         explains what stays in your browser, what reaches the Express server,
         and how to remove it.
       </p>
-      <p class="privacy-effective-date">Effective July 23, 2026</p>
+      <p class="privacy-effective-date">Effective July 29, 2026</p>
     </header>
 
     <section class="privacy-summary-grid" aria-label="Privacy summary">
@@ -88,6 +88,24 @@
           Photographs and source text are held only long enough to complete the
           request. They are not written to SQLite or intentionally saved as
           server files.
+        </p>
+      </section>
+
+      <section aria-labelledby="privacy-speech-title">
+        <p class="section-kicker">LESSON AUDIO</p>
+        <h2 id="privacy-speech-title">How Mandarin model audio is handled</h2>
+        <p>
+          By default, model phrases are spoken by a Mandarin voice installed in
+          the learner's browser or operating system. If the application operator
+          enables Azure neural speech, only the Mandarin phrase and playback
+          speed requested by the learner are sent from Express to Azure to
+          create temporary MP3 audio. The Azure key remains on the server.
+        </p>
+        <p>
+          Generated audio is cached temporarily in server memory and is not
+          written to SQLite or disk. This version does not send learner
+          microphone recordings to Azure and does not perform external
+          pronunciation scoring.
         </p>
       </section>
 

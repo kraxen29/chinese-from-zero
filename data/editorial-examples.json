@@ -1,0 +1,618 @@
+{
+  "version": 3,
+  "reviewStatus": "editorial",
+  "provenance": "Chinese From Zero editorial examples migrated to official HSK 2015 IDs; dictionary-derived additions require qualified-teacher review",
+  "examples": {
+    "hsk1-003": {
+      "hanzi": "我爸爸是医生。",
+      "pinyin": "Wǒ bàba shì yīshēng.",
+      "meaning": "My dad is a doctor."
+    },
+    "hsk1-026": {
+      "hanzi": "他有一个儿子。",
+      "pinyin": "Tā yǒu yí ge érzi.",
+      "meaning": "He has a son."
+    },
+    "hsk1-075": {
+      "hanzi": "她女儿是学生。",
+      "pinyin": "Tā nǚ'ér shì xuésheng.",
+      "meaning": "Her daughter is a student."
+    },
+    "hsk1-118": {
+      "hanzi": "王先生是老师。",
+      "pinyin": "Wáng xiānsheng shì lǎoshī.",
+      "meaning": "Mr. Wang is a teacher."
+    },
+    "hsk1-122": {
+      "hanzi": "李小姐，你好！",
+      "pinyin": "Lǐ xiǎojiě, nǐ hǎo!",
+      "meaning": "Hello, Miss Li!"
+    },
+    "hsk1-085": {
+      "hanzi": "那个人是我朋友。",
+      "pinyin": "Nà ge rén shì wǒ péngyou.",
+      "meaning": "That person is my friend."
+    },
+    "hsk1-025": {
+      "hanzi": "这个多少钱？",
+      "pinyin": "Zhè ge duōshao qián?",
+      "meaning": "How much is this?"
+    },
+    "hsk1-126": {
+      "hanzi": "一个星期有七天。",
+      "pinyin": "Yí ge xīngqī yǒu qī tiān.",
+      "meaning": "A week has seven days."
+    },
+    "hsk1-095": {
+      "hanzi": "你什么时候来？",
+      "pinyin": "Nǐ shénme shíhou lái?",
+      "meaning": "When are you coming?"
+    },
+    "hsk1-144": {
+      "hanzi": "我们中午吃米饭。",
+      "pinyin": "Wǒmen zhōngwǔ chī mǐfàn.",
+      "meaning": "We eat rice at noon."
+    },
+    "hsk1-078": {
+      "hanzi": "我喜欢吃苹果。",
+      "pinyin": "Wǒ xǐhuan chī píngguǒ.",
+      "meaning": "I like eating apples."
+    },
+    "hsk1-028": {
+      "hanzi": "我在饭店吃米饭。",
+      "pinyin": "Wǒ zài fàndiàn chī mǐfàn.",
+      "meaning": "I eat rice at the restaurant."
+    },
+    "hsk1-004": {
+      "hanzi": "杯子里有水。",
+      "pinyin": "Bēizi lǐ yǒu shuǐ.",
+      "meaning": "There is water in the cup."
+    },
+    "hsk1-143": {
+      "hanzi": "北京在中国。",
+      "pinyin": "Běijīng zài Zhōngguó.",
+      "meaning": "Beijing is in China."
+    },
+    "hsk1-045": {
+      "hanzi": "我现在回家。",
+      "pinyin": "Wǒ xiànzài huí jiā.",
+      "meaning": "I am going home now."
+    },
+    "hsk1-029": {
+      "hanzi": "他坐飞机去北京。",
+      "pinyin": "Tā zuò fēijī qù Běijīng.",
+      "meaning": "He goes to Beijing by plane."
+    },
+    "hsk1-020": {
+      "hanzi": "桌子上有很多东西。",
+      "pinyin": "Zhuōzi shàng yǒu hěn duō dōngxi.",
+      "meaning": "There are many things on the table."
+    },
+    "hsk1-147": {
+      "hanzi": "这个字怎么读？",
+      "pinyin": "Zhè ge zì zěnme dú?",
+      "meaning": "How do you read this character?"
+    },
+    "hsk1-132": {
+      "hanzi": "这件衣服很漂亮。",
+      "pinyin": "Zhè jiàn yīfu hěn piàoliang.",
+      "meaning": "This item of clothing is pretty."
+    },
+    "hsk1-018": {
+      "hanzi": "爸爸在看电视。",
+      "pinyin": "Bàba zài kàn diànshì.",
+      "meaning": "Dad is watching television."
+    },
+    "hsk1-081": {
+      "hanzi": "我没有钱。",
+      "pinyin": "Wǒ méiyǒu qián.",
+      "meaning": "I do not have money."
+    },
+    "hsk1-022": {
+      "hanzi": "请读这个字。",
+      "pinyin": "Qǐng dú zhè ge zì.",
+      "meaning": "Please read this character."
+    },
+    "hsk1-124": {
+      "hanzi": "我会写这个字。",
+      "pinyin": "Wǒ huì xiě zhè ge zì.",
+      "meaning": "I can write this character."
+    },
+    "hsk1-051": {
+      "hanzi": "我看见老师了。",
+      "pinyin": "Wǒ kànjiàn lǎoshī le.",
+      "meaning": "I saw the teacher."
+    },
+    "hsk1-108": {
+      "hanzi": "我听老师说话。",
+      "pinyin": "Wǒ tīng lǎoshī shuōhuà.",
+      "meaning": "I listen to the teacher speak."
+    },
+    "hsk1-101": {
+      "hanzi": "老师说汉语。",
+      "pinyin": "Lǎoshī shuō Hànyǔ.",
+      "meaning": "The teacher speaks Chinese."
+    },
+    "hsk1-100": {
+      "hanzi": "我晚上十点睡觉。",
+      "pinyin": "Wǒ wǎnshang shí diǎn shuìjiào.",
+      "meaning": "I go to sleep at ten in the evening."
+    },
+    "hsk1-053": {
+      "hanzi": "请来我家。",
+      "pinyin": "Qǐng lái wǒ jiā.",
+      "meaning": "Please come to my home."
+    },
+    "hsk1-042": {
+      "hanzi": "我下午回学校。",
+      "pinyin": "Wǒ xiàwǔ huí xuéxiào.",
+      "meaning": "I return to school in the afternoon."
+    },
+    "hsk1-149": {
+      "hanzi": "请坐。",
+      "pinyin": "Qǐng zuò.",
+      "meaning": "Please sit."
+    },
+    "hsk1-049": {
+      "hanzi": "请开门。",
+      "pinyin": "Qǐng kāi mén.",
+      "meaning": "Please open the door."
+    },
+    "hsk1-057": {
+      "hanzi": "杯子里有茶。",
+      "pinyin": "Bēizi lǐ yǒu chá.",
+      "meaning": "There is tea in the cup."
+    },
+    "hsk1-041": {
+      "hanzi": "商店在学校后面。",
+      "pinyin": "Shāngdiàn zài xuéxiào hòumiàn.",
+      "meaning": "The shop is behind the school."
+    },
+    "hsk1-140": {
+      "hanzi": "这个字怎么写？",
+      "pinyin": "Zhè ge zì zěnme xiě?",
+      "meaning": "How do you write this character?"
+    },
+    "hsk1-141": {
+      "hanzi": "今天天气怎么样？",
+      "pinyin": "Jīntiān tiānqì zěnmeyàng?",
+      "meaning": "How is the weather today?"
+    },
+    "hsk1-060": {
+      "hanzi": "你是学生吗？",
+      "pinyin": "Nǐ shì xuésheng ma?",
+      "meaning": "Are you a student?"
+    },
+    "hsk1-071": {
+      "hanzi": "我很好，你呢？",
+      "pinyin": "Wǒ hěn hǎo, nǐ ne?",
+      "meaning": "I am well. How about you?"
+    },
+    "hsk1-001": {
+      "hanzi": "我爱我的家。",
+      "pinyin": "Wǒ ài wǒ de jiā.",
+      "meaning": "I love my family."
+    },
+    "hsk1-114": {
+      "hanzi": "我喜欢汉语。",
+      "pinyin": "Wǒ xǐhuan Hànyǔ.",
+      "meaning": "I like Chinese."
+    },
+    "hsk1-136": {
+      "hanzi": "桌子上有一本书。",
+      "pinyin": "Zhuōzi shàng yǒu yì běn shū.",
+      "meaning": "There is a book on the table."
+    },
+    "hsk1-061": {
+      "hanzi": "我想买苹果。",
+      "pinyin": "Wǒ xiǎng mǎi píngguǒ.",
+      "meaning": "I want to buy apples."
+    },
+    "hsk1-150": {
+      "hanzi": "妈妈在做饭。",
+      "pinyin": "Māma zài zuòfàn.",
+      "meaning": "Mum is cooking."
+    },
+    "hsk1-082": {
+      "hanzi": "请喝茶。",
+      "pinyin": "Qǐng hē chá.",
+      "meaning": "Please drink some tea."
+    },
+    "hsk1-121": {
+      "hanzi": "这个杯子很小。",
+      "pinyin": "Zhè ge bēizi hěn xiǎo.",
+      "meaning": "This cup is small."
+    },
+    "hsk1-024": {
+      "hanzi": "学校里有很多学生。",
+      "pinyin": "Xuéxiào lǐ yǒu hěn duō xuésheng.",
+      "meaning": "There are many students in the school."
+    },
+    "hsk1-091": {
+      "hanzi": "杯子里的水很少。",
+      "pinyin": "Bēizi lǐ de shuǐ hěn shǎo.",
+      "meaning": "There is very little water in the cup."
+    },
+    "hsk1-123": {
+      "hanzi": "我想买一些水果。",
+      "pinyin": "Wǒ xiǎng mǎi yìxiē shuǐguǒ.",
+      "meaning": "I want to buy some fruit."
+    },
+    "hsk1-021": {
+      "hanzi": "我们都是学生。",
+      "pinyin": "Wǒmen dōu shì xuésheng.",
+      "meaning": "We are all students."
+    },
+    "hsk1-039": {
+      "hanzi": "我和她是同学。",
+      "pinyin": "Wǒ hé tā shì tóngxué.",
+      "meaning": "She and I are classmates."
+    },
+    "hsk1-007": {
+      "hanzi": "我不是老师。",
+      "pinyin": "Wǒ bú shì lǎoshī.",
+      "meaning": "I am not a teacher."
+    },
+    "hsk1-064": {
+      "hanzi": "我没有钱。",
+      "pinyin": "Wǒ méiyǒu qián.",
+      "meaning": "I do not have money."
+    },
+    "hsk1-055": {
+      "hanzi": "我吃饭了。",
+      "pinyin": "Wǒ chīfàn le.",
+      "meaning": "I have eaten."
+    },
+    "hsk1-133": {
+      "hanzi": "她是医生。",
+      "pinyin": "Tā shì yīshēng.",
+      "meaning": "She is a doctor."
+    },
+    "hsk1-035": {
+      "hanzi": "我会说汉语。",
+      "pinyin": "Wǒ huì shuō Hànyǔ.",
+      "meaning": "I can speak Chinese."
+    },
+    "hsk1-034": {
+      "hanzi": "这是我的狗。",
+      "pinyin": "Zhè shì wǒ de gǒu.",
+      "meaning": "This is my dog."
+    },
+    "hsk1-062": {
+      "hanzi": "那是她的猫。",
+      "pinyin": "Nà shì tā de māo.",
+      "meaning": "That is her cat."
+    },
+    "hsk1-142": {
+      "hanzi": "我住在这儿。",
+      "pinyin": "Wǒ zhù zài zhèr.",
+      "meaning": "I live here."
+    },
+    "hsk2-153": {
+      "hanzi": "我有一百块钱。",
+      "pinyin": "Wǒ yǒu yì bǎi kuài qián.",
+      "meaning": "I have one hundred yuan."
+    },
+    "hsk2-154": {
+      "hanzi": "谢谢你的帮助。",
+      "pinyin": "Xièxie nǐ de bāngzhù.",
+      "meaning": "Thank you for your help."
+    },
+    "hsk2-159": {
+      "hanzi": "这条路很长。",
+      "pinyin": "Zhè tiáo lù hěn cháng.",
+      "meaning": "This road is long."
+    },
+    "hsk2-161": {
+      "hanzi": "他上午八点出门。",
+      "pinyin": "Tā shàngwǔ bā diǎn chūmén.",
+      "meaning": "He leaves home at eight in the morning."
+    },
+    "hsk2-163": {
+      "hanzi": "我去过北京两次。",
+      "pinyin": "Wǒ qùguo Běijīng liǎng cì.",
+      "meaning": "I have been to Beijing twice."
+    },
+    "hsk2-174": {
+      "hanzi": "你的回答是对的。",
+      "pinyin": "Nǐ de huídá shì duì de.",
+      "meaning": "Your answer is correct."
+    },
+    "hsk2-178": {
+      "hanzi": "哥哥比我高。",
+      "pinyin": "Gēge bǐ wǒ gāo.",
+      "meaning": "My older brother is taller than me."
+    },
+    "hsk2-179": {
+      "hanzi": "请告诉我你的名字。",
+      "pinyin": "Qǐng gàosu wǒ nǐ de míngzi.",
+      "meaning": "Please tell me your name."
+    },
+    "hsk3-381": {
+      "hanzi": "我买了两公斤苹果。",
+      "pinyin": "Wǒ mǎi le liǎng gōngjīn píngguǒ.",
+      "meaning": "I bought two kilograms of apples."
+    },
+    "hsk2-184": {
+      "hanzi": "这件衣服太贵了。",
+      "pinyin": "Zhè jiàn yīfu tài guì le.",
+      "meaning": "This item of clothing is too expensive."
+    },
+    "hsk2-188": {
+      "hanzi": "这个菜很好吃。",
+      "pinyin": "Zhè ge cài hěn hǎochī.",
+      "meaning": "This dish is delicious."
+    },
+    "hsk2-190": {
+      "hanzi": "这个苹果很红。",
+      "pinyin": "Zhè ge píngguǒ hěn hóng.",
+      "meaning": "This apple is very red."
+    },
+    "hsk3-406": {
+      "hanzi": "请回答这个问题。",
+      "pinyin": "Qǐng huídá zhè ge wèntí.",
+      "meaning": "Please answer this question."
+    },
+    "hsk2-198": {
+      "hanzi": "请进。",
+      "pinyin": "Qǐng jìn.",
+      "meaning": "Please come in."
+    },
+    "hsk2-200": {
+      "hanzi": "我马上就来。",
+      "pinyin": "Wǒ mǎshàng jiù lái.",
+      "meaning": "I will come right away."
+    },
+    "hsk2-207": {
+      "hanzi": "我们上午有汉语课。",
+      "pinyin": "Wǒmen shàngwǔ yǒu Hànyǔ kè.",
+      "meaning": "We have Chinese class in the morning."
+    },
+    "hsk2-209": {
+      "hanzi": "祝你生日快乐！",
+      "pinyin": "Zhù nǐ shēngrì kuàilè!",
+      "meaning": "Happy birthday!"
+    },
+    "hsk2-210": {
+      "hanzi": "我今天很累。",
+      "pinyin": "Wǒ jīntiān hěn lèi.",
+      "meaning": "I am tired today."
+    },
+    "hsk2-212": {
+      "hanzi": "我买了两个苹果。",
+      "pinyin": "Wǒ mǎi le liǎng ge píngguǒ.",
+      "meaning": "I bought two apples."
+    },
+    "hsk2-215": {
+      "hanzi": "我想去中国旅游。",
+      "pinyin": "Wǒ xiǎng qù Zhōngguó lǚyóu.",
+      "meaning": "I want to travel in China."
+    },
+    "hsk2-216": {
+      "hanzi": "这家商店卖水果。",
+      "pinyin": "Zhè jiā shāngdiàn mài shuǐguǒ.",
+      "meaning": "This shop sells fruit."
+    },
+    "hsk2-217": {
+      "hanzi": "他走得很慢。",
+      "pinyin": "Tā zǒu de hěn màn.",
+      "meaning": "He walks slowly."
+    },
+    "hsk2-221": {
+      "hanzi": "门开着。",
+      "pinyin": "Mén kāizhe.",
+      "meaning": "The door is open."
+    },
+    "hsk2-232": {
+      "hanzi": "我每天七点起床。",
+      "pinyin": "Wǒ měitiān qī diǎn qǐchuáng.",
+      "meaning": "I get up at seven every day."
+    },
+    "hsk2-233": {
+      "hanzi": "这里有一千个人。",
+      "pinyin": "Zhèlǐ yǒu yì qiān ge rén.",
+      "meaning": "There are one thousand people here."
+    },
+    "hsk2-235": {
+      "hanzi": "今天是晴天。",
+      "pinyin": "Jīntiān shì qíngtiān.",
+      "meaning": "Today is sunny."
+    },
+    "hsk2-239": {
+      "hanzi": "我爸爸八点上班。",
+      "pinyin": "Wǒ bàba bā diǎn shàngbān.",
+      "meaning": "My dad starts work at eight."
+    },
+    "hsk2-240": {
+      "hanzi": "奶奶身体很好。",
+      "pinyin": "Nǎinai shēntǐ hěn hǎo.",
+      "meaning": "Grandmother is in good health."
+    },
+    "hsk2-244": {
+      "hanzi": "我有一件事情要告诉你。",
+      "pinyin": "Wǒ yǒu yí jiàn shìqing yào gàosu nǐ.",
+      "meaning": "I have something to tell you."
+    },
+    "hsk2-246": {
+      "hanzi": "这是我的手机。",
+      "pinyin": "Zhè shì wǒ de shǒujī.",
+      "meaning": "This is my mobile phone."
+    },
+    "hsk2-250": {
+      "hanzi": "我喜欢这只猫，它很漂亮。",
+      "pinyin": "Wǒ xǐhuan zhè zhī māo, tā hěn piàoliang.",
+      "meaning": "I like this cat; it is very pretty."
+    },
+    "hsk2-254": {
+      "hanzi": "他在门外等我。",
+      "pinyin": "Tā zài ménwài děng wǒ.",
+      "meaning": "He is waiting for me outside the door."
+    },
+    "hsk2-263": {
+      "hanzi": "我希望明天是晴天。",
+      "pinyin": "Wǒ xīwàng míngtiān shì qíngtiān.",
+      "meaning": "I hope tomorrow is sunny."
+    },
+    "hsk2-264": {
+      "hanzi": "我在洗衣服。",
+      "pinyin": "Wǒ zài xǐ yīfu.",
+      "meaning": "I am washing clothes."
+    },
+    "hsk2-267": {
+      "hanzi": "这是我的新手机。",
+      "pinyin": "Zhè shì wǒ de xīn shǒujī.",
+      "meaning": "This is my new mobile phone."
+    },
+    "hsk2-270": {
+      "hanzi": "外面下雪了。",
+      "pinyin": "Wàimian xià xuě le.",
+      "meaning": "It is snowing outside."
+    },
+    "hsk2-271": {
+      "hanzi": "你喜欢什么颜色？",
+      "pinyin": "Nǐ xǐhuan shénme yánsè?",
+      "meaning": "What color do you like?"
+    },
+    "hsk2-272": {
+      "hanzi": "她的眼睛很大。",
+      "pinyin": "Tā de yǎnjing hěn dà.",
+      "meaning": "Her eyes are big."
+    },
+    "hsk2-276": {
+      "hanzi": "我也喜欢喝茶。",
+      "pinyin": "Wǒ yě xǐhuan hē chá.",
+      "meaning": "I also like drinking tea."
+    },
+    "hsk2-280": {
+      "hanzi": "这个词是什么意思？",
+      "pinyin": "Zhè ge cí shì shénme yìsi?",
+      "meaning": "What does this word mean?"
+    },
+    "hsk2-285": {
+      "hanzi": "我喜欢吃鱼。",
+      "pinyin": "Wǒ xǐhuan chī yú.",
+      "meaning": "I like eating fish."
+    },
+    "hsk2-286": {
+      "hanzi": "学校离我家很远。",
+      "pinyin": "Xuéxiào lí wǒ jiā hěn yuǎn.",
+      "meaning": "The school is far from my home."
+    },
+    "hsk2-287": {
+      "hanzi": "我每天都运动。",
+      "pinyin": "Wǒ měitiān dōu yùndòng.",
+      "meaning": "I exercise every day."
+    },
+    "hsk2-290": {
+      "hanzi": "她丈夫是医生。",
+      "pinyin": "Tā zhàngfu shì yīshēng.",
+      "meaning": "Her husband is a doctor."
+    },
+    "hsk2-293": {
+      "hanzi": "这个菜真好吃！",
+      "pinyin": "Zhè ge cài zhēn hǎochī!",
+      "meaning": "This dish is really delicious!"
+    },
+    "hsk2-296": {
+      "hanzi": "我知道他的名字。",
+      "pinyin": "Wǒ zhīdào tā de míngzi.",
+      "meaning": "I know his name."
+    },
+    "hsk2-298": {
+      "hanzi": "我们走吧！",
+      "pinyin": "Wǒmen zǒu ba!",
+      "meaning": "Let us go!"
+    },
+    "hsk2-299": {
+      "hanzi": "我最喜欢汉语。",
+      "pinyin": "Wǒ zuì xǐhuan Hànyǔ.",
+      "meaning": "I like Chinese the most."
+    },
+    "hsk1-037": {
+      "hanzi": "今天是五月八号。",
+      "pinyin": "Jīntiān shì wǔ yuè bā hào.",
+      "meaning": "Today is May 8."
+    },
+    "hsk1-069": {
+      "hanzi": "你住在哪儿？",
+      "pinyin": "Nǐ zhù zài nǎr?",
+      "meaning": "Where do you live?"
+    },
+    "hsk1-131": {
+      "hanzi": "我喝一点儿水。",
+      "pinyin": "Wǒ hē yìdiǎnr shuǐ.",
+      "meaning": "I drink a little water."
+    },
+    "hsk2-158": {
+      "hanzi": "我们住在宾馆。",
+      "pinyin": "Wǒmen zhù zài bīnguǎn.",
+      "meaning": "We are staying at a hotel."
+    },
+    "hsk2-191": {
+      "hanzi": "我们坐车去火车站。",
+      "pinyin": "Wǒmen zuò chē qù huǒchēzhàn.",
+      "meaning": "We are taking a vehicle to the train station."
+    },
+    "hsk2-213": {
+      "hanzi": "现在是八点零五分。",
+      "pinyin": "Xiànzài shì bā diǎn líng wǔ fēn.",
+      "meaning": "It is 8:05 now."
+    },
+    "hsk2-222": {
+      "hanzi": "我想吃一碗面条。",
+      "pinyin": "Wǒ xiǎng chī yì wǎn miàntiáo.",
+      "meaning": "I would like to eat a bowl of noodles."
+    },
+    "hsk2-223": {
+      "hanzi": "那个男孩子是我弟弟。",
+      "pinyin": "Nàge nán háizi shì wǒ dìdi.",
+      "meaning": "That boy is my younger brother."
+    },
+    "hsk2-226": {
+      "hanzi": "那个女孩子是我妹妹。",
+      "pinyin": "Nàge nǚ háizi shì wǒ mèimei.",
+      "meaning": "That girl is my younger sister."
+    },
+    "hsk2-234": {
+      "hanzi": "我用铅笔写字。",
+      "pinyin": "Wǒ yòng qiānbǐ xiězì.",
+      "meaning": "I write with a pencil."
+    },
+    "hsk2-238": {
+      "hanzi": "今天是五月八日。",
+      "pinyin": "Jīntiān shì wǔ yuè bā rì.",
+      "meaning": "Today is May 8."
+    },
+    "hsk2-247": {
+      "hanzi": "上课的时候请不要说话。",
+      "pinyin": "Shàngkè de shíhou qǐng bú yào shuōhuà.",
+      "meaning": "Please do not talk during class."
+    },
+    "hsk2-249": {
+      "hanzi": "虽然今天下雨，但是我们还是去上课。",
+      "pinyin": "Suīrán jīntiān xiàyǔ, dànshì wǒmen háishi qù shàngkè.",
+      "meaning": "Although it is raining today, we are still going to class."
+    },
+    "hsk2-258": {
+      "hanzi": "一直往前走。",
+      "pinyin": "Yìzhí wǎng qián zǒu.",
+      "meaning": "Keep walking straight ahead."
+    },
+    "hsk2-278": {
+      "hanzi": "请等一下。",
+      "pinyin": "Qǐng děng yíxià.",
+      "meaning": "Please wait a moment."
+    },
+    "hsk2-281": {
+      "hanzi": "因为他生病了，所以今天没来。",
+      "pinyin": "Yīnwèi tā shēngbìng le, suǒyǐ jīntiān méi lái.",
+      "meaning": "Because he is sick, he did not come today."
+    },
+    "hsk2-295": {
+      "hanzi": "我家有一只猫。",
+      "pinyin": "Wǒ jiā yǒu yì zhī māo.",
+      "meaning": "My family has a cat."
+    }
+  },
+  "curriculumRevision": "hsk-2015-aligned-v2"
+}

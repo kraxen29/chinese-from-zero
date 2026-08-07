@@ -9,6 +9,706 @@ complete traditional six-level path contains 5,000 cumulative words.
 The app is intentionally built with plain HTML, CSS, browser JavaScript,
 Node.js, and Express so each layer remains understandable.
 
+## Version 0.76 local AI Content Studio
+
+The local-only HSK Content Studio can use Ollama with `qwen2.5:3b` to draft
+HSK 3 Units 7-10. The status endpoint verifies that Ollama is reachable and
+that the exact configured model is installed before enabling generation. The
+page checks again automatically while a model is downloading.
+
+AI output stays in `content-drafts/`, remains labelled `generated-draft`, and
+cannot overwrite the learner curriculum or claim teacher approval.
+
+```powershell
+ollama pull qwen2.5:3b
+npm start
+```
+
+Then open `http://localhost:3000/content-studio`.
+
+## Version 0.75 adaptive variety
+
+The app now shapes each Home session from five learning families:
+
+```text
+Discover -> Recognize -> Build -> Understand -> Produce
+```
+
+It selects three routes using the learner's goal, weakest skill, chosen
+activity style, review evidence, available conversation content, and recently
+started activities. Recent activities receive a penalty so the learner does
+not see the same type of practice every time.
+
+Personalization now also records:
+
+- activity style: guided learning, real-world immersion, exam challenge, or
+  balanced variety
+- help level: guided support, smart hints, or Chinese first
+
+The help level changes real lesson and quiz guidance. These decisions are
+rule-based and run locally; they do not require an AI subscription.
+
+Run the focused contract check:
+
+```powershell
+npm run audit:variety
+```
+
+## Version 0.74 experience
+
+Returning learners now enter through an immersive Jade Village gateway that
+explains their current realm, today's focus, and why the recommended quest was
+selected. Home exposes three clear destinations—Today, Speaking, and Scan—
+without replacing the five-part product navigation.
+
+The session tuner lets a learner choose a five-minute reset, their normal plan,
+or a longer challenge. This is temporary session context: it adjusts the
+visible time and practice count, but it does not overwrite the learner's saved
+goal or profile.
+
+Speaking Studio now presents one explicit loop:
+
+```text
+Listen → repeat → receive coaching → try again
+```
+
+It also reports neural-voice, microphone, and Azure coaching readiness. Azure
+remains optional; credentials stay server-side and recordings are assessed in
+memory only after the learner selects Get coaching.
+
+## Official HSK source status
+
+Version 0.73 establishes the Chinese Test Service **HSK Vocabulary List
+(2015)** workbook as the target baseline for the traditional HSK 1–6
+curriculum:
+
+```text
+https://admin.chinesetest.cn/userfiles/file/HSK/HSK-2015.xlsx
+```
+
+The package now matches all 5,000 official workbook positions exactly, with
+the per-level totals 150, 150, 300, 600, 1,300, and 2,500. The themed
+500-unit learning path is preserved.
+
+The controlled HSK 2–6 migration maps 4,653 legacy words, retires 197 legacy
+entries that are not official targets, and handles 307 cross-level moves.
+Browser progress and SQLite learning events are migrated without attaching old
+mastery to a different word that inherited the same slot. Retired evidence is
+kept in an explicit archive instead of being discarded.
+
+Run the reproducible local integrity check:
+
+```powershell
+npm run audit:hsk-source
+```
+
+This verifies the extracted official source for every level, all six level
+ranges, and the current curriculum hashes. The strict source gate is:
+
+```powershell
+npm run audit:hsk-source -- --strict
+```
+
+Strict mode now passes. The official workbook provides level membership and
+Hanzi order only; pinyin, definitions, examples, teaching sequences, and
+explanations remain a separate editorial and qualified-teacher-review
+responsibility.
+
+The reproducible HSK 1 migration and its dedicated regression check are:
+
+```powershell
+npm run migrate:hsk1-official
+npm run audit:hsk1-migration
+npm run migrate:hsk2-6-official
+npm run audit:hsk2-6-migration
+```
+
+The teacher-review handoffs are:
+
+```text
+outputs/hsk1-official-review/hsk1-content-review.xlsx
+outputs/hsk2-6-official-review/hsk2-6-content-review.xlsx
+```
+
+The workbooks expose official-order words beside the app's pinyin, meanings,
+examples, lexical source, and review fields. Their approval totals are
+formula-driven and no row begins as approved. A qualified Mandarin teacher
+must identify themselves, record corrections, and approve the content before
+it may be described as `teacher-verified`.
+
+## Local HSK Content Studio
+
+Version 0.70 adds a separate authoring workspace for improving HSK 3 Units
+7–10 without placing unreviewed text into the learner app.
+
+Start Express and open:
+
+```text
+http://localhost:3000/content-studio
+```
+
+The workflow is:
+
+```text
+Choose unit → inspect ten target words → edit lesson JSON → validate → save draft
+```
+
+Each unit starts from the current generated lesson and exposes one seven-stage
+draft covering Listen, Words, Pattern, Build, Dialogue, Produce, and
+Checkpoint. The quality panel checks exact vocabulary identity, complete word
+guidance, contextual examples, activity structure, answer integrity, and target
+word coverage. A complete automated draft can score at most 95/95; it always
+remains `generated-draft`, is never release-ready, and still requires qualified
+teacher review.
+
+The studio is intentionally unavailable when `NODE_ENV=production` and refuses
+non-loopback requests. Saved files stay under `content-drafts/`, are ignored by
+Git, and do not change `data/hsk3.json`. There is no automatic publish button.
+
+Manual editing works with no model. To enable optional local drafting:
+
+1. Install Ollama and download an appropriate local model.
+2. Set `CONTENT_AI_PROVIDER=ollama` in the local `.env`.
+3. Set `CONTENT_OLLAMA_MODEL`, or reuse the existing `OLLAMA_MODEL`.
+4. Keep Ollama running and restart Express.
+
+Local AI receives one fixed unit and must return schema-constrained JSON. The
+server then resets any claimed approval state back to `generated-draft`.
+
+Run the deterministic safety and structure contract with:
+
+```powershell
+npm run audit:content-studio
+```
+
+## Speaking V3
+
+Version 0.68 turns the shared pronunciation panel into an assessed practice
+loop:
+
+1. hear the Azure neural Mandarin model at normal or slow speed;
+2. record a private attempt for local replay;
+3. explicitly choose **Analyze attempt**;
+4. receive overall, accuracy, fluency, completeness, word, and phoneme
+   feedback; and
+5. retry while seeing improvement from the previous attempt.
+
+The browser converts the selected microphone attempt to 16 kHz mono PCM WAV.
+Express validates its format and size, keeps the Azure key server-side, and
+forwards the recording to Azure Pronunciation Assessment. Audio is processed
+in memory and is not written to SQLite, a file, or browser storage.
+
+The Express speech surface now contains:
+
+```text
+GET  /api/speech/status
+POST /api/speech/tts
+POST /api/speech/pronunciation
+```
+
+Azure supports Mandarin pronunciation assessment and can return word and
+phoneme accuracy, but it does not return a separate Mandarin tone score. The
+app states that limitation instead of treating the score as teacher
+certification.
+
+Run both TTS and pronunciation contracts with:
+
+```powershell
+npm run audit:speech
+```
+
+## Personalization V3
+
+Version 0.67 makes personalization visible in the product instead of leaving it
+as stored settings. Home now explains:
+
+- why the recommended action matters now;
+- which daily rhythm, interest, and goal shaped it; and
+- what the learner will do after completing it.
+
+Urgent review evidence takes priority over a generic path lesson. For example,
+if vocabulary is due, the primary button opens that review queue before
+returning the learner to the curriculum. Home, the six-step personalization
+flow, and Progress also share a richer Jade Village presentation while
+preserving all existing lessons, HSK data, audio, Scan, and APIs.
+
+Run the personalization contract with:
+
+```powershell
+npm run audit:personalization
+```
+
+## HSK 1 Units 1–5 editorial pilot
+
+Version 0.66 strengthens the first five HSK 1 lessons without replacing their
+existing six-stage flow. Each unit now carries a practical scenario and three
+clear learning objectives. All 50 pilot words include:
+
+- one useful word combination;
+- a short beginner-facing usage note;
+- a register or social-use label;
+- a contrast with a commonly confused word or structure; and
+- a complete Hanzi, pinyin, and English example.
+
+Inside Recall, selecting a word now opens one focused teaching panel containing
+that context. Previously learned words remain compact, so the lesson does not
+turn into a long stack of permanently expanded cards.
+
+Run the pilot contract with:
+
+```powershell
+npm run audit:hsk1-pilot
+```
+
+This is an editorial quality pass, not a qualified-teacher verification claim.
+The strict curriculum release gate remains intentionally blocked until
+independent Mandarin review records exist.
+
+## Speech Foundation V1
+
+Version 0.65 replaces the app's one-line browser speech call with one shared
+Mandarin audio controller. Every existing speaker button now:
+
+- prefers optional server-generated Mandarin neural audio when it is enabled;
+- otherwise selects a real `zh-CN` or other Chinese voice installed on the
+  learner's browser or operating system;
+- waits for browser voices that load asynchronously;
+- stops overlapping playback before starting a new phrase; and
+- displays an accessible playing, finished, or actionable error message instead
+  of failing silently.
+
+The original Speech Foundation introduced:
+
+```text
+GET  /api/speech/status
+POST /api/speech/tts
+```
+
+The second endpoint is disabled by default. When Azure Speech is configured,
+Express validates the Chinese text, keeps the subscription key on the server,
+rate-limits requests, requests MP3 audio, and caches recently generated phrases
+in memory. No key is sent to browser JavaScript or returned by the status API.
+
+To enable optional neural speech, copy the speech settings from `.env.example`
+into the local `.env`, provide the Azure region and key, set
+`SPEECH_PROVIDER=azure`, and restart the server. Without those settings the app
+continues to use a local browser Mandarin voice.
+
+Browser transcript matching remains available as a quick local fallback.
+Speaking V3 adds opt-in Azure accuracy, fluency, completeness, word, and
+phoneme feedback without claiming a separate Mandarin tone score.
+
+Run the deterministic speech-service contract check with:
+
+```powershell
+npm run audit:speech
+```
+
+Run the safe configuration check with:
+
+```powershell
+npm run check:speech-config
+```
+
+The check reports only whether each setting exists; it never prints the
+subscription key. See `SPEECH_SETUP.md` for the complete local and Render
+instructions.
+
+## Personalization V2
+
+Version 0.64 gives personalization one versioned source of truth instead of
+letting course level, placement, goal, and mastery contradict each other.
+The learner profile now keeps these concepts separate:
+
+- the HSK course currently being studied;
+- the optional target HSK level and exam date;
+- the placement estimate and the evidence behind it;
+- learning rhythm, preferred skill, and interest context;
+- level-scoped practice mastery and due review count; and
+- the recommendation generated from that evidence.
+
+The target and exam date are collected during the six-step calibration. The
+selected course does not silently change to the target, and an HSK 6 placement
+estimate cannot become evidence for an HSK 3 course. Practice evidence replaces
+early placement estimates only after enough matching attempts exist.
+
+The browser remains the offline-first source of progress. It also sends the
+version-2 anonymous profile and queued learning events to Express, which stores
+them in SQLite through:
+
+```text
+GET/PUT  /api/learner/profile
+GET/POST /api/learner/events
+GET      /api/learner/state
+POST     /api/learner/recommendation
+```
+
+This is persistence for one anonymous browser identity, not a user account or
+cross-device login system. When the server is unavailable, learning continues
+and unsent events stay queued on the device for the next sync.
+
+Run the deterministic profile, migration, deadline, recommendation, and event
+contract checks with:
+
+```powershell
+npm run audit:learner
+npm run audit:personalization
+```
+
+### Evidence reliability and HSK 3 editorial pilot
+
+Version 0.64 also makes the visible plan depend on one level-scoped learner
+snapshot. HSK 6 evidence cannot steer an HSK 3 recommendation, due review takes
+priority when work is waiting, and the interface does not show a precise
+mastery percentage before enough matching practice exists:
+
+- 1–2 attempts: **Early** signal, percentage hidden;
+- 3–4 attempts: **Building** signal; and
+- 5 or more attempts: **Reliable** practice evidence.
+
+HSK 3 Units 1–6 are the first editorial quality pilot. They preserve the
+original unit and word IDs while adding unit-specific scenarios, all ten unit
+words, collocations, usage notes, contextual examples, listening, grammar,
+sentence building, dialogue, production, and a real checkpoint. Their
+seven-stage loop is:
+
+```text
+Understand → Recall → Notice → Build → Communicate → Produce → Checkpoint
+```
+
+The other 464 HSK 3–6 lessons remain generated six-stage lessons. The pilot is
+labelled `editorial` and still requires independent review by a qualified
+Mandarin teacher; it is never presented as teacher-verified.
+
+The SQLite progress summary can now be restricted to the active course:
+
+```text
+GET /api/progress/summary?level=hsk3
+```
+
+This avoids mixing another HSK level into current-course history,
+recommendations, and results.
+
+## Strict HSK content quality
+
+Version 0.63 replaces subjective claims such as “the content looks complete”
+with a strict 100-point release gate. It measures structural integrity,
+learner-friendly definitions, contextual example coverage, complete lessons,
+unit alignment, and qualified-teacher verification.
+
+This pass:
+
+- gives every HSK 1 and HSK 2 word a complete contextual example;
+- gives all 60 words in HSK 3 Units 1–6 editorial contextual examples,
+  collocations, usage guidance, and unit-linked practice;
+- labels examples as editorial or generated rather than pretending they have
+  been teacher-verified;
+- replaces raw dictionary-style definitions detected in HSK 4–6;
+- keeps 464 generated HSK 3–6 lessons on evidence-based or explicit editorial
+  grammar alignment and replaces the first six with an editorial pilot; and
+- removes all 50 balanced-rotation lesson fallbacks.
+
+The strict audit currently reports 71.9/100, not 10/10, because most HSK 3–6
+words still need contextual examples and no unit has a qualified-teacher
+verification record. Those requirements cannot be truthfully completed by
+renaming generated content.
+
+Run:
+
+```powershell
+npm run audit:content
+npm run audit:curriculum
+```
+
+See [CONTENT_QUALITY.md](CONTENT_QUALITY.md) for the exact 100-point standard,
+review statuses, release gate, and remaining work.
+
+## Optional local AI sentence tutor
+
+Version 0.62 adds a controlled AI second opinion to the Produce stage. The
+existing offline structure checker still runs first and remains the source of
+lesson completion rules. When local Ollama is configured, the learner can also
+request:
+
+- a naturalness verdict;
+- a corrected sentence and natural alternative;
+- a short translation and explanation;
+- specific grammar or word-order repairs; and
+- one focused follow-up exercise.
+
+The browser never connects directly to the model. It sends the sentence to
+`POST /api/tutor/correct`; Express validates it, calls Ollama, validates the
+structured response, and returns safe JSON. The sentence and AI response are
+not added to SQLite or lesson history. AI feedback is advisory and never
+becomes an official HSK score.
+
+The app works normally with AI disabled. To try the local tutor:
+
+1. Install Ollama and download a Chinese-capable model.
+2. Copy `.env.example` to `.env`.
+3. Set `AI_TUTOR_PROVIDER=ollama`.
+4. Set `OLLAMA_MODEL` to the exact name displayed by `ollama list`.
+5. Keep Ollama running, then restart this Express server with `npm start`.
+
+Check the configuration without exposing a secret:
+
+```text
+GET http://localhost:3000/api/tutor/status
+```
+
+Run the deterministic contract test without contacting a real model:
+
+```powershell
+npm run audit:tutor
+```
+
+Local Ollama does not require an API key, but it uses the computer's processor
+and memory. A future public deployment should use a protected hosted model or a
+separately secured Ollama service; never expose a local Ollama port directly to
+the public internet.
+
+## Delayed retrieval repair
+
+Version 0.69 closes the gap between seeing a correction and remembering it. In
+a non-test practice session, each original mistake returns once after other
+questions as a **Memory repair**. A successful retry is reported separately as
+a recovery; it does not increase the original score, erase the review item, or
+make the learner model believe the first answer was correct.
+
+This keeps two useful facts separate:
+
+- **session accuracy** measures the first attempt; and
+- **repair recovery** shows whether the learner could retrieve the correction
+  after a short delay.
+
+Tests stay fixed-length and never insert repair questions. Run the regression
+contract with:
+
+```powershell
+npm run audit:learning-loop
+```
+
+## Adaptive mastery
+
+Version 0.61 turns personalization into an evidence-based learning loop. Every
+practice answer can contribute its skill, accuracy, question type, response
+time, mistake category, item, level, and review context. The device-local
+mastery engine combines recent and older evidence into:
+
+- a mastery score for each Chinese skill;
+- an evidence-confidence label;
+- improving, steady, or declining trend;
+- the most common mistake category;
+- a recommended next activity with a visible reason.
+
+The result screen recalculates the route after the session and can immediately
+start the new recommendation. Raw accuracy is not presented as proven mastery,
+and slow correct answers remain positive learning evidence.
+
+Run the deterministic mastery regression check with:
+
+```powershell
+npm run audit:mastery
+```
+
+This system does not require an AI key. The optional local AI tutor improves
+open-ended sentence coaching, but basic progress tracking and lesson completion
+continue to work without it.
+
+## HSK 1–6 curriculum quality pass
+
+Version 0.59.0 connects every one of the 500 lessons to the ten vocabulary
+targets in its own unit. Produce now includes a live vocabulary challenge:
+the learner must use at least two current-unit words, and matching word chips
+respond while the learner types.
+
+HSK 3–6 no longer rotate through only two grammar templates per level. HSK 3
+and HSK 4 now draw from twelve intermediate relationships, including 把, 被,
+比, 虽然…但是…, 越来越, 除了…以外, 一边…一边, 就,
+对…感兴趣, 是…的, result complements, and 连…都…. HSK 5 and
+HSK 6 draw from twelve advanced relationships, including 无论…都…,
+与其…不如…, 尽管…还是…, 既然…就…, 只有…才…, 即使…也…,
+之所以…是因为…, 宁可…也不…, 并非…而是…, 越…越…,
+一方面…另一方面, and 除非…否则….
+
+The generated lesson format is versioned independently, so old saved lesson
+state cannot be mistaken for completion of a newly assigned grammar lesson.
+The content audit now requires twelve distinct generated relationships per
+level, ten unit vocabulary targets per lesson, valid dialogue answers, valid
+sentence tokens, and complete production rules.
+
+## Coherent Version 0.58 learning journey
+
+The five main destinations now have one clear purpose:
+
+- **Home** shows the single best next action based on dependable evidence
+- **Learn** contains the HSK 1-6 curriculum and five-stage mastery realms
+- **Practice** contains learner-selected drills, grammar, tests, and conversation
+- **Scan** turns a photo or pasted text into Understand, Practise, and Save steps
+- **Progress** explains skill evidence, history, improvement, and recommendations
+
+Personalization keeps four ideas separate: the course the learner selected, the
+placement estimate, personal learning preferences, and the recommendation
+produced by real practice. A result now changes the route visibly by showing
+skill-level evidence, comparison with the previous comparable attempt, exact
+mistake causes, the review queue, and a button that retries only the missed
+questions.
+
+Every HSK 1-6 unit opens the complete six-stage lesson. The large lesson
+explanation is collapsed so learners reach the first activity immediately.
+Mastery realms show five stages at a time and unlock a bonus conversation when
+all five are complete.
+
+## Complete HSK 3-6 lesson engine
+
+Version 0.57.0 extends the complete six-stage lesson experience through every
+remaining HSK level. The Express server enriches the existing HSK 3-6
+vocabulary units with Listen, Words, Pattern, Build, Dialogue, and Produce
+stages when each curriculum is loaded.
+
+The reusable level engine creates 470 lessons without duplicating a large
+lesson object inside every vocabulary record. Each lesson has unique activity
+IDs, twelve level-appropriate grammar relationships, and an explicit
+connection to the ten words belonging to its own unit.
+
+The content audit validates all 470 generated lessons, including listening
+phrases, sentence-building tokens, dialogue answers, production requirements,
+and unique activity IDs. The original 5,000-word JSON datasets remain the
+source of truth and can be refined independently from the lesson templates.
+
+## Complete HSK 2 lesson standard
+
+Version 0.56.0 extends the complete learning experience to all 15 HSK 2
+units. HSK 2 does not repeat the beginner patterns from HSK 1. Its lessons
+introduce comparison, routes, complements, past experience, opinions,
+distance, regular routines, causation, reasons and results, completion,
+direction, already-completed events, future repetition, current actions, and
+continuing states.
+
+Each unit contains three listening ideas, ten active words, one focused
+pattern, two sentence-order builds, one situational dialogue, and one
+personal production checkpoint. The automated content audit now requires all
+15 HSK 1 and all 15 HSK 2 lessons to remain complete and usable.
+
+## Complete HSK 1 lesson standard
+
+Version 0.55.0 makes HSK 1 a complete reference curriculum. All 15 units now
+follow the same six-stage learning sequence:
+
+1. **Listen** to three complete ideas before studying isolated words.
+2. **Words** actively explore all ten words in the unit.
+3. **Pattern** explains one useful sentence relationship with checked examples.
+4. **Build** requires the learner to assemble two sentences in Chinese order.
+5. **Dialogue** applies the language in a short situation with corrective
+   feedback.
+6. **Produce** asks the learner to write and say a personal response before
+   entering the adaptive checkpoint.
+
+The vocabulary checkpoint now uses nearby, same-unit words as its first
+distractor source. Feedback teaches the Hanzi, pinyin, meaning, and available
+example instead of displaying only an answer key. The content audit prevents
+an incomplete HSK 1 unit, impossible production requirement, duplicated
+dialogue answer, or invalid sentence-token sequence from passing silently.
+
+## Clear Learning Journey
+
+Version 0.54.0 reorganizes the learner experience around five predictable
+destinations:
+
+- **Home** shows the next useful mission.
+- **Learn** contains Foundations and the HSK 1–6 curriculum.
+- **Practice** contains focused drills, conversations, grammar, tests, and
+  mistake repair.
+- **Scan** turns photographed Chinese material into a five-step offline study
+  workflow.
+- **Progress** explains the current course, placement estimate, actual practice
+  evidence, strengths, and next recommendation.
+
+The current course and placement estimate are intentionally shown as different
+facts. A short assessment is an estimate, not proof that a learner has mastered
+a skill. Vocabulary, listening, reading, grammar, Hanzi, and production become
+verified practice evidence only after the learner records real attempts. The
+app waits for at least four attempts before calling a skill signal reliable.
+
+Detailed personalization explanations remain available but are collapsed
+behind optional controls so lessons and quiz questions appear first. Quiz
+results now offer a direct mistake-repair action whenever an answer was missed.
+
+## Adaptive Today Plan
+
+Version 0.53.0 replaces the disconnected main quest and optional activities
+with one daily route containing three missions:
+
+- **Focus** trains the skill selected by learner preference, placement
+  assessment, or sufficient recent practice evidence.
+- **Repair** brings forward saved grammar mistakes, due vocabulary, and weak
+  words before using a fallback memory checkpoint.
+- **Grow** opens the next foundation, conversation, HSK lesson, or level
+  mastery activity.
+
+Each newly cleared mission awards 60 XP and remains visibly complete for that
+calendar day. The first unfinished activity becomes the recommended next
+mission. Completing its linked quiz, conversation, or beginner foundation
+updates Journey immediately. The Mission hub and Path mission board show the
+same route instead of presenting separate checklists.
+
+Daily mission state is part of existing device-local progress. It resets with
+the next calendar day and does not require an account or cloud service.
+
+## Adaptive Mission Layer
+
+Version 0.52.0 carries personalization into the lesson session itself. A quiz
+now explains why it was selected, whether its plan came from the learner,
+placement assessment, or recent practice, and which skill it is training. The
+learner can also see the goal, preferred learning context, daily rhythm, and a
+live Recall → Focus → Apply route.
+
+The completion screen responds to the evidence produced by the session. It
+shows what led the route, what the score proved, and whether the learner should
+advance, repair a small number of misses, strengthen the route, or relearn
+before retrying. Manually selected practice is clearly labelled
+self-directed, but its results still become local learning evidence.
+
+This layer uses the existing browser and SQLite progress systems. It does not
+add accounts, cloud AI, API keys, or subscription services.
+
+## Scholar Calibration
+
+Version 0.51.0 turns first-time personalization into a guided five-step
+experience. The learner chooses an identity, goal, daily rhythm, priority
+skill, and meaningful context one decision at a time. A live Scholar Potential
+panel explains how those choices change the first route.
+
+At the end, a complete beginner starts Mandarin Foundations without being
+forced through a placement test. Learners with existing Chinese can take a
+short ten-question check or begin from their selected level. The route reveal
+previews the exact first activity and starts it directly. Returning learners
+can reopen the same calibration from Journey or Profile without being forced
+to reassess.
+
+Unfinished first-time setup resumes safely on the same device. Anonymous
+onboarding and first-lesson milestones remain in browser storage only; no
+account or external analytics service is used.
+
+## Evidence-based personalization
+
+Version 0.50.0 makes personalization visible and functional. Journey now shows
+the active plan directly, while Profile explains its focus, evidence, reason,
+and three-step session route. A learner can edit their goal, daily time, skill
+priority, practical context, name, and profile symbol in one place.
+
+The recommendation order is deterministic:
+
+1. Recent verified practice controls the plan when there are at least four
+   attempts and the lowest practiced skill is below 85% accuracy.
+2. The placement assessment controls the plan when its lowest skill estimate
+   is below 90%.
+3. Otherwise, the learner's chosen focus remains active.
+
+This prevents perfect assessment scores or skills with no real attempts from
+being presented as weaknesses. Personalization continues to work entirely on
+the current device and does not require AI or an account.
+
 ## Jade Village interface
 
 Version 0.37.0 upgrades the long-term Mastery Path into scenic, scrollable
@@ -176,13 +876,16 @@ HSK 6 adds positions 2501–5000.
 Vocabulary source:
 
 ```text
-https://www.chinesetest.cn/userfiles/file/cihui.pdf
-https://github.com/clem109/hsk-vocabulary
+https://admin.chinesetest.cn/userfiles/file/HSK/HSK-2015.xlsx
+https://admin.chinesetest.cn/godownload.do
 ```
 
-The official list determines which words are included. The thematic unit
-grouping, interface, descriptions, and English learning experience are original
-to Chinese From Zero.
+The official 2015 workbook is the target baseline for word membership. The
+existing curriculum is marked `migration-pending` because its totals match but
+its exact entries and ordering do not yet fully match that workbook. Thematic
+unit grouping, pinyin, definitions, examples, lessons, interface, and the
+English learning experience are original editorial layers and require their
+own quality review.
 
 ## Project structure
 
@@ -195,17 +898,24 @@ chinese-from-zero-backend/
 │   ├── hsk4.json
 │   ├── hsk5.json
 │   ├── hsk6.json
+│   ├── official-hsk1-2015.json
+│   ├── hsk-source-manifest.json
 │   ├── conversations.json
 │   ├── foundations.json
 │   ├── grammar.json
 │   └── progress.db
 ├── public/
 │   ├── index.html
+│   ├── progress-migration.js
 │   ├── style.css
 │   └── script.js
 ├── brain.js
 ├── database.js
 ├── ocr.js
+├── official-hsk-source-audit.js
+├── hsk1-migration-audit.js
+├── migrations/
+│   └── hsk1-official-2015.js
 ├── server.js
 ├── package.json
 ├── package-lock.json
@@ -217,9 +927,11 @@ chinese-from-zero-backend/
 ### `data/hsk1.json` through `data/hsk6.json`
 
 The curriculum sources. They separate educational content from interface code.
-Every word has a stable ID, official-list position, Chinese characters, pinyin,
-and an English meaning. HSK 1 Unit 1 also contains the first data-driven example
-sentence prototype, with sentence characters, pinyin, and a translation.
+Every word has a stable legacy ID and source-position field, Chinese characters,
+pinyin, and an English meaning. Those IDs are preserved while the official-list
+migration is pending. `data/hsk-source-manifest.json` records the official
+workbook fingerprint, current snapshot hashes, and measured differences so
+future migrations cannot hide content drift.
 
 ### `data/grammar.json`
 
@@ -365,9 +1077,10 @@ NODE_ENV: production
 TRUST_PROXY: 1
 ```
 
-Do not create `PORT`; Render provides it. No AI key is required for the current
-application. Keep any future secret in Render environment variables, never in
-`public/`, `render.yaml`, or a committed `.env` file.
+Do not create `PORT`; Render provides it. Azure speech remains optional. Its
+Blueprint entries use `sync: false`, so the region and key are entered privately
+in Render instead of being committed. Keep every secret out of `public/`,
+`render.yaml`, and committed `.env` files.
 
 The free service is suitable for a temporary learner test, but its filesystem
 is temporary. Browser-local personalization, lesson progress, mistakes, and
@@ -643,22 +1356,75 @@ that browser learner's saved session totals, overall accuracy, best session,
 HSK-level and question-mode comparisons, and five most recent sessions. Its
 Refresh button requests a fresh summary from the backend.
 
+## Version 0.60 learning-quality foundations
+
+Production tasks now use longest-known-word segmentation. This prevents a
+single-character target such as `我` from being counted inside the longer word
+`我们` when both are known vocabulary. The Produce screen explains each
+visible requirement separately: response length, sentence count, grammar
+markers, idea groups, target characters, and exact unit words.
+
+The checker is intentionally labelled as an offline structure check. It cannot
+certify that every original sentence is natural. A browser that supports the
+Web Speech Recognition API can also transcribe a spoken model and show text
+similarity. That is useful rehearsal evidence, but it is not a tone, fluency,
+or pronunciation score.
+
+The assessment API supports:
+
+```text
+GET /api/assessment?mode=quick
+GET /api/assessment?mode=diagnostic
+```
+
+Diagnostic mode checks vocabulary, listening, reading, grammar, Hanzi, and
+production. Existing learners receive all 36 items across HSK 1–6. Complete
+beginners receive the 12 HSK 1–2 items so the first experience does not require
+advanced guessing.
+
+The app now includes a web app manifest, service worker, and standalone icon.
+On a supported browser it can be installed to the home screen. The service
+worker caches the application shell and safe curriculum GET responses after
+they are first opened. It never caches API writes, OCR requests, or private
+progress/history responses. A Profile backup can move browser-local learning
+plans and progress between devices manually; it does not copy SQLite server
+history.
+
+Run:
+
+```text
+npm run audit:content
+npm run audit:curriculum
+npm run audit:curriculum -- --json
+```
+
+The second command reports which generated lessons have direct unit-topic
+evidence and creates an explicit teacher-review queue. See
+`TEACHER_REVIEW.md` for the human editorial standard.
+
 ## Current boundaries
 
-- No accounts
-- No cloud synchronization
+- No secure accounts or automatic cloud synchronization
 - No cloud file uploads or stored photos
-- No external AI
+- No configured external AI provider
+- No server-side pronunciation, tone, or fluency model
+- No App Store or Play Store package, signing certificate, or store account
+- No claim that generated HSK 3–6 lessons are teacher-approved
 - No copied HelloChinese artwork, audio, branding, or layouts
-- No guaranteed recorded audio assets
 
-Pronunciation uses the device's installed Mandarin speech voice. Voice quality
-and availability can vary by operating system and browser.
+These remaining items cannot be completed by frontend code alone:
 
-## Next educational improvements
+1. Accounts need an identity provider, password/recovery policy, database user
+   ownership, privacy policy, and deletion flow.
+2. Cloud sync needs authenticated APIs, conflict handling, backups, and a
+   persistent hosted database.
+3. Live AI needs a chosen model provider, a server-held API key, usage limits,
+   safety rules, logging policy, and a paid-token budget.
+4. True pronunciation assessment needs recorded microphone audio plus a model
+   designed to score Mandarin phones, tones, and fluency.
+5. Native stores need iOS/Android packaging, signing keys, developer accounts,
+   privacy disclosures, device testing, and store review.
 
-The next curriculum milestone is to apply the complete six-stage lesson schema
-to HSK 1 Units 8–15, add professionally reviewed native-speaker audio for the
-completed lessons, and test seven-day recall with real beginners. A later
-milestone can expand the same editorial standard through HSK 2–6 and add
-optional AI feedback only for open-ended production.
+The next content milestone is teacher review of the highest-priority units
+reported by `npm run audit:curriculum`, followed by professionally recorded
+native-speaker audio and a learner pilot measuring seven-day recall.

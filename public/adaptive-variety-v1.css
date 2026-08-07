@@ -1,0 +1,275 @@
+/* Adaptive Variety Engine V1 */
+
+.ui-v75 .adaptive-variety-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px 24px;
+  align-items: center;
+  margin: 22px 0;
+  padding: 20px;
+  border: 1px solid rgba(20, 105, 76, 0.18);
+  border-radius: 24px;
+  background:
+    linear-gradient(135deg, rgba(239, 251, 218, 0.92), rgba(255, 249, 231, 0.96)),
+    #fffaf0;
+  box-shadow: 0 16px 36px rgba(49, 77, 57, 0.1);
+}
+
+.ui-v75 .adaptive-variety-copy > span,
+.ui-v75 .adaptive-support-badge small,
+.ui-v75 .adaptive-alternatives-heading > span {
+  display: block;
+  color: #177653;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+}
+
+.ui-v75 .adaptive-variety-copy h3 {
+  margin: 4px 0 5px;
+  color: #123e31;
+  font-size: clamp(1.05rem, 2.3vw, 1.4rem);
+  line-height: 1.15;
+}
+
+.ui-v75 .adaptive-variety-copy p,
+.ui-v75 .adaptive-alternatives-heading p {
+  margin: 0;
+  color: #63786f;
+  line-height: 1.45;
+}
+
+.ui-v75 .adaptive-family-route {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ui-v75 .adaptive-family-chip {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  min-height: 58px;
+  padding: 9px 10px;
+  border: 1px solid rgba(24, 100, 75, 0.14);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.64);
+  color: #567066;
+}
+
+.ui-v75 .adaptive-family-chip > span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 12px;
+  background: #e7efd9;
+  color: #176b4d;
+  font-weight: 900;
+}
+
+.ui-v75 .adaptive-family-chip strong,
+.ui-v75 .adaptive-family-chip small {
+  display: block;
+}
+
+.ui-v75 .adaptive-family-chip strong {
+  color: #244b3d;
+  font-size: 0.78rem;
+}
+
+.ui-v75 .adaptive-family-chip small {
+  margin-top: 2px;
+  font-size: 0.63rem;
+  line-height: 1.2;
+}
+
+.ui-v75 .adaptive-family-chip.selected {
+  border-color: #14835c;
+  background: linear-gradient(145deg, #197e59, #0f5b43);
+  color: rgba(255, 255, 255, 0.74);
+  box-shadow: 0 10px 20px rgba(18, 105, 76, 0.2);
+  transform: translateY(-2px);
+}
+
+.ui-v75 .adaptive-family-chip.selected > span {
+  background: #d9f56b;
+  color: #164c38;
+}
+
+.ui-v75 .adaptive-family-chip.selected strong {
+  color: #fff;
+}
+
+.ui-v75 .adaptive-family-chip.scheduled:not(.selected)::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #e6a33d;
+}
+
+.ui-v75 .adaptive-support-badge {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-width: 150px;
+  padding: 10px 13px;
+  border: 1px solid rgba(22, 105, 77, 0.17);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.ui-v75 .adaptive-support-badge > span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 12px;
+  background: #ffe2a2;
+  color: #8b5417;
+  font-weight: 900;
+}
+
+.ui-v75 .adaptive-support-badge p {
+  margin: 0;
+}
+
+.ui-v75 .adaptive-support-badge strong {
+  display: block;
+  margin-top: 2px;
+  color: #1f503f;
+  font-size: 0.84rem;
+}
+
+.ui-v75 .adaptive-alternatives-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: end;
+  margin: 10px 2px 2px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(34, 91, 70, 0.14);
+}
+
+.ui-v75 .adaptive-alternatives-heading p {
+  max-width: 420px;
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+.ui-v75 .adaptive-mission-card[data-activity-family] {
+  overflow: hidden;
+}
+
+.ui-v75 .adaptive-mission-card[data-activity-family]::before {
+  content: attr(data-family-symbol);
+  position: absolute;
+  right: 18px;
+  bottom: -20px;
+  color: rgba(16, 101, 71, 0.055);
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 7rem;
+  font-weight: 900;
+  pointer-events: none;
+}
+
+.ui-v75 .adaptive-mission-card.focus-mission {
+  border-color: rgba(20, 130, 91, 0.44);
+}
+
+.ui-v75 .adaptive-mission-card.repair-mission,
+.ui-v75 .adaptive-mission-card.growth-mission {
+  margin-top: 10px;
+  background: rgba(255, 253, 245, 0.9);
+}
+
+.ui-v75 .activity-preference-options .personalization-option,
+.ui-v75 .support-mode-options .personalization-option {
+  min-height: 86px;
+}
+
+.ui-v75[data-support-mode="guided"] .guided-word-instruction::before {
+  content: "Guided support · ";
+  color: #197b57;
+  font-weight: 800;
+}
+
+.ui-v75[data-support-mode="independent"] .quiz-support {
+  opacity: 0.76;
+}
+
+@media (min-width: 900px) {
+  .ui-v75 .adaptive-plan-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ui-v75 .adaptive-plan-list > .focus-mission,
+  .ui-v75 .adaptive-plan-list > .adaptive-alternatives-heading {
+    grid-column: 1 / -1;
+  }
+
+  .ui-v75 .adaptive-mission-card.repair-mission,
+  .ui-v75 .adaptive-mission-card.growth-mission {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .ui-v75 .adaptive-variety-summary {
+    grid-template-columns: 1fr;
+    padding: 17px;
+  }
+
+  .ui-v75 .adaptive-support-badge {
+    grid-row: 2;
+    width: 100%;
+  }
+
+  .ui-v75 .adaptive-family-route {
+    grid-column: 1;
+    grid-template-columns: repeat(5, 74px);
+    overflow-x: auto;
+    padding: 2px 2px 8px;
+    scroll-snap-type: x proximity;
+  }
+
+  .ui-v75 .adaptive-family-chip {
+    grid-template-columns: 1fr;
+    min-height: 86px;
+    text-align: center;
+    scroll-snap-align: start;
+  }
+
+  .ui-v75 .adaptive-family-chip > span {
+    margin: 0 auto;
+  }
+
+  .ui-v75 .adaptive-alternatives-heading {
+    display: block;
+  }
+
+  .ui-v75 .adaptive-alternatives-heading p {
+    margin-top: 4px;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-v75 .adaptive-family-chip {
+    transition: none;
+  }
+
+  .ui-v75 .adaptive-family-chip.selected {
+    transform: none;
+  }
+}

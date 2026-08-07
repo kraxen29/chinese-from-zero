@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "officialMembership": {
+    "id": "official-hsk-2015",
+    "name": "HSK Vocabulary List (2015)",
+    "url": "https://admin.chinesetest.cn/userfiles/file/HSK/HSK-2015.xlsx",
+    "workbookSha256": "7e3c8cac7f8c2be9c0f8b48ed155db234d065b1d874bb98bdc8b845e7a70c76c",
+    "use": "Authoritative HSK 2.0 level membership and official order. It does not supply English definitions or lesson content."
+  },
+  "lexicalEnrichment": [
+    {
+      "id": "complete-hsk-vocabulary",
+      "name": "Complete HSK Vocabulary",
+      "url": "https://github.com/drkameleon/complete-hsk-vocabulary",
+      "license": "MIT",
+      "use": "Tone-mark pinyin and cleaned CC-CEDICT-derived meanings."
+    },
+    {
+      "id": "cc-cedict",
+      "name": "CC-CEDICT",
+      "url": "https://www.mdbg.net/chinese/dictionary",
+      "download": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+      "license": "Creative Commons Attribution-ShareAlike 4.0",
+      "use": "Pinyin and English glosses when the complete HSK dataset had no entry."
+    },
+    {
+      "id": "cfz-grammar-editorial",
+      "name": "Chinese From Zero grammar labels",
+      "use": "Minimal pinyin and relationship labels for four official paired grammar patterns; qualified-teacher review required."
+    }
+  ],
+  "reviewBoundary": "Only membership and order are official-source verified. Pinyin, English meanings, examples, teaching notes, and lessons remain editorial or dictionary-derived until qualified-teacher review."
+}

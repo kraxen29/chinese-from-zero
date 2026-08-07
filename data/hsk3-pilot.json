@@ -1,0 +1,1951 @@
+{
+  "version": "hsk3-pilot-3",
+  "reviewStatus": "migration-review",
+  "provenance": "Chinese From Zero HSK 3 editorial pilot migrated to official 2015 IDs; affected unit vocabulary and lesson context require independent qualified-teacher review",
+  "units": {
+    "hsk3-unit-01": {
+      "title": "Move to a Quieter Office",
+      "description": "Help a class move into a quiet office, describe the people, and solve practical problems.",
+      "scenario": "Your class is helping an auntie move a small community office.",
+      "words": {
+        "hsk3-301": {
+          "meaning": "auntie; polite address for a woman of your parents’ generation",
+          "collocation": "王阿姨",
+          "usageNote": "Use after a surname or alone as a respectful form of address.",
+          "register": "everyday polite",
+          "confusedWith": "阿姨 is respectful; 姐姐 usually addresses a younger woman.",
+          "example": {
+            "hanzi": "王阿姨正在帮我们搬办公室。",
+            "pinyin": "Wáng āyí zhèngzài bāng wǒmen bān bàngōngshì.",
+            "meaning": "Auntie Wang is helping us move the office."
+          }
+        },
+        "hsk3-302": {
+          "meaning": "sentence-final particle showing realization, agreement, or emphasis",
+          "collocation": "好啊",
+          "usageNote": "Its feeling changes with tone; it does not carry one fixed dictionary meaning.",
+          "register": "spoken",
+          "confusedWith": "吗 forms a question; 啊 adds feeling or emphasis.",
+          "example": {
+            "hanzi": "啊，这个办法真好！",
+            "pinyin": "A, zhège bànfǎ zhēn hǎo!",
+            "meaning": "Ah, this solution is really good!"
+          }
+        },
+        "hsk3-303": {
+          "meaning": "short in height; low",
+          "collocation": "个子矮",
+          "usageNote": "Use for people or relatively low objects, not for short duration.",
+          "register": "neutral",
+          "confusedWith": "短 describes length or time; 矮 describes height.",
+          "example": {
+            "hanzi": "那张桌子有一点儿矮。",
+            "pinyin": "Nà zhāng zhuōzi yǒu yìdiǎnr ǎi.",
+            "meaning": "That table is a little low."
+          }
+        },
+        "hsk3-304": {
+          "meaning": "hobby; interest",
+          "collocation": "我的爱好",
+          "usageNote": "As a noun, it commonly follows 是 or 有.",
+          "register": "neutral",
+          "confusedWith": "喜欢 is a verb; 爱好 is usually a noun in beginner sentences.",
+          "example": {
+            "hanzi": "我的爱好是画画。",
+            "pinyin": "Wǒ de àihào shì huàhuà.",
+            "meaning": "My hobby is drawing."
+          }
+        },
+        "hsk3-305": {
+          "meaning": "quiet; peaceful",
+          "collocation": "保持安静",
+          "usageNote": "Can describe a place or a person who is not making noise.",
+          "register": "neutral",
+          "confusedWith": "安静 means quiet; 安全 means safe.",
+          "example": {
+            "hanzi": "这间办公室很安静。",
+            "pinyin": "Zhè jiān bàngōngshì hěn ānjìng.",
+            "meaning": "This office is very quiet."
+          }
+        },
+        "hsk3-306": {
+          "meaning": "object marker used before something affected by an action",
+          "collocation": "把门关上",
+          "usageNote": "The action after 把 normally needs a result, direction, or clear effect.",
+          "register": "common grammar",
+          "confusedWith": "被 focuses on what received an action; 把 foregrounds the object you affect.",
+          "example": {
+            "hanzi": "请把这把椅子搬进去。",
+            "pinyin": "Qǐng bǎ zhè bǎ yǐzi bān jìnqu.",
+            "meaning": "Please move this chair inside."
+          }
+        },
+        "hsk3-307": {
+          "meaning": "class; work shift; group",
+          "collocation": "我们班",
+          "usageNote": "Use 个 as its usual measure word when counting classes or shifts.",
+          "register": "neutral",
+          "confusedWith": "课 is a lesson; 班 is the class or group.",
+          "example": {
+            "hanzi": "我们班今天换教室。",
+            "pinyin": "Wǒmen bān jīntiān huàn jiàoshì.",
+            "meaning": "Our class is changing classrooms today."
+          }
+        },
+        "hsk3-308": {
+          "meaning": "to move or relocate something",
+          "collocation": "搬家",
+          "usageNote": "Use 搬 for moving objects or changing home; 走 only means to leave or walk.",
+          "register": "neutral",
+          "confusedWith": "搬 is transitive or means relocate; 走 means go away.",
+          "example": {
+            "hanzi": "我周末要搬家。",
+            "pinyin": "Wǒ zhōumò yào bānjiā.",
+            "meaning": "I am moving house this weekend."
+          }
+        },
+        "hsk3-309": {
+          "meaning": "method; solution; way to handle a problem",
+          "collocation": "想办法",
+          "usageNote": "Often appears in 有办法, 没办法, or 想办法.",
+          "register": "neutral",
+          "confusedWith": "方法 is a method; 办法 often solves a concrete problem.",
+          "example": {
+            "hanzi": "我们得想个办法。",
+            "pinyin": "Wǒmen děi xiǎng ge bànfǎ.",
+            "meaning": "We need to think of a solution."
+          }
+        },
+        "hsk3-310": {
+          "meaning": "office",
+          "collocation": "在办公室",
+          "usageNote": "The measure word 间 is natural for an office room.",
+          "register": "neutral",
+          "confusedWith": "公司 is a company; 办公室 is the room or department.",
+          "example": {
+            "hanzi": "办公室在三楼。",
+            "pinyin": "Bàngōngshì zài sān lóu.",
+            "meaning": "The office is on the third floor."
+          }
+        }
+      },
+      "lesson": {
+        "version": "gold-standard-3",
+        "generatedBy": "editorial-pilot",
+        "reviewStatus": "editorial",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce",
+          "checkpoint"
+        ],
+        "listen": {
+          "title": "Understand the moving plan",
+          "instruction": "Listen for who is moving, where they are going, and why the new place is better.",
+          "phrases": [
+            {
+              "id": "hsk3-p1-u1-listen-1",
+              "hanzi": "王阿姨要把办公室搬到三楼。",
+              "pinyin": "Wáng āyí yào bǎ bàngōngshì bān dào sān lóu.",
+              "meaning": "Auntie Wang is going to move the office to the third floor."
+            },
+            {
+              "id": "hsk3-p1-u1-listen-2",
+              "hanzi": "新办公室比较安静，可是桌子有一点儿矮。",
+              "pinyin": "Xīn bàngōngshì bǐjiào ānjìng, kěshì zhuōzi yǒu yìdiǎnr ǎi.",
+              "meaning": "The new office is fairly quiet, but the desk is a little low."
+            },
+            {
+              "id": "hsk3-p1-u1-listen-3",
+              "hanzi": "我们班想了一个好办法，大家一起帮忙搬。",
+              "pinyin": "Wǒmen bān xiǎng le yí ge hǎo bànfǎ, dàjiā yìqǐ bāngmáng bān.",
+              "meaning": "Our class found a good solution: everyone will help move together."
+            }
+          ]
+        },
+        "words": {
+          "title": "Recall the useful office words",
+          "instruction": "Open every word, connect it to the moving-day situation, and notice its usage note."
+        },
+        "pattern": {
+          "title": "Notice how 把 shows a clear effect",
+          "instruction": "Use 把 when a known object is moved, changed, or completed.",
+          "formula": "Person + 把 + known object + action + result / destination",
+          "explanation": "The listener already knows the object. The rest of the sentence says what happens to it.",
+          "confirmation": "I can identify the object and its result",
+          "examples": [
+            {
+              "hanzi": "请把椅子搬进办公室。",
+              "pinyin": "Qǐng bǎ yǐzi bān jìn bàngōngshì.",
+              "meaning": "Please move the chair into the office."
+            },
+            {
+              "hanzi": "我们把桌子放在窗户旁边。",
+              "pinyin": "Wǒmen bǎ zhuōzi fàng zài chuānghu pángbiān.",
+              "meaning": "We put the desk beside the window."
+            },
+            {
+              "hanzi": "王阿姨把门关上了。",
+              "pinyin": "Wáng āyí bǎ mén guān shàng le.",
+              "meaning": "Auntie Wang closed the door."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build two moving-day sentences",
+          "instruction": "Put the known object after 把 and finish with a result.",
+          "exercises": [
+            {
+              "id": "hsk3-p1-u1-build-1",
+              "meaning": "Please move the desk into the office.",
+              "tokens": [
+                "办公室",
+                "请",
+                "。",
+                "搬进",
+                "把",
+                "桌子"
+              ],
+              "answer": [
+                "请",
+                "把",
+                "桌子",
+                "搬进",
+                "办公室",
+                "。"
+              ],
+              "sentence": "请把桌子搬进办公室。",
+              "hint": "Begin with 请把, then the object, action, and destination.",
+              "success": "请把桌子搬进办公室。 The desk is the known object and 办公室 is its destination."
+            },
+            {
+              "id": "hsk3-p1-u1-build-2",
+              "meaning": "Our class put the chairs beside the desk.",
+              "tokens": [
+                "椅子",
+                "桌子旁边",
+                "我们班",
+                "放在",
+                "。",
+                "把"
+              ],
+              "answer": [
+                "我们班",
+                "把",
+                "椅子",
+                "放在",
+                "桌子旁边",
+                "。"
+              ],
+              "sentence": "我们班把椅子放在桌子旁边。",
+              "hint": "The location follows 放在.",
+              "success": "我们班把椅子放在桌子旁边。 The resulting location completes the 把 sentence."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Coordinate the office move",
+          "instruction": "Choose the reply that solves the problem naturally.",
+          "scenario": "Auntie Wang asks your class where to put the furniture.",
+          "settingLabel": "HSK 3 · MOVING DAY",
+          "settingSeal": "搬",
+          "lines": [
+            {
+              "speaker": "王阿姨",
+              "hanzi": "新办公室很安静啊！可是这张桌子有点儿矮，怎么办？",
+              "pinyin": "Xīn bàngōngshì hěn ānjìng a! Kěshì zhè zhāng zhuōzi yǒudiǎnr ǎi, zěnme bàn?",
+              "meaning": "The new office is so quiet! But this desk is a little low. What should we do?"
+            },
+            {
+              "speaker": "你",
+              "hanzi": "我们班有办法。先把桌子搬到窗户旁边，再换一张高一点儿的。",
+              "pinyin": "Wǒmen bān yǒu bànfǎ. Xiān bǎ zhuōzi bān dào chuānghu pángbiān, zài huàn yì zhāng gāo yìdiǎnr de.",
+              "meaning": "Our class has a solution. First move the desk beside the window, then replace it with a taller one."
+            }
+          ],
+          "question": "Which reply gives a natural plan with 把?",
+          "options": [
+            "我们班有办法，先把桌子搬到窗户旁边。",
+            "我们班把有办法桌子窗户。",
+            "桌子我们班搬把旁边。",
+            "把窗户有办法桌子吗？"
+          ],
+          "answer": "我们班有办法，先把桌子搬到窗户旁边。",
+          "explanation": "办法 introduces the solution, and 把桌子搬到… gives the object, action, and destination.",
+          "retryHint": "Look for a complete 把 + object + movement + destination relationship."
+        },
+        "produce": {
+          "title": "Explain your own moving plan",
+          "prompt": "Write two sentences: describe the new office and say how your class will move one object.",
+          "frame": "新办公室比较____。我们班把____搬到____。",
+          "model": "新办公室比较安静。我们班把椅子搬到窗户旁边。",
+          "inputLabel": "Write your two moving-day sentences",
+          "placeholder": "新办公室比较……。我们班把……搬到……。",
+          "minimumLength": 12,
+          "minimumSentences": 2,
+          "requiredText": [
+            "把"
+          ],
+          "requiredGroups": [
+            [
+              "办公室",
+              "安静",
+              "矮"
+            ],
+            [
+              "班",
+              "搬",
+              "办法"
+            ]
+          ],
+          "checklist": [
+            "I described the office with a complete sentence.",
+            "My 把 sentence gives a clear result or destination."
+          ]
+        },
+        "checkpoint": {
+          "title": "Check the key relationship",
+          "instruction": "Choose the sentence that naturally says what happened to a known object.",
+          "question": "Which sentence is natural Chinese?",
+          "options": [
+            "我们把办公室搬到三楼了。",
+            "我们办公室把三楼搬了。",
+            "把我们搬办公室三楼。",
+            "办公室三楼把我们了。"
+          ],
+          "answer": "我们把办公室搬到三楼了。",
+          "explanation": "The known object 办公室 follows 把, and 搬到三楼 gives the resulting destination.",
+          "contrast": "我们搬办公室。 can be possible in a broad sense, but it does not clearly state the destination or result."
+        }
+      },
+      "migrationReview": {
+        "status": "qualified-review-required",
+        "migrationId": "official-hsk-2015-hsk2-6-v2",
+        "note": "The authored lesson may contain supporting vocabulary from the previous unit membership. Review target-word alignment before release."
+      }
+    },
+    "hsk3-unit-02": {
+      "title": "Prepare for a Northern Race",
+      "description": "Pack for a race in northern China, ask for help, compare choices, and report what happened.",
+      "scenario": "You and a friend are packing before a cold-weather sports competition.",
+      "words": {
+        "hsk3-311": {
+          "meaning": "half",
+          "collocation": "半个小时",
+          "usageNote": "Put 半 before the measure word: 半个小时, not 一个半小时 when you mean exactly half an hour.",
+          "register": "neutral",
+          "confusedWith": "一半 means one half of a whole; 半 directly modifies a measure.",
+          "example": {
+            "hanzi": "比赛半个小时以后开始。",
+            "pinyin": "Bǐsài bàn ge xiǎoshí yǐhòu kāishǐ.",
+            "meaning": "The competition starts in half an hour."
+          }
+        },
+        "hsk3-312": {
+          "meaning": "to help; lend a hand",
+          "collocation": "请你帮忙",
+          "usageNote": "帮忙 can stand alone; 帮 usually takes a person or task.",
+          "register": "everyday",
+          "confusedWith": "帮我 carries an object; 帮忙 means lend a hand.",
+          "example": {
+            "hanzi": "你能来帮忙吗？",
+            "pinyin": "Nǐ néng lái bāngmáng ma?",
+            "meaning": "Can you come and help?"
+          }
+        },
+        "hsk3-313": {
+          "meaning": "bag; package; to wrap",
+          "collocation": "一个包",
+          "usageNote": "As a noun, use 个; as a verb, it means wrap or include.",
+          "register": "neutral",
+          "confusedWith": "包 is a bag or package; 书包 specifically means schoolbag.",
+          "example": {
+            "hanzi": "我的包在门旁边。",
+            "pinyin": "Wǒ de bāo zài mén pángbiān.",
+            "meaning": "My bag is beside the door."
+          }
+        },
+        "hsk3-314": {
+          "meaning": "full after eating",
+          "collocation": "吃饱",
+          "usageNote": "饱 describes the result of eating; 很饱 describes the state afterward.",
+          "register": "everyday",
+          "confusedWith": "饱 means full; 满 means full in capacity or complete.",
+          "example": {
+            "hanzi": "我已经吃饱了。",
+            "pinyin": "Wǒ yǐjīng chī bǎo le.",
+            "meaning": "I am already full."
+          }
+        },
+        "hsk3-315": {
+          "meaning": "the north; northern region",
+          "collocation": "中国北方",
+          "usageNote": "北方 is a region; 北边 often means the north side of a place.",
+          "register": "neutral",
+          "confusedWith": "北方 is a broad region; 北边 is a relative position.",
+          "example": {
+            "hanzi": "中国北方的冬天比较冷。",
+            "pinyin": "Zhōngguó běifāng de dōngtiān bǐjiào lěng.",
+            "meaning": "Winters in northern China are relatively cold."
+          }
+        },
+        "hsk3-316": {
+          "meaning": "passive marker; by",
+          "collocation": "被风吹走",
+          "usageNote": "Use 被 when the affected thing is the topic, often with a clear result.",
+          "register": "common grammar",
+          "confusedWith": "被 foregrounds the affected thing; 把 foregrounds the object an actor affects.",
+          "example": {
+            "hanzi": "我的帽子被风吹走了。",
+            "pinyin": "Wǒ de màozi bèi fēng chuī zǒu le.",
+            "meaning": "My hat was blown away by the wind."
+          }
+        },
+        "hsk3-317": {
+          "meaning": "nose",
+          "collocation": "红鼻子",
+          "usageNote": "The normal measure word is 个 when counting or describing.",
+          "register": "neutral",
+          "confusedWith": "鼻子 is nose; 脸 is face.",
+          "example": {
+            "hanzi": "外面太冷了，我的鼻子都红了。",
+            "pinyin": "Wàimiàn tài lěng le, wǒ de bízi dōu hóng le.",
+            "meaning": "It is so cold outside that my nose has turned red."
+          }
+        },
+        "hsk3-318": {
+          "meaning": "to compare; relatively; fairly",
+          "collocation": "比较冷",
+          "usageNote": "Before an adjective, 比较 means relatively; as a verb, it means compare.",
+          "register": "neutral",
+          "confusedWith": "比 directly compares A with B; 比较 can mean relatively.",
+          "example": {
+            "hanzi": "这个包比较轻。",
+            "pinyin": "Zhège bāo bǐjiào qīng.",
+            "meaning": "This bag is fairly light."
+          }
+        },
+        "hsk3-319": {
+          "meaning": "competition; match; to compete",
+          "collocation": "参加比赛",
+          "usageNote": "Use 场 as a common measure word for a match or competition.",
+          "register": "neutral",
+          "confusedWith": "比赛 is a competition; 考试 is an exam.",
+          "example": {
+            "hanzi": "她明天参加滑雪比赛。",
+            "pinyin": "Tā míngtiān cānjiā huáxuě bǐsài.",
+            "meaning": "She is entering a skiing competition tomorrow."
+          }
+        },
+        "hsk3-321": {
+          "meaning": "must; have to",
+          "collocation": "必须准备",
+          "usageNote": "必须 strongly marks necessity and normally comes before the verb.",
+          "register": "neutral strong",
+          "confusedWith": "应该 gives advice; 必须 states a requirement.",
+          "example": {
+            "hanzi": "我们必须现在出发。",
+            "pinyin": "Wǒmen bìxū xiànzài chūfā.",
+            "meaning": "We must leave now."
+          }
+        }
+      },
+      "lesson": {
+        "version": "gold-standard-3",
+        "generatedBy": "editorial-pilot",
+        "reviewStatus": "editorial",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce",
+          "checkpoint"
+        ],
+        "listen": {
+          "title": "Understand the race preparation",
+          "instruction": "Listen for the time, the weather, and the problem with the bag.",
+          "phrases": [
+            {
+              "id": "hsk3-p1-u2-listen-1",
+              "hanzi": "比赛半个小时以后开始，我们必须快一点儿。",
+              "pinyin": "Bǐsài bàn ge xiǎoshí yǐhòu kāishǐ, wǒmen bìxū kuài yìdiǎnr.",
+              "meaning": "The competition starts in half an hour, so we must hurry."
+            },
+            {
+              "id": "hsk3-p1-u2-listen-2",
+              "hanzi": "北方比较冷，你必须吃饱再出门。",
+              "pinyin": "Běifāng bǐjiào lěng, nǐ bìxū chī bǎo zài chūmén.",
+              "meaning": "The north is relatively cold; you must eat until full before going out."
+            },
+            {
+              "id": "hsk3-p1-u2-listen-3",
+              "hanzi": "我的包被风吹倒了，你能帮忙吗？",
+              "pinyin": "Wǒ de bāo bèi fēng chuī dǎo le, nǐ néng bāngmáng ma?",
+              "meaning": "My bag was blown over by the wind. Can you help?"
+            }
+          ]
+        },
+        "words": {
+          "title": "Recall the race-day words",
+          "instruction": "Open every word and connect it to the cold-weather race."
+        },
+        "pattern": {
+          "title": "Notice what was affected with 被",
+          "instruction": "Place the affected thing first, then say who or what caused the result.",
+          "formula": "Affected thing + 被 + agent / force + action + result",
+          "explanation": "被 makes the affected thing the topic. A clear result such as 吹走, 拿走, or 打开 usually follows.",
+          "confirmation": "I can identify the affected thing and the result",
+          "examples": [
+            {
+              "hanzi": "我的包被风吹倒了。",
+              "pinyin": "Wǒ de bāo bèi fēng chuī dǎo le.",
+              "meaning": "My bag was blown over by the wind."
+            },
+            {
+              "hanzi": "他的帽子被风吹走了。",
+              "pinyin": "Tā de màozi bèi fēng chuī zǒu le.",
+              "meaning": "His hat was blown away by the wind."
+            },
+            {
+              "hanzi": "比赛被大雪影响了。",
+              "pinyin": "Bǐsài bèi dàxuě yǐngxiǎng le.",
+              "meaning": "The competition was affected by heavy snow."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build two race-day reports",
+          "instruction": "Begin with the affected object and finish with the result.",
+          "exercises": [
+            {
+              "id": "hsk3-p1-u2-build-1",
+              "meaning": "My bag was blown over by the wind.",
+              "tokens": [
+                "风",
+                "我的包",
+                "。",
+                "吹倒了",
+                "被"
+              ],
+              "answer": [
+                "我的包",
+                "被",
+                "风",
+                "吹倒了",
+                "。"
+              ],
+              "sentence": "我的包被风吹倒了。",
+              "hint": "Affected thing first, then 被 + force + result.",
+              "success": "我的包被风吹倒了。 The bag is the affected topic."
+            },
+            {
+              "id": "hsk3-p1-u2-build-2",
+              "meaning": "The competition was affected by heavy snow.",
+              "tokens": [
+                "影响了",
+                "比赛",
+                "大雪",
+                "。",
+                "被"
+              ],
+              "answer": [
+                "比赛",
+                "被",
+                "大雪",
+                "影响了",
+                "。"
+              ],
+              "sentence": "比赛被大雪影响了。",
+              "hint": "Put the cause 大雪 after 被.",
+              "success": "比赛被大雪影响了。 The event comes first because it was affected."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Solve a packing problem",
+          "instruction": "Choose the reply that reports the problem and requests useful help.",
+          "scenario": "Your race begins soon, but the wind has knocked over your bag.",
+          "settingLabel": "HSK 3 · RACE PREPARATION",
+          "settingSeal": "赛",
+          "lines": [
+            {
+              "speaker": "朋友",
+              "hanzi": "比赛半个小时以后开始。你准备好了吗？",
+              "pinyin": "Bǐsài bàn ge xiǎoshí yǐhòu kāishǐ. Nǐ zhǔnbèi hǎo le ma?",
+              "meaning": "The competition starts in half an hour. Are you ready?"
+            },
+            {
+              "speaker": "你",
+              "hanzi": "还没有。我的包被风吹倒了，你能帮忙吗？",
+              "pinyin": "Hái méiyǒu. Wǒ de bāo bèi fēng chuī dǎo le, nǐ néng bāngmáng ma?",
+              "meaning": "Not yet. My bag was blown over by the wind. Can you help?"
+            }
+          ],
+          "question": "Which reply naturally explains the problem?",
+          "options": [
+            "我的包被风吹倒了，你能帮忙吗？",
+            "我的包风被帮忙比赛。",
+            "被我的包必须鼻子。",
+            "比赛帮忙被半个包。"
+          ],
+          "answer": "我的包被风吹倒了，你能帮忙吗？",
+          "explanation": "The bag is the affected topic, 风 is the cause, and 吹倒了 is the result.",
+          "retryHint": "Look for affected thing + 被 + cause + completed result."
+        },
+        "produce": {
+          "title": "Give your race-day advice",
+          "prompt": "Write two sentences: compare the northern weather and state one thing a racer must do.",
+          "frame": "北方比较____。参加比赛的人必须____。",
+          "model": "北方比较冷。参加比赛的人必须吃饱再出门。",
+          "inputLabel": "Write your two race-preparation sentences",
+          "placeholder": "北方比较……。参加比赛的人必须……。",
+          "minimumLength": 12,
+          "minimumSentences": 2,
+          "requiredText": [
+            "比较",
+            "必须"
+          ],
+          "requiredGroups": [
+            [
+              "北方",
+              "比赛"
+            ],
+            [
+              "包",
+              "吃饱",
+              "帮忙"
+            ]
+          ],
+          "checklist": [
+            "I used 比较 before a description or in a comparison.",
+            "I placed 必须 before the required action."
+          ]
+        },
+        "checkpoint": {
+          "title": "Check the affected object",
+          "instruction": "Choose the sentence that reports a natural passive result.",
+          "question": "Which sentence is natural Chinese?",
+          "options": [
+            "我的帽子被风吹走了。",
+            "风被我的帽子走了。",
+            "我的帽子吹被风。",
+            "被走了风我的帽子。"
+          ],
+          "answer": "我的帽子被风吹走了。",
+          "explanation": "帽子 is affected, 风 is the cause, and 吹走了 gives a clear result.",
+          "contrast": "风吹我的帽子 is incomplete here because it does not say what result the wind caused."
+        }
+      },
+      "migrationReview": {
+        "status": "qualified-review-required",
+        "migrationId": "official-hsk-2015-hsk2-6-v2",
+        "note": "The authored lesson may contain supporting vocabulary from the previous unit membership. Review target-word alignment before release."
+      }
+    },
+    "hsk3-unit-03": {
+      "title": "Join a Hotel Spring Show",
+      "description": "Follow changes at a hotel event, read the menu, join a performance, and respond to other people.",
+      "scenario": "A hotel is hosting an outdoor spring show and invites guests to participate.",
+      "words": {
+        "hsk3-322": {
+          "meaning": "change; variation; to change",
+          "collocation": "发生变化",
+          "usageNote": "Can be a noun or verb; 有变化 means there has been a change.",
+          "register": "neutral",
+          "confusedWith": "变化 describes change; 换 means replace one thing with another.",
+          "example": {
+            "hanzi": "宾馆门口有了很大的变化。",
+            "pinyin": "Bīnguǎn ménkǒu yǒu le hěn dà de biànhuà.",
+            "meaning": "The hotel entrance has changed a lot."
+          }
+        },
+        "hsk3-323": {
+          "meaning": "other people; someone else",
+          "collocation": "帮助别人",
+          "usageNote": "Do not add 们; 别人 already has a general plural sense.",
+          "register": "neutral",
+          "confusedWith": "别人 means other people; 另外 means another or additionally.",
+          "example": {
+            "hanzi": "不要拿别人的菜单。",
+            "pinyin": "Bú yào ná biérén de càidān.",
+            "meaning": "Do not take someone else’s menu."
+          }
+        },
+        "hsk3-324": {
+          "meaning": "refrigerator",
+          "collocation": "放进冰箱",
+          "usageNote": "Use 台 for an appliance or 个 in casual speech.",
+          "register": "neutral",
+          "confusedWith": "冰箱 is a refrigerator; 冰 is ice.",
+          "example": {
+            "hanzi": "饮料在冰箱里。",
+            "pinyin": "Yǐnliào zài bīngxiāng lǐ.",
+            "meaning": "The drinks are in the refrigerator."
+          }
+        },
+        "hsk3-327": {
+          "meaning": "to participate in; join",
+          "collocation": "参加活动",
+          "usageNote": "Takes an event, activity, group, or meeting as its object.",
+          "register": "neutral",
+          "confusedWith": "参加 means participate; 加 means add.",
+          "example": {
+            "hanzi": "你想参加今晚的表演吗？",
+            "pinyin": "Nǐ xiǎng cānjiā jīnwǎn de biǎoyǎn ma?",
+            "meaning": "Would you like to join tonight’s performance?"
+          }
+        },
+        "hsk3-326": {
+          "meaning": "menu",
+          "collocation": "看菜单",
+          "usageNote": "Use 份 as a common measure word for a menu or copy.",
+          "register": "neutral",
+          "confusedWith": "菜单 is a menu; 菜 is a dish or vegetable.",
+          "example": {
+            "hanzi": "请先看一下菜单。",
+            "pinyin": "Qǐng xiān kàn yíxià càidān.",
+            "meaning": "Please look at the menu first."
+          }
+        },
+        "hsk3-328": {
+          "meaning": "grass",
+          "collocation": "草地",
+          "usageNote": "草 usually describes grass generally; 草地 means a grassy area or lawn.",
+          "register": "neutral",
+          "confusedWith": "草 is grass; 花 is flower.",
+          "example": {
+            "hanzi": "孩子们在草地上玩。",
+            "pinyin": "Háizimen zài cǎodì shàng wán.",
+            "meaning": "The children are playing on the grass."
+          }
+        },
+        "hsk3-401": {
+          "meaning": "to welcome",
+          "collocation": "欢迎",
+          "usageNote": "Use 欢迎 for “to welcome.” This migrated teaching note requires qualified-teacher review.",
+          "register": "pending qualified review",
+          "confusedWith": "Official membership is verified; natural usage and contrast guidance are not yet teacher-certified.",
+          "example": {
+            "hanzi": "请读这个词：“欢迎”。",
+            "pinyin": "Qǐng dú zhège cí: “huānyíng”.",
+            "meaning": "Please read this vocabulary item: “to welcome.”",
+            "provenance": "migration-review-placeholder",
+            "reviewStatus": "migration-review"
+          }
+        },
+        "hsk3-364": {
+          "meaning": "to send out; to show (one's feeling)",
+          "collocation": "发",
+          "usageNote": "Use 发 for “to send out; to show (one's feeling).” This migrated teaching note requires qualified-teacher review.",
+          "register": "pending qualified review",
+          "confusedWith": "Official membership is verified; natural usage and contrast guidance are not yet teacher-certified.",
+          "example": {
+            "hanzi": "请读这个词：“发”。",
+            "pinyin": "Qǐng dú zhège cí: “fā”.",
+            "meaning": "Please read this vocabulary item: “to send out; to show (one's feeling).”",
+            "provenance": "migration-review-placeholder",
+            "reviewStatus": "migration-review"
+          }
+        },
+        "hsk3-331": {
+          "meaning": "to taste; to try (food); to experience",
+          "collocation": "尝",
+          "usageNote": "Use 尝 for “to taste; to try (food); to experience.” This migrated teaching note requires qualified-teacher review.",
+          "register": "pending qualified review",
+          "confusedWith": "Official membership is verified; natural usage and contrast guidance are not yet teacher-certified.",
+          "example": {
+            "hanzi": "请读这个词：“尝”。",
+            "pinyin": "Qǐng dú zhège cí: “cháng”.",
+            "meaning": "Please read this vocabulary item: “to taste; to try (food); to experience.”",
+            "provenance": "migration-review-placeholder",
+            "reviewStatus": "migration-review"
+          }
+        },
+        "hsk3-325": {
+          "meaning": "not only...; but also...",
+          "collocation": "不但……而且……",
+          "usageNote": "Use 不但……而且…… for “not only...; but also....” This migrated teaching note requires qualified-teacher review.",
+          "register": "pending qualified review",
+          "confusedWith": "Official membership is verified; natural usage and contrast guidance are not yet teacher-certified.",
+          "example": {
+            "hanzi": "请读这个词：“不但……而且……”。",
+            "pinyin": "Qǐng dú zhège cí: “bùdàn……érqiě……”.",
+            "meaning": "Please read this vocabulary item: “not only...; but also....”",
+            "provenance": "migration-review-placeholder",
+            "reviewStatus": "migration-review"
+          }
+        }
+      },
+      "lesson": {
+        "version": "gold-standard-3",
+        "generatedBy": "editorial-pilot",
+        "reviewStatus": "editorial",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce",
+          "checkpoint"
+        ],
+        "listen": {
+          "title": "Understand the hotel event",
+          "instruction": "Listen for what has changed, when things happen, and how guests can join.",
+          "phrases": [
+            {
+              "id": "hsk3-p1-u3-listen-1",
+              "hanzi": "宾馆门口变化很大，草地上正在准备表演。",
+              "pinyin": "Bīnguǎn ménkǒu biànhuà hěn dà, cǎodì shàng zhèngzài zhǔnbèi biǎoyǎn.",
+              "meaning": "The hotel entrance has changed a lot, and a performance is being prepared on the lawn."
+            },
+            {
+              "id": "hsk3-p1-u3-listen-2",
+              "hanzi": "经理表示九点才开始，大家都可以参加。",
+              "pinyin": "Jīnglǐ biǎoshì jiǔ diǎn cái kāishǐ, dàjiā dōu kěyǐ cānjiā.",
+              "meaning": "The manager said it would not begin until nine and everyone could participate."
+            },
+            {
+              "id": "hsk3-p1-u3-listen-3",
+              "hanzi": "菜单在桌上，饮料在冰箱里，请不要拿别人的。",
+              "pinyin": "Càidān zài zhuō shàng, yǐnliào zài bīngxiāng lǐ, qǐng bú yào ná biérén de.",
+              "meaning": "The menus are on the table and drinks are in the refrigerator; please do not take someone else’s."
+            }
+          ]
+        },
+        "words": {
+          "title": "Recall the hotel-event words",
+          "instruction": "Open every word and connect it to the event timeline."
+        },
+        "pattern": {
+          "title": "Notice expectation with 才",
+          "instruction": "Use 才 when something happens only then, later, or with more effort than expected.",
+          "formula": "Subject + time / condition + 才 + action",
+          "explanation": "才 frames the action as later, fewer, or harder than the listener might expect. Compare it with 就, which often suggests early or easy.",
+          "confirmation": "I can explain why 才 changes the expectation",
+          "examples": [
+            {
+              "hanzi": "表演九点才开始。",
+              "pinyin": "Biǎoyǎn jiǔ diǎn cái kāishǐ.",
+              "meaning": "The performance does not start until nine."
+            },
+            {
+              "hanzi": "他看了菜单才点菜。",
+              "pinyin": "Tā kàn le càidān cái diǎn cài.",
+              "meaning": "He ordered only after reading the menu."
+            },
+            {
+              "hanzi": "我到宾馆才知道时间变了。",
+              "pinyin": "Wǒ dào bīnguǎn cái zhīdào shíjiān biàn le.",
+              "meaning": "I did not learn the time had changed until I reached the hotel."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build two expectation sentences",
+          "instruction": "Place the time or condition before 才 and the delayed action after it.",
+          "exercises": [
+            {
+              "id": "hsk3-p1-u3-build-1",
+              "meaning": "The performance does not start until nine.",
+              "tokens": [
+                "九点",
+                "。",
+                "开始",
+                "表演",
+                "才"
+              ],
+              "answer": [
+                "表演",
+                "九点",
+                "才",
+                "开始",
+                "。"
+              ],
+              "sentence": "表演九点才开始。",
+              "hint": "The late time comes immediately before 才.",
+              "success": "表演九点才开始。 才 presents nine o’clock as later than expected."
+            },
+            {
+              "id": "hsk3-p1-u3-build-2",
+              "meaning": "He joined only after reading the menu.",
+              "tokens": [
+                "参加",
+                "。",
+                "才",
+                "他",
+                "看了菜单"
+              ],
+              "answer": [
+                "他",
+                "看了菜单",
+                "才",
+                "参加",
+                "。"
+              ],
+              "sentence": "他看了菜单才参加。",
+              "hint": "The condition happens before 才.",
+              "success": "他看了菜单才参加。 The first action is the condition for joining."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Join the evening show",
+          "instruction": "Choose the response that uses the schedule naturally.",
+          "scenario": "A hotel guest wants to know why the show has not started.",
+          "settingLabel": "HSK 3 · HOTEL SHOW",
+          "settingSeal": "演",
+          "lines": [
+            {
+              "speaker": "客人",
+              "hanzi": "草地上的表演怎么还没开始？",
+              "pinyin": "Cǎodì shàng de biǎoyǎn zěnme hái méi kāishǐ?",
+              "meaning": "Why has the performance on the lawn not started yet?"
+            },
+            {
+              "speaker": "你",
+              "hanzi": "经理表示九点才开始。你也可以参加，先看看菜单吧。",
+              "pinyin": "Jīnglǐ biǎoshì jiǔ diǎn cái kāishǐ. Nǐ yě kěyǐ cānjiā, xiān kànkan càidān ba.",
+              "meaning": "The manager said it would not start until nine. You can join too; look at the menu first."
+            }
+          ],
+          "question": "Which reply explains the delayed schedule naturally?",
+          "options": [
+            "经理表示九点才开始，你也可以参加。",
+            "经理才表示参加九点。",
+            "九点参加菜单才别人。",
+            "才宾馆表演冰箱吗？"
+          ],
+          "answer": "经理表示九点才开始，你也可以参加。",
+          "explanation": "表示 introduces the information, and 九点才开始 marks the later-than-expected start.",
+          "retryHint": "Look for time + 才 + action."
+        },
+        "produce": {
+          "title": "Describe the event plan",
+          "prompt": "Write two sentences: describe one change at the hotel and say when the show finally starts.",
+          "frame": "宾馆____有了变化。表演____才开始。",
+          "model": "宾馆门口有了很大的变化。表演九点才开始。",
+          "inputLabel": "Write your hotel-event update",
+          "placeholder": "宾馆……有了变化。表演……才开始。",
+          "minimumLength": 12,
+          "minimumSentences": 2,
+          "requiredText": [
+            "才"
+          ],
+          "requiredGroups": [
+            [
+              "宾馆",
+              "变化"
+            ],
+            [
+              "表演",
+              "参加",
+              "菜单"
+            ]
+          ],
+          "checklist": [
+            "I described a clear change or event.",
+            "I put the delayed time or condition before 才."
+          ]
+        },
+        "checkpoint": {
+          "title": "Check the expectation",
+          "instruction": "Choose the sentence that means the event starts later than expected.",
+          "question": "Which sentence means “The performance does not start until nine”?",
+          "options": [
+            "表演九点才开始。",
+            "表演九点就开始。",
+            "才表演开始九点。",
+            "九点表演才。"
+          ],
+          "answer": "表演九点才开始。",
+          "explanation": "九点 comes before 才, which makes the time feel later than expected.",
+          "contrast": "表演九点就开始 means it starts as early as nine or sooner than expected."
+        }
+      },
+      "migrationReview": {
+        "status": "qualified-review-required",
+        "migrationId": "official-hsk-2015-hsk2-6-v2",
+        "note": "The authored lesson may contain supporting vocabulary from the previous unit membership. Review target-word alignment before release."
+      }
+    },
+    "hsk3-unit-04": {
+      "title": "Shop in a New City",
+      "description": "Navigate a city building, shop for a shirt, discuss results, and explain an exception.",
+      "scenario": "You visit a supermarket in a new city before meeting a classmate.",
+      "words": {
+        "hsk3-329": {
+          "meaning": "floor; storey; layer",
+          "collocation": "三层",
+          "usageNote": "层 counts floors or layers; 楼 can name a floor in location phrases.",
+          "register": "neutral",
+          "confusedWith": "层 counts levels; 楼 can mean a building or floor.",
+          "example": {
+            "hanzi": "超市在这座楼的第二层。",
+            "pinyin": "Chāoshì zài zhè zuò lóu de dì-èr céng.",
+            "meaning": "The supermarket is on the second floor of this building."
+          }
+        },
+        "hsk3-330": {
+          "meaning": "poor; lacking; to differ; short of",
+          "collocation": "差一点儿",
+          "usageNote": "Pronounced chà in this use; the meaning depends strongly on context.",
+          "register": "neutral",
+          "confusedWith": "差 chà means poor or short; 差不多 means almost or approximately.",
+          "example": {
+            "hanzi": "这件衬衫的质量有点儿差。",
+            "pinyin": "Zhè jiàn chènshān de zhìliàng yǒudiǎnr chà.",
+            "meaning": "The quality of this shirt is a little poor."
+          }
+        },
+        "hsk3-579": {
+          "meaning": "to grow; elder; head or leader",
+          "collocation": "长大",
+          "usageNote": "Here it is pronounced zhǎng; cháng means long.",
+          "register": "neutral",
+          "confusedWith": "长 zhǎng means grow; 长 cháng means long.",
+          "example": {
+            "hanzi": "这个城市长得越来越快。",
+            "pinyin": "Zhège chéngshì zhǎng de yuèláiyuè kuài.",
+            "meaning": "This city is growing faster and faster."
+          }
+        },
+        "hsk3-332": {
+          "meaning": "supermarket",
+          "collocation": "去超市",
+          "usageNote": "Use 家 as a common measure word for a supermarket.",
+          "register": "neutral",
+          "confusedWith": "超市 is a supermarket; 商店 is a shop.",
+          "example": {
+            "hanzi": "我去超市买一件衬衫。",
+            "pinyin": "Wǒ qù chāoshì mǎi yí jiàn chènshān.",
+            "meaning": "I am going to the supermarket to buy a shirt."
+          }
+        },
+        "hsk3-333": {
+          "meaning": "shirt; blouse",
+          "collocation": "一件衬衫",
+          "usageNote": "Use 件 as the standard measure word.",
+          "register": "neutral",
+          "confusedWith": "衬衫 is a shirt; T恤 is a T-shirt.",
+          "example": {
+            "hanzi": "这件蓝衬衫很适合你。",
+            "pinyin": "Zhè jiàn lán chènshān hěn shìhé nǐ.",
+            "meaning": "This blue shirt suits you well."
+          }
+        },
+        "hsk3-334": {
+          "meaning": "grade; result; achievement",
+          "collocation": "考试成绩",
+          "usageNote": "Can describe academic marks or achieved results.",
+          "register": "neutral",
+          "confusedWith": "成绩 is a result or achievement; 分数 is a numerical score.",
+          "example": {
+            "hanzi": "他的考试成绩不错。",
+            "pinyin": "Tā de kǎoshì chéngjì búcuò.",
+            "meaning": "His exam results are good."
+          }
+        },
+        "hsk3-335": {
+          "meaning": "city",
+          "collocation": "大城市",
+          "usageNote": "Use 座 as a formal measure word for a city.",
+          "register": "neutral",
+          "confusedWith": "城市 is a city; 城里 means in town.",
+          "example": {
+            "hanzi": "我第一次来这个城市。",
+            "pinyin": "Wǒ dì-yī cì lái zhège chéngshì.",
+            "meaning": "This is my first time in this city."
+          }
+        },
+        "hsk3-336": {
+          "meaning": "to be late; arrive late",
+          "collocation": "上课迟到",
+          "usageNote": "迟到 is intransitive; say 我迟到了, not 我迟到课.",
+          "register": "neutral",
+          "confusedWith": "迟到 means arrive late; 晚 means late in a broader sense.",
+          "example": {
+            "hanzi": "对不起，我今天迟到了。",
+            "pinyin": "Duìbuqǐ, wǒ jīntiān chídào le.",
+            "meaning": "Sorry, I was late today."
+          }
+        },
+        "hsk3-337": {
+          "meaning": "besides; except for",
+          "collocation": "除了……以外",
+          "usageNote": "The second clause decides whether the meaning is “besides” or “except.”",
+          "register": "common grammar",
+          "confusedWith": "除了…还… adds something; 除了…都… marks an exception.",
+          "example": {
+            "hanzi": "除了衬衫以外，我还买了鞋。",
+            "pinyin": "Chúle chènshān yǐwài, wǒ hái mǎi le xié.",
+            "meaning": "Besides a shirt, I also bought shoes."
+          }
+        },
+        "hsk3-405": {
+          "meaning": "Yellow River or Huang He",
+          "collocation": "黄河",
+          "usageNote": "Use 黄河 for “Yellow River or Huang He.” This migrated teaching note requires qualified-teacher review.",
+          "register": "pending qualified review",
+          "confusedWith": "Official membership is verified; natural usage and contrast guidance are not yet teacher-certified.",
+          "example": {
+            "hanzi": "请读这个词：“黄河”。",
+            "pinyin": "Qǐng dú zhège cí: “Huáng Hé”.",
+            "meaning": "Please read this vocabulary item: “Yellow River or Huang He.”",
+            "provenance": "migration-review-placeholder",
+            "reviewStatus": "migration-review"
+          }
+        }
+      },
+      "lesson": {
+        "version": "gold-standard-3",
+        "generatedBy": "editorial-pilot",
+        "reviewStatus": "editorial",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce",
+          "checkpoint"
+        ],
+        "listen": {
+          "title": "Understand the city errand",
+          "instruction": "Listen for the location, the shopping result, and why someone is late.",
+          "phrases": [
+            {
+              "id": "hsk3-p1-u4-listen-1",
+              "hanzi": "这个城市的超市在三层，除了衬衫以外，还卖很多东西。",
+              "pinyin": "Zhège chéngshì de chāoshì zài sān céng, chúle chènshān yǐwài, hái mài hěn duō dōngxi.",
+              "meaning": "The supermarket in this city is on the third floor; besides shirts, it sells many things."
+            },
+            {
+              "id": "hsk3-p1-u4-listen-2",
+              "hanzi": "这件衬衫不差，可是我的成绩差一点儿。",
+              "pinyin": "Zhè jiàn chènshān bú chà, kěshì wǒ de chéngjì chà yìdiǎnr.",
+              "meaning": "This shirt is not bad, but my result is a little short."
+            },
+            {
+              "id": "hsk3-p1-u4-listen-3",
+              "hanzi": "路上出现了问题，所以我迟到了。",
+              "pinyin": "Lùshang chūxiàn le wèntí, suǒyǐ wǒ chídào le.",
+              "meaning": "A problem arose on the way, so I was late."
+            }
+          ]
+        },
+        "words": {
+          "title": "Recall the city-shopping words",
+          "instruction": "Open every word and connect it to the trip through the city."
+        },
+        "pattern": {
+          "title": "Notice addition and exception with 除了",
+          "instruction": "Use 除了…以外 with 还 to add another item, or with 都 to mark an exception.",
+          "formula": "除了 + item A + 以外，subject + 还 / 也 + item B",
+          "explanation": "The second clause is essential. 还 or 也 usually adds information; 都 usually says everyone or everything except A.",
+          "confirmation": "I can tell whether 除了 adds or excludes",
+          "examples": [
+            {
+              "hanzi": "除了衬衫以外，我还买了鞋。",
+              "pinyin": "Chúle chènshān yǐwài, wǒ hái mǎi le xié.",
+              "meaning": "Besides a shirt, I also bought shoes."
+            },
+            {
+              "hanzi": "除了超市以外，这座城市还有很多商店。",
+              "pinyin": "Chúle chāoshì yǐwài, zhè zuò chéngshì hái yǒu hěn duō shāngdiàn.",
+              "meaning": "Besides the supermarket, this city has many other shops."
+            },
+            {
+              "hanzi": "除了小王以外，大家都没有迟到。",
+              "pinyin": "Chúle Xiǎo Wáng yǐwài, dàjiā dōu méiyǒu chídào.",
+              "meaning": "Except for Xiao Wang, nobody was late."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build two 除了 relationships",
+          "instruction": "Complete the first item, then use 还 or 都 to clarify the relationship.",
+          "exercises": [
+            {
+              "id": "hsk3-p1-u4-build-1",
+              "meaning": "Besides a shirt, I also bought shoes.",
+              "tokens": [
+                "鞋",
+                "我还买了",
+                "。",
+                "除了衬衫以外",
+                "，"
+              ],
+              "answer": [
+                "除了衬衫以外",
+                "，",
+                "我还买了",
+                "鞋",
+                "。"
+              ],
+              "sentence": "除了衬衫以外，我还买了鞋。",
+              "hint": "还 signals that shoes are added to the shirt.",
+              "success": "除了衬衫以外，我还买了鞋。 还 makes the meaning additive."
+            },
+            {
+              "id": "hsk3-p1-u4-build-2",
+              "meaning": "Except for Xiao Wang, everyone arrived on time.",
+              "tokens": [
+                "大家都按时到了",
+                "。",
+                "除了小王以外",
+                "，"
+              ],
+              "answer": [
+                "除了小王以外",
+                "，",
+                "大家都按时到了",
+                "。"
+              ],
+              "sentence": "除了小王以外，大家都按时到了。",
+              "hint": "都 makes Xiao Wang the exception.",
+              "success": "除了小王以外，大家都按时到了。 都 clarifies the exception."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Explain a late arrival",
+          "instruction": "Choose the reply that adds the shopping detail and explains the delay.",
+          "scenario": "A classmate asks what you bought and why you arrived late.",
+          "settingLabel": "HSK 3 · CITY ERRAND",
+          "settingSeal": "城",
+          "lines": [
+            {
+              "speaker": "同学",
+              "hanzi": "你在超市买了什么？怎么迟到了？",
+              "pinyin": "Nǐ zài chāoshì mǎi le shénme? Zěnme chídào le?",
+              "meaning": "What did you buy at the supermarket? Why were you late?"
+            },
+            {
+              "speaker": "你",
+              "hanzi": "除了衬衫以外，我还买了书。路上出现了问题，所以迟到了。",
+              "pinyin": "Chúle chènshān yǐwài, wǒ hái mǎi le shū. Lùshang chūxiàn le wèntí, suǒyǐ chídào le.",
+              "meaning": "Besides a shirt, I bought books. A problem arose on the way, so I was late."
+            }
+          ],
+          "question": "Which reply adds another purchase naturally?",
+          "options": [
+            "除了衬衫以外，我还买了书。",
+            "除了衬衫，我都迟到书。",
+            "我还除了城市衬衫。",
+            "衬衫出现除了成绩。"
+          ],
+          "answer": "除了衬衫以外，我还买了书。",
+          "explanation": "除了…以外 introduces the first purchase and 还 adds the second.",
+          "retryHint": "Find 除了 + first item + 以外, then 还 + additional item."
+        },
+        "produce": {
+          "title": "Report your city errand",
+          "prompt": "Write two sentences: add a second purchase with 除了…以外 and explain one delay.",
+          "frame": "除了____以外，我还____。因为____，所以我迟到了。",
+          "model": "除了衬衫以外，我还买了书。因为路上出现了问题，所以我迟到了。",
+          "inputLabel": "Write your shopping and delay report",
+          "placeholder": "除了……以外，我还……。因为……，所以我迟到了。",
+          "minimumLength": 16,
+          "minimumSentences": 2,
+          "requiredText": [
+            "除了",
+            "还"
+          ],
+          "requiredGroups": [
+            [
+              "衬衫",
+              "超市",
+              "城市"
+            ],
+            [
+              "迟到",
+              "出现",
+              "成绩"
+            ]
+          ],
+          "checklist": [
+            "My second clause uses 还 to add information.",
+            "I gave a complete reason for the delay."
+          ]
+        },
+        "checkpoint": {
+          "title": "Check addition versus exception",
+          "instruction": "Choose the sentence that adds another purchase.",
+          "question": "Which sentence means “Besides the shirt, I also bought shoes”?",
+          "options": [
+            "除了衬衫以外，我还买了鞋。",
+            "除了衬衫以外，我都没买。",
+            "我买了除了还衬衫。",
+            "鞋以外衬衫还除了。"
+          ],
+          "answer": "除了衬衫以外，我还买了鞋。",
+          "explanation": "还 marks shoes as an additional purchase.",
+          "contrast": "除了衬衫以外，我都没买 is incomplete and changes the relationship toward exception rather than addition."
+        }
+      },
+      "migrationReview": {
+        "status": "qualified-review-required",
+        "migrationId": "official-hsk-2015-hsk2-6-v2",
+        "note": "The authored lesson may contain supporting vocabulary from the previous unit membership. Review target-word alignment before release."
+      }
+    },
+    "hsk3-unit-05": {
+      "title": "Plan a Spring Gathering",
+      "description": "Clean a home, prepare food, discuss plans and worries, and respond with confidence.",
+      "scenario": "Friends are preparing a small spring gathering at home.",
+      "words": {
+        "hsk3-339": {
+          "meaning": "spring; springtime",
+          "collocation": "春天",
+          "usageNote": "春 is common in compounds and literary labels; 春天 is most natural in everyday speech.",
+          "register": "neutral",
+          "confusedWith": "春 is spring; 春天 is the full everyday season word.",
+          "example": {
+            "hanzi": "春天快到了。",
+            "pinyin": "Chūntiān kuài dào le.",
+            "meaning": "Spring is almost here."
+          }
+        },
+        "hsk3-341": {
+          "meaning": "clever; intelligent",
+          "collocation": "很聪明",
+          "usageNote": "Describes quick understanding or good thinking, not simply knowledge.",
+          "register": "neutral positive",
+          "confusedWith": "聪明 means clever; 努力 means hardworking.",
+          "example": {
+            "hanzi": "你想的办法很聪明。",
+            "pinyin": "Nǐ xiǎng de bànfǎ hěn cōngming.",
+            "meaning": "The solution you thought of is clever."
+          }
+        },
+        "hsk3-342": {
+          "meaning": "to clean; sweep",
+          "collocation": "打扫房间",
+          "usageNote": "Takes a place as the object; 打扫卫生 is a common phrase for cleaning.",
+          "register": "neutral",
+          "confusedWith": "打扫 is to clean a place; 洗 is to wash something.",
+          "example": {
+            "hanzi": "我们先打扫厨房。",
+            "pinyin": "Wǒmen xiān dǎsǎo chúfáng.",
+            "meaning": "Let us clean the kitchen first."
+          }
+        },
+        "hsk3-343": {
+          "meaning": "to plan; intend; plan",
+          "collocation": "打算去",
+          "usageNote": "As a verb, it is followed by an intended action; as a noun, it means a plan.",
+          "register": "neutral",
+          "confusedWith": "打算 is an intention; 计划 is often a more organized plan.",
+          "example": {
+            "hanzi": "你周末打算做什么？",
+            "pinyin": "Nǐ zhōumò dǎsuàn zuò shénme?",
+            "meaning": "What do you plan to do this weekend?"
+          }
+        },
+        "hsk3-344": {
+          "meaning": "to bring; take; lead; belt",
+          "collocation": "带蛋糕来",
+          "usageNote": "Context decides whether the item moves toward or away from the speaker.",
+          "register": "neutral",
+          "confusedWith": "带 means carry or bring; 拿 focuses on holding in the hand.",
+          "example": {
+            "hanzi": "请带一些水果来。",
+            "pinyin": "Qǐng dài yìxiē shuǐguǒ lái.",
+            "meaning": "Please bring some fruit."
+          }
+        },
+        "hsk3-345": {
+          "meaning": "to worry; be concerned",
+          "collocation": "别担心",
+          "usageNote": "Can take a clause or person as its object: 担心下雨, 担心他.",
+          "register": "neutral",
+          "confusedWith": "担心 means worry; 害怕 means be afraid.",
+          "example": {
+            "hanzi": "别担心，我们来得及。",
+            "pinyin": "Bié dānxīn, wǒmen láidejí.",
+            "meaning": "Do not worry; we have enough time."
+          }
+        },
+        "hsk3-346": {
+          "meaning": "cake",
+          "collocation": "生日蛋糕",
+          "usageNote": "Use 个 or 块 depending on a whole cake or a piece.",
+          "register": "neutral",
+          "confusedWith": "蛋糕 is cake; 面包 is bread.",
+          "example": {
+            "hanzi": "我打算做一个蛋糕。",
+            "pinyin": "Wǒ dǎsuàn zuò yí ge dàngāo.",
+            "meaning": "I plan to make a cake."
+          }
+        },
+        "hsk3-347": {
+          "meaning": "of course; naturally",
+          "collocation": "当然可以",
+          "usageNote": "Often begins a confident reply; tone can make it warm or emphatic.",
+          "register": "neutral spoken",
+          "confusedWith": "当然 means of course; 一定 means certainly or definitely.",
+          "example": {
+            "hanzi": "当然可以，我来帮忙。",
+            "pinyin": "Dāngrán kěyǐ, wǒ lái bāngmáng.",
+            "meaning": "Of course; I will help."
+          }
+        },
+        "hsk3-320": {
+          "meaning": "notebook (stationery); notebook (computing)",
+          "collocation": "笔记本",
+          "usageNote": "Use 笔记本 for “notebook (stationery); notebook (computing).” This migrated teaching note requires qualified-teacher review.",
+          "register": "pending qualified review",
+          "confusedWith": "Official membership is verified; natural usage and contrast guidance are not yet teacher-certified.",
+          "example": {
+            "hanzi": "请读这个词：“笔记本”。",
+            "pinyin": "Qǐng dú zhège cí: “bǐjìběn”.",
+            "meaning": "Please read this vocabulary item: “notebook (stationery); notebook (computing).”",
+            "provenance": "migration-review-placeholder",
+            "reviewStatus": "migration-review"
+          }
+        },
+        "hsk3-340": {
+          "meaning": "dictionary; also written 辞典",
+          "collocation": "词典",
+          "usageNote": "Use 词典 for “dictionary; also written 辞典.” This migrated teaching note requires qualified-teacher review.",
+          "register": "pending qualified review",
+          "confusedWith": "Official membership is verified; natural usage and contrast guidance are not yet teacher-certified.",
+          "example": {
+            "hanzi": "请读这个词：“词典”。",
+            "pinyin": "Qǐng dú zhège cí: “cídiǎn”.",
+            "meaning": "Please read this vocabulary item: “dictionary; also written 辞典.”",
+            "provenance": "migration-review-placeholder",
+            "reviewStatus": "migration-review"
+          }
+        }
+      },
+      "lesson": {
+        "version": "gold-standard-3",
+        "generatedBy": "editorial-pilot",
+        "reviewStatus": "editorial",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce",
+          "checkpoint"
+        ],
+        "listen": {
+          "title": "Understand the spring plan",
+          "instruction": "Listen for what people plan to do, what they will bring, and what is worrying them.",
+          "phrases": [
+            {
+              "id": "hsk3-p1-u5-listen-1",
+              "hanzi": "春天到了，我们打算在家里见面。",
+              "pinyin": "Chūntiān dào le, wǒmen dǎsuàn zài jiālǐ jiànmiàn.",
+              "meaning": "Spring has arrived, and we plan to meet at home."
+            },
+            {
+              "id": "hsk3-p1-u5-listen-2",
+              "hanzi": "我先打扫厨房，你带蛋糕和词语游戏来。",
+              "pinyin": "Wǒ xiān dǎsǎo chúfáng, nǐ dài dàngāo hé cíyǔ yóuxì lái.",
+              "meaning": "I will clean the kitchen first; you bring the cake and word game."
+            },
+            {
+              "id": "hsk3-p1-u5-listen-3",
+              "hanzi": "虽然我有点儿担心，但是你的办法当然很聪明。",
+              "pinyin": "Suīrán wǒ yǒudiǎnr dānxīn, dànshì nǐ de bànfǎ dāngrán hěn cōngming.",
+              "meaning": "Although I am a little worried, your solution is certainly clever."
+            }
+          ]
+        },
+        "words": {
+          "title": "Recall the gathering words",
+          "instruction": "Open every word and connect it to the plan for the gathering."
+        },
+        "pattern": {
+          "title": "Notice contrast with 虽然…但是…",
+          "instruction": "State the obstacle after 虽然 and the contrasting reality after 但是.",
+          "formula": "虽然 + situation， 但是 + contrasting result",
+          "explanation": "The first clause creates an expectation. The second clause says what remains true despite it.",
+          "confirmation": "I can identify the obstacle and the contrasting result",
+          "examples": [
+            {
+              "hanzi": "虽然厨房很小，但是很干净。",
+              "pinyin": "Suīrán chúfáng hěn xiǎo, dànshì hěn gānjìng.",
+              "meaning": "Although the kitchen is small, it is clean."
+            },
+            {
+              "hanzi": "虽然我有点儿担心，但是我还是想参加。",
+              "pinyin": "Suīrán wǒ yǒudiǎnr dānxīn, dànshì wǒ háishi xiǎng cānjiā.",
+              "meaning": "Although I am a little worried, I still want to participate."
+            },
+            {
+              "hanzi": "虽然蛋糕不大，但是当然够吃。",
+              "pinyin": "Suīrán dàngāo bú dà, dànshì dāngrán gòu chī.",
+              "meaning": "Although the cake is not large, it is certainly enough to eat."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build two useful contrasts",
+          "instruction": "Put the concern first and the reality that overcomes it second.",
+          "exercises": [
+            {
+              "id": "hsk3-p1-u5-build-1",
+              "meaning": "Although the kitchen is small, it is clean.",
+              "tokens": [
+                "很干净",
+                "厨房很小",
+                "。",
+                "虽然",
+                "，",
+                "但是"
+              ],
+              "answer": [
+                "虽然",
+                "厨房很小",
+                "，",
+                "但是",
+                "很干净",
+                "。"
+              ],
+              "sentence": "虽然厨房很小，但是很干净。",
+              "hint": "Obstacle after 虽然; contrasting fact after 但是.",
+              "success": "虽然厨房很小，但是很干净。 The second clause corrects the first expectation."
+            },
+            {
+              "id": "hsk3-p1-u5-build-2",
+              "meaning": "Although I am worried, I still plan to bring the cake.",
+              "tokens": [
+                "我还是打算带蛋糕",
+                "。",
+                "我很担心",
+                "但是",
+                "，",
+                "虽然"
+              ],
+              "answer": [
+                "虽然",
+                "我很担心",
+                "，",
+                "但是",
+                "我还是打算带蛋糕",
+                "。"
+              ],
+              "sentence": "虽然我很担心，但是我还是打算带蛋糕。",
+              "hint": "Keep the same speaker in both complete clauses.",
+              "success": "虽然我很担心，但是我还是打算带蛋糕。 还是 strengthens the unchanged plan."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Confirm the gathering plan",
+          "instruction": "Choose the reply that answers the worry with a natural contrast.",
+          "scenario": "A friend worries that the kitchen is too small for the spring gathering.",
+          "settingLabel": "HSK 3 · SPRING GATHERING",
+          "settingSeal": "春",
+          "lines": [
+            {
+              "speaker": "朋友",
+              "hanzi": "厨房这么小，打扫以后够用吗？我有点儿担心。",
+              "pinyin": "Chúfáng zhème xiǎo, dǎsǎo yǐhòu gòu yòng ma? Wǒ yǒudiǎnr dānxīn.",
+              "meaning": "The kitchen is so small. Will it be enough after cleaning? I am a little worried."
+            },
+            {
+              "speaker": "你",
+              "hanzi": "虽然厨房不大，但是当然够用。你带蛋糕来就好。",
+              "pinyin": "Suīrán chúfáng bú dà, dànshì dāngrán gòu yòng. Nǐ dài dàngāo lái jiù hǎo.",
+              "meaning": "Although the kitchen is not big, of course it is enough. Just bring the cake."
+            }
+          ],
+          "question": "Which reply answers the concern naturally?",
+          "options": [
+            "虽然厨房不大，但是当然够用。",
+            "虽然蛋糕厨房但是打扫。",
+            "当然虽然担心词语。",
+            "厨房带但是春天吗？"
+          ],
+          "answer": "虽然厨房不大，但是当然够用。",
+          "explanation": "The small kitchen is the concern; the second clause says it is still sufficient.",
+          "retryHint": "Look for 虽然 + obstacle, then 但是 + contrasting fact."
+        },
+        "produce": {
+          "title": "Share your gathering plan",
+          "prompt": "Write two sentences: state what you plan to bring or clean, then respond to one worry with 虽然…但是….",
+          "frame": "我打算____。虽然____，但是____。",
+          "model": "我打算带一个蛋糕。虽然厨房不大，但是当然够用。",
+          "inputLabel": "Write your spring-gathering plan",
+          "placeholder": "我打算……。虽然……，但是……。",
+          "minimumLength": 15,
+          "minimumSentences": 2,
+          "requiredText": [
+            "虽然",
+            "但是"
+          ],
+          "requiredGroups": [
+            [
+              "打算",
+              "带",
+              "打扫"
+            ],
+            [
+              "厨房",
+              "蛋糕",
+              "担心"
+            ]
+          ],
+          "checklist": [
+            "My first sentence states a clear plan.",
+            "My second sentence contains two logical, contrasting clauses."
+          ]
+        },
+        "checkpoint": {
+          "title": "Check the contrast",
+          "instruction": "Choose the sentence that acknowledges a worry but keeps the plan.",
+          "question": "Which sentence is natural Chinese?",
+          "options": [
+            "虽然我有点儿担心，但是我还是打算参加。",
+            "虽然但是我担心参加。",
+            "我参加虽然打算但是。",
+            "但是担心虽然我吗？"
+          ],
+          "answer": "虽然我有点儿担心，但是我还是打算参加。",
+          "explanation": "The worry follows 虽然 and the unchanged plan follows 但是.",
+          "contrast": "因为我担心，所以我不参加 gives a cause and result; it does not express a contrasting decision."
+        }
+      },
+      "migrationReview": {
+        "status": "qualified-review-required",
+        "migrationId": "official-hsk-2015-hsk2-6-v2",
+        "note": "The authored lesson may contain supporting vocabulary from the previous unit membership. Review target-word alignment before release."
+      }
+    },
+    "hsk3-unit-06": {
+      "title": "Find the Winter Meeting Place",
+      "description": "Follow an emailed map, use the metro, and give clear directions to a winter meeting place.",
+      "scenario": "A friend needs your help finding a meeting place near an east-side metro station on a winter evening.",
+      "words": {
+        "hsk3-349": {
+          "meaning": "lamp; light",
+          "collocation": "开灯",
+          "usageNote": "Use 开灯 and 关灯 for turning a light on and off.",
+          "register": "neutral",
+          "confusedWith": "灯 is a lamp or light fixture; 光 is light as illumination.",
+          "example": {
+            "hanzi": "冬天晚上，我们早点儿开灯。",
+            "pinyin": "Dōngtiān wǎnshang, wǒmen zǎodiǎnr kāi dēng.",
+            "meaning": "On winter evenings, we turn on the lights earlier."
+          }
+        },
+        "hsk3-348": {
+          "meaning": "structural particle linking a description to an action",
+          "collocation": "慢慢地走",
+          "usageNote": "Use adjective or adverb + 地 + verb. In this grammar use, 地 is pronounced de.",
+          "register": "common grammar",
+          "confusedWith": "的 modifies a noun, 地 modifies an action, and 得 follows a verb.",
+          "example": {
+            "hanzi": "请慢慢地看地图。",
+            "pinyin": "Qǐng mànmàn de kàn dìtú.",
+            "meaning": "Please look at the map slowly and carefully."
+          }
+        },
+        "hsk3-350": {
+          "meaning": "place; area",
+          "collocation": "这个地方",
+          "usageNote": "A general place word, often used with 这, 那, or 什么.",
+          "register": "neutral",
+          "confusedWith": "地方 is a general place or area; 地点 is a more exact or formal location.",
+          "example": {
+            "hanzi": "我们在一个安静的地方见面。",
+            "pinyin": "Wǒmen zài yí ge ānjìng de dìfang jiànmiàn.",
+            "meaning": "We are meeting in a quiet place."
+          }
+        },
+        "hsk3-351": {
+          "meaning": "subway; metro",
+          "collocation": "坐地铁",
+          "usageNote": "Use 坐 before public transport when describing how you travel.",
+          "register": "neutral",
+          "confusedWith": "地铁 is an urban metro; 火车 is a train used for longer journeys.",
+          "example": {
+            "hanzi": "坐地铁去那个地方最方便。",
+            "pinyin": "Zuò dìtiě qù nàge dìfang zuì fāngbiàn.",
+            "meaning": "Taking the metro is the most convenient way to reach that place."
+          }
+        },
+        "hsk3-352": {
+          "meaning": "map",
+          "collocation": "看地图",
+          "usageNote": "Use 张 as the common measure word for a paper map or map image.",
+          "register": "neutral",
+          "confusedWith": "地图 shows places and routes; 图 can be any picture, chart, or diagram.",
+          "example": {
+            "hanzi": "我在电子邮件里发了一张地图。",
+            "pinyin": "Wǒ zài diànzǐ yóujiàn lǐ fā le yì zhāng dìtú.",
+            "meaning": "I sent a map in the email."
+          }
+        },
+        "hsk3-353": {
+          "meaning": "elevator; lift",
+          "collocation": "坐电梯",
+          "usageNote": "Use 坐电梯 for taking an elevator between floors.",
+          "register": "neutral",
+          "confusedWith": "电梯 is an elevator, 楼梯 means stairs, and 扶梯 is an escalator.",
+          "example": {
+            "hanzi": "电梯在大厅的东边。",
+            "pinyin": "Diàntī zài dàtīng de dōngbian.",
+            "meaning": "The elevator is on the east side of the lobby."
+          }
+        },
+        "hsk3-354": {
+          "meaning": "email; electronic mail",
+          "collocation": "发电子邮件",
+          "usageNote": "电子邮件 is the full term; 邮件 is common in everyday digital contexts.",
+          "register": "neutral",
+          "confusedWith": "电子邮件 names the email medium or message; 消息 is a general message or piece of news.",
+          "example": {
+            "hanzi": "我已经把见面的地方写在电子邮件里了。",
+            "pinyin": "Wǒ yǐjīng bǎ jiànmiàn de dìfang xiě zài diànzǐ yóujiàn lǐ le.",
+            "meaning": "I have already written the meeting place in the email."
+          }
+        },
+        "hsk3-355": {
+          "meaning": "east",
+          "collocation": "东边",
+          "usageNote": "Add 边 or 面 when referring to the east side or direction in everyday speech.",
+          "register": "neutral",
+          "confusedWith": "东 is east; 左 is left and changes with the direction a person faces.",
+          "example": {
+            "hanzi": "地铁站东边有一家咖啡店。",
+            "pinyin": "Dìtiě zhàn dōngbian yǒu yì jiā kāfēidiàn.",
+            "meaning": "There is a café east of the metro station."
+          }
+        },
+        "hsk3-356": {
+          "meaning": "winter; wintertime",
+          "collocation": "冬天",
+          "usageNote": "冬 appears in compounds; 冬天 is the natural everyday word for the season.",
+          "register": "neutral",
+          "confusedWith": "冬 is the winter morpheme; 冬天 is the complete everyday season noun.",
+          "example": {
+            "hanzi": "冬天坐地铁比走路暖和。",
+            "pinyin": "Dōngtiān zuò dìtiě bǐ zǒulù nuǎnhuo.",
+            "meaning": "In winter, taking the metro is warmer than walking."
+          }
+        },
+        "hsk3-338": {
+          "meaning": "boat; ship",
+          "collocation": "船",
+          "usageNote": "Use 船 for “boat; ship.” This migrated teaching note requires qualified-teacher review.",
+          "register": "pending qualified review",
+          "confusedWith": "Official membership is verified; natural usage and contrast guidance are not yet teacher-certified.",
+          "example": {
+            "hanzi": "请读这个词：“船”。",
+            "pinyin": "Qǐng dú zhège cí: “chuán”.",
+            "meaning": "Please read this vocabulary item: “boat; ship.”",
+            "provenance": "migration-review-placeholder",
+            "reviewStatus": "migration-review"
+          }
+        }
+      },
+      "lesson": {
+        "version": "gold-standard-3",
+        "generatedBy": "editorial-pilot",
+        "reviewStatus": "editorial",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce",
+          "checkpoint"
+        ],
+        "listen": {
+          "title": "Understand the winter directions",
+          "instruction": "Listen for the transport, direction, and final location.",
+          "phrases": [
+            {
+              "id": "hsk3-p2-u6-listen-1",
+              "hanzi": "冬天晚上，我们坐地铁去见面的地方。",
+              "pinyin": "Dōngtiān wǎnshang, wǒmen zuò dìtiě qù jiànmiàn de dìfang.",
+              "meaning": "On a winter evening, we take the metro to the meeting place."
+            },
+            {
+              "id": "hsk3-p2-u6-listen-2",
+              "hanzi": "我已经把地图发到你的电子邮件里了。",
+              "pinyin": "Wǒ yǐjīng bǎ dìtú fā dào nǐ de diànzǐ yóujiàn lǐ le.",
+              "meaning": "I have already sent the map to your email."
+            },
+            {
+              "id": "hsk3-p2-u6-listen-3",
+              "hanzi": "请慢慢地走，电梯就在大厅东边的灯旁边。",
+              "pinyin": "Qǐng mànmàn de zǒu, diàntī jiù zài dàtīng dōngbian de dēng pángbian.",
+              "meaning": "Please walk slowly; the elevator is beside the light on the east side of the lobby."
+            }
+          ]
+        },
+        "words": {
+          "title": "Recall the route words",
+          "instruction": "Open every word and connect it to the metro route, map, and meeting place."
+        },
+        "pattern": {
+          "title": "Describe how an action happens with 地",
+          "instruction": "Put a description before 地, then name the action it modifies.",
+          "formula": "description + 地 + action",
+          "explanation": "地 turns a description such as 慢慢 or 安静 into information about how an action is performed. In this pattern, it is pronounced de.",
+          "confirmation": "I can place 地 between a description and an action",
+          "examples": [
+            {
+              "hanzi": "请慢慢地看地图。",
+              "pinyin": "Qǐng mànmàn de kàn dìtú.",
+              "meaning": "Please look at the map slowly and carefully."
+            },
+            {
+              "hanzi": "她高兴地走进电梯。",
+              "pinyin": "Tā gāoxìng de zǒu jìn diàntī.",
+              "meaning": "She happily walks into the elevator."
+            },
+            {
+              "hanzi": "我们安静地坐地铁回家。",
+              "pinyin": "Wǒmen ānjìng de zuò dìtiě huí jiā.",
+              "meaning": "We quietly take the metro home."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build two clear route instructions",
+          "instruction": "Place the description before 地 and the action after it.",
+          "exercises": [
+            {
+              "id": "hsk3-p2-u6-build-1",
+              "meaning": "Please look at the map slowly and carefully.",
+              "tokens": [
+                "地图",
+                "请",
+                "。",
+                "慢慢地",
+                "看"
+              ],
+              "answer": [
+                "请",
+                "慢慢地",
+                "看",
+                "地图",
+                "。"
+              ],
+              "sentence": "请慢慢地看地图。",
+              "hint": "Put 慢慢地 immediately before the action 看.",
+              "success": "请慢慢地看地图。 慢慢地 tells the listener how to look."
+            },
+            {
+              "id": "hsk3-p2-u6-build-2",
+              "meaning": "We quietly walk into the elevator.",
+              "tokens": [
+                "走进",
+                "我们",
+                "电梯",
+                "。",
+                "安静地"
+              ],
+              "answer": [
+                "我们",
+                "安静地",
+                "走进",
+                "电梯",
+                "。"
+              ],
+              "sentence": "我们安静地走进电梯。",
+              "hint": "The description 安静地 comes before 走进.",
+              "success": "我们安静地走进电梯。 安静地 modifies the complete action 走进."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Guide a friend to the meeting",
+          "instruction": "Choose the reply that gives a clear, natural route.",
+          "scenario": "Your friend cannot understand the map in the email and asks how to reach the meeting place.",
+          "settingLabel": "HSK 3 · WINTER ROUTE",
+          "settingSeal": "路",
+          "lines": [
+            {
+              "speaker": "朋友",
+              "hanzi": "我看不懂电子邮件里的地图，怎么去见面的地方？",
+              "pinyin": "Wǒ kàn bu dǒng diànzǐ yóujiàn lǐ de dìtú, zěnme qù jiànmiàn de dìfang?",
+              "meaning": "I cannot understand the map in the email. How do I get to the meeting place?"
+            },
+            {
+              "speaker": "你",
+              "hanzi": "先坐地铁到东边的车站，再慢慢地走五分钟。电梯就在大厅里。",
+              "pinyin": "Xiān zuò dìtiě dào dōngbian de chēzhàn, zài mànmàn de zǒu wǔ fēnzhōng. Diàntī jiù zài dàtīng lǐ.",
+              "meaning": "First take the metro to the station on the east side, then walk slowly for five minutes. The elevator is in the lobby."
+            }
+          ],
+          "question": "Which reply gives the route naturally?",
+          "options": [
+            "先坐地铁到东边的车站，再慢慢地走五分钟。",
+            "先地图电子邮件，再地方地铁东。",
+            "慢慢地五分钟地铁先电梯。",
+            "冬天东边地方地图吗？"
+          ],
+          "answer": "先坐地铁到东边的车站，再慢慢地走五分钟。",
+          "explanation": "先…再… orders the route, and 慢慢地 correctly describes how to walk.",
+          "retryHint": "Look for a complete transport step followed by description + 地 + action."
+        },
+        "produce": {
+          "title": "Give your own meeting directions",
+          "prompt": "Write two sentences that use at least three route words and describe how one action happens with 地.",
+          "frame": "先____，再____地____。____在____。",
+          "model": "先坐地铁到东边的车站，再慢慢地看地图。见面的地方在电梯旁边。",
+          "inputLabel": "Write your route instructions",
+          "placeholder": "先……，再慢慢地……。见面的地方在……。",
+          "minimumLength": 16,
+          "minimumSentences": 2,
+          "requiredText": [
+            "慢慢地"
+          ],
+          "requiredGroups": [
+            [
+              "地铁",
+              "电梯"
+            ],
+            [
+              "地图",
+              "地方",
+              "东"
+            ]
+          ],
+          "checklist": [
+            "I ordered the route clearly.",
+            "I used description + 地 + action naturally.",
+            "I included at least three words from this unit."
+          ]
+        },
+        "checkpoint": {
+          "title": "Check how the action happens",
+          "instruction": "Choose the sentence where 地 correctly connects a description to an action.",
+          "question": "Which sentence is natural Chinese?",
+          "options": [
+            "我认真地看地图，然后坐地铁去那个地方。",
+            "我认真地图地看，然后地方去。",
+            "我地认真看地图坐地铁。",
+            "认真地图我地铁地方。"
+          ],
+          "answer": "我认真地看地图，然后坐地铁去那个地方。",
+          "explanation": "认真 describes how the speaker looks, so 认真地 comes directly before 看.",
+          "contrast": "地图里的地 belongs to the word 地图; it is not the structural particle that modifies an action."
+        }
+      },
+      "migrationReview": {
+        "status": "qualified-review-required",
+        "migrationId": "official-hsk-2015-hsk2-6-v2",
+        "note": "The authored lesson may contain supporting vocabulary from the previous unit membership. Review target-word alignment before release."
+      }
+    }
+  },
+  "curriculumRevision": "hsk-2015-aligned-v2"
+}

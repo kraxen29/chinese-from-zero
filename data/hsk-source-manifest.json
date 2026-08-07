@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "standard": "Traditional six-level HSK (HSK 2.0)",
+  "officialSource": {
+    "name": "HSK Vocabulary List (2015)",
+    "publisher": "Chinese Testing International / Chinese Test Service",
+    "url": "https://admin.chinesetest.cn/userfiles/file/HSK/HSK-2015.xlsx",
+    "resourceCenterUrl": "https://admin.chinesetest.cn/godownload.do",
+    "version": "2015",
+    "sheet": "新HSK5000词",
+    "retrievedAt": "2026-07-31",
+    "sha256": "7e3c8cac7f8c2be9c0f8b48ed155db234d065b1d874bb98bdc8b845e7a70c76c"
+  },
+  "currentExamStatus": {
+    "status": "Regular 2026 examinations still use HSK 2.0; HSK 3.0 began trial testing on 2026-01-31 and its formal launch date remains subject to official notice.",
+    "noticeUrl": "https://www.chinesetest.cn/notice",
+    "checkedAt": "2026-07-31"
+  },
+  "alignment": {
+    "status": "aligned",
+    "policy": "Do not reorder or replace live words without stable-ID migration, lesson repair, progress migration, and content review.",
+    "officialTotal": 5000,
+    "currentTotal": 5000,
+    "exactPositionMatches": 5000,
+    "positionalMismatchCount": 0,
+    "alignedLevels": [
+      "hsk1",
+      "hsk2",
+      "hsk3",
+      "hsk4",
+      "hsk5",
+      "hsk6"
+    ]
+  },
+  "levels": {
+    "hsk1": {
+      "officialCount": 150,
+      "currentCount": 150,
+      "officialOrderStart": 1,
+      "officialOrderEnd": 150,
+      "officialOrderedSha256": "11eee39a3ac327f993abb6a4e070a8263e87fe95985d947df50f86ab3f543130",
+      "currentSnapshotSha256": "11eee39a3ac327f993abb6a4e070a8263e87fe95985d947df50f86ab3f543130",
+      "exactMissingCount": 0,
+      "exactExtraCount": 0,
+      "normalizedMissingCount": 0,
+      "normalizedExtraCount": 0,
+      "missingSample": [],
+      "extraSample": [],
+      "alignmentStatus": "aligned"
+    },
+    "hsk2": {
+      "officialCount": 150,
+      "currentCount": 150,
+      "officialOrderStart": 151,
+      "officialOrderEnd": 300,
+      "officialOrderedSha256": "e80ad5984c39f42d95b5d6ba161a232cf8b43f34f417be2bb76e30904e81e10d",
+      "currentSnapshotSha256": "e80ad5984c39f42d95b5d6ba161a232cf8b43f34f417be2bb76e30904e81e10d",
+      "exactMissingCount": 0,
+      "exactExtraCount": 0,
+      "normalizedMissingCount": 0,
+      "normalizedExtraCount": 0,
+      "missingSample": [],
+      "extraSample": [],
+      "alignmentStatus": "aligned"
+    },
+    "hsk3": {
+      "officialCount": 300,
+      "currentCount": 300,
+      "officialOrderStart": 301,
+      "officialOrderEnd": 600,
+      "officialOrderedSha256": "842377417b499c8e59e2a249489c193305e3ae650617e7fbb793944686a408ed",
+      "currentSnapshotSha256": "842377417b499c8e59e2a249489c193305e3ae650617e7fbb793944686a408ed",
+      "exactMissingCount": 0,
+      "exactExtraCount": 0,
+      "normalizedMissingCount": 0,
+      "normalizedExtraCount": 0,
+      "missingSample": [],
+      "extraSample": [],
+      "alignmentStatus": "aligned"
+    },
+    "hsk4": {
+      "officialCount": 600,
+      "currentCount": 600,
+      "officialOrderStart": 601,
+      "officialOrderEnd": 1200,
+      "officialOrderedSha256": "eeb58199a5c27ac26ac6b747f8b221ab638e0a1646cc215ab3df5f729a0250d7",
+      "currentSnapshotSha256": "eeb58199a5c27ac26ac6b747f8b221ab638e0a1646cc215ab3df5f729a0250d7",
+      "exactMissingCount": 0,
+      "exactExtraCount": 0,
+      "normalizedMissingCount": 0,
+      "normalizedExtraCount": 0,
+      "missingSample": [],
+      "extraSample": [],
+      "alignmentStatus": "aligned"
+    },
+    "hsk5": {
+      "officialCount": 1300,
+      "currentCount": 1300,
+      "officialOrderStart": 1201,
+      "officialOrderEnd": 2500,
+      "officialOrderedSha256": "79b5ca1fc4876ce02c6c3e4a001845e244c40e839829051c5d0406befa1a68dd",
+      "currentSnapshotSha256": "79b5ca1fc4876ce02c6c3e4a001845e244c40e839829051c5d0406befa1a68dd",
+      "exactMissingCount": 0,
+      "exactExtraCount": 0,
+      "normalizedMissingCount": 0,
+      "normalizedExtraCount": 0,
+      "missingSample": [],
+      "extraSample": [],
+      "alignmentStatus": "aligned"
+    },
+    "hsk6": {
+      "officialCount": 2500,
+      "currentCount": 2500,
+      "officialOrderStart": 2501,
+      "officialOrderEnd": 5000,
+      "officialOrderedSha256": "4a8610d3d234ee22cbe8da09d5cb064c0125268a94dfee08ad654c72acb64f02",
+      "currentSnapshotSha256": "4a8610d3d234ee22cbe8da09d5cb064c0125268a94dfee08ad654c72acb64f02",
+      "exactMissingCount": 0,
+      "exactExtraCount": 0,
+      "normalizedMissingCount": 0,
+      "normalizedExtraCount": 0,
+      "missingSample": [],
+      "extraSample": [],
+      "alignmentStatus": "aligned"
+    }
+  },
+  "migration": {
+    "id": "official-hsk-2015-hsk2-6-v2",
+    "revision": "hsk-2015-aligned-v2",
+    "migratedAt": "2026-07-31",
+    "retiredLegacyWordCount": 197,
+    "mappedLegacyWordCount": 4653,
+    "humanReviewRequired": true
+  }
+}

@@ -1,0 +1,162 @@
+.ui-v58 .gold-checkpoint-card {
+  display: grid;
+  gap: 18px;
+  padding: clamp(18px, 5vw, 28px);
+  border: 1px solid rgba(18, 105, 77, 0.18);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(195, 236, 102, 0.26), transparent 35%),
+    linear-gradient(145deg, #fffdf4, #f2f8e9);
+  box-shadow: 0 18px 40px rgba(33, 70, 53, 0.1);
+}
+
+.ui-v58 .gold-checkpoint-card h3 {
+  max-width: 28ch;
+  margin: 0;
+  color: #123d30;
+  font-family: Georgia, "Noto Serif SC", serif;
+  font-size: clamp(1.35rem, 5vw, 2rem);
+  line-height: 1.15;
+}
+
+.ui-v58 .gold-checkpoint-feedback {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(18, 105, 77, 0.09);
+  color: #214d3e;
+}
+
+.ui-v58 .gold-checkpoint-feedback.incorrect {
+  background: rgba(184, 83, 46, 0.1);
+  color: #74351f;
+}
+
+.ui-v58 .gold-checkpoint-feedback strong,
+.ui-v58 .gold-checkpoint-feedback p {
+  display: block;
+  margin: 0;
+}
+
+.ui-v58 .gold-checkpoint-feedback p {
+  margin-top: 6px;
+  line-height: 1.55;
+}
+
+.ui-v58 .awakening-skill-row.building strong,
+.ui-v58 .profile-skill-evidence.building strong {
+  color: #8b631b;
+}
+
+.ui-v58 .awakening-skill-row.verified strong,
+.ui-v58 .profile-skill-evidence.verified strong {
+  color: #12694d;
+}
+
+.ui-v58 .practice-recommendation {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  margin: 0 0 22px;
+  padding: clamp(18px, 4vw, 26px);
+  border: 1px solid rgba(200, 234, 96, 0.48);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(202, 239, 92, 0.28), transparent 34%),
+    linear-gradient(140deg, #103f32, #166849);
+  color: #f9f7e9;
+  box-shadow: 0 18px 42px rgba(17, 74, 55, 0.18);
+}
+
+.ui-v58 .practice-recommendation-seal {
+  display: grid;
+  width: 58px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 18px;
+  background: #d5f45f;
+  color: #124733;
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.ui-v58 .practice-recommendation-copy {
+  min-width: 0;
+}
+
+.ui-v58 .practice-recommendation span,
+.ui-v58 .practice-recommendation small {
+  display: block;
+  color: #d5f45f;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.ui-v58 .practice-recommendation h3 {
+  margin: 4px 0 6px;
+  color: #fffdf3;
+  font-size: clamp(1.25rem, 4vw, 1.7rem);
+  line-height: 1.12;
+}
+
+.ui-v58 .practice-recommendation p {
+  max-width: 62ch;
+  margin: 0 0 8px;
+  color: rgba(255, 253, 243, 0.78);
+  line-height: 1.5;
+}
+
+.ui-v58 .practice-recommendation .primary-button {
+  max-width: 280px;
+  min-width: 180px;
+  background: #d5f45f;
+  color: #123f31;
+  box-shadow: 0 7px 0 #86a936;
+}
+
+.ui-v58 .review-repair-model {
+  margin-top: 10px !important;
+  padding: 12px 14px;
+  border-left: 4px solid #6e9e3b;
+  border-radius: 10px;
+  background: #f3f8e9;
+  color: #254d38;
+  line-height: 1.5;
+}
+
+.ui-v58 .review-repair-model span {
+  display: block;
+  margin-bottom: 4px;
+  color: #12694d;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .ui-v58 .gold-checkpoint-card {
+    border-radius: 22px;
+    padding: 18px;
+  }
+
+  .ui-v58 .practice-recommendation {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .ui-v58 .practice-recommendation .primary-button {
+    grid-column: 1 / -1;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-v58 .gold-checkpoint-card,
+  .ui-v58 .gold-checkpoint-card * {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms !important;
+  }
+}

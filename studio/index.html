@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>HSK Content Studio · Chinese From Zero</title>
+  <link rel="stylesheet" href="/content-studio.css?v=0.76.0" />
+  <script src="/content-studio.js?v=0.76.0" defer></script>
+</head>
+<body>
+  <header class="studio-header">
+    <a class="brand" href="/" aria-label="Return to Chinese From Zero">
+      <span class="brand-mark" aria-hidden="true">审</span>
+      <span>
+        <small>CHINESE FROM ZERO</small>
+        <strong>HSK Content Studio</strong>
+      </span>
+    </a>
+    <div class="local-badge">
+      <span aria-hidden="true"></span>
+      Local authoring only
+    </div>
+  </header>
+
+  <main>
+    <section class="studio-hero" aria-labelledby="studio-title">
+      <div>
+        <p class="eyebrow">HSK 3 · UNITS 7–10 PILOT</p>
+        <h1 id="studio-title">Turn generated units into teachable Chinese.</h1>
+        <p>
+          Build one coherent lesson, prove its structure, and keep it safely
+          outside the learner curriculum until a qualified reviewer approves it.
+        </p>
+      </div>
+      <ol class="workflow" aria-label="Content workflow">
+        <li><span>1</span><strong>Draft</strong><small>Human or local AI</small></li>
+        <li><span>2</span><strong>Audit</strong><small>Structure and alignment</small></li>
+        <li><span>3</span><strong>Review</strong><small>Teacher verification</small></li>
+      </ol>
+    </section>
+
+    <section class="boundary-notice" aria-label="Safety boundary">
+      <strong>Nothing here publishes automatically.</strong>
+      <span>Saved work stays in <code>content-drafts/</code> and remains labelled generated-draft.</span>
+    </section>
+
+    <div class="studio-layout">
+      <aside class="unit-panel" aria-labelledby="unit-panel-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">AUTHORING QUEUE</p>
+            <h2 id="unit-panel-title">Choose a unit</h2>
+          </div>
+          <span id="unit-count" class="count-badge">4</span>
+        </div>
+        <div id="unit-list" class="unit-list" aria-live="polite"></div>
+
+        <section class="ai-card" aria-labelledby="ai-card-title">
+          <span class="ai-symbol" aria-hidden="true">文</span>
+          <div>
+            <p class="eyebrow">OPTIONAL ASSISTANT</p>
+            <h3 id="ai-card-title">Local AI drafting</h3>
+            <p id="ai-status">Checking local Ollama…</p>
+          </div>
+          <button id="generate-button" class="secondary-button" type="button" disabled>
+            Generate structured draft
+          </button>
+          <small>AI output never bypasses the audit or teacher-review boundary.</small>
+        </section>
+      </aside>
+
+      <section class="workspace" aria-labelledby="workspace-title">
+        <header class="workspace-header">
+          <div>
+            <p id="unit-kicker" class="eyebrow">SELECT A UNIT</p>
+            <h2 id="workspace-title">Content workspace</h2>
+            <p id="unit-description">Choose Unit 7, 8, 9, or 10 to begin.</p>
+          </div>
+          <div id="draft-source" class="source-badge">Waiting</div>
+        </header>
+
+        <section class="unit-context" aria-labelledby="unit-context-title">
+          <div class="context-heading">
+            <div>
+              <p class="eyebrow">SOURCE-LOCKED VOCABULARY</p>
+              <h3 id="unit-context-title">The ten words this lesson must teach</h3>
+            </div>
+            <span id="word-coverage">0/10 used</span>
+          </div>
+          <div id="word-grid" class="word-grid"></div>
+        </section>
+
+        <section class="editor-card" aria-labelledby="editor-title">
+          <header>
+            <div>
+              <p class="eyebrow">STRUCTURED DRAFT</p>
+              <h3 id="editor-title">Lesson JSON</h3>
+              <p>Edit directly, or paste structured JSON from another trusted drafting tool.</p>
+            </div>
+            <button id="template-button" class="text-button" type="button" disabled>
+              Reload generated template
+            </button>
+          </header>
+          <label class="editor-label" for="draft-editor">
+            Draft content
+            <span id="editor-state">Not loaded</span>
+          </label>
+          <textarea
+            id="draft-editor"
+            spellcheck="false"
+            autocomplete="off"
+            disabled
+            aria-describedby="editor-help"
+          ></textarea>
+          <p id="editor-help" class="editor-help">
+            Required identity fields and draft status are enforced again by the server.
+          </p>
+          <div class="editor-actions">
+            <button id="validate-button" class="secondary-button" type="button" disabled>
+              Run quality audit
+            </button>
+            <button id="save-button" class="primary-button" type="button" disabled>
+              Save safe draft
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <aside class="audit-panel" aria-labelledby="audit-title">
+        <header>
+          <div>
+            <p class="eyebrow">QUALITY GATE</p>
+            <h2 id="audit-title">Draft evidence</h2>
+          </div>
+          <div id="score-ring" class="score-ring" style="--score: 0">
+            <strong id="audit-score">—</strong>
+            <small>/95</small>
+          </div>
+        </header>
+
+        <div class="teacher-gate">
+          <span aria-hidden="true">师</span>
+          <div>
+            <strong>Final 5 points are human.</strong>
+            <p>Naturalness, pinyin, level suitability, register, and pedagogy require a qualified Mandarin teacher.</p>
+          </div>
+        </div>
+
+        <div id="audit-summary" class="audit-summary empty">
+          Load a unit to see its structural quality evidence.
+        </div>
+        <div id="check-list" class="check-list"></div>
+        <section id="issue-section" class="issue-section hidden">
+          <h3>Fix before saving</h3>
+          <ul id="error-list"></ul>
+        </section>
+        <section id="warning-section" class="issue-section warnings hidden">
+          <h3>Review carefully</h3>
+          <ul id="warning-list"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="studio-status" class="studio-status" role="status" aria-live="polite"></div>
+</body>
+</html>

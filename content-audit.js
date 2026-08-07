@@ -2,6 +2,8 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const { enrichCurriculum } = require("./lesson-engine");
+const languageTools = require("./public/language-tools");
 
 const projectRoot = __dirname;
 const dataRoot = path.join(projectRoot, "data");
@@ -19,6 +21,9 @@ const globalWordsById = new Map();
 let totalWords = 0;
 let totalUnits = 0;
 let repeatedMeaningGroups = 0;
+let alignedGeneratedLessons = 0;
+let editorialAlignedLessons = 0;
+let rotationFallbackLessons = 0;
 
 Object.entries(expectedLevels).forEach(function ([levelId, expected]) {
   const curriculum = readJson(path.join(dataRoot, levelId + ".json"));
@@ -97,8 +102,8 @@ const goldStageOrder = ["listen", "words", "pattern", "build", "dialogue", "prod
 const goldLessonActivityIds = new Set();
 
 assert(
-  goldLessonUnits.length === 7,
-  "HSK 1 should contain seven gold-standard lessons"
+  goldLessonUnits.length === 15,
+  "Every HSK 1 unit should contain a gold-standard lesson"
 );
 
 goldLessonUnits.forEach(function (unit) {
@@ -137,6 +142,8 @@ goldLessonUnits.forEach(function (unit) {
   );
   assert(
     lesson.pattern &&
+      isUsefulString(lesson.pattern.title) &&
+      isUsefulString(lesson.pattern.instruction) &&
       isUsefulString(lesson.pattern.formula) &&
       isUsefulString(lesson.pattern.explanation) &&
       isUsefulString(lesson.pattern.confirmation) &&
@@ -320,7 +327,7 @@ goldLessonUnits.forEach(function (unit) {
             isUsefulString(pair.target) &&
             isUsefulString(pair.targetPinyin) &&
             isUsefulString(pair.meaning) &&
-            ["PLACE", "TRANSPORT"].includes(pair.kind)
+            ["PLACE", "TRANSPORT", "QUESTION"].includes(pair.kind)
           );
         }) &&
         Array.isArray(lesson.pattern.targetOptions) &&
@@ -333,6 +340,8 @@ goldLessonUnits.forEach(function (unit) {
   }
   assert(
     lesson.build &&
+      isUsefulString(lesson.build.title) &&
+      isUsefulString(lesson.build.instruction) &&
       Array.isArray(lesson.build.exercises) &&
       lesson.build.exercises.length >= 2,
     label + " Build stage needs at least two exercises"
@@ -346,8 +355,17 @@ goldLessonUnits.forEach(function (unit) {
         Array.isArray(exercise.tokens) &&
         Array.isArray(exercise.answer) &&
         exercise.answer.join("") === exercise.sentence &&
-        exercise.answer.every(function (token) {
-          return exercise.tokens.includes(token);
+        exercise.answer.every(function (token, answerIndex) {
+          const availableCount = exercise.tokens.filter(function (candidate) {
+            return candidate === token;
+          }).length;
+          const usedCount = exercise.answer
+            .slice(0, answerIndex + 1)
+            .filter(function (candidate) {
+              return candidate === token;
+            }).length;
+
+          return availableCount >= usedCount;
         }),
       label + " contains an invalid sentence-order exercise"
     );
@@ -355,6 +373,10 @@ goldLessonUnits.forEach(function (unit) {
   });
   assert(
     lesson.dialogue &&
+      isUsefulString(lesson.dialogue.title) &&
+      isUsefulString(lesson.dialogue.instruction) &&
+      isUsefulString(lesson.dialogue.scenario) &&
+      isUsefulString(lesson.dialogue.question) &&
       Array.isArray(lesson.dialogue.lines) &&
       lesson.dialogue.lines.length >= 2 &&
       Array.isArray(lesson.dialogue.options) &&
@@ -378,6 +400,7 @@ goldLessonUnits.forEach(function (unit) {
   });
   assert(
     lesson.produce &&
+      isUsefulString(lesson.produce.title) &&
       isUsefulString(lesson.produce.prompt) &&
       isUsefulString(lesson.produce.frame) &&
       isUsefulString(lesson.produce.model) &&
@@ -395,6 +418,40 @@ goldLessonUnits.forEach(function (unit) {
       lesson.produce.checklist.length >= 2,
     label + " Produce stage needs a frame, model, requirements, and self-checks"
   );
+  const productionModel = String(lesson.produce.model || "").replace(
+    /\s+/g,
+    ""
+  );
+  const requiredProductionText = Array.isArray(lesson.produce.requiredText)
+    ? lesson.produce.requiredText
+    : [];
+  const requiredProductionAny = Array.isArray(lesson.produce.requiredAny)
+    ? lesson.produce.requiredAny
+    : [];
+  const requiredProductionCharacters = Array.isArray(
+    lesson.produce.requiredCharacters
+  )
+    ? lesson.produce.requiredCharacters
+    : [];
+  const modelCharacterCount = Array.from(productionModel).filter(function (
+    character
+  ) {
+    return requiredProductionCharacters.includes(character);
+  }).length;
+
+  assert(
+    productionModel.length >= lesson.produce.minimumLength &&
+      requiredProductionText.every(function (text) {
+        return productionModel.includes(text);
+      }) &&
+      (!requiredProductionAny.length ||
+        requiredProductionAny.some(function (text) {
+          return productionModel.includes(text);
+        })) &&
+      (!lesson.produce.minimumCharacterCount ||
+        modelCharacterCount >= lesson.produce.minimumCharacterCount),
+    label + " Produce model should satisfy its own completion requirements"
+  );
   if (Array.isArray(lesson.produce.requiredGroups)) {
     assert(
       lesson.produce.requiredGroups.length >= 2 &&
@@ -406,6 +463,518 @@ goldLessonUnits.forEach(function (unit) {
           );
         }),
       label + " Produce requirement groups must contain useful alternatives"
+    );
+    assert(
+      lesson.produce.requiredGroups.every(function (group) {
+        return group.some(function (text) {
+          return productionModel.includes(text);
+        });
+      }),
+      label + " Produce model should demonstrate every required choice group"
+    );
+  }
+});
+
+const hsk2Curriculum = readJson(path.join(dataRoot, "hsk2.json"));
+const hsk2GoldLessonUnits = (hsk2Curriculum.units || []).filter(function (unit) {
+  return unit.lesson && unit.lesson.version === "gold-standard-1";
+});
+
+assert(
+  hsk2GoldLessonUnits.length === 15,
+  "Every HSK 2 unit should contain a gold-standard lesson"
+);
+
+hsk2GoldLessonUnits.forEach(function (unit) {
+  const lesson = unit.lesson;
+  const label = "HSK 2 " + unit.id;
+
+  assert(
+    Array.isArray(lesson.stageOrder) &&
+      lesson.stageOrder.join(",") === goldStageOrder.join(","),
+    label + " should follow Listen, Words, Pattern, Build, Dialogue, Produce"
+  );
+  assert(
+    lesson.listen &&
+      isUsefulString(lesson.listen.title) &&
+      isUsefulString(lesson.listen.instruction) &&
+      Array.isArray(lesson.listen.phrases) &&
+      lesson.listen.phrases.length === 3,
+    label + " Listen stage needs three phrases"
+  );
+  (lesson.listen.phrases || []).forEach(function (phrase) {
+    assert(
+      isUsefulString(phrase.id) &&
+        !goldLessonActivityIds.has(phrase.id) &&
+        isUsefulString(phrase.hanzi) &&
+        isUsefulString(phrase.pinyin) &&
+        isUsefulString(phrase.meaning),
+      label + " contains an incomplete or duplicate listening phrase"
+    );
+    goldLessonActivityIds.add(phrase.id);
+  });
+  assert(
+    lesson.words &&
+      isUsefulString(lesson.words.title) &&
+      isUsefulString(lesson.words.instruction),
+    label + " Words stage needs a title and instruction"
+  );
+  assert(
+    lesson.pattern &&
+      isUsefulString(lesson.pattern.title) &&
+      isUsefulString(lesson.pattern.instruction) &&
+      isUsefulString(lesson.pattern.formula) &&
+      isUsefulString(lesson.pattern.explanation) &&
+      isUsefulString(lesson.pattern.confirmation) &&
+      Array.isArray(lesson.pattern.examples) &&
+      lesson.pattern.examples.length >= 3,
+    label + " Pattern stage needs a complete rule and three examples"
+  );
+  (lesson.pattern.examples || []).forEach(function (example) {
+    assert(
+      isUsefulString(example.hanzi) &&
+        isUsefulString(example.pinyin) &&
+        isUsefulString(example.meaning),
+      label + " contains an incomplete pattern example"
+    );
+  });
+  assert(
+    lesson.build &&
+      isUsefulString(lesson.build.title) &&
+      isUsefulString(lesson.build.instruction) &&
+      Array.isArray(lesson.build.exercises) &&
+      lesson.build.exercises.length >= 2,
+    label + " Build stage needs at least two exercises"
+  );
+  (lesson.build.exercises || []).forEach(function (exercise) {
+    assert(
+      isUsefulString(exercise.id) &&
+        !goldLessonActivityIds.has(exercise.id) &&
+        isUsefulString(exercise.meaning) &&
+        isUsefulString(exercise.hint) &&
+        Array.isArray(exercise.tokens) &&
+        Array.isArray(exercise.answer) &&
+        exercise.answer.join("") === exercise.sentence &&
+        exercise.answer.every(function (token, answerIndex) {
+          const availableCount = exercise.tokens.filter(function (candidate) {
+            return candidate === token;
+          }).length;
+          const usedCount = exercise.answer
+            .slice(0, answerIndex + 1)
+            .filter(function (candidate) {
+              return candidate === token;
+            }).length;
+
+          return availableCount >= usedCount;
+        }),
+      label + " contains an invalid sentence-order exercise"
+    );
+    goldLessonActivityIds.add(exercise.id);
+  });
+  assert(
+    lesson.dialogue &&
+      isUsefulString(lesson.dialogue.title) &&
+      isUsefulString(lesson.dialogue.instruction) &&
+      isUsefulString(lesson.dialogue.scenario) &&
+      isUsefulString(lesson.dialogue.question) &&
+      Array.isArray(lesson.dialogue.lines) &&
+      lesson.dialogue.lines.length >= 2 &&
+      Array.isArray(lesson.dialogue.options) &&
+      lesson.dialogue.options.length === 4 &&
+      new Set(lesson.dialogue.options).size === 4 &&
+      lesson.dialogue.options.filter(function (option) {
+        return option === lesson.dialogue.answer;
+      }).length === 1 &&
+      isUsefulString(lesson.dialogue.explanation) &&
+      isUsefulString(lesson.dialogue.retryHint),
+    label + " Dialogue stage needs complete lines and one valid answer"
+  );
+  (lesson.dialogue.lines || []).forEach(function (line) {
+    assert(
+      isUsefulString(line.speaker) &&
+        isUsefulString(line.hanzi) &&
+        isUsefulString(line.pinyin) &&
+        isUsefulString(line.meaning),
+      label + " contains an incomplete dialogue line"
+    );
+  });
+
+  const produce = lesson.produce || {};
+  const productionModel = String(produce.model || "").replace(/\s+/g, "");
+  const requiredText = Array.isArray(produce.requiredText)
+    ? produce.requiredText
+    : [];
+  const requiredGroups = Array.isArray(produce.requiredGroups)
+    ? produce.requiredGroups
+    : [];
+
+  assert(
+    isUsefulString(produce.title) &&
+      isUsefulString(produce.prompt) &&
+      isUsefulString(produce.frame) &&
+      isUsefulString(produce.model) &&
+      isUsefulString(produce.inputLabel) &&
+      isUsefulString(produce.placeholder) &&
+      isUsefulString(produce.readinessHint) &&
+      Number.isInteger(produce.minimumLength) &&
+      produce.minimumLength >= 3 &&
+      Array.isArray(produce.checklist) &&
+      produce.checklist.length >= 2 &&
+      requiredText.length >= 1 &&
+      requiredGroups.length >= 2 &&
+      productionModel.length >= produce.minimumLength &&
+      requiredText.every(function (text) {
+        return productionModel.includes(text);
+      }) &&
+      requiredGroups.every(function (group) {
+        return (
+          Array.isArray(group) &&
+          group.length >= 1 &&
+          group.every(isUsefulString) &&
+          group.some(function (text) {
+            return productionModel.includes(text);
+          })
+        );
+      }),
+    label + " Produce stage and model must satisfy every completion rule"
+  );
+});
+
+const generatedLessonCurricula = ["hsk3", "hsk4", "hsk5", "hsk6"].map(
+  function (levelId) {
+    return {
+      levelId,
+      curriculum: enrichCurriculum(
+        levelId,
+        readJson(path.join(dataRoot, levelId + ".json"))
+      )
+    };
+  }
+);
+let generatedLessonCount = 0;
+
+generatedLessonCurricula.forEach(function ({ levelId, curriculum }) {
+  const levelLabel = levelId.toUpperCase();
+  const expectedUnitCount = expectedLevels[levelId].units;
+  const lessons = (curriculum.units || []).filter(function (unit) {
+    return (
+      unit.lesson &&
+      ["gold-standard-2", "gold-standard-3"].includes(unit.lesson.version)
+    );
+  });
+  const uniqueBlueprints = new Set(
+    lessons.map(function (unit) {
+      return (
+        unit.lesson.blueprint ||
+        "editorial:" + String(unit.lesson.pattern && unit.lesson.pattern.formula)
+      );
+    })
+  );
+
+  assert(
+    lessons.length === expectedUnitCount,
+    levelLabel +
+      " should generate " +
+      expectedUnitCount +
+      " complete structured lessons"
+  );
+  assert(
+    uniqueBlueprints.size >= 12,
+    levelLabel +
+      " should rotate through at least 12 distinct grammar relationships, found " +
+      uniqueBlueprints.size
+  );
+
+  lessons.forEach(function (unit) {
+    const lesson = unit.lesson;
+    const label = levelLabel + " " + unit.id;
+    const listenPhrases =
+      lesson.listen && Array.isArray(lesson.listen.phrases)
+        ? lesson.listen.phrases
+        : [];
+    const patternExamples =
+      lesson.pattern && Array.isArray(lesson.pattern.examples)
+        ? lesson.pattern.examples
+        : [];
+    const buildExercises =
+      lesson.build && Array.isArray(lesson.build.exercises)
+        ? lesson.build.exercises
+        : [];
+    const dialogueOptions =
+      lesson.dialogue && Array.isArray(lesson.dialogue.options)
+        ? lesson.dialogue.options
+        : [];
+    const produce = lesson.produce || {};
+    const productionModel = String(produce.model || "").replace(/\s+/g, "");
+    const requiredText = Array.isArray(produce.requiredText)
+      ? produce.requiredText
+      : [];
+    const requiredAny = Array.isArray(produce.requiredAny)
+      ? produce.requiredAny
+      : [];
+    const requiredGroups = Array.isArray(produce.requiredGroups)
+      ? produce.requiredGroups
+      : [];
+
+    const editorialPilot = lesson.generatedBy === "editorial-pilot";
+
+    assert(
+      editorialPilot ||
+        (lesson.generatedBy === "level-blueprint-2" &&
+          isUsefulString(lesson.blueprint)),
+      label + " should identify its editorial or reusable lesson source"
+    );
+    assert(
+      editorialPilot ||
+        (lesson.alignment &&
+          [
+            "unit-vocabulary-and-topic",
+            "editorial-unit-alignment",
+            "balanced-level-rotation"
+          ].includes(lesson.alignment.method)),
+      label + " should expose how its grammar relationship was selected"
+    );
+    alignedGeneratedLessons += Number(
+      !editorialPilot &&
+        lesson.alignment &&
+        lesson.alignment.method === "unit-vocabulary-and-topic"
+    );
+    editorialAlignedLessons += Number(
+      !editorialPilot &&
+        lesson.alignment &&
+        lesson.alignment.method === "editorial-unit-alignment"
+    );
+    rotationFallbackLessons += Number(
+      !editorialPilot &&
+        lesson.alignment &&
+        lesson.alignment.method === "balanced-level-rotation"
+    );
+    assert(
+      Array.isArray(lesson.stageOrder) &&
+        (lesson.stageOrder.join(",") === goldStageOrder.join(",") ||
+          lesson.stageOrder.join(",") ===
+            goldStageOrder.concat("checkpoint").join(",")),
+      label + " should follow the six-stage loop with an optional checkpoint"
+    );
+    assert(
+      lesson.listen &&
+        isUsefulString(lesson.listen.title) &&
+        isUsefulString(lesson.listen.instruction) &&
+        listenPhrases.length === 3,
+      label + " Listen stage needs three complete phrases"
+    );
+    listenPhrases.forEach(function (phrase) {
+      assert(
+        isUsefulString(phrase.id) &&
+          !goldLessonActivityIds.has(phrase.id) &&
+          isUsefulString(phrase.hanzi) &&
+          isUsefulString(phrase.pinyin) &&
+          isUsefulString(phrase.meaning),
+        label + " contains an incomplete or duplicate listening phrase"
+      );
+      goldLessonActivityIds.add(phrase.id);
+    });
+    assert(
+      lesson.words &&
+        isUsefulString(lesson.words.title) &&
+        isUsefulString(lesson.words.instruction),
+      label + " Words stage should connect to its own ten-word unit"
+    );
+    assert(
+      lesson.pattern &&
+        isUsefulString(lesson.pattern.title) &&
+        isUsefulString(lesson.pattern.instruction) &&
+        isUsefulString(lesson.pattern.formula) &&
+        isUsefulString(lesson.pattern.explanation) &&
+        isUsefulString(lesson.pattern.confirmation) &&
+        patternExamples.length >= 3,
+      label + " Pattern stage needs a complete rule and three examples"
+    );
+    patternExamples.forEach(function (example) {
+      assert(
+        isUsefulString(example.hanzi) &&
+          isUsefulString(example.pinyin) &&
+          isUsefulString(example.meaning),
+        label + " contains an incomplete pattern example"
+      );
+    });
+    assert(
+      lesson.build &&
+        isUsefulString(lesson.build.title) &&
+        isUsefulString(lesson.build.instruction) &&
+        buildExercises.length >= 2,
+      label + " Build stage needs at least two exercises"
+    );
+    buildExercises.forEach(function (exercise) {
+      assert(
+        isUsefulString(exercise.id) &&
+          !goldLessonActivityIds.has(exercise.id) &&
+          isUsefulString(exercise.meaning) &&
+          isUsefulString(exercise.hint) &&
+          Array.isArray(exercise.tokens) &&
+          Array.isArray(exercise.answer) &&
+          exercise.answer.join("") === exercise.sentence &&
+          exercise.answer.every(function (token, answerIndex) {
+            const availableCount = exercise.tokens.filter(function (candidate) {
+              return candidate === token;
+            }).length;
+            const usedCount = exercise.answer
+              .slice(0, answerIndex + 1)
+              .filter(function (candidate) {
+                return candidate === token;
+              }).length;
+
+            return availableCount >= usedCount;
+          }),
+        label + " contains an invalid sentence-order exercise"
+      );
+      goldLessonActivityIds.add(exercise.id);
+    });
+    assert(
+      lesson.dialogue &&
+        isUsefulString(lesson.dialogue.title) &&
+        isUsefulString(lesson.dialogue.instruction) &&
+        isUsefulString(lesson.dialogue.scenario) &&
+        isUsefulString(lesson.dialogue.question) &&
+        Array.isArray(lesson.dialogue.lines) &&
+        lesson.dialogue.lines.length >= 2 &&
+        dialogueOptions.length === 4 &&
+        new Set(dialogueOptions).size === 4 &&
+        dialogueOptions.filter(function (option) {
+          return option === lesson.dialogue.answer;
+        }).length === 1 &&
+        isUsefulString(lesson.dialogue.explanation) &&
+        isUsefulString(lesson.dialogue.retryHint),
+      label + " Dialogue stage needs complete lines and one valid answer"
+    );
+    assert(
+      isUsefulString(produce.title) &&
+        isUsefulString(produce.prompt) &&
+        isUsefulString(produce.frame) &&
+        isUsefulString(produce.model) &&
+        isUsefulString(produce.inputLabel) &&
+        isUsefulString(produce.placeholder) &&
+        isUsefulString(produce.readinessHint) &&
+        Number.isInteger(produce.minimumLength) &&
+        produce.minimumLength >= 3 &&
+        Array.isArray(produce.checklist) &&
+        produce.checklist.length >= 2 &&
+        (requiredText.length >= 1 || requiredAny.length >= 1) &&
+        requiredGroups.length >= 2 &&
+        Array.isArray(produce.unitVocabulary) &&
+        produce.unitVocabulary.length === 10 &&
+        Number.isInteger(produce.unitWordMinimum) &&
+        produce.unitWordMinimum >= 2 &&
+        productionModel.length >= produce.minimumLength &&
+        requiredText.every(function (text) {
+          return productionModel.includes(text);
+        }) &&
+        (!requiredAny.length ||
+          requiredAny.some(function (text) {
+            return productionModel.includes(text);
+          })) &&
+        requiredGroups.every(function (group) {
+          return (
+            Array.isArray(group) &&
+            group.length >= 1 &&
+            group.every(isUsefulString) &&
+            group.some(function (text) {
+              return productionModel.includes(text);
+            })
+          );
+        }),
+      label + " Produce stage and model must satisfy every completion rule"
+    );
+
+    if (editorialPilot) {
+      assert(
+        lesson.reviewStatus === "editorial" &&
+          isUsefulString(lesson.provenance) &&
+          lesson.checkpoint &&
+          isUsefulString(lesson.checkpoint.question) &&
+          Array.isArray(lesson.checkpoint.options) &&
+          lesson.checkpoint.options.length === 4 &&
+          lesson.checkpoint.options.includes(lesson.checkpoint.answer) &&
+          isUsefulString(lesson.checkpoint.explanation),
+        label + " editorial pilot needs provenance and a valid checkpoint"
+      );
+      assert(
+        unit.words.every(function (word) {
+          return (
+            isUsefulString(word.collocation) &&
+            isUsefulString(word.usageNote) &&
+            isUsefulString(word.register) &&
+            word.example &&
+            ["editorial", "migration-review"].includes(
+              word.example.reviewStatus
+            )
+          );
+        }),
+        label + " editorial pilot should enrich every vocabulary item"
+      );
+    }
+
+    generatedLessonCount += 1;
+  });
+});
+
+assert(
+  generatedLessonCount === 470,
+  "HSK 3–6 should contain 470 complete structured lessons"
+);
+
+assert(
+  alignedGeneratedLessons + editorialAlignedLessons === 464 &&
+    rotationFallbackLessons === 0,
+  "Every generated HSK 3-6 lesson should have evidence or an explicit editorial alignment"
+);
+
+Object.keys(expectedLevels).forEach(function (levelId) {
+  const enrichedCurriculum = enrichCurriculum(
+    levelId,
+    readJson(path.join(dataRoot, levelId + ".json"))
+  );
+  const unitsWithoutVocabularyPractice = (enrichedCurriculum.units || []).filter(
+    function (unit) {
+      return !(
+        unit.lesson &&
+        unit.lesson.words &&
+        unit.lesson.words.challengeCount >= 3 &&
+        unit.lesson.produce &&
+        Array.isArray(unit.lesson.produce.unitVocabulary) &&
+        unit.lesson.produce.unitVocabulary.length === 10 &&
+        unit.lesson.produce.unitWordMinimum >= 2
+      );
+    }
+  );
+
+  assert(
+    unitsWithoutVocabularyPractice.length === 0,
+    levelId.toUpperCase() +
+      " should connect every lesson to its own ten vocabulary targets"
+  );
+
+  if (["hsk1", "hsk2"].includes(levelId)) {
+    const wordsWithoutExamples = (enrichedCurriculum.units || [])
+      .flatMap(function (unit) {
+        return unit.words || [];
+      })
+      .filter(function (word) {
+        return !(
+          word.example &&
+          isUsefulString(word.example.hanzi) &&
+          isUsefulString(word.example.pinyin) &&
+          isUsefulString(word.example.meaning) &&
+          ["editorial", "teacher-verified"].includes(
+            word.example.reviewStatus
+          )
+        );
+      });
+
+    assert(
+      wordsWithoutExamples.length === 0,
+      levelId.toUpperCase() +
+        " should provide a complete editorial example for every word"
     );
   }
 });
@@ -683,6 +1252,32 @@ conversationLessons.forEach(function (lesson) {
   });
 });
 
+const matchingFixture = [
+  { id: "fixture-wo", hanzi: "我", officialOrder: 1 },
+  { id: "fixture-women", hanzi: "我们", officialOrder: 2 },
+  { id: "fixture-ai", hanzi: "爱", officialOrder: 3 },
+  { id: "fixture-aihao", hanzi: "爱好", officialOrder: 4 }
+];
+const falseSingleMatches = languageTools.getMatchedTargets(
+  "我们的爱好是音乐。",
+  [matchingFixture[0], matchingFixture[2]],
+  matchingFixture
+);
+const exactLongMatches = languageTools.getMatchedTargets(
+  "我们的爱好是音乐。",
+  [matchingFixture[1], matchingFixture[3]],
+  matchingFixture
+);
+
+assert(
+  falseSingleMatches.length === 0,
+  "Longest-word matching should not count 我 inside 我们 or 爱 inside 爱好"
+);
+assert(
+  exactLongMatches.length === 2,
+  "Longest-word matching should detect complete target words"
+);
+
 if (failures.length) {
   console.error("Content audit failed:");
   failures.forEach(function (failure) {
@@ -716,8 +1311,16 @@ if (failures.length) {
       " HSK 1 gold-standard six-stage lessons validated."
   );
   console.log(
+    hsk2GoldLessonUnits.length +
+      " HSK 2 gold-standard six-stage lessons validated."
+  );
+  console.log(
+    generatedLessonCount +
+      " HSK 3–6 structured lessons validated (464 generated six-stage lessons and 6 editorial seven-stage pilot lessons)."
+  );
+  console.log(
     repeatedMeaningGroups +
-      " repeated meaning groups are present; the quiz builder excludes exact duplicates from distractors."
+      " repeated meaning groups are present; quiz options are normalized and nearby unit words are prioritized as distractors."
   );
 }
 

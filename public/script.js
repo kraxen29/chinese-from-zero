@@ -1,5 +1,15 @@
 "use strict";
 
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker
+      .register("/sw.js", { updateViaCache: "none" })
+      .catch(function (error) {
+        console.warn("Offline app shell could not be enabled.", error);
+      });
+  });
+}
+
 const MAIN_VIEWS = [
   "today-view",
   "foundations-view",
@@ -15,15 +25,24 @@ const STARTING_LEVEL_STORAGE_KEY = "chinese-from-zero-starting-level-v1";
 const STUDY_LIBRARY_STORAGE_KEY = "chinese-from-zero-study-library-v1";
 const PERSONALIZATION_STORAGE_KEY = "chinese-from-zero-personalization-v1";
 const SCHOLAR_PROFILE_STORAGE_KEY = "chinese-from-zero-scholar-profile-v1";
+const ONBOARDING_STORAGE_KEY = "chinese-from-zero-onboarding-v1";
+const SESSION_MODE_STORAGE_KEY = "chinese-from-zero-session-mode-v1";
+const WORLD_GATEWAY_SESSION_KEY = "chinese-from-zero-world-gateway-v1";
+const VARIETY_HISTORY_STORAGE_KEY = "chinese-from-zero-variety-history-v1";
 const ANONYMOUS_LEARNER_ID_STORAGE_KEY =
   "chinese-from-zero-anonymous-learner-id-v1";
 const anonymousLearnerId = getOrCreateAnonymousLearnerId();
 const PERSONALIZATION_DEFAULTS = {
   displayName: "Scholar",
   avatar: "dragon",
+  learningGoal: "both",
+  targetLevel: "hsk1",
+  examDate: "",
   dailyMinutes: 10,
   focusSkill: "balanced",
-  interest: "daily-life"
+  interest: "daily-life",
+  activityPreference: "varied",
+  supportMode: "adaptive"
 };
 const PERSONALIZATION_LABELS = {
   avatar: {
@@ -39,14 +58,91 @@ const PERSONALIZATION_LABELS = {
     grammar: "Grammar",
     characters: "Characters"
   },
+  learningGoal: {
+    everyday: "Everyday Chinese",
+    hsk: "HSK preparation",
+    both: "Chinese + HSK"
+  },
   interest: {
     "daily-life": "Daily life",
     travel: "Travel",
     food: "Food",
     culture: "Culture",
     work: "Work"
+  },
+  activityPreference: {
+    guided: "Guided learning",
+    immersive: "Real-world immersion",
+    exam: "Challenge and exam practice",
+    varied: "Balanced variety"
+  },
+  supportMode: {
+    guided: "Guided support",
+    adaptive: "Smart hints",
+    independent: "Chinese first"
   }
 };
+const PERSONALIZATION_STEP_CONTENT = [
+  {
+    kicker: "YOUR SCHOLAR IDENTITY",
+    title: "Who is beginning this journey?",
+    description:
+      "Choose a name and emblem. You can change both later from your Profile.",
+    coach: "First, choose the identity that will travel with you."
+  },
+  {
+    kicker: "YOUR DESTINATION",
+    title: "What should Chinese unlock for you?",
+    description:
+      "Your goal changes which activities appear first and how progress is explained.",
+    coach: "A clear destination helps me choose the right quests—not simply more quests."
+  },
+  {
+    kicker: "YOUR HSK DESTINATION",
+    title: "What level are you moving toward?",
+    description:
+      "Your target, current course, and placement estimate are different signals. Keeping them separate prevents confusing recommendations.",
+    coach:
+      "Choose a target if HSK matters to you. An exam date is optional and can be changed later."
+  },
+  {
+    kicker: "YOUR DAILY RHYTHM",
+    title: "How much time fits your real life?",
+    description:
+      "Choose a pace you can repeat. Your mission will be shaped to fit this time.",
+    coach: "Consistency beats intensity. Pick the rhythm you can protect every day."
+  },
+  {
+    kicker: "YOUR GROWTH EDGE",
+    title: "Which skill should lead your training?",
+    description:
+      "Choose what matters now. Practice evidence can automatically adjust this later.",
+    coach: "I’ll place this skill at the center while keeping your Chinese connected."
+  },
+  {
+    kicker: "YOUR LEARNING STYLE",
+    title: "How should practice feel?",
+    description:
+      "Choose the experience that keeps you engaged. The activity mix can still adapt when your evidence changes.",
+    coach:
+      "The curriculum stays connected, but the way you meet it can change from explanations to immersion or challenge."
+  },
+  {
+    kicker: "YOUR HELP LEVEL",
+    title: "How much support should stay visible?",
+    description:
+      "Choose whether pinyin, translations, and explanations should lead, appear as hints, or stay behind Chinese-first prompts.",
+    coach:
+      "This changes the amount of help—not the learning goal or the quality of your Chinese."
+  },
+  {
+    kicker: "YOUR LEARNING WORLD",
+    title: "Where should your Chinese come alive?",
+    description:
+      "Choose the situations that make practice feel personally useful and memorable.",
+    coach: "Your calibration is ready. Review the route, then choose whether to take the placement check."
+  }
+];
 const SCHOLAR_RANKS = [
   { name: "Initiate", emblem: "初", minimum: 0 },
   { name: "Wayfinder", emblem: "行", minimum: 250 },
@@ -58,6 +154,16 @@ const SCHOLAR_RANKS = [
 const MAX_BRAIN_PHOTO_BYTES = 12 * 1024 * 1024;
 const MAX_BRAIN_PHOTO_EDGE = 2000;
 const SUPPORTED_BRAIN_PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const PATH_CHAPTER_SIZE = 5;
+const SESSION_HISTORY_LIMIT = 30;
+const LEARNING_SKILLS = [
+  "vocabulary",
+  "listening",
+  "reading",
+  "grammar",
+  "hanzi",
+  "production"
+];
 const LEARNING_GOALS = {
   everyday: {
     label: "EVERYDAY CHINESE",
@@ -211,12 +317,13 @@ const FOUNDATION_STAGE_LABELS = {
 };
 
 const GOLD_LESSON_STAGE_META = {
-  listen: { label: "Listen", seal: "听" },
-  words: { label: "Words", seal: "词" },
-  pattern: { label: "Pattern", seal: "法" },
+  listen: { label: "Understand", seal: "听" },
+  words: { label: "Recall", seal: "词" },
+  pattern: { label: "Notice", seal: "法" },
   build: { label: "Build", seal: "排" },
-  dialogue: { label: "Dialogue", seal: "说" },
-  produce: { label: "Produce", seal: "用" }
+  dialogue: { label: "Communicate", seal: "说" },
+  produce: { label: "Produce", seal: "用" },
+  checkpoint: { label: "Checkpoint", seal: "试" }
 };
 
 const defaultProgress = {
@@ -232,13 +339,16 @@ const defaultProgress = {
   wordMastery: {},
   unitBestScores: {},
   lessonProgress: {},
+  sessionHistory: [],
   bonusXp: 0,
   dailyActivity: {
     date: "",
     words: 0,
     quizzes: 0,
     grammarReviews: 0,
-    awarded: []
+    awarded: [],
+    planMissions: [],
+    varietyPlan: null
   },
   lastUnitId: null
 };
@@ -253,9 +363,21 @@ const elements = {
   errorState: document.getElementById("error-state"),
   retryButton: document.getElementById("retry-btn"),
   mainContent: document.getElementById("main-content"),
+  appFrame: document.getElementById("app-frame"),
   bottomNav: document.getElementById("bottom-nav"),
   navButtons: Array.from(document.querySelectorAll(".nav-button")),
   views: Array.from(document.querySelectorAll(".app-view")),
+
+  worldGateway: document.getElementById("world-gateway"),
+  worldGatewayDaypart: document.getElementById("world-gateway-daypart"),
+  worldGatewayTitle: document.getElementById("world-gateway-title"),
+  worldGatewayCopy: document.getElementById("world-gateway-copy"),
+  worldGatewayRealm: document.getElementById("world-gateway-realm"),
+  worldGatewayFocus: document.getElementById("world-gateway-focus"),
+  worldGatewayTime: document.getElementById("world-gateway-time"),
+  worldGatewayQuest: document.getElementById("world-gateway-quest"),
+  worldGatewayReason: document.getElementById("world-gateway-reason"),
+  enterWorldButton: document.getElementById("enter-world-btn"),
 
   welcomeStartButton: document.getElementById("welcome-start-btn"),
   goalOptions: Array.from(document.querySelectorAll("[data-learning-goal]")),
@@ -292,7 +414,72 @@ const elements = {
     "save-personalization-btn"
   ),
   profileDisplayName: document.getElementById("profile-display-name"),
+  personalizationTargetLevel: document.getElementById(
+    "personalization-target-level"
+  ),
+  personalizationExamDate: document.getElementById(
+    "personalization-exam-date"
+  ),
+  personalizationTargetSummary: document.getElementById(
+    "personalization-target-summary"
+  ),
+  personalizationTargetDetail: document.getElementById(
+    "personalization-target-detail"
+  ),
   personalizationPreview: document.getElementById("personalization-preview"),
+  personalizationSteps: Array.from(
+    document.querySelectorAll("[data-personalization-step]")
+  ),
+  personalizationStepCopy: document.getElementById(
+    "personalization-step-copy"
+  ),
+  personalizationStepFill: document.getElementById(
+    "personalization-step-fill"
+  ),
+  personalizationProgressTrack: document.querySelector(
+    ".calibration-progress-track"
+  ),
+  personalizationStepKicker: document.getElementById(
+    "personalization-step-kicker"
+  ),
+  personalizationTitle: document.getElementById("personalization-title"),
+  personalizationStepDescription: document.getElementById(
+    "personalization-step-description"
+  ),
+  personalizationCoachCopy: document.getElementById(
+    "personalization-coach-copy"
+  ),
+  personalizationBackStepButton: document.getElementById(
+    "personalization-back-step-btn"
+  ),
+  personalizationNextStepButton: document.getElementById(
+    "personalization-next-step-btn"
+  ),
+  personalizationSkipAssessmentButton: document.getElementById(
+    "personalization-skip-assessment-btn"
+  ),
+  personalizationRecommendedButton: document.getElementById(
+    "personalization-use-recommended-btn"
+  ),
+  calibrationPotentialTitle: document.getElementById(
+    "calibration-potential-title"
+  ),
+  calibrationPotentialCopy: document.getElementById(
+    "calibration-potential-copy"
+  ),
+  calibrationGoal: document.getElementById("calibration-goal"),
+  calibrationRhythm: document.getElementById("calibration-rhythm"),
+  calibrationFocus: document.getElementById("calibration-focus"),
+  calibrationInterest: document.getElementById("calibration-interest"),
+  calibrationRouteWarmup: document.getElementById(
+    "calibration-route-warmup"
+  ),
+  calibrationRouteFocus: document.getElementById(
+    "calibration-route-focus"
+  ),
+  calibrationRouteApply: document.getElementById(
+    "calibration-route-apply"
+  ),
   pathReadyAvatar: document.getElementById("path-ready-avatar"),
   pathReadyTitle: document.getElementById("path-ready-title"),
   pathReadyDescription: document.getElementById("path-ready-description"),
@@ -308,16 +495,48 @@ const elements = {
   pathReadySkills: document.getElementById("path-ready-skills"),
   pathReadyStrength: document.getElementById("path-ready-strength"),
   pathReadyWeakness: document.getElementById("path-ready-weakness"),
+  pathReadyFirstLessonTitle: document.getElementById(
+    "path-ready-first-lesson-title"
+  ),
+  pathReadyFirstLessonCopy: document.getElementById("path-ready-first-lesson-copy"),
+  pathReadyFirstLessonSteps: document.getElementById("path-ready-first-lesson-steps"),
   enterJourneyButton: document.getElementById("enter-journey-btn"),
   jadeDaypart: document.getElementById("jade-daypart"),
   jadeGreeting: document.getElementById("jade-greeting"),
   jadeProfileSettingsButton: document.getElementById("jade-profile-settings-btn"),
+  jadeActivePlanButton: document.getElementById("jade-active-plan-btn"),
+  jadePlanSource: document.getElementById("jade-plan-source"),
+  jadePlanSummary: document.getElementById("jade-plan-summary"),
   jadeAvatarSymbol: document.getElementById("jade-avatar-symbol"),
   jadeStreak: document.getElementById("jade-streak"),
   jadeRank: document.getElementById("jade-rank"),
   jadeLevel: document.getElementById("jade-level"),
   jadeDragonTitle: document.getElementById("jade-dragon-title"),
   jadeDragonCopy: document.getElementById("jade-dragon-copy"),
+  todayPlanSource: document.getElementById("today-plan-source"),
+  todayPlanStatus: document.getElementById("today-plan-status"),
+  todayPlanXp: document.getElementById("today-plan-xp"),
+  todayPlanProgress: document.getElementById("today-plan-progress"),
+  todayPlanProgressFill: document.getElementById(
+    "today-plan-progress-fill"
+  ),
+  todayPlanStepLabel: document.getElementById("today-plan-step-label"),
+  todayProofPriority: document.getElementById("today-proof-priority"),
+  todayProofEvidence: document.getElementById("today-proof-evidence"),
+  todayProofFit: document.getElementById("today-proof-fit"),
+  todayProofGoal: document.getElementById("today-proof-goal"),
+  todayProofNext: document.getElementById("today-proof-next"),
+  todayPlanFocusCard: document.getElementById("today-plan-focus-card"),
+  todayPlanFocusStatus: document.getElementById("today-plan-focus-status"),
+  todayPlanRepairCard: document.getElementById("today-plan-repair-card"),
+  todayPlanRepairStatus: document.getElementById("today-plan-repair-status"),
+  todayPlanRepairTime: document.getElementById("today-plan-repair-time"),
+  todayPlanGrowthCard: document.getElementById("today-plan-growth-card"),
+  todayPlanGrowthStatus: document.getElementById("today-plan-growth-status"),
+  todayPlanGrowthTime: document.getElementById("today-plan-growth-time"),
+  todayPlanCompletionMessage: document.getElementById(
+    "today-plan-completion-message"
+  ),
   jadeMissionTitle: document.getElementById("jade-mission-title"),
   jadeMissionTime: document.getElementById("jade-mission-time"),
   jadeMissionDescription: document.getElementById("jade-mission-description"),
@@ -341,6 +560,22 @@ const elements = {
   jadeRouteProgress: document.getElementById("jade-route-progress"),
   jadeRouteProgressFill: document.getElementById("jade-route-progress-fill"),
   jadeOpenPathButton: document.getElementById("jade-open-path-btn"),
+  worldQuestPortal: document.getElementById("world-quest-portal"),
+  worldQuestPortalTitle: document.getElementById("world-quest-portal-title"),
+  worldSpeakPortal: document.getElementById("world-speak-portal"),
+  worldScanPortal: document.getElementById("world-scan-portal"),
+  sessionTuningButtons: Array.from(
+    document.querySelectorAll("[data-session-mode]")
+  ),
+  sessionPlanMinutes: document.getElementById("session-plan-minutes"),
+  sessionChallengeMinutes: document.getElementById(
+    "session-challenge-minutes"
+  ),
+  sessionTuningCopy: document.getElementById("session-tuning-copy"),
+  adaptiveVarietyTitle: document.getElementById("adaptive-variety-title"),
+  adaptiveVarietyReason: document.getElementById("adaptive-variety-reason"),
+  adaptiveFamilyRoute: document.getElementById("adaptive-family-route"),
+  adaptiveSupportLabel: document.getElementById("adaptive-support-label"),
   jadeUnitsComplete: document.getElementById("jade-units-complete"),
   jadeWordsExplored: document.getElementById("jade-words-explored"),
   jadeDueWords: document.getElementById("jade-due-words"),
@@ -651,6 +886,21 @@ const elements = {
   ),
   startConversationButton: document.getElementById("start-conversation-btn"),
   practiceIntroCopy: document.getElementById("practice-intro-copy"),
+  practiceRecommendationSource: document.getElementById(
+    "practice-recommendation-source"
+  ),
+  practiceRecommendationTitle: document.getElementById(
+    "practice-recommendation-title"
+  ),
+  practiceRecommendationReason: document.getElementById(
+    "practice-recommendation-reason"
+  ),
+  practiceRecommendationEvidence: document.getElementById(
+    "practice-recommendation-evidence"
+  ),
+  practiceRecommendationButton: document.getElementById(
+    "practice-recommendation-btn"
+  ),
   startReviewButton: document.getElementById("start-review-btn"),
   reviewDescription: document.getElementById("review-description"),
   dailyMissionHubCopy: document.getElementById("daily-mission-hub-copy"),
@@ -658,6 +908,9 @@ const elements = {
   hubTaskWords: document.getElementById("hub-task-words"),
   hubTaskWordsStatus: document.getElementById("hub-task-words-status"),
   hubTaskListening: document.getElementById("hub-task-listening"),
+  hubTaskListeningStatus: document.getElementById(
+    "hub-task-listening-status"
+  ),
   hubTaskSentence: document.getElementById("hub-task-sentence"),
   hubTaskSentenceStatus: document.getElementById("hub-task-sentence-status"),
   hubTaskReview: document.getElementById("hub-task-review"),
@@ -726,6 +979,9 @@ const elements = {
   backendStatAccuracy: document.getElementById("backend-stat-accuracy"),
   backendStatBest: document.getElementById("backend-stat-best"),
   backendLevelSummary: document.getElementById("backend-level-summary"),
+  backendCurrentLevelTitle: document.getElementById(
+    "backend-current-level-title"
+  ),
   backendModeSummary: document.getElementById("backend-mode-summary"),
   backendRecentSessions: document.getElementById("backend-recent-sessions"),
   deleteBackendHistoryButton: document.getElementById(
@@ -741,6 +997,13 @@ const elements = {
   scholarProfileLevel: document.getElementById("scholar-profile-level"),
   scholarProfileConfidence: document.getElementById("scholar-profile-confidence"),
   retakeAssessmentButton: document.getElementById("retake-assessment-btn"),
+  scholarCurrentCourse: document.getElementById("scholar-current-course"),
+  scholarCurrentCourseDetail: document.getElementById(
+    "scholar-current-course-detail"
+  ),
+  progressPersonalizeButton: document.getElementById(
+    "progress-personalize-btn"
+  ),
   scholarSkillRiver: document.getElementById("scholar-skill-river"),
   scholarStrongestSkill: document.getElementById("scholar-strongest-skill"),
   scholarWeakestSkill: document.getElementById("scholar-weakest-skill"),
@@ -763,19 +1026,48 @@ const elements = {
   profileAvatarDisplay: document.getElementById("profile-avatar-display"),
   profileTitle: document.getElementById("profile-title"),
   profileSummaryCopy: document.getElementById("profile-summary-copy"),
+  profileGoalDisplay: document.getElementById("profile-goal-display"),
   profileRhythmDisplay: document.getElementById("profile-rhythm-display"),
   profileFocusDisplay: document.getElementById("profile-focus-display"),
   profileInterestDisplay: document.getElementById("profile-interest-display"),
+  profileActivityDisplay: document.getElementById("profile-activity-display"),
+  profileSupportDisplay: document.getElementById("profile-support-display"),
+  profilePlanSource: document.getElementById("profile-plan-source"),
+  profilePlanTitle: document.getElementById("profile-plan-title"),
+  profilePlanFocus: document.getElementById("profile-plan-focus"),
+  profilePlanReason: document.getElementById("profile-plan-reason"),
+  profilePlanSteps: document.getElementById("profile-plan-steps"),
+  profilePlanEvidence: document.getElementById("profile-plan-evidence"),
+  profileEditPlanButton: document.getElementById("profile-edit-plan-btn"),
+  profileStartPlanButton: document.getElementById("profile-start-plan-btn"),
   profileSkillList: document.getElementById("profile-skill-list"),
   profilePersonalizeButton: document.getElementById(
     "profile-personalize-btn"
   ),
   profileAssessmentButton: document.getElementById("profile-assessment-btn"),
   profileScanButton: document.getElementById("profile-scan-btn"),
+  profileExportButton: document.getElementById("profile-export-btn"),
+  profileImportButton: document.getElementById("profile-import-btn"),
+  profileImportInput: document.getElementById("profile-import-input"),
 
   exitQuizButton: document.getElementById("exit-quiz-btn"),
+  quizSessionBrandLabel: document.getElementById("quiz-session-brand-label"),
+  quizSessionBrandTitle: document.getElementById("quiz-session-brand-title"),
+  quizFocusLabel: document.getElementById("quiz-focus-label"),
+  quizMissionSource: document.getElementById("quiz-mission-source"),
+  quizMissionTitle: document.getElementById("quiz-mission-title"),
+  quizMissionReason: document.getElementById("quiz-mission-reason"),
+  quizMissionGoal: document.getElementById("quiz-mission-goal"),
+  quizMissionContext: document.getElementById("quiz-mission-context"),
+  quizMissionTime: document.getElementById("quiz-mission-time"),
+  quizMissionStages: Array.from(
+    document.querySelectorAll("[data-quiz-stage]")
+  ),
+  quizMissionBrief: document.getElementById("quiz-mission-brief"),
   quizCount: document.getElementById("quiz-count"),
   quizScore: document.getElementById("quiz-score"),
+  quizMomentum: document.getElementById("quiz-momentum"),
+  quizCard: document.getElementById("quiz-card"),
   quizSessionShell: document.getElementById("quiz-session-shell"),
   quizProgressTrack: document.getElementById("quiz-progress-track"),
   quizProgressFill: document.getElementById("quiz-progress-fill"),
@@ -790,6 +1082,7 @@ const elements = {
   quizFeedbackSymbol: document.getElementById("quiz-feedback-symbol"),
   quizFeedbackTitle: document.getElementById("quiz-feedback-title"),
   quizFeedbackDetail: document.getElementById("quiz-feedback-detail"),
+  quizFeedbackCoach: document.getElementById("quiz-feedback-coach"),
   nextQuestionButton: document.getElementById("next-question-btn"),
 
   resultTitle: document.getElementById("result-title"),
@@ -797,14 +1090,34 @@ const elements = {
   resultScoreRing: document.getElementById("result-score-ring"),
   resultAccuracy: document.getElementById("result-accuracy"),
   resultScore: document.getElementById("result-score"),
+  resultPerformanceRank: document.getElementById("result-performance-rank"),
+  resultBestStreak: document.getElementById("result-best-streak"),
+  resultSavedReview: document.getElementById("result-saved-review"),
   resultMessage: document.getElementById("result-message"),
   resultCorrectStat: document.getElementById("result-correct-stat"),
   resultReviewStat: document.getElementById("result-review-stat"),
   resultNextStat: document.getElementById("result-next-stat"),
   resultPersonalNote: document.getElementById("result-personal-note"),
+  resultPlanSource: document.getElementById("result-plan-source"),
+  resultPlanFocus: document.getElementById("result-plan-focus"),
+  resultPlanOutcome: document.getElementById("result-plan-outcome"),
+  resultPlanOutcomeDetail: document.getElementById(
+    "result-plan-outcome-detail"
+  ),
+  resultPlanNext: document.getElementById("result-plan-next"),
+  resultPlanNextDetail: document.getElementById("result-plan-next-detail"),
+  resultPlanEvidence: document.getElementById("result-plan-evidence"),
+  resultComparisonValue: document.getElementById(
+    "result-comparison-value"
+  ),
+  resultComparisonCopy: document.getElementById("result-comparison-copy"),
+  resultSkillBreakdown: document.getElementById("result-skill-breakdown"),
+  resultQueueTitle: document.getElementById("result-queue-title"),
+  resultQueueCopy: document.getElementById("result-queue-copy"),
   resultReview: document.getElementById("result-review"),
   resultReviewSummary: document.getElementById("result-review-summary"),
   resultReviewList: document.getElementById("result-review-list"),
+  resultRepairButton: document.getElementById("result-repair-btn"),
   repeatPracticeButton: document.getElementById("repeat-practice-btn"),
   resultProgressButton: document.getElementById("result-progress-btn")
 };
@@ -813,11 +1126,29 @@ let selectedLevel = loadStartingLevel();
 let learningGoal = loadLearningGoal();
 let learnerPath = loadLearnerPath();
 let personalization = loadPersonalization();
+if (learningGoal) {
+  personalization.learningGoal = learningGoal;
+}
 let personalizationDraft = { ...personalization };
+let personalizationWizardStep = 0;
 let scholarProfile = loadScholarProfile();
+let onboardingState = loadOnboardingState();
+let sessionMode = loadSessionMode();
+let activityFamilyHistory = loadActivityFamilyHistory();
+let worldGatewayVisible = false;
+document.body.dataset.supportMode = personalization.supportMode;
+if (
+  !onboardingState.completed &&
+  onboardingState.stage === "personalization" &&
+  learningGoal !== "everyday"
+) {
+  personalization.targetLevel = selectedLevel;
+  personalizationDraft.targetLevel = selectedLevel;
+}
+let learnerProfileV2 = initializeLearnerProfileV2();
 let assessmentSession = null;
-let learnerSetupEntryMode = learnerPath ? "settings" : "onboarding";
-let personalizationEntryMode = "settings";
+let learnerSetupEntryMode = onboardingState.completed ? "settings" : "onboarding";
+let personalizationEntryMode = onboardingState.completed ? "settings" : "onboarding";
 let curriculum = null;
 let foundationCurriculum = null;
 let foundationState = null;
@@ -834,9 +1165,22 @@ let guidedWordSequence = [];
 let guidedWordRevealed = false;
 let guidedWordRatings = {};
 let goldLessonState = null;
+let activeGoldWordContextId = "";
 let conversationState = null;
 let quizState = null;
 let resultNextUnitId = null;
+let lastPracticePlan = null;
+let lastResultAdaptivePlan = null;
+let lastResultMistakes = [];
+let backendLearningSummary = null;
+let tutorCapability = {
+  enabled: false,
+  provider: "disabled",
+  model: null,
+  mode: "offline-only",
+  message: "Offline structure checks are available."
+};
+let activeDailyPathMissionId = "";
 let lastPracticeConfig = {
   scope: "all",
   mode: "meaning",
@@ -856,7 +1200,37 @@ let brainScanStep = "source";
 
 elements.levelSelect.addEventListener("change", changeLevel);
 elements.retryButton.addEventListener("click", bootstrap);
+elements.enterWorldButton.addEventListener("click", closeWorldGateway);
+elements.worldQuestPortal.addEventListener("click", function () {
+  startAdaptiveTodayMission("focus");
+});
+elements.worldSpeakPortal.addEventListener("click", function () {
+  if (conversationLesson) {
+    startConversation();
+    return;
+  }
+
+  showView("practice-view");
+});
+elements.worldScanPortal.addEventListener("click", function () {
+  showView("brain-view");
+});
+elements.sessionTuningButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    selectSessionMode(button.dataset.sessionMode);
+  });
+});
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && worldGatewayVisible) {
+    closeWorldGateway();
+  }
+});
 elements.welcomeStartButton.addEventListener("click", function () {
+  if (!onboardingState.completed) {
+    updateOnboardingState("goal");
+    recordJourneyEvent("onboarding_started", { entry: "welcome" });
+  }
+
   const goalCard = document.querySelector(".goal-setup-card");
 
   if (goalCard) {
@@ -922,7 +1296,7 @@ elements.quizAudioButton.addEventListener("click", function () {
   const question = quizState.questions[quizState.index];
 
   if (question && question.word) {
-    speakWord(question.word.hanzi);
+    speakWord(question.word.hanzi, question.word.pinyin);
   }
 });
 elements.unitPracticeButton.addEventListener("click", function () {
@@ -944,7 +1318,16 @@ elements.goldLesson.addEventListener("input", function (event) {
     event.target.matches("[data-gold-production-input]")
   ) {
     goldLessonState.productionText = event.target.value;
+    if (goldLessonState.tutorSourceText !== event.target.value) {
+      goldLessonState.tutorStatus = "";
+      goldLessonState.tutorFeedback = null;
+      goldLessonState.tutorError = "";
+      goldLessonState.tutorSourceText = "";
+    }
     saveGoldLessonState();
+    updateGoldUnitVocabularyFeedback(activeUnit?.lesson?.produce);
+    updateGoldProductionFeedback(activeUnit?.lesson?.produce);
+    updateGoldTutorPanel(activeUnit?.lesson?.produce);
     renderGoldLessonActions();
   }
 });
@@ -1008,6 +1391,9 @@ elements.startPracticeButton.addEventListener("click", function () {
     kind: "practice",
     count: 10
   });
+});
+elements.practiceRecommendationButton.addEventListener("click", function () {
+  startAdaptiveFocusMission("", getAdaptiveStudyPlan());
 });
 elements.startListeningButton.addEventListener("click", function () {
   startPractice({
@@ -1089,12 +1475,24 @@ elements.startReviewButton.addEventListener("click", function () {
 });
 elements.dailyMissionStartButton.addEventListener(
   "click",
-  startRecommendedMission
+  startNextAdaptiveTodayMission
 );
 elements.insightNextButton.addEventListener("click", startRecommendedMission);
+elements.progressPersonalizeButton.addEventListener(
+  "click",
+  openPersonalizationSetup
+);
 elements.profilePersonalizeButton.addEventListener(
   "click",
   openPersonalizationSetup
+);
+elements.profileEditPlanButton.addEventListener(
+  "click",
+  openPersonalizationSetup
+);
+elements.profileStartPlanButton.addEventListener(
+  "click",
+  startRecommendedMission
 );
 elements.profileAssessmentButton.addEventListener(
   "click",
@@ -1103,18 +1501,26 @@ elements.profileAssessmentButton.addEventListener(
 elements.profileScanButton.addEventListener("click", function () {
   showView("brain-view");
 });
+elements.profileExportButton.addEventListener("click", exportDeviceBackup);
+elements.profileImportButton.addEventListener("click", function () {
+  elements.profileImportInput.click();
+});
+elements.profileImportInput.addEventListener("change", importDeviceBackup);
 elements.exitQuizButton.addEventListener("click", function () {
   const destination =
-    quizState && quizState.config.origin === "journey"
-      ? "learn-view"
-      : quizState && quizState.config.origin === "brain"
-        ? "brain-view"
-        : "practice-view";
+    quizState && quizState.config.origin === "today"
+      ? "today-view"
+      : quizState && quizState.config.origin === "journey"
+        ? "learn-view"
+        : quizState && quizState.config.origin === "brain"
+          ? "brain-view"
+          : "practice-view";
   quizState = null;
   renderAll();
   showView(destination);
 });
 elements.nextQuestionButton.addEventListener("click", nextQuestion);
+elements.resultRepairButton.addEventListener("click", startResultRepair);
 elements.repeatPracticeButton.addEventListener("click", function () {
   startPractice(lastPracticeConfig);
 });
@@ -1126,12 +1532,19 @@ elements.resultProgressButton.addEventListener("click", function () {
     return;
   }
 
+  if (lastResultAdaptivePlan) {
+    startRecommendedMission();
+    return;
+  }
+
   const destination =
-    lastPracticeConfig.origin === "journey"
-      ? "learn-view"
-      : lastPracticeConfig.origin === "brain"
-        ? "brain-view"
-        : "progress-view";
+    lastPracticeConfig.origin === "today"
+      ? "today-view"
+      : lastPracticeConfig.origin === "journey"
+        ? "learn-view"
+        : lastPracticeConfig.origin === "brain"
+          ? "brain-view"
+          : "progress-view";
   showView(destination);
 });
 elements.resetProgressButton.addEventListener("click", resetProgress);
@@ -1208,9 +1621,30 @@ elements.cancelPersonalizationButton.addEventListener("click", function () {
 
   showView("today-view");
 });
-elements.savePersonalizationButton.addEventListener(
+elements.savePersonalizationButton.addEventListener("click", function () {
+  savePersonalization(false);
+});
+elements.personalizationSkipAssessmentButton.addEventListener(
   "click",
-  savePersonalization
+  function () {
+    savePersonalization(true);
+  }
+);
+elements.personalizationBackStepButton.addEventListener(
+  "click",
+  function () {
+    setPersonalizationStep(personalizationWizardStep - 1);
+  }
+);
+elements.personalizationNextStepButton.addEventListener(
+  "click",
+  function () {
+    setPersonalizationStep(personalizationWizardStep + 1);
+  }
+);
+elements.personalizationRecommendedButton.addEventListener(
+  "click",
+  useRecommendedPersonalization
 );
 elements.personalizationOptions.forEach(function (button) {
   button.addEventListener("click", function () {
@@ -1221,22 +1655,46 @@ elements.profileDisplayName.addEventListener("input", function () {
   personalizationDraft.displayName = elements.profileDisplayName.value;
   renderPersonalizationPreview();
 });
+elements.personalizationTargetLevel.addEventListener("change", function () {
+  personalizationDraft.targetLevel =
+    elements.personalizationTargetLevel.value;
+
+  if (!personalizationDraft.targetLevel) {
+    personalizationDraft.examDate = "";
+  }
+
+  renderPersonalizationSetup();
+});
+elements.personalizationExamDate.addEventListener("change", function () {
+  personalizationDraft.examDate = elements.personalizationExamDate.value;
+  renderPersonalizationPreview();
+});
 elements.enterJourneyButton.addEventListener("click", function () {
-  showView("today-view");
+  completeOnboardingAndStartLesson();
 });
 elements.jadeProfileSettingsButton.addEventListener(
   "click",
   openPersonalizationSetup
 );
+elements.jadeActivePlanButton.addEventListener(
+  "click",
+  openPersonalizationSetup
+);
 elements.jadePrimaryMissionButton.addEventListener(
   "click",
-  startTodayPrimaryAction
+  function () {
+    startAdaptiveTodayMission("focus");
+  }
 );
 elements.jadeAttentionButton.addEventListener("click", function () {
-  showView("practice-view");
+  showView("progress-view");
 });
-elements.jadeReviewButton.addEventListener("click", startTodayReview);
-elements.jadeConversationButton.addEventListener("click", startConversation);
+elements.jadeReviewButton.addEventListener("click", function () {
+  startAdaptiveTodayMission("repair");
+});
+elements.jadeConversationButton.addEventListener("click", function () {
+  startAdaptiveTodayMission("growth");
+});
 elements.jadeOpenPathButton.addEventListener("click", function () {
   if (learnerPath === "beginner" && !areFoundationsComplete()) {
     openFoundationExperience(true);
@@ -1425,6 +1883,18 @@ function loadPersonalization() {
     const dailyMinutes = [5, 10, 20].includes(Number(saved?.dailyMinutes))
       ? Number(saved.dailyMinutes)
       : PERSONALIZATION_DEFAULTS.dailyMinutes;
+    const savedLearningGoal = localStorage.getItem(LEARNING_GOAL_STORAGE_KEY);
+    const learningGoal = Object.prototype.hasOwnProperty.call(
+      PERSONALIZATION_LABELS.learningGoal,
+      saved?.learningGoal
+    )
+      ? saved.learningGoal
+      : Object.prototype.hasOwnProperty.call(
+            PERSONALIZATION_LABELS.learningGoal,
+            savedLearningGoal
+          )
+        ? savedLearningGoal
+        : PERSONALIZATION_DEFAULTS.learningGoal;
     const focusSkill = Object.prototype.hasOwnProperty.call(
       PERSONALIZATION_LABELS.focusSkill,
       saved?.focusSkill
@@ -1437,8 +1907,44 @@ function loadPersonalization() {
     )
       ? saved.interest
       : PERSONALIZATION_DEFAULTS.interest;
+    const activityPreference = Object.prototype.hasOwnProperty.call(
+      PERSONALIZATION_LABELS.activityPreference,
+      saved?.activityPreference
+    )
+      ? saved.activityPreference
+      : PERSONALIZATION_DEFAULTS.activityPreference;
+    const supportMode = Object.prototype.hasOwnProperty.call(
+      PERSONALIZATION_LABELS.supportMode,
+      saved?.supportMode
+    )
+      ? saved.supportMode
+      : PERSONALIZATION_DEFAULTS.supportMode;
+    const targetLevel = Object.prototype.hasOwnProperty.call(
+      LEVELS,
+      saved?.targetLevel
+    )
+      ? saved.targetLevel
+      : learningGoal === "everyday"
+        ? ""
+        : selectedLevel;
+    const examDate = /^\d{4}-\d{2}-\d{2}$/.test(
+      String(saved?.examDate || "")
+    )
+      ? saved.examDate
+      : "";
 
-    return { displayName, avatar, dailyMinutes, focusSkill, interest };
+    return {
+      displayName,
+      avatar,
+      learningGoal,
+      targetLevel,
+      examDate,
+      dailyMinutes,
+      focusSkill,
+      interest,
+      activityPreference,
+      supportMode
+    };
   } catch (error) {
     return { ...PERSONALIZATION_DEFAULTS };
   }
@@ -1463,6 +1969,224 @@ function loadScholarProfile() {
   }
 }
 
+function loadOnboardingState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(ONBOARDING_STORAGE_KEY));
+
+    if (saved && typeof saved === "object" && typeof saved.stage === "string") {
+      return {
+        stage: saved.stage,
+        completed: Boolean(saved.completed),
+        startedAt: saved.startedAt || null,
+        completedAt: saved.completedAt || null,
+        activationStarted: Boolean(saved.activationStarted),
+        activationCompleted: Boolean(saved.activationCompleted)
+      };
+    }
+  } catch (error) {
+    console.warn("Onboarding progress could not be read on this device.");
+  }
+
+  const legacyLearner = Boolean(learningGoal && learnerPath);
+
+  return {
+    stage: legacyLearner ? "complete" : "goal",
+    completed: legacyLearner,
+    startedAt: null,
+    completedAt: legacyLearner ? new Date().toISOString() : null,
+    activationStarted: legacyLearner,
+    activationCompleted: legacyLearner
+  };
+}
+
+function initializeLearnerProfileV2() {
+  if (
+    !window.CFZLearnerProfileStore ||
+    typeof window.CFZLearnerProfileStore.initializeFromLegacy !== "function"
+  ) {
+    return null;
+  }
+
+  return window.CFZLearnerProfileStore.initializeFromLegacy({
+    personalization,
+    learningGoal,
+    learnerPath,
+    selectedLevel,
+    scholarProfile
+  });
+}
+
+function refreshLearnerProfileV2() {
+  if (
+    !window.CFZLearnerProfileStore ||
+    typeof window.CFZLearnerProfileStore.initializeFromLegacy !== "function"
+  ) {
+    return null;
+  }
+
+  const analytics =
+    window.CFZLearningModel &&
+    typeof window.CFZLearningModel.getSkillAnalytics === "function"
+      ? window.CFZLearningModel.getSkillAnalytics(
+          scholarProfile,
+          selectedLevel
+        )
+      : [];
+  const nextUnit =
+    curriculum && Array.isArray(curriculum.units) ? getNextUnit() : null;
+
+  learnerProfileV2 =
+    window.CFZLearnerProfileStore.initializeFromLegacy({
+      personalization,
+      learningGoal,
+      learnerPath,
+      selectedLevel,
+      scholarProfile,
+      analytics,
+      dueCount:
+        curriculum && allWords.length ? getDueWords().length : 0,
+      currentUnitId: nextUnit ? nextUnit.id : null
+    });
+
+  return learnerProfileV2;
+}
+
+async function syncLearnerProfileV2(options) {
+  const settings = options && typeof options === "object" ? options : {};
+  const store = window.CFZLearnerProfileStore;
+
+  if (!store) {
+    return null;
+  }
+
+  const profile = refreshLearnerProfileV2();
+
+  if (!profile) {
+    return null;
+  }
+
+  try {
+    const profileResponse = await fetch("/api/learner/profile", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Learner-Id": anonymousLearnerId
+      },
+      body: JSON.stringify(profile)
+    });
+
+    if (!profileResponse.ok) {
+      throw new Error(
+        "Profile API returned HTTP " + profileResponse.status
+      );
+    }
+
+    const saved = await profileResponse.json();
+
+    if (
+      saved.profile &&
+      typeof store.updateProfile === "function"
+    ) {
+      learnerProfileV2 = store.updateProfile(saved.profile);
+    }
+
+    if (
+      settings.flushEvents === false ||
+      typeof store.getPendingEvents !== "function"
+    ) {
+      return learnerProfileV2;
+    }
+
+    const pendingEvents = store.getPendingEvents().slice(0, 100);
+
+    if (!pendingEvents.length) {
+      return learnerProfileV2;
+    }
+
+    const eventResponse = await fetch("/api/learner/events", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Learner-Id": anonymousLearnerId
+      },
+      body: JSON.stringify({ events: pendingEvents })
+    });
+
+    if (!eventResponse.ok) {
+      throw new Error(
+        "Learning event API returned HTTP " + eventResponse.status
+      );
+    }
+
+    const eventResult = await eventResponse.json();
+
+    if (
+      typeof store.acknowledgePendingEvents === "function" &&
+      Array.isArray(eventResult.acceptedEventIds)
+    ) {
+      store.acknowledgePendingEvents(eventResult.acceptedEventIds);
+    }
+
+    return learnerProfileV2;
+  } catch (error) {
+    console.warn(
+      "Personalization V2 remains saved on this device, but backend sync is pending.",
+      error
+    );
+    return learnerProfileV2;
+  }
+}
+
+function updateOnboardingState(stage, changes) {
+  const updates = changes && typeof changes === "object" ? changes : {};
+
+  onboardingState = {
+    ...onboardingState,
+    ...updates,
+    stage: stage,
+    startedAt:
+      onboardingState.startedAt ||
+      (stage === "goal" ? new Date().toISOString() : null)
+  };
+
+  try {
+    localStorage.setItem(ONBOARDING_STORAGE_KEY, JSON.stringify(onboardingState));
+  } catch (error) {
+    console.warn("Onboarding progress could not be saved on this device.");
+  }
+}
+
+function getOnboardingInitialView() {
+  if (onboardingState.completed) {
+    return "today-view";
+  }
+
+  if (onboardingState.stage === "learner") {
+    return "learner-start-view";
+  }
+
+  if (["personalization", "assessment"].includes(onboardingState.stage)) {
+    personalizationEntryMode = "onboarding";
+    learnerSetupEntryMode = "onboarding";
+    return "personalization-view";
+  }
+
+  if (onboardingState.stage === "result") {
+    return "path-ready-view";
+  }
+
+  return "goal-setup-view";
+}
+
+function recordJourneyEvent(name, details) {
+  if (
+    window.CFZLearningModel &&
+    typeof window.CFZLearningModel.recordJourneyEvent === "function"
+  ) {
+    window.CFZLearningModel.recordJourneyEvent(name, details);
+  }
+}
+
 function openPersonalizationSetup() {
   personalizationEntryMode = "settings";
   showPersonalizationSetup();
@@ -1474,9 +2198,44 @@ function startPersonalizationOnboarding() {
 }
 
 function showPersonalizationSetup() {
-  personalizationDraft = { ...personalization };
+  personalizationDraft = {
+    ...personalization,
+    learningGoal: learningGoal || PERSONALIZATION_DEFAULTS.learningGoal,
+    targetLevel:
+      (learningGoal || personalization.learningGoal) === "everyday"
+        ? ""
+        : !onboardingState.completed
+          ? selectedLevel
+          : personalization.targetLevel || selectedLevel
+  };
+  personalizationWizardStep = 0;
   renderPersonalizationSetup();
   showView("personalization-view");
+}
+
+function setPersonalizationStep(nextStep) {
+  personalizationWizardStep = Math.max(
+    0,
+    Math.min(Number(nextStep) || 0, PERSONALIZATION_STEP_CONTENT.length - 1)
+  );
+  renderPersonalizationSetup();
+
+  const activeStep = elements.personalizationSteps[personalizationWizardStep];
+
+  if (activeStep) {
+    activeStep.focus({ preventScroll: true });
+  }
+}
+
+function useRecommendedPersonalization() {
+  personalizationDraft = {
+    ...PERSONALIZATION_DEFAULTS,
+    displayName: sanitizeDisplayName(personalizationDraft.displayName),
+    targetLevel: selectedLevel,
+    examDate: ""
+  };
+  personalizationWizardStep = PERSONALIZATION_STEP_CONTENT.length - 1;
+  renderPersonalizationSetup();
 }
 
 function choosePersonalizationOption(button) {
@@ -1491,10 +2250,23 @@ function choosePersonalizationOption(button) {
 
   if (key === "dailyMinutes") {
     personalizationDraft.dailyMinutes = Number(value);
+  } else if (key === "learningGoal") {
+    personalizationDraft.learningGoal = value;
+    personalizationDraft.targetLevel =
+      value === "everyday"
+        ? ""
+        : personalizationDraft.targetLevel || selectedLevel;
+    if (value === "everyday") {
+      personalizationDraft.examDate = "";
+    }
   } else if (key === "focusSkill") {
     personalizationDraft.focusSkill = value;
   } else if (key === "interest") {
     personalizationDraft.interest = value;
+  } else if (key === "activityPreference") {
+    personalizationDraft.activityPreference = value;
+  } else if (key === "supportMode") {
+    personalizationDraft.supportMode = value;
   } else if (key === "avatar") {
     personalizationDraft.avatar = value;
   }
@@ -1503,9 +2275,21 @@ function choosePersonalizationOption(button) {
 }
 
 function renderPersonalizationSetup() {
+  const stepContent =
+    PERSONALIZATION_STEP_CONTENT[personalizationWizardStep] ||
+    PERSONALIZATION_STEP_CONTENT[0];
+  const isFinalStep =
+    personalizationWizardStep === PERSONALIZATION_STEP_CONTENT.length - 1;
+
   if (elements.profileDisplayName.value !== personalizationDraft.displayName) {
     elements.profileDisplayName.value = personalizationDraft.displayName;
   }
+  elements.personalizationTargetLevel.value =
+    personalizationDraft.targetLevel || "";
+  elements.personalizationExamDate.value =
+    personalizationDraft.examDate || "";
+  elements.personalizationExamDate.disabled =
+    !personalizationDraft.targetLevel;
 
   elements.personalizationOptions.forEach(function (button) {
     const group = button.closest("[data-personalization-group]");
@@ -1515,36 +2299,205 @@ function renderPersonalizationSetup() {
     button.setAttribute("aria-pressed", String(selected));
   });
 
+  elements.personalizationSteps.forEach(function (step, index) {
+    step.hidden = index !== personalizationWizardStep;
+  });
+  elements.personalizationStepCopy.textContent =
+    "STEP " +
+    (personalizationWizardStep + 1) +
+    " OF " +
+    PERSONALIZATION_STEP_CONTENT.length;
+  elements.personalizationStepFill.style.width =
+    ((personalizationWizardStep + 1) /
+      PERSONALIZATION_STEP_CONTENT.length) *
+      100 +
+    "%";
+  elements.personalizationProgressTrack.setAttribute(
+    "aria-valuenow",
+    String(personalizationWizardStep + 1)
+  );
+  elements.personalizationProgressTrack.setAttribute(
+    "aria-valuemax",
+    String(PERSONALIZATION_STEP_CONTENT.length)
+  );
+  elements.personalizationStepKicker.textContent = stepContent.kicker;
+  elements.personalizationTitle.textContent = stepContent.title;
+  elements.personalizationStepDescription.textContent =
+    stepContent.description;
+  elements.personalizationCoachCopy.textContent = stepContent.coach;
+  elements.personalizationBackStepButton.hidden =
+    personalizationWizardStep === 0;
+  elements.personalizationNextStepButton.hidden = isFinalStep;
+  const beginnerOnboarding =
+    personalizationEntryMode === "onboarding" && learnerPath === "beginner";
+  elements.savePersonalizationButton.hidden =
+    !isFinalStep || beginnerOnboarding;
+  elements.personalizationSkipAssessmentButton.hidden =
+    !isFinalStep || personalizationEntryMode !== "onboarding";
+
   elements.cancelPersonalizationButton.textContent =
-    personalizationEntryMode === "onboarding" ? "Back" : "Cancel";
+    personalizationEntryMode === "onboarding" ? "← Back" : "×";
+  elements.cancelPersonalizationButton.setAttribute(
+    "aria-label",
+    personalizationEntryMode === "onboarding"
+      ? "Return to starting point"
+      : "Cancel personalization"
+  );
   elements.savePersonalizationButton.textContent =
     personalizationEntryMode === "onboarding"
-      ? "Build my Jade Path"
+      ? "Take short placement check"
       : "Save my path";
+  elements.personalizationSkipAssessmentButton.textContent =
+    learnerPath === "beginner"
+      ? "Build my beginner path"
+      : "Use my choices without a test";
   renderPersonalizationPreview();
 }
 
 function renderPersonalizationPreview() {
   const name = sanitizeDisplayName(personalizationDraft.displayName);
+  const goalLabel =
+    PERSONALIZATION_LABELS.learningGoal[personalizationDraft.learningGoal];
+  const focusLabel =
+    PERSONALIZATION_LABELS.focusSkill[personalizationDraft.focusSkill];
+  const interestLabel =
+    PERSONALIZATION_LABELS.interest[personalizationDraft.interest];
+  const activityLabel =
+    PERSONALIZATION_LABELS.activityPreference[
+      personalizationDraft.activityPreference
+    ];
+  const supportLabel =
+    PERSONALIZATION_LABELS.supportMode[personalizationDraft.supportMode];
+  const targetLabel = personalizationDraft.targetLevel
+    ? LEVELS[personalizationDraft.targetLevel].label
+    : "Everyday fluency";
+  const examDateLabel = personalizationDraft.examDate
+    ? new Date(
+        personalizationDraft.examDate + "T12:00:00"
+      ).toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+      })
+    : "No exam date";
+  const profileTitles = {
+    balanced: "Balanced Scholar",
+    listening: "Sound Pathfinder",
+    speaking: "Conversation Adventurer",
+    grammar: "Sentence Architect",
+    characters: "Character Keeper"
+  };
+  const profileCopy = {
+    everyday: "Real-world communication shaped around situations you care about.",
+    hsk: "Structured HSK progress with a clear priority for every session.",
+    both: "Practical Chinese and HSK progress in one connected daily route."
+  };
+  const routeMinutes = {
+    5: [1, 3, 1],
+    10: [2, 5, 3],
+    20: [4, 10, 6]
+  }[personalizationDraft.dailyMinutes] || [2, 5, 3];
 
   elements.personalizationPreview.textContent =
     name +
     " · " +
+    goalLabel +
+    " · " +
+    targetLabel +
+    " · " +
     personalizationDraft.dailyMinutes +
     " minutes · " +
-    PERSONALIZATION_LABELS.focusSkill[personalizationDraft.focusSkill] +
+    focusLabel +
     " · " +
-    PERSONALIZATION_LABELS.interest[personalizationDraft.interest];
+    activityLabel +
+    " · " +
+    supportLabel +
+    " · " +
+    interestLabel;
+  elements.calibrationPotentialTitle.textContent =
+    profileTitles[personalizationDraft.focusSkill] || profileTitles.balanced;
+  elements.calibrationPotentialCopy.textContent =
+    profileCopy[personalizationDraft.learningGoal] || profileCopy.both;
+  elements.calibrationGoal.textContent = goalLabel;
+  elements.calibrationRhythm.textContent =
+    personalizationDraft.dailyMinutes + " min";
+  elements.calibrationFocus.textContent = focusLabel;
+  elements.calibrationInterest.textContent = interestLabel;
+  elements.personalizationTargetSummary.textContent =
+    personalizationDraft.targetLevel
+      ? targetLabel + " is your destination"
+      : "Practical fluency is your destination";
+  elements.personalizationTargetDetail.textContent =
+    personalizationDraft.targetLevel
+      ? examDateLabel +
+        " · current course remains " +
+        LEVELS[selectedLevel].label
+      : "No exam deadline. Recommendations will prioritize useful communication.";
+  elements.calibrationRouteWarmup.textContent =
+    routeMinutes[0] +
+    " min · " +
+    (personalizationDraft.activityPreference === "immersive"
+      ? "Context warm-up"
+      : personalizationDraft.activityPreference === "guided"
+        ? "Guided discovery"
+        : "Recall warm-up");
+  elements.calibrationRouteFocus.textContent =
+    routeMinutes[1] +
+    " min · " +
+    (personalizationDraft.focusSkill === "balanced"
+      ? "Connected skill practice"
+      : focusLabel + " training");
+  elements.calibrationRouteApply.textContent =
+    routeMinutes[2] + " min · " + interestLabel + " challenge";
 }
 
-function savePersonalization() {
+function savePersonalization(skipAssessment) {
+  const nextLearningGoal = Object.prototype.hasOwnProperty.call(
+    PERSONALIZATION_LABELS.learningGoal,
+    personalizationDraft.learningGoal
+  )
+    ? personalizationDraft.learningGoal
+    : PERSONALIZATION_DEFAULTS.learningGoal;
+
+  learningGoal = nextLearningGoal;
   personalization = {
     ...personalizationDraft,
-    displayName: sanitizeDisplayName(personalizationDraft.displayName)
+    learningGoal: nextLearningGoal,
+    targetLevel:
+      nextLearningGoal === "everyday"
+        ? ""
+        : Object.prototype.hasOwnProperty.call(
+              LEVELS,
+              personalizationDraft.targetLevel
+            )
+          ? personalizationDraft.targetLevel
+          : selectedLevel,
+    examDate:
+      nextLearningGoal !== "everyday" &&
+      /^\d{4}-\d{2}-\d{2}$/.test(
+        String(personalizationDraft.examDate || "")
+      )
+        ? personalizationDraft.examDate
+        : "",
+    displayName: sanitizeDisplayName(personalizationDraft.displayName),
+    activityPreference: Object.prototype.hasOwnProperty.call(
+      PERSONALIZATION_LABELS.activityPreference,
+      personalizationDraft.activityPreference
+    )
+      ? personalizationDraft.activityPreference
+      : PERSONALIZATION_DEFAULTS.activityPreference,
+    supportMode: Object.prototype.hasOwnProperty.call(
+      PERSONALIZATION_LABELS.supportMode,
+      personalizationDraft.supportMode
+    )
+      ? personalizationDraft.supportMode
+      : PERSONALIZATION_DEFAULTS.supportMode
   };
   personalizationDraft = { ...personalization };
+  document.body.dataset.supportMode = personalization.supportMode;
 
   try {
+    localStorage.setItem(LEARNING_GOAL_STORAGE_KEY, learningGoal);
     localStorage.setItem(
       PERSONALIZATION_STORAGE_KEY,
       JSON.stringify(personalization)
@@ -1555,7 +2508,46 @@ function savePersonalization() {
 
   renderToday();
 
+  recordJourneyEvent("personalization_completed", {
+    goal: learningGoal,
+    targetLevel: personalization.targetLevel || "everyday",
+    examDate: personalization.examDate || "none",
+    minutes: personalization.dailyMinutes,
+    focus: personalization.focusSkill,
+    interest: personalization.interest,
+    activityPreference: personalization.activityPreference,
+    supportMode: personalization.supportMode
+  });
+  syncLearnerProfileV2({ flushEvents: false });
+
   if (personalizationEntryMode === "onboarding") {
+    if (skipAssessment) {
+      scholarProfile = null;
+      try {
+        localStorage.removeItem(SCHOLAR_PROFILE_STORAGE_KEY);
+      } catch (error) {
+        console.warn("An older placement result could not be cleared.");
+      }
+      syncLearnerProfileV2({ flushEvents: false });
+      updateOnboardingState("result");
+      recordJourneyEvent(
+        learnerPath === "beginner"
+          ? "assessment_skipped_beginner"
+          : "assessment_skipped",
+        { path: learnerPath, level: selectedLevel }
+      );
+      renderPathReady();
+      renderScholarProfile();
+      showView("path-ready-view");
+      window.setTimeout(function () {
+        if (window.CFZMotion) {
+          window.CFZMotion.awakenProfile();
+        }
+      }, 80);
+      return;
+    }
+
+    updateOnboardingState("assessment");
     startAwakeningAssessment();
     return;
   }
@@ -1564,7 +2556,15 @@ function savePersonalization() {
 }
 
 async function startAwakeningAssessment() {
+  if (!onboardingState.completed) {
+    updateOnboardingState("assessment");
+    recordJourneyEvent("assessment_started", {
+      path: learnerPath || "existing",
+      level: selectedLevel
+    });
+  }
   assessmentSession = {
+    mode: "diagnostic",
     questions: [],
     index: 0,
     selectedIndex: null,
@@ -1580,7 +2580,7 @@ async function startAwakeningAssessment() {
 
   try {
     const query =
-      "?path=" +
+      "?mode=diagnostic&path=" +
       encodeURIComponent(learnerPath || "beginner") +
       "&level=" +
       encodeURIComponent(selectedLevel);
@@ -1597,6 +2597,7 @@ async function startAwakeningAssessment() {
     }
 
     assessmentSession.questions = assessment.questions;
+    assessmentSession.mode = assessment.mode || "diagnostic";
     assessmentSession.loading = false;
     renderAssessmentQuestion();
   } catch (error) {
@@ -1634,7 +2635,10 @@ function renderAssessmentQuestion() {
 
   elements.assessmentLoading.classList.add("hidden");
   elements.assessmentQuestionStage.classList.remove("hidden");
-  elements.assessmentStepLabel.textContent = "Awakening assessment";
+  elements.assessmentStepLabel.textContent =
+    assessmentSession.mode === "diagnostic"
+      ? "Full six-skill diagnostic"
+      : "Awakening assessment";
   elements.assessmentProgressCopy.textContent =
     "Question " + visibleIndex + " of " + questionCount;
   elements.assessmentSkillSeal.textContent = getAssessmentSkillSeal(
@@ -1713,10 +2717,21 @@ async function advanceAssessment() {
     return;
   }
 
-  assessmentSession.answers.push({
+  const answer = {
     questionId: question.id,
     answerIndex: assessmentSession.selectedIndex
-  });
+  };
+  const existingAnswerIndex = assessmentSession.answers.findIndex(
+    function (savedAnswer) {
+      return savedAnswer.questionId === question.id;
+    }
+  );
+
+  if (existingAnswerIndex >= 0) {
+    assessmentSession.answers[existingAnswerIndex] = answer;
+  } else {
+    assessmentSession.answers.push(answer);
+  }
 
   if (assessmentSession.index < assessmentSession.questions.length - 1) {
     assessmentSession.index += 1;
@@ -1740,6 +2755,7 @@ async function finishAwakeningAssessment() {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
+        mode: assessmentSession.mode,
         path: learnerPath || "beginner",
         startLevel: selectedLevel,
         dailyMinutes: personalization.dailyMinutes,
@@ -1757,7 +2773,17 @@ async function finishAwakeningAssessment() {
       SCHOLAR_PROFILE_STORAGE_KEY,
       JSON.stringify(scholarProfile)
     );
+    syncLearnerProfileV2({ flushEvents: false });
     assessmentSession = null;
+
+    if (!onboardingState.completed) {
+      updateOnboardingState("result");
+      recordJourneyEvent("assessment_completed", {
+        level: scholarProfile.estimatedLevel,
+        readiness: scholarProfile.overallReadiness,
+        questions: scholarProfile.answeredCount
+      });
+    }
 
     if (
       learnerPath === "existing" &&
@@ -1831,16 +2857,24 @@ function renderPathReady() {
   const goal = LEARNING_GOALS[learningGoal] || LEARNING_GOALS.both;
   const levelLabel =
     learnerPath === "beginner" ? "Chinese from zero" : LEVELS[selectedLevel].label;
+  const adaptivePlan = getAdaptiveStudyPlan();
+  const firstLesson = getFirstLessonPreview(adaptivePlan);
 
+  elements.pathReadyFirstLessonTitle.textContent = firstLesson.title;
+  elements.pathReadyFirstLessonCopy.textContent = firstLesson.copy;
+  elements.pathReadyFirstLessonSteps.innerHTML = firstLesson.steps
+    .map(function (step) {
+      return "<li>" + escapeHtml(step) + "</li>";
+    })
+    .join("");
   elements.pathReadyAvatar.textContent = avatar.symbol;
   elements.pathReadyTitle.textContent =
     personalization.displayName + ", your Jade Path is ready";
   elements.pathReadyDescription.textContent =
-    "Your daily Journey will now favor " +
-    PERSONALIZATION_LABELS.focusSkill[personalization.focusSkill].toLowerCase() +
-    " through " +
-    PERSONALIZATION_LABELS.interest[personalization.interest].toLowerCase() +
-    " situations. The path adapts as you learn.";
+    adaptivePlan.reason +
+    " Lessons will use " +
+    adaptivePlan.interestLabel.toLowerCase() +
+    " situations whenever the curriculum supports them.";
   elements.pathReadyLevel.textContent = levelLabel;
   elements.pathReadyGoal.textContent = formatGoalLabel(goal.label);
   elements.pathReadyTime.textContent = personalization.dailyMinutes + " minutes";
@@ -1850,14 +2884,19 @@ function renderPathReady() {
     PERSONALIZATION_LABELS.interest[personalization.interest];
 
   if (!scholarProfile) {
-    elements.pathReadyReadiness.textContent = "—";
+    elements.pathReadyReadiness.textContent =
+      learnerPath === "beginner" ? "Starter" : "Personal";
     elements.pathReadyConfidence.textContent =
-      "Complete the assessment to calculate confidence.";
+      learnerPath === "beginner"
+        ? "No placement test needed"
+        : "Route based on your choices";
     elements.pathReadyEstimate.textContent = levelLabel;
     elements.pathReadyEvidence.textContent =
-      "No assessment evidence has been saved yet.";
+      learnerPath === "beginner"
+        ? "You chose to begin from zero, so the route starts with sounds, tones, and greetings."
+        : "You skipped the placement check; lesson evidence will refine this route.";
     elements.pathReadyStrength.textContent = "Building your baseline";
-    elements.pathReadyWeakness.textContent = "A balanced beginning";
+    elements.pathReadyWeakness.textContent = adaptivePlan.focusLabel;
     elements.pathReadySkills.innerHTML = "";
     return;
   }
@@ -1872,16 +2911,80 @@ function renderPathReady() {
   elements.pathReadyEstimate.textContent =
     scholarProfile.estimatedLevelLabel;
   elements.pathReadyEvidence.textContent =
-    "Estimated from the questions shown near your starting level.";
-  elements.pathReadyStrength.textContent = formatScholarSkill(
-    scholarProfile.strongestSkill
-  );
-  elements.pathReadyWeakness.textContent = formatScholarSkill(
-    scholarProfile.weakestSkill
-  );
+    "Estimated from a short placement check. This is not a mastery score.";
+  elements.pathReadyStrength.textContent =
+    formatScholarSkill(scholarProfile.strongestSkill) +
+    " · placement only";
+  elements.pathReadyWeakness.textContent = adaptivePlan.focusLabel;
   elements.pathReadySkills.innerHTML = buildSkillBarsMarkup(
-    scholarProfile.skillScores
+    scholarProfile.skillScores,
+    scholarProfile.skillEvidence
   );
+}
+
+function getFirstLessonPreview(adaptivePlan) {
+  if (learnerPath === "beginner") {
+    const lesson = foundationCurriculum ? getNextFoundationLesson() : null;
+
+    return {
+      title: lesson ? lesson.title : "Mandarin sounds and first greetings",
+      copy:
+        "A guided beginner lesson that starts with sound, meaning, and one useful response.",
+      steps: [
+        "Hear and recognise the new sounds",
+        "Use one greeting with guidance",
+        "Finish with a small confidence check"
+      ]
+    };
+  }
+
+  const nextUnit = curriculum ? getNextUnit() : null;
+  const titleBySkill = {
+    grammar: "Grammar repair checkpoint",
+    listening: "Listening-first checkpoint",
+    production: conversationLesson
+      ? conversationLesson.title
+      : "Guided Chinese conversation",
+    hanzi: "Hanzi recognition checkpoint",
+    reading: "Reading and meaning checkpoint"
+  };
+
+  return {
+    title:
+      titleBySkill[adaptivePlan.prioritySkill] ||
+      (nextUnit ? getUnitDisplayTitle(nextUnit) : "Your first guided lesson"),
+    copy: adaptivePlan.reason,
+    steps: adaptivePlan.steps.slice(0, 3)
+  };
+}
+
+function completeOnboardingAndStartLesson() {
+  if (!onboardingState.completed) {
+    updateOnboardingState("lesson", {
+      completed: true,
+      completedAt: new Date().toISOString(),
+      activationStarted: true
+    });
+    recordJourneyEvent("first_lesson_started", {
+      path: learnerPath,
+      level: selectedLevel,
+      focus: getAdaptiveStudyPlan().prioritySkill
+    });
+  }
+
+  startTodayPrimaryAction();
+}
+
+function markFirstLessonCompleted(source) {
+  if (!onboardingState.activationStarted || onboardingState.activationCompleted) {
+    return;
+  }
+
+  updateOnboardingState("complete", { activationCompleted: true });
+  recordJourneyEvent("first_lesson_completed", {
+    source: source,
+    level: selectedLevel
+  });
 }
 
 function renderProductScreens() {
@@ -1915,43 +3018,53 @@ function renderPathWorldSummary() {
 function renderDailyMissionHub() {
   ensureDailyActivity();
 
-  const activity = progress.dailyActivity;
-  const dueWords = getDueWords();
-  const weakestSkill = scholarProfile
-    ? scholarProfile.weakestSkill
-    : getPersonalizationSkill();
-  const wordsComplete = activity.words >= 10;
-  const listeningComplete = activity.quizzes >= 1;
-  const sentenceComplete = activity.grammarReviews >= 1;
-  const reviewComplete =
-    dueWords.length === 0 && Object.keys(progress.wordMastery).length > 0;
-  const completedCount =
-    Number(wordsComplete) +
-    Number(listeningComplete) +
-    Number(sentenceComplete) +
-    Number(reviewComplete);
+  const todayPlan = getAdaptiveTodayPlan(getCurrentTodayContext());
+  const focusMission = todayPlan.missions[0];
+  const repairMission = todayPlan.missions[1];
+  const growthMission = todayPlan.missions[2];
+  const nextMission =
+    todayPlan.missions.find(function (mission) {
+      return !mission.completed;
+    }) || focusMission;
 
   elements.dailyMissionHubCopy.textContent =
-    "Today’s route emphasizes " +
-    formatScholarSkill(weakestSkill).toLowerCase() +
-    " and fits your " +
-    personalization.dailyMinutes +
+    todayPlan.adaptivePlan.reason +
+    " This route fits your " +
+    todayPlan.adaptivePlan.minutes +
     "-minute rhythm.";
-  elements.dailyMissionHubStatus.textContent = completedCount + " / 4 tasks";
-  elements.hubTaskWordsStatus.textContent =
-    Math.min(activity.words, 10) + " / 10";
-  elements.hubTaskSentenceStatus.textContent =
-    Math.min(activity.grammarReviews, 1) + " / 1";
-  elements.hubTaskReviewStatus.textContent = dueWords.length
-    ? Math.min(dueWords.length, 10) + " words due"
-    : Object.keys(progress.wordMastery).length
-      ? "Review queue cleared"
-      : "Unlock after your first lesson";
+  elements.dailyMissionHubStatus.textContent =
+    todayPlan.completedCount + " / 3 missions";
+  elements.hubTaskWords.querySelector("strong").textContent =
+    focusMission.title;
+  elements.hubTaskListening.querySelector("strong").textContent =
+    repairMission.title;
+  elements.hubTaskSentence.querySelector("strong").textContent =
+    growthMission.title;
+  elements.hubTaskWordsStatus.textContent = focusMission.completed
+    ? "Cleared · +60 XP"
+    : focusMission.time + " min · Ready";
+  elements.hubTaskListeningStatus.textContent = repairMission.completed
+    ? "Cleared · +60 XP"
+    : repairMission.time + " min · Ready";
+  elements.hubTaskSentenceStatus.textContent = growthMission.completed
+    ? "Cleared · +60 XP"
+    : growthMission.time + " min · Ready";
+  elements.hubTaskReviewStatus.textContent = "Replaced by adaptive route";
+  elements.dailyMissionStartButton.textContent =
+    todayPlan.completedCount === 3
+      ? "Repeat focus mission"
+      : "Start " + nextMission.id + " mission";
 
-  setMissionHubTaskState(elements.hubTaskWords, wordsComplete);
-  setMissionHubTaskState(elements.hubTaskListening, listeningComplete);
-  setMissionHubTaskState(elements.hubTaskSentence, sentenceComplete);
-  setMissionHubTaskState(elements.hubTaskReview, reviewComplete);
+  setMissionHubTaskState(elements.hubTaskWords, focusMission.completed);
+  setMissionHubTaskState(
+    elements.hubTaskListening,
+    repairMission.completed
+  );
+  setMissionHubTaskState(
+    elements.hubTaskSentence,
+    growthMission.completed
+  );
+  setMissionHubTaskState(elements.hubTaskReview, false);
 }
 
 function setMissionHubTaskState(task, complete) {
@@ -1963,122 +3076,209 @@ function setMissionHubTaskState(task, complete) {
   }
 }
 
-function renderInsightsOverview() {
-  const analytics = window.CFZLearningModel
-    ? window.CFZLearningModel.getSkillAnalytics(scholarProfile)
-    : [];
-  const practiced = analytics.filter(function (item) {
-    return item.attempts > 0 || item.accuracy > 0;
+function getAnalyticsDisplayScore(item) {
+  if (!item) {
+    return null;
+  }
+
+  const candidates = [item.displayScore, item.masteryScore, item.accuracy];
+  const score = candidates.find(function (candidate) {
+    return Number.isFinite(Number(candidate));
   });
+
+  return score === undefined ? null : Math.round(Number(score));
+}
+
+function renderInsightsOverview() {
+  const analytics = getCombinedSkillAnalytics();
+  const adaptivePlan = getAdaptiveStudyPlan();
+  const reliablePractice = analytics.filter(function (item) {
+    return item.reliable;
+  });
+  const emergingPractice = analytics
+    .filter(function (item) {
+      return item.attempts > 0 && !item.reliable;
+    })
+    .sort(function (a, b) {
+      return b.attempts - a.attempts;
+    })[0];
   const improving =
-    practiced.find(function (item) {
+    reliablePractice.find(function (item) {
       return item.trend === "improving";
     }) ||
-    practiced.slice().sort(function (a, b) {
-      return b.accuracy - a.accuracy;
+    reliablePractice.slice().sort(function (a, b) {
+      return (
+        (getAnalyticsDisplayScore(b) ?? -1) -
+        (getAnalyticsDisplayScore(a) ?? -1)
+      );
     })[0];
+  const attentionCandidate = reliablePractice.slice().sort(function (a, b) {
+    return (
+      (getAnalyticsDisplayScore(a) ?? 101) -
+      (getAnalyticsDisplayScore(b) ?? 101)
+    );
+  })[0] || null;
+  const improvingScore = getAnalyticsDisplayScore(improving);
+  const attentionScore = getAnalyticsDisplayScore(attentionCandidate);
   const attention =
-    practiced.slice().sort(function (a, b) {
-      return a.accuracy - b.accuracy;
-    })[0] || null;
+    attentionCandidate && attentionScore !== null && attentionScore < 85
+      ? attentionCandidate
+      : null;
 
   elements.insightImprovedSkill.textContent = improving
     ? improving.label
-    : "Your first baseline";
+    : emergingPractice
+      ? emergingPractice.label + " baseline"
+      : "Your first baseline";
   elements.insightImprovedDetail.textContent = improving
-    ? improving.accuracy +
-      "% recent accuracy across " +
-      improving.attempts +
-      " verified attempts."
-    : "Complete a lesson to start measuring skill growth.";
+    ? improvingScore === null
+      ? improving.attempts + " verified attempts collected."
+      : improvingScore +
+        "% recent mastery across " +
+        improving.attempts +
+        " verified attempts."
+    : emergingPractice
+      ? emergingPractice.attempts +
+        " of 4 practice attempts collected before a dependable trend is shown."
+      : "Complete a lesson to start measuring skill growth.";
   elements.insightAttentionSkill.textContent = attention
     ? attention.label
-    : scholarProfile
-      ? formatScholarSkill(scholarProfile.weakestSkill)
-      : "Not enough evidence yet";
+    : adaptivePlan.focusLabel;
   elements.insightAttentionDetail.textContent = attention
-    ? attention.accuracy +
+    ? attentionScore +
       "% recent accuracy · your next mission will reinforce this skill."
-    : "Take the short assessment to find the best starting focus.";
-  elements.insightNextTitle.textContent = attention
-    ? "Focus on " + attention.label.toLowerCase()
-    : "Establish your learner map";
-  elements.insightNextCopy.textContent = attention
-    ? "A short " +
-      personalization.dailyMinutes +
-      "-minute plan will strengthen the skill with the clearest room to grow."
-    : "The Awakening Assessment creates a starting estimate across six connected skills.";
-  elements.insightNextButton.textContent = attention
-    ? "Start " + attention.label + " plan"
-    : "Take assessment";
+    : adaptivePlan.reason;
+  elements.insightNextTitle.textContent =
+    adaptivePlan.minutes + "-minute " + adaptivePlan.focusLabel.toLowerCase() + " plan";
+  elements.insightNextCopy.textContent =
+    adaptivePlan.sourceLabel + " · " + adaptivePlan.evidence;
+  elements.insightNextButton.textContent =
+    "Start " + adaptivePlan.focusLabel + " plan";
 }
 
 function renderProfileScreen() {
   const avatar =
     PERSONALIZATION_LABELS.avatar[personalization.avatar] ||
     PERSONALIZATION_LABELS.avatar.dragon;
-  const analytics = window.CFZLearningModel
-    ? window.CFZLearningModel.getSkillAnalytics(scholarProfile)
-    : [];
-  const levelLabel = scholarProfile
-    ? scholarProfile.estimatedLevelLabel
-    : learnerPath === "beginner"
-      ? "Foundations"
-      : LEVELS[selectedLevel].label;
+  const analytics = getCombinedSkillAnalytics();
+  const levelLabel =
+    learnerPath === "beginner" ? "Foundations" : LEVELS[selectedLevel].label;
+  const adaptivePlan = getAdaptiveStudyPlan();
 
   elements.profileLevelDisplay.textContent = levelLabel;
   elements.profileReadinessDisplay.textContent = scholarProfile
-    ? scholarProfile.overallReadiness +
-      "/100 readiness · " +
+    ? "Placement: " +
+      scholarProfile.estimatedLevelLabel +
+      " · " +
       scholarProfile.confidence +
       " confidence"
-    : "Assessment not completed";
+    : "No placement estimate yet";
   elements.profileAvatarDisplay.textContent = avatar.symbol;
   elements.profileTitle.textContent = personalization.displayName;
   elements.profileSummaryCopy.textContent = scholarProfile
-    ? "Your route now combines assessment evidence with real lesson and practice history."
+    ? "You are studying " +
+      levelLabel +
+      ". Your placement estimate remains separate, and real practice gradually becomes the stronger signal."
     : "Your route currently follows your goal and preferences. Add assessment evidence whenever you are ready.";
+  elements.profileGoalDisplay.textContent = adaptivePlan.goalLabel;
   elements.profileRhythmDisplay.textContent =
     personalization.dailyMinutes + " minutes";
   elements.profileFocusDisplay.textContent =
-    PERSONALIZATION_LABELS.focusSkill[personalization.focusSkill];
+    PERSONALIZATION_LABELS.focusSkill[personalization.focusSkill] +
+    " preference";
   elements.profileInterestDisplay.textContent =
     PERSONALIZATION_LABELS.interest[personalization.interest];
-  elements.profileAssessmentButton.querySelector("strong").textContent =
-    scholarProfile ? "Refresh assessment" : "Take assessment";
-  elements.profileSkillList.innerHTML = analytics
-    .map(function (item) {
+  elements.profileActivityDisplay.textContent =
+    PERSONALIZATION_LABELS.activityPreference[
+      personalization.activityPreference
+    ];
+  elements.profileSupportDisplay.textContent =
+    PERSONALIZATION_LABELS.supportMode[personalization.supportMode];
+  elements.profilePlanSource.textContent = adaptivePlan.sourceLabel;
+  elements.profilePlanTitle.textContent =
+    "Your next " + adaptivePlan.minutes + "-minute route";
+  elements.profilePlanFocus.textContent = adaptivePlan.focusLabel;
+  elements.profilePlanReason.textContent = adaptivePlan.reason;
+  elements.profilePlanEvidence.textContent = adaptivePlan.evidence;
+  elements.profilePlanSteps.innerHTML = adaptivePlan.steps
+    .map(function (step, index) {
       return (
-        '<div class="profile-skill-row"><span>' +
-        escapeHtml(item.label) +
-        '</span><div><i style="width:' +
-        item.accuracy +
-        '%"></i></div><strong>' +
-        (item.accuracy ? item.accuracy + "%" : "—") +
-        "</strong></div>"
+        "<li><span>" +
+        (index + 1) +
+        "</span><strong>" +
+        escapeHtml(step) +
+        "</strong></li>"
       );
     })
     .join("");
+  elements.profileStartPlanButton.textContent =
+    "Start " + adaptivePlan.focusLabel.toLowerCase() + " plan";
+  elements.profileAssessmentButton.querySelector("strong").textContent =
+    scholarProfile ? "Refresh assessment" : "Take assessment";
+  elements.profileSkillList.innerHTML = analytics
+    .map(renderProfileSkillEvidenceRow)
+    .join("");
+}
+
+function renderProfileSkillEvidenceRow(item) {
+  const hasPractice = item.attempts > 0;
+  const status = hasPractice
+    ? Number.isFinite(item.displayScore)
+      ? item.displayScore + "% mastery"
+      : item.evidenceStage || "Early"
+    : item.assessmentItems
+      ? item.assessmentItems < 3
+        ? "Early signal"
+        : "Estimate"
+      : "—";
+  const evidence = hasPractice
+    ? item.attempts +
+      (item.attempts === 1
+        ? " recent practice attempt"
+        : " recent practice attempts") +
+      " · " +
+      (item.confidenceLabel ||
+        (item.reliable ? "Useful evidence" : "Early signal"))
+    : item.assessmentItems
+      ? item.assessmentItems +
+        (item.assessmentItems === 1
+          ? " assessment item · not a skill score"
+          : " assessment items · early estimate")
+      : "No evidence yet";
+
+  return (
+    '<div class="profile-skill-row ' +
+    (hasPractice ? (item.reliable ? "verified" : "building") : "estimate-only") +
+    '"><span><b>' +
+    escapeHtml(item.label) +
+    "</b><small>" +
+    escapeHtml(evidence) +
+    '</small></span><div><i style="width:' +
+    (Number.isFinite(item.displayScore) ? item.displayScore : 0) +
+    '%"></i></div><strong>' +
+    status +
+    "</strong></div>"
+  );
 }
 
 function startRecommendedMission() {
   const dueWords = getDueWords();
-  const weakestSkill = scholarProfile
-    ? scholarProfile.weakestSkill
-    : getPersonalizationSkill();
+  const adaptivePlan = getAdaptiveStudyPlan();
+  const weakestSkill = adaptivePlan.prioritySkill;
 
-  if (!scholarProfile && progress.attempts === 0) {
-    startAwakeningAssessment();
+  if (learnerPath === "beginner") {
+    startTodayPrimaryAction();
     return;
   }
 
-  if (dueWords.length) {
+  if (weakestSkill === "vocabulary" && dueWords.length) {
     startPractice({
       scope: "srs-due",
-      mode: "mixed",
+      mode: "meaning",
       review: true,
       kind: "practice",
-      count: 10
+      count: adaptivePlan.practiceCount,
+      personalized: true
     });
     return;
   }
@@ -2089,7 +3289,8 @@ function startRecommendedMission() {
       mode: "grammar",
       review: false,
       kind: "grammar",
-      count: 10
+      count: adaptivePlan.practiceCount,
+      personalized: true
     });
     return;
   }
@@ -2100,12 +3301,30 @@ function startRecommendedMission() {
       mode: "listening",
       review: false,
       kind: "practice",
-      count: 10
+      count: adaptivePlan.practiceCount,
+      personalized: true
     });
     return;
   }
 
-  startTodayPrimaryAction();
+  if (weakestSkill === "production") {
+    startConversation();
+    return;
+  }
+
+  startPractice({
+    scope: "all",
+    mode:
+      weakestSkill === "hanzi"
+        ? "hanzi"
+        : weakestSkill === "reading"
+          ? "mixed"
+          : "meaning",
+    review: false,
+    kind: "practice",
+    count: adaptivePlan.practiceCount,
+    personalized: true
+  });
 }
 
 function formatGoalLabel(label) {
@@ -2128,9 +3347,11 @@ function formatScholarSkill(skill) {
   return labels[skill] || "Balanced Chinese";
 }
 
-function buildSkillBarsMarkup(skillScores) {
+function buildSkillBarsMarkup(skillScores, skillEvidence) {
   const scores =
     skillScores && typeof skillScores === "object" ? skillScores : {};
+  const evidence =
+    skillEvidence && typeof skillEvidence === "object" ? skillEvidence : {};
 
   return [
     "vocabulary",
@@ -2145,16 +3366,22 @@ function buildSkillBarsMarkup(skillScores) {
         0,
         Math.min(Number(scores[skill]) || 0, 100)
       );
+      const itemCount = evidence[skill]
+        ? Number(evidence[skill].answeredCount) || 0
+        : Number.isFinite(Number(scores[skill]))
+          ? 1
+          : 0;
 
       return (
-        '<div class="awakening-skill-row">' +
-        "<span>" +
+        '<div class="awakening-skill-row estimate-only">' +
+        "<span><b>" +
         escapeHtml(formatScholarSkill(skill)) +
-        '</span><div class="awakening-skill-track"><i style="width:' +
-        score +
-        '%"></i></div><strong>' +
-        score +
-        "%</strong></div>"
+        "</b><small>" +
+        itemCount +
+        (itemCount === 1
+          ? " assessment item · too little evidence for a skill score"
+          : " assessment items · early placement evidence") +
+        '</small></span><div class="awakening-skill-track"><i style="width:0%"></i></div><strong>Estimate</strong></div>'
       );
     })
     .join("");
@@ -2166,15 +3393,26 @@ function chooseLearningGoal(goal) {
   }
 
   learningGoal = goal;
+  personalization.learningGoal = goal;
+  personalizationDraft.learningGoal = goal;
 
   try {
     localStorage.setItem(LEARNING_GOAL_STORAGE_KEY, goal);
+    localStorage.setItem(
+      PERSONALIZATION_STORAGE_KEY,
+      JSON.stringify(personalization)
+    );
   } catch (error) {
     console.warn("The learning goal could not be saved on this device.");
   }
 
   renderGoalSetup();
   renderToday();
+
+  if (!onboardingState.completed) {
+    updateOnboardingState("learner");
+    recordJourneyEvent("goal_selected", { goal: goal });
+  }
 
   if (!learnerPath) {
     learnerSetupEntryMode = "onboarding";
@@ -2224,6 +3462,14 @@ function chooseLearnerPath(path) {
   }
 
   learnerPath = "beginner";
+  if (!onboardingState.completed) {
+    if (learningGoal !== "everyday") {
+      personalization.targetLevel = "hsk1";
+      personalizationDraft.targetLevel = "hsk1";
+    }
+    updateOnboardingState("personalization");
+    recordJourneyEvent("starting_point_selected", { path: "beginner" });
+  }
   saveLearnerSetup("hsk1");
   personalizationEntryMode = learnerSetupEntryMode;
 
@@ -2254,6 +3500,17 @@ function confirmExistingLearnerLevel() {
   }
 
   learnerPath = "existing";
+  if (!onboardingState.completed) {
+    if (learningGoal !== "everyday") {
+      personalization.targetLevel = nextLevel;
+      personalizationDraft.targetLevel = nextLevel;
+    }
+    updateOnboardingState("personalization");
+    recordJourneyEvent("starting_point_selected", {
+      path: "existing",
+      level: nextLevel
+    });
+  }
   saveLearnerSetup(nextLevel);
   personalizationEntryMode = learnerSetupEntryMode;
 
@@ -2285,6 +3542,225 @@ function saveLearnerSetup(level) {
   }
 }
 
+function loadSessionMode() {
+  try {
+    const stored = sessionStorage.getItem(SESSION_MODE_STORAGE_KEY);
+    return ["light", "plan", "challenge"].includes(stored)
+      ? stored
+      : "plan";
+  } catch (error) {
+    return "plan";
+  }
+}
+
+function loadActivityFamilyHistory() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(VARIETY_HISTORY_STORAGE_KEY)
+    );
+
+    return Array.isArray(saved)
+      ? saved.filter(function (family) {
+          return (
+            window.CFZAdaptiveVariety &&
+            window.CFZAdaptiveVariety.FAMILY_ORDER.includes(family)
+          );
+        }).slice(-12)
+      : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function recordActivityFamily(family) {
+  if (
+    !window.CFZAdaptiveVariety ||
+    !window.CFZAdaptiveVariety.FAMILY_ORDER.includes(family)
+  ) {
+    return;
+  }
+
+  activityFamilyHistory = window.CFZAdaptiveVariety.recordFamily(
+    activityFamilyHistory,
+    family,
+    12
+  );
+
+  try {
+    localStorage.setItem(
+      VARIETY_HISTORY_STORAGE_KEY,
+      JSON.stringify(activityFamilyHistory)
+    );
+  } catch (error) {
+    console.warn("Activity variety history could not be saved.");
+  }
+
+  recordJourneyEvent("activity_family_started", {
+    family,
+    level: selectedLevel,
+    goal: personalization.learningGoal,
+    preference: personalization.activityPreference
+  });
+}
+
+function getSessionMinutes(mode) {
+  const selectedMode = mode || sessionMode;
+  const plannedMinutes = Number(personalization.dailyMinutes) || 10;
+
+  if (selectedMode === "light") {
+    return 5;
+  }
+
+  if (selectedMode === "challenge") {
+    return Math.min(30, Math.max(15, plannedMinutes + 10));
+  }
+
+  return plannedMinutes;
+}
+
+function getSessionPracticeCount(minutes) {
+  return Math.max(5, Math.min(20, Math.round((Number(minutes) || 10) * 0.75)));
+}
+
+function selectSessionMode(mode) {
+  if (!["light", "plan", "challenge"].includes(mode)) {
+    return;
+  }
+
+  sessionMode = mode;
+
+  try {
+    sessionStorage.setItem(SESSION_MODE_STORAGE_KEY, sessionMode);
+  } catch (error) {
+    console.warn("Today’s session intensity could not be saved.");
+  }
+
+  recordJourneyEvent("session_intensity_selected", {
+    mode: sessionMode,
+    minutes: getSessionMinutes()
+  });
+  renderToday();
+}
+
+function renderSessionTuning() {
+  const planMinutes = Number(personalization.dailyMinutes) || 10;
+  const challengeMinutes = getSessionMinutes("challenge");
+  const selectedMinutes = getSessionMinutes();
+  const labels = {
+    light:
+      "A five-minute reset: one useful action with no change to your long-term plan.",
+    plan:
+      "Your normal " +
+      planMinutes +
+      "-minute route, based on your saved goal and learning evidence.",
+    challenge:
+      "A " +
+      challengeMinutes +
+      "-minute stretch session with more active recall and practice."
+  };
+
+  elements.sessionPlanMinutes.textContent = planMinutes + " min";
+  elements.sessionChallengeMinutes.textContent = challengeMinutes + " min";
+  elements.sessionTuningCopy.textContent = labels[sessionMode];
+  elements.sessionTuningButtons.forEach(function (button) {
+    const selected = button.dataset.sessionMode === sessionMode;
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  elements.jadePlanSummary.textContent =
+    selectedMinutes + " min · " + getAdaptiveStudyPlan().focusLabel;
+}
+
+function hasSeenWorldGateway() {
+  try {
+    return sessionStorage.getItem(WORLD_GATEWAY_SESSION_KEY) === "seen";
+  } catch (error) {
+    return false;
+  }
+}
+
+function renderWorldGateway() {
+  if (!curriculum) {
+    return;
+  }
+
+  const hour = new Date().getHours();
+  const greeting =
+    hour < 12 ? "GOOD MORNING" : hour < 18 ? "GOOD AFTERNOON" : "GOOD EVENING";
+  const adaptivePlan = getAdaptiveStudyPlan();
+  const routeLabel =
+    learnerPath === "beginner" && !areFoundationsComplete()
+      ? "Foundations"
+      : LEVELS[selectedLevel].label;
+  const name = personalization.displayName || "Scholar";
+  const missionTitle =
+    elements.jadeMissionTitle.textContent || "Continue your Chinese path";
+  const missionReason =
+    elements.jadeMissionReason.textContent || adaptivePlan.reason;
+
+  elements.worldGatewayDaypart.textContent =
+    greeting + ", " + name.toUpperCase();
+  elements.worldGatewayTitle.textContent =
+    name === "Scholar"
+      ? "The village remembers your path."
+      : "Welcome back to your world, " + name + ".";
+  elements.worldGatewayCopy.textContent =
+    adaptivePlan.source === "preference"
+      ? "Your first route follows the goals you chose. Practice evidence will make each return more personal."
+      : "Your next quest was recalculated from recent practice, review pressure, and the goal you chose.";
+  elements.worldGatewayRealm.textContent = routeLabel;
+  elements.worldGatewayFocus.textContent = adaptivePlan.focusLabel;
+  elements.worldGatewayTime.textContent = adaptivePlan.minutes + " min";
+  elements.worldGatewayQuest.textContent = missionTitle;
+  elements.worldGatewayReason.textContent = missionReason;
+  elements.worldQuestPortalTitle.textContent = missionTitle;
+}
+
+function maybeShowWorldGateway() {
+  if (
+    !onboardingState.completed ||
+    hasSeenWorldGateway() ||
+    worldGatewayVisible
+  ) {
+    return;
+  }
+
+  renderWorldGateway();
+  worldGatewayVisible = true;
+  elements.worldGateway.classList.remove("hidden", "is-closing");
+  document.body.classList.add("world-gateway-open");
+  elements.appFrame.inert = true;
+  window.requestAnimationFrame(function () {
+    elements.enterWorldButton.focus({ preventScroll: true });
+  });
+}
+
+function closeWorldGateway() {
+  if (!worldGatewayVisible) {
+    return;
+  }
+
+  worldGatewayVisible = false;
+  elements.worldGateway.classList.add("is-closing");
+
+  try {
+    sessionStorage.setItem(WORLD_GATEWAY_SESSION_KEY, "seen");
+  } catch (error) {
+    // The entrance remains dismissible even when session storage is blocked.
+  }
+
+  window.setTimeout(
+    function () {
+      elements.worldGateway.classList.add("hidden");
+      elements.worldGateway.classList.remove("is-closing");
+      document.body.classList.remove("world-gateway-open");
+      elements.appFrame.inert = false;
+      elements.jadePrimaryMissionButton.focus({ preventScroll: true });
+    },
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 580
+  );
+}
+
 function renderToday() {
   if (!curriculum) {
     return;
@@ -2293,19 +3769,23 @@ function renderToday() {
   const goal = LEARNING_GOALS[learningGoal] || LEARNING_GOALS.both;
   const nextUnit = getNextUnit();
   const dueWords = getDueWords();
+  const adaptivePlan = getAdaptiveStudyPlan();
   const courseComplete =
     progress.completedUnits.length === curriculum.units.length;
   const coursePercentage = Math.round(
     (progress.completedUnits.length / curriculum.units.length) * 100
   );
 
-  renderJadeVillageHome({
+  const todayContext = {
     goal: goal,
     nextUnit: nextUnit,
     dueWords: dueWords,
     courseComplete: courseComplete,
     coursePercentage: coursePercentage
-  });
+  };
+
+  renderJadeVillageHome(todayContext);
+  renderAdaptiveTodayPlan(todayContext);
   renderJourneyRoute(coursePercentage, courseComplete, nextUnit);
   renderScholarStatus(dueWords);
   renderDailyObjectiveProgress();
@@ -2330,9 +3810,7 @@ function renderToday() {
       ? "You can now enter the complete HSK 1 path or revisit any foundation skill."
       : nextFoundation.description +
         " This quest gives extra attention to " +
-        PERSONALIZATION_LABELS.focusSkill[
-          personalization.focusSkill
-        ].toLowerCase() +
+        adaptivePlan.focusLabel.toLowerCase() +
         ".";
     elements.todayGoalLabel.textContent = "STARTING FROM ZERO · " + goal.label;
     elements.todayTitle.textContent = foundationsComplete
@@ -2379,6 +3857,8 @@ function renderToday() {
     elements.todayWordsExplored.textContent = String(progress.seenWords.length);
     elements.todayDueWords.textContent = String(dueWords.length);
     renderPersonalizedQuestLine(dueWords);
+    renderSessionTuning();
+    renderWorldGateway();
     return;
   }
 
@@ -2392,9 +3872,9 @@ function renderToday() {
     : "Unit " +
       nextUnit.order +
       " is ready. This " +
-      personalization.dailyMinutes +
+      adaptivePlan.minutes +
       "-minute line gives extra attention to " +
-      PERSONALIZATION_LABELS.focusSkill[personalization.focusSkill].toLowerCase() +
+      adaptivePlan.focusLabel.toLowerCase() +
       ".";
   elements.todayGoalLabel.textContent = goal.label;
   elements.todayTitle.textContent = goal.title;
@@ -2438,6 +3918,8 @@ function renderToday() {
   elements.todayDueWords.textContent = String(dueWords.length);
   renderPersonalizedQuestLine(dueWords);
   renderPersonalizedPrimaryMission();
+  renderSessionTuning();
+  renderWorldGateway();
 }
 
 function renderJadeVillageHome(context) {
@@ -2450,11 +3932,10 @@ function renderJadeVillageHome(context) {
     PERSONALIZATION_LABELS.avatar.dragon;
   const masteryXp = calculateMasteryXp();
   const consistency = window.CFZLearningModel
-    ? window.CFZLearningModel.getConsistency()
+    ? window.CFZLearningModel.getConsistency(selectedLevel)
     : { activeDays: progress.attempts ? 1 : 0 };
-  const weakestSkill = scholarProfile
-    ? scholarProfile.weakestSkill
-    : getPersonalizationSkill();
+  const adaptivePlan = getAdaptiveStudyPlan();
+  const weakestSkill = adaptivePlan.prioritySkill;
   const weakestLabel = formatScholarSkill(weakestSkill);
   const nextFoundation =
     learnerPath === "beginner" && foundationCurriculum
@@ -2487,9 +3968,10 @@ function renderJadeVillageHome(context) {
   elements.jadeRank.textContent = masteryXp.toLocaleString() + " XP";
   elements.jadeLevel.textContent = currentLabel;
   elements.jadeAttentionTitle.textContent = weakestLabel;
-  elements.jadeAttentionCopy.textContent = scholarProfile
-    ? "Your assessment currently shows the most room to grow here."
-    : "Complete the assessment or a focused practice session to sharpen this signal.";
+  elements.jadeAttentionCopy.textContent = adaptivePlan.reason;
+  elements.jadePlanSource.textContent = adaptivePlan.sourceLabel;
+  elements.jadePlanSummary.textContent =
+    adaptivePlan.minutes + " min · " + adaptivePlan.focusLabel;
   elements.jadeMissionTime.textContent =
     personalization.dailyMinutes + " min";
   elements.jadeMissionSkill.textContent = weakestLabel;
@@ -2562,30 +4044,31 @@ function renderJadeVillageHome(context) {
     return;
   }
 
-  if (
-    personalization.focusSkill === "grammar" ||
-    (scholarProfile && scholarProfile.weakestSkill === "grammar")
-  ) {
+  if (adaptivePlan.prioritySkill === "grammar") {
     elements.jadeDragonTitle.textContent = "Let’s repair a weak pattern";
     elements.jadeDragonCopy.textContent =
       "One focused correction can improve every sentence you build.";
     elements.jadeMissionTitle.textContent = "Grammar repair quest";
     elements.jadeMissionDescription.textContent =
       "Find the sentence that feels wrong, understand why, and rebuild it naturally.";
-    elements.jadeMissionReason.textContent =
-      scholarProfile && scholarProfile.weakestSkill === "grammar"
-        ? "Grammar is currently your lowest assessment score."
-        : "You asked the path to give grammar extra attention.";
+    elements.jadeMissionReason.textContent = adaptivePlan.reason;
     elements.jadePrimaryMissionButton.textContent = "Begin grammar repair";
     return;
   }
 
-  if (
-    learningGoal === "everyday" ||
-    ["listening", "speaking"].includes(personalization.focusSkill) ||
-    (scholarProfile &&
-      ["listening", "production"].includes(scholarProfile.weakestSkill))
-  ) {
+  if (adaptivePlan.prioritySkill === "listening") {
+    elements.jadeDragonTitle.textContent = "Train your ear before reading";
+    elements.jadeDragonCopy.textContent =
+      "The sound comes first, so your brain learns to recognise Mandarin naturally.";
+    elements.jadeMissionTitle.textContent = "Listening checkpoint";
+    elements.jadeMissionDescription.textContent =
+      "Hear each word without seeing its characters, then choose the meaning you understood.";
+    elements.jadeMissionReason.textContent = adaptivePlan.reason;
+    elements.jadePrimaryMissionButton.textContent = "Start listening";
+    return;
+  }
+
+  if (adaptivePlan.prioritySkill === "production") {
     elements.jadeDragonTitle.textContent = "A conversation is waiting";
     elements.jadeDragonCopy.textContent =
       "Listen for the meaning and choose a reply that keeps the exchange natural.";
@@ -2595,9 +4078,7 @@ function renderJadeVillageHome(context) {
     elements.jadeMissionDescription.textContent = conversationLesson
       ? conversationLesson.scenario
       : context.goal.description;
-    elements.jadeMissionReason.textContent = scholarProfile
-      ? weakestLabel + " needs the most verified attention right now."
-      : "Your learning goal prioritizes Chinese you can use in real situations.";
+    elements.jadeMissionReason.textContent = adaptivePlan.reason;
     elements.jadePrimaryMissionButton.textContent = "Start conversation";
     return;
   }
@@ -2614,16 +4095,922 @@ function renderJadeVillageHome(context) {
   elements.jadeMissionDescription.textContent = context.courseComplete
     ? "Strengthen the full level with mixed recall and meaning practice."
     : "Understand the next vocabulary group, hear it, and practise it in context.";
-  elements.jadeMissionReason.textContent = scholarProfile
-    ? "This lesson fits your estimated " +
-      scholarProfile.estimatedLevelLabel +
-      " starting point and " +
-      personalization.dailyMinutes +
-      "-minute plan."
-    : "It is the next incomplete lesson in your chosen HSK path.";
+  elements.jadeMissionReason.textContent = adaptivePlan.reason;
   elements.jadePrimaryMissionButton.textContent = context.courseComplete
     ? "Review this realm"
     : "Begin " + getUnitDisplayTitle(context.nextUnit);
+}
+
+function personalizeTodayMissionsWithVariety(
+  missions,
+  context,
+  adaptivePlan,
+  evidence
+) {
+  if (
+    !window.CFZAdaptiveVariety ||
+    typeof window.CFZAdaptiveVariety.buildPlan !== "function"
+  ) {
+    return {
+      plan: null,
+      missions: missions.map(function (mission, index) {
+        return {
+          ...mission,
+          family: ["discover", "recognize", "produce"][index]
+        };
+      })
+    };
+  }
+
+  let plan = window.CFZAdaptiveVariety.buildPlan({
+    prioritySkill: adaptivePlan.prioritySkill,
+    learningGoal: personalization.learningGoal,
+    activityPreference: personalization.activityPreference,
+    supportMode: personalization.supportMode,
+    recentFamilies: activityFamilyHistory,
+    dueCount: evidence.dueCount,
+    mistakeCount: evidence.mistakeCount,
+    grammarMistakeCount: evidence.grammarMistakeCount,
+    hasConversation: Boolean(conversationLesson),
+    isCourseComplete: context.courseComplete
+  });
+  const isFoundationRoute =
+    learnerPath === "beginner" && !areFoundationsComplete();
+  const varietySignature = [
+    getTodayKey(),
+    selectedLevel,
+    learnerPath,
+    personalization.learningGoal,
+    personalization.activityPreference,
+    personalization.supportMode,
+    adaptivePlan.prioritySkill
+  ].join("|");
+  const storedPlan = progress.dailyActivity.varietyPlan;
+  const storedFamilies =
+    storedPlan &&
+    storedPlan.signature === varietySignature &&
+    Array.isArray(storedPlan.families) &&
+    storedPlan.families.length === 3 &&
+    storedPlan.families.every(function (family) {
+      return window.CFZAdaptiveVariety.FAMILY_ORDER.includes(family);
+    })
+      ? storedPlan.families
+      : null;
+  const families = isFoundationRoute
+    ? ["discover", "recognize", "produce"]
+    : storedFamilies || plan.families;
+  let resolvedPlan = isFoundationRoute
+    ? {
+        ...plan,
+        families,
+        primary: "discover",
+        alternatives: families.slice(1),
+        details: families.map(function (family) {
+          return {
+            family,
+            ...window.CFZAdaptiveVariety.FAMILY_DETAILS[family]
+          };
+        }),
+        reason:
+          "Discover leads this session because your beginner foundation should connect sound, meaning, and first use before harder retrieval."
+      }
+    : plan;
+
+  if (storedFamilies && !isFoundationRoute) {
+    resolvedPlan = {
+      ...plan,
+      families,
+      primary: families[0],
+      alternatives: families.slice(1),
+      details: families.map(function (family) {
+        return {
+          family,
+          ...window.CFZAdaptiveVariety.FAMILY_DETAILS[family]
+        };
+      }),
+      reason: storedPlan.reason || plan.reason
+    };
+  }
+
+  progress.dailyActivity.varietyPlan = {
+    signature: varietySignature,
+    families: families.slice(),
+    reason: resolvedPlan.reason
+  };
+
+  return {
+    plan: resolvedPlan,
+    missions: missions.map(function (mission, index) {
+      const family = families[index] || families[0];
+
+      return isFoundationRoute
+        ? {
+            ...mission,
+            family,
+            label:
+              window.CFZAdaptiveVariety.FAMILY_DETAILS[family].label.toUpperCase() +
+              " · " +
+              mission.label
+          }
+        : buildVarietyMission(
+            family,
+            mission,
+            context,
+            adaptivePlan,
+            evidence
+          );
+    })
+  };
+}
+
+function buildVarietyMission(
+  family,
+  mission,
+  context,
+  adaptivePlan,
+  evidence
+) {
+  const nextTitle = context.nextUnit
+    ? getUnitDisplayTitle(context.nextUnit)
+    : LEVELS[selectedLevel].label + " mastery";
+  const interestLabel =
+    PERSONALIZATION_LABELS.interest[personalization.interest];
+  const hasRepair =
+    evidence.dueCount || evidence.mistakeCount || evidence.grammarMistakeCount;
+  const templates = {
+    discover: {
+      label: "DISCOVER · " + interestLabel.toUpperCase(),
+      title: context.courseComplete
+        ? "Rediscover this HSK realm"
+        : "Discover " + nextTitle,
+      description:
+        "Meet new Chinese through a guided lesson, useful examples, and a clear connection to what you already know.",
+      action: context.courseComplete ? "mastery" : "path",
+      actionLabel: context.courseComplete ? "Explore mastery" : "Open lesson"
+    },
+    recognize: {
+      label: "RECOGNIZE · ACTIVE RECALL",
+      title: hasRepair ? "Recognition repair sprint" : "Recognition flexibility",
+      description: hasRepair
+        ? "Retrieve the words and patterns most likely to fade, from a different direction than last time."
+        : "Switch between Chinese, sound, and meaning without relying on one familiar clue.",
+      action: "focus",
+      reviewRecognition: Boolean(hasRepair),
+      actionLabel: hasRepair ? "Start recognition repair" : "Start recognition"
+    },
+    build: {
+      label: "BUILD · SENTENCE WORKSHOP",
+      title: evidence.grammarMistakeCount
+        ? "Rebuild a weak sentence pattern"
+        : "Chinese sentence workshop",
+      description:
+        "Arrange meaning into accurate Chinese, notice the grammar relationship, and study the natural correction.",
+      action: "focus",
+      repairGrammar: Boolean(evidence.grammarMistakeCount),
+      actionLabel: evidence.grammarMistakeCount
+        ? "Repair sentences"
+        : "Start building"
+    },
+    understand: {
+      label: "UNDERSTAND · " + interestLabel.toUpperCase(),
+      title: conversationLesson
+        ? "Understand " + conversationLesson.title.toLowerCase()
+        : "Chinese in context",
+      description: conversationLesson
+        ? conversationLesson.scenario
+        : "Follow complete Mandarin meaning through listening and reading instead of isolated word recall.",
+      action: "focus",
+      actionLabel: "Start context practice"
+    },
+    produce: {
+      label: "PRODUCE · USE YOUR CHINESE",
+      title: conversationLesson
+        ? "Respond in " + conversationLesson.title.toLowerCase()
+        : "Use Chinese independently",
+      description: conversationLesson
+        ? "Choose a natural reply, hear the model, and repeat it aloud before continuing the exchange."
+        : "Move from recognition to a complete response using the Chinese available at this level.",
+      action: conversationLesson ? "conversation" : "focus",
+      actionLabel: conversationLesson ? "Start roleplay" : "Start production"
+    }
+  };
+
+  return {
+    ...mission,
+    ...templates[family],
+    family,
+    skill: adaptivePlan.prioritySkill
+  };
+}
+
+function getAdaptiveTodayPlan(context) {
+  ensureDailyActivity();
+
+  const adaptivePlan = getAdaptiveStudyPlan();
+  const completedMissions = progress.dailyActivity.planMissions;
+  const dueCount = context.dueWords.length;
+  const mistakeCount = getMistakeWords().length;
+  const grammarMistakeCount = getGrammarMistakeExercises().length;
+  const durations =
+    adaptivePlan.minutes === 5
+      ? [2, 1, 2]
+      : adaptivePlan.minutes === 20
+        ? [8, 6, 6]
+        : [4, 3, 3];
+  const foundationsComplete =
+    learnerPath === "beginner" && areFoundationsComplete();
+  const nextFoundation =
+    learnerPath === "beginner" && !foundationsComplete
+      ? getNextFoundationLesson()
+      : null;
+  const focusContent = {
+    vocabulary: {
+      title: "Vocabulary recall sprint",
+      description:
+        "Retrieve useful words before the choices can do the remembering for you."
+    },
+    listening: {
+      title: "Listening checkpoint",
+      description:
+        "Hear Mandarin first, then connect the complete sound to meaning."
+    },
+    reading: {
+      title: "Reading flexibility sprint",
+      description:
+        "Switch between Chinese, meaning, and sound without relying on one clue."
+    },
+    grammar: {
+      title: "Grammar accuracy sprint",
+      description:
+        "Find the broken sentence relationship and study the natural correction."
+    },
+    hanzi: {
+      title: "Hanzi recognition sprint",
+      description:
+        "Connect character form, sound, and meaning through active retrieval."
+    },
+    production: {
+      title: conversationLesson
+        ? conversationLesson.title
+        : "Guided speaking mission",
+      description: conversationLesson
+        ? conversationLesson.scenario
+        : "Choose natural replies and repeat the model Chinese aloud."
+    }
+  };
+  const selectedFocus =
+    focusContent[adaptivePlan.prioritySkill] || focusContent.vocabulary;
+  let focusMission = {
+    id: "focus",
+    title: selectedFocus.title,
+    description: selectedFocus.description,
+    label: adaptivePlan.focusLabel,
+    time: durations[0],
+    actionLabel:
+      adaptivePlan.prioritySkill === "production"
+        ? "Start conversation"
+        : "Start focus mission",
+    action: "focus",
+    completed: completedMissions.includes("focus")
+  };
+
+  if (learnerPath === "beginner") {
+    focusMission = {
+      ...focusMission,
+      title: foundationsComplete
+        ? "Enter the HSK 1 village"
+        : nextFoundation.title,
+      description: foundationsComplete
+        ? "Carry your completed foundations into the full HSK 1 learning path."
+        : nextFoundation.goal,
+      label: foundationsComplete ? "FOUNDATION GATE" : "BEGINNER FOUNDATION",
+      actionLabel: foundationsComplete
+        ? "Enter HSK 1"
+        : "Start Foundation " + nextFoundation.order,
+      action: "path"
+    };
+  }
+
+  let repairTitle;
+  let repairDescription;
+  let repairKind;
+
+  if (adaptivePlan.source === "review" && dueCount) {
+    repairKind = "vocabulary";
+    repairTitle =
+      "Strengthen " +
+      Math.min(dueCount, adaptivePlan.practiceCount) +
+      " due words";
+    repairDescription =
+      "Review the memories most likely to fade before learning more.";
+  } else if (grammarMistakeCount) {
+    repairKind = "grammar";
+    repairTitle =
+      "Repair " +
+      Math.min(grammarMistakeCount, adaptivePlan.practiceCount) +
+      (grammarMistakeCount === 1 ? " grammar pattern" : " grammar patterns");
+    repairDescription =
+      "Your saved grammar mistakes return before they can become habits.";
+  } else if (dueCount) {
+    repairKind = "vocabulary";
+    repairTitle =
+      "Strengthen " +
+      Math.min(dueCount, adaptivePlan.practiceCount) +
+      " due words";
+    repairDescription =
+      "Review the memories most likely to fade before learning more.";
+  } else if (mistakeCount) {
+    repairKind = "vocabulary";
+    repairTitle =
+      "Revisit " +
+      Math.min(mistakeCount, adaptivePlan.practiceCount) +
+      " uncertain words";
+    repairDescription =
+      "Use the mistakes already saved by your previous sessions.";
+  } else {
+    repairKind = "checkpoint";
+    repairTitle = "Build a memory checkpoint";
+    repairDescription =
+      "No urgent repair is waiting, so strengthen this level from another direction.";
+  }
+
+  const growthTitle =
+    learnerPath === "beginner"
+      ? conversationLesson
+        ? "Use your first Chinese"
+        : "Preview the next foundation"
+      : context.courseComplete
+        ? LEVELS[selectedLevel].label + " mastery challenge"
+        : getUnitDisplayTitle(context.nextUnit);
+  const growthDescription =
+    learnerPath === "beginner"
+      ? conversationLesson
+        ? conversationLesson.scenario
+        : "See the next piece of the beginner route."
+      : context.courseComplete
+        ? "Mix the full level so strong knowledge stays flexible."
+        : "Open the next lesson and add one new group of usable Chinese.";
+  let repairMission = {
+    id: "repair",
+    title: repairTitle,
+    description: repairDescription,
+    label: repairKind === "grammar"
+      ? "GRAMMAR + MISTAKES"
+      : repairKind === "vocabulary"
+        ? "MEMORY + MISTAKES"
+        : "MEMORY CHECK",
+    time: durations[1],
+    actionLabel: repairKind === "grammar"
+      ? "Repair grammar"
+      : repairKind === "vocabulary"
+        ? "Start repair"
+        : "Build checkpoint",
+    action: "repair",
+    completed: completedMissions.includes("repair")
+  };
+  const shouldPrioritizeRepair =
+    grammarMistakeCount > 0 || adaptivePlan.source === "review";
+
+  if (shouldPrioritizeRepair) {
+    const scheduledPathMission = focusMission;
+    focusMission = {
+      ...repairMission,
+      id: "focus",
+      time: durations[0],
+      completed: completedMissions.includes("focus")
+    };
+    repairMission = {
+      ...scheduledPathMission,
+      id: "repair",
+      time: durations[1],
+      completed: completedMissions.includes("repair")
+    };
+  }
+
+  const baseMissions = [
+    focusMission,
+    repairMission,
+    {
+      id: "growth",
+      title: growthTitle,
+      description: growthDescription,
+      label:
+        learnerPath === "beginner"
+          ? "USE YOUR CHINESE"
+          : context.courseComplete
+            ? "MASTERY REVIEW"
+            : "NEXT PATH STEP",
+      time: durations[2],
+      actionLabel:
+        learnerPath === "beginner"
+          ? conversationLesson
+            ? "Start conversation"
+            : "Open foundations"
+          : context.courseComplete
+            ? "Start mastery"
+            : "Open next lesson",
+      action:
+        learnerPath === "beginner"
+          ? conversationLesson
+            ? "conversation"
+            : "path"
+          : context.courseComplete
+            ? "mastery"
+            : "path",
+      completed: completedMissions.includes("growth")
+    }
+  ];
+  const variety = personalizeTodayMissionsWithVariety(
+    baseMissions,
+    context,
+    adaptivePlan,
+    {
+      dueCount,
+      mistakeCount,
+      grammarMistakeCount
+    }
+  );
+
+  return {
+    adaptivePlan,
+    varietyPlan: variety.plan,
+    completedCount: completedMissions.length,
+    missions: variety.missions
+  };
+}
+
+function renderAdaptiveTodayPlan(context) {
+  const todayPlan = getAdaptiveTodayPlan(context);
+  const focusMission = todayPlan.missions[0];
+  const completedCount = todayPlan.missions.filter(function (mission) {
+    return mission.completed;
+  }).length;
+  const percentage = Math.round(
+    (completedCount / todayPlan.missions.length) * 100
+  );
+
+  elements.todayPlanSource.textContent = todayPlan.adaptivePlan.sourceLabel;
+  elements.todayPlanStatus.textContent = completedCount
+    ? completedCount + " of " + todayPlan.missions.length
+    : "Ready";
+  elements.todayPlanXp.textContent = completedCount
+    ? completedCount * 60 + " XP earned"
+    : "+60 XP each";
+  elements.todayPlanProgress.setAttribute(
+    "aria-valuenow",
+    String(completedCount)
+  );
+  elements.todayPlanProgress.setAttribute(
+    "aria-valuemax",
+    String(todayPlan.missions.length)
+  );
+  elements.todayPlanProgressFill.style.width = percentage + "%";
+  renderAdaptiveVarietySummary(todayPlan.varietyPlan, todayPlan.missions);
+  elements.jadeMissionReason.textContent =
+    todayPlan.adaptivePlan.reason +
+    " The route fits your " +
+    todayPlan.adaptivePlan.minutes +
+    "-minute rhythm.";
+  elements.jadeMissionReward.textContent =
+    completedCount ? "60 XP earned" : "+60 XP";
+  elements.todayPlanFocusCard.dataset.missionAction = focusMission.action;
+  elements.todayPlanStepLabel.textContent =
+    focusMission.family && window.CFZAdaptiveVariety
+      ? window.CFZAdaptiveVariety.FAMILY_DETAILS[
+          focusMission.family
+        ].label.toUpperCase()
+      : focusMission.action === "repair"
+        ? "REVIEW NOW"
+        : focusMission.action === "path"
+          ? "NEXT GATE"
+          : focusMission.action === "conversation"
+            ? "SPEAK"
+            : "FOCUS";
+  elements.todayProofPriority.textContent =
+    focusMission.action === "repair"
+      ? "Protect your memory"
+      : focusMission.action === "path"
+        ? "Advance your route"
+        : todayPlan.adaptivePlan.focusLabel + " focus";
+  elements.todayProofEvidence.textContent = todayPlan.adaptivePlan.evidence;
+  elements.todayProofFit.textContent =
+    todayPlan.adaptivePlan.minutes +
+    " min · " +
+    todayPlan.adaptivePlan.interestLabel;
+  elements.todayProofGoal.textContent = todayPlan.adaptivePlan.goalLabel;
+  elements.todayProofNext.textContent =
+    focusMission.action === "repair" &&
+    learnerPath !== "beginner" &&
+    !context.courseComplete
+      ? getUnitDisplayTitle(context.nextUnit)
+      : todayPlan.missions[1].title;
+
+  if (focusMission.action === "repair") {
+    elements.jadeDragonTitle.textContent = "Protect what you already know";
+    elements.jadeDragonCopy.textContent =
+      "Clear the most urgent memory signal now, then return to your learning route.";
+  } else if (focusMission.action === "path") {
+    elements.jadeDragonTitle.textContent = "Your next village gate is ready";
+    elements.jadeDragonCopy.textContent =
+      "This lesson matches your current route, goal, and available study time.";
+  } else {
+    elements.jadeDragonTitle.textContent =
+      todayPlan.adaptivePlan.focusLabel + " is your best next move";
+    elements.jadeDragonCopy.textContent =
+      "Your recent evidence shaped this mission. The plan will adapt again when you finish.";
+  }
+
+  renderAdaptiveTodayMission(
+    elements.todayPlanFocusCard,
+    elements.todayPlanFocusStatus,
+    elements.jadeMissionTitle,
+    elements.jadeMissionDescription,
+    elements.jadeMissionSkill,
+    elements.jadeMissionTime,
+    elements.jadePrimaryMissionButton,
+    focusMission
+  );
+  renderAdaptiveTodayMission(
+    elements.todayPlanRepairCard,
+    elements.todayPlanRepairStatus,
+    elements.jadeReviewTitle,
+    elements.jadeReviewDetail,
+    null,
+    elements.todayPlanRepairTime,
+    elements.jadeReviewButton,
+    todayPlan.missions[1]
+  );
+  renderAdaptiveTodayMission(
+    elements.todayPlanGrowthCard,
+    elements.todayPlanGrowthStatus,
+    elements.jadeConversationTitle,
+    elements.jadeConversationDetail,
+    null,
+    elements.todayPlanGrowthTime,
+    elements.jadeConversationButton,
+    todayPlan.missions[2]
+  );
+  elements.todayPlanCompletionMessage.textContent =
+    completedCount === todayPlan.missions.length
+      ? "Session complete. Tomorrow’s route will use what you practised today."
+      : completedCount
+        ? "Good work. Choose the next route that fits your energy."
+        : "Start with the recommended route, or choose a different kind of Chinese practice.";
+}
+
+function renderAdaptiveVarietySummary(plan, missions) {
+  if (
+    !elements.adaptiveFamilyRoute ||
+    !elements.adaptiveVarietyTitle ||
+    !elements.adaptiveVarietyReason ||
+    !elements.adaptiveSupportLabel
+  ) {
+    return;
+  }
+
+  if (!plan || !window.CFZAdaptiveVariety) {
+    elements.adaptiveVarietyTitle.textContent =
+      "A balanced way to use your Chinese";
+    elements.adaptiveVarietyReason.textContent =
+      "Your current level and learning evidence shape this session.";
+    elements.adaptiveFamilyRoute.innerHTML = "";
+    elements.adaptiveSupportLabel.textContent = "Smart hints";
+    return;
+  }
+
+  const scheduled = new Set(
+    missions.map(function (mission) {
+      return mission.family;
+    })
+  );
+  const primaryDetail =
+    window.CFZAdaptiveVariety.FAMILY_DETAILS[plan.primary];
+
+  elements.adaptiveVarietyTitle.textContent =
+    primaryDetail.label + " leads this session";
+  elements.adaptiveVarietyReason.textContent = plan.reason;
+  elements.adaptiveSupportLabel.textContent = plan.support.label;
+  elements.adaptiveFamilyRoute.innerHTML =
+    window.CFZAdaptiveVariety.FAMILY_ORDER.map(function (family) {
+      const detail = window.CFZAdaptiveVariety.FAMILY_DETAILS[family];
+      const classes = [
+        "adaptive-family-chip",
+        family === plan.primary ? "selected" : "",
+        scheduled.has(family) ? "scheduled" : ""
+      ]
+        .filter(Boolean)
+        .join(" ");
+
+      return (
+        '<div class="' +
+        classes +
+        '" aria-label="' +
+        escapeAttribute(
+          detail.label +
+            (family === plan.primary
+              ? ", recommended first"
+              : scheduled.has(family)
+                ? ", included today"
+                : ", available another day")
+        ) +
+        '">' +
+        '<span aria-hidden="true">' +
+        escapeHtml(detail.symbol) +
+        "</span><div><strong>" +
+        escapeHtml(detail.label) +
+        "</strong><small>" +
+        escapeHtml(detail.short) +
+        "</small></div></div>"
+      );
+    }).join("");
+}
+
+function renderAdaptiveTodayMission(
+  card,
+  status,
+  title,
+  description,
+  label,
+  time,
+  button,
+  mission
+) {
+  card.classList.toggle("complete", mission.completed);
+  card.dataset.activityFamily = mission.family || "";
+  card.dataset.familySymbol =
+    mission.family &&
+    window.CFZAdaptiveVariety &&
+    window.CFZAdaptiveVariety.FAMILY_DETAILS[mission.family]
+      ? window.CFZAdaptiveVariety.FAMILY_DETAILS[mission.family].symbol
+      : "";
+  status.textContent = mission.completed ? "CLEARED" : "READY";
+  title.textContent = mission.title;
+  description.textContent = mission.description;
+  if (label) {
+    label.textContent = mission.label;
+  } else {
+    const titleLabel = card.querySelector(".adaptive-mission-title-row > span");
+    if (titleLabel) {
+      titleLabel.textContent = mission.label;
+    }
+  }
+  time.textContent = mission.time + " min";
+  button.disabled = false;
+  button.textContent = mission.completed
+    ? "Repeat mission"
+    : mission.actionLabel;
+}
+
+function getCurrentTodayContext() {
+  const nextUnit = getNextUnit();
+  return {
+    goal: LEARNING_GOALS[learningGoal] || LEARNING_GOALS.both,
+    nextUnit,
+    dueWords: getDueWords(),
+    courseComplete:
+      progress.completedUnits.length === curriculum.units.length,
+    coursePercentage: Math.round(
+      (progress.completedUnits.length / curriculum.units.length) * 100
+    )
+  };
+}
+
+function startAdaptiveTodayMission(missionId) {
+  const context = getCurrentTodayContext();
+  const todayPlan = getAdaptiveTodayPlan(context);
+  const mission = todayPlan.missions.find(function (candidate) {
+    return candidate.id === missionId;
+  });
+
+  if (!mission) {
+    return;
+  }
+
+  recordActivityFamily(mission.family);
+  saveProgress();
+
+  if (mission.action === "repair") {
+    startAdaptiveRepairMission(mission.id);
+    return;
+  }
+
+  if (mission.action === "conversation") {
+    startConversation(mission.id);
+    return;
+  }
+
+  if (mission.action === "mastery") {
+    startPractice({
+      scope: "all",
+      mode: "mixed",
+      review: false,
+      kind: "practice",
+      count: todayPlan.adaptivePlan.practiceCount,
+      personalized: true,
+      dailyMissionId: mission.id,
+      origin: "today"
+    });
+    return;
+  }
+
+  if (mission.action === "path") {
+    activeDailyPathMissionId = mission.id;
+    if (learnerPath === "beginner" && areFoundationsComplete()) {
+      recordAdaptiveTodayMissionCompletion(mission.id);
+      activeDailyPathMissionId = "";
+      saveProgress();
+      renderAll();
+    }
+    startTodayCourseAction();
+    return;
+  }
+
+  startVarietyFocusMission(mission, todayPlan.adaptivePlan);
+}
+
+function startNextAdaptiveTodayMission() {
+  const todayPlan = getAdaptiveTodayPlan(getCurrentTodayContext());
+  const nextMission =
+    todayPlan.missions.find(function (mission) {
+      return !mission.completed;
+    }) || todayPlan.missions[0];
+
+  startAdaptiveTodayMission(nextMission.id);
+}
+
+function startAdaptiveFocusMission(missionId, adaptivePlan) {
+  if (adaptivePlan.prioritySkill === "production") {
+    startConversation(missionId);
+    return;
+  }
+
+  startPractice({
+    scope:
+      adaptivePlan.prioritySkill === "grammar" && grammarBand
+        ? grammarBand.id
+        : "all",
+    mode:
+      adaptivePlan.prioritySkill === "grammar"
+        ? "grammar"
+        : adaptivePlan.prioritySkill === "listening"
+          ? "listening"
+          : adaptivePlan.prioritySkill === "hanzi"
+            ? "hanzi"
+            : adaptivePlan.prioritySkill === "reading"
+              ? "mixed"
+              : "meaning",
+    review: false,
+    kind:
+      adaptivePlan.prioritySkill === "grammar" ? "grammar" : "practice",
+    count: adaptivePlan.practiceCount,
+    personalized: true,
+    dailyMissionId: missionId,
+    origin: "today"
+  });
+}
+
+function startVarietyFocusMission(mission, adaptivePlan) {
+  if (mission.family === "produce") {
+    if (conversationLesson) {
+      startConversation(mission.id);
+      return;
+    }
+
+    startPractice({
+      scope: "all",
+      mode: "mixed",
+      review: false,
+      kind: "practice",
+      count: adaptivePlan.practiceCount,
+      personalized: true,
+      dailyMissionId: mission.id,
+      origin: "today"
+    });
+    return;
+  }
+
+  if (mission.family === "build") {
+    startPractice({
+      scope: mission.repairGrammar
+        ? "grammar-review"
+        : grammarBand
+          ? grammarBand.id
+          : "all",
+      mode: mission.repairGrammar || grammarBand ? "grammar" : "mixed",
+      review: Boolean(mission.repairGrammar),
+      kind: mission.repairGrammar || grammarBand ? "grammar" : "practice",
+      count: adaptivePlan.practiceCount,
+      personalized: true,
+      dailyMissionId: mission.id,
+      origin: "today"
+    });
+    return;
+  }
+
+  if (mission.family === "understand") {
+    startPractice({
+      scope: "all",
+      mode:
+        adaptivePlan.prioritySkill === "listening" ? "listening" : "mixed",
+      review: false,
+      kind: "practice",
+      count: adaptivePlan.practiceCount,
+      personalized: true,
+      dailyMissionId: mission.id,
+      origin: "today"
+    });
+    return;
+  }
+
+  if (mission.family === "recognize") {
+    const dueWords = getDueWords();
+    const mistakeWords = getMistakeWords();
+
+    startPractice({
+      scope:
+        mission.reviewRecognition && dueWords.length
+          ? "srs-due"
+          : mission.reviewRecognition && mistakeWords.length
+            ? "review"
+            : "all",
+      mode:
+        adaptivePlan.prioritySkill === "listening"
+          ? "listening"
+          : adaptivePlan.prioritySkill === "hanzi"
+            ? "hanzi"
+            : adaptivePlan.prioritySkill === "reading"
+              ? "mixed"
+              : "meaning",
+      review: Boolean(
+        mission.reviewRecognition && (dueWords.length || mistakeWords.length)
+      ),
+      kind: "practice",
+      count: adaptivePlan.practiceCount,
+      personalized: true,
+      dailyMissionId: mission.id,
+      origin: "today"
+    });
+    return;
+  }
+
+  startAdaptiveFocusMission(mission.id, adaptivePlan);
+}
+
+function startAdaptiveRepairMission(missionId) {
+  const adaptivePlan = getAdaptiveStudyPlan();
+  const grammarMistakes = getGrammarMistakeExercises();
+  const dueWords = getDueWords();
+  const mistakeWords = getMistakeWords();
+
+  if (
+    grammarMistakes.length &&
+    !(adaptivePlan.source === "review" && dueWords.length)
+  ) {
+    startPractice({
+      scope: "grammar-review",
+      mode: "grammar",
+      review: true,
+      kind: "grammar",
+      count: adaptivePlan.practiceCount,
+      personalized: true,
+      dailyMissionId: missionId,
+      origin: "today"
+    });
+    return;
+  }
+
+  startPractice({
+    scope: dueWords.length
+      ? "srs-due"
+      : mistakeWords.length
+        ? "review"
+        : "all",
+    mode: dueWords.length || mistakeWords.length ? "mixed" : "hanzi",
+    review: dueWords.length || mistakeWords.length,
+    kind: "practice",
+    count: adaptivePlan.practiceCount,
+    personalized: true,
+    dailyMissionId: missionId,
+    origin: "today"
+  });
+}
+
+function recordAdaptiveTodayMissionCompletion(missionId) {
+  if (!["focus", "repair", "growth"].includes(missionId)) {
+    return;
+  }
+
+  ensureDailyActivity();
+  const activity = progress.dailyActivity;
+
+  if (!activity.planMissions.includes(missionId)) {
+    activity.planMissions.push(missionId);
+    const rewardKey = "adaptive-plan-" + missionId;
+    if (!activity.awarded.includes(rewardKey)) {
+      activity.awarded.push(rewardKey);
+      progress.bonusXp += 60;
+    }
+  }
 }
 
 function getPersonalizationSkill() {
@@ -2634,6 +5021,418 @@ function getPersonalizationSkill() {
     characters: "hanzi",
     balanced: "vocabulary"
   }[personalization.focusSkill] || "vocabulary";
+}
+
+function getBackendSkillAnalytics() {
+  const sessions =
+    backendLearningSummary &&
+    Array.isArray(backendLearningSummary.recentSessions)
+      ? backendLearningSummary.recentSessions.filter(function (session) {
+          return session.level === selectedLevel;
+        })
+      : [];
+
+  return LEARNING_SKILLS.map(function (skill) {
+    const matching = sessions.filter(function (session) {
+      return mapPracticeModeToSkill(session.mode) === skill;
+    });
+    const attempts = matching.reduce(function (total, session) {
+      return total + Math.max(Number(session.total) || 0, 0);
+    }, 0);
+    const correct = matching.reduce(function (total, session) {
+      return total + Math.max(Number(session.score) || 0, 0);
+    }, 0);
+    const newest = matching[0] || null;
+    const older = matching.slice(1);
+    const olderAttempts = older.reduce(function (total, session) {
+      return total + Math.max(Number(session.total) || 0, 0);
+    }, 0);
+    const olderCorrect = older.reduce(function (total, session) {
+      return total + Math.max(Number(session.score) || 0, 0);
+    }, 0);
+    const newestAccuracy =
+      newest && Number(newest.total)
+        ? Math.round((Number(newest.score) / Number(newest.total)) * 100)
+        : null;
+    const olderAccuracy = olderAttempts
+      ? Math.round((olderCorrect / olderAttempts) * 100)
+      : null;
+
+    return {
+      skill,
+      label: formatScholarSkill(skill),
+      accuracy: attempts ? Math.round((correct / attempts) * 100) : null,
+      attempts,
+      displayScore:
+        attempts >= 3 ? Math.round((correct / attempts) * 100) : null,
+      evidenceStage:
+        attempts >= 5
+          ? "Reliable"
+          : attempts >= 3
+            ? "Building"
+            : attempts
+              ? "Early"
+              : "No evidence",
+      confidenceLabel:
+        attempts >= 5
+          ? "Reliable"
+          : attempts >= 3
+            ? "Building"
+            : attempts
+              ? "Early"
+              : "No evidence",
+      reliable: attempts >= 5,
+      assessmentAccuracy: null,
+      assessmentItems: 0,
+      source: "saved practice history",
+      trend:
+        newestAccuracy === null || olderAccuracy === null
+          ? "baseline"
+          : newestAccuracy > olderAccuracy + 3
+            ? "improving"
+            : newestAccuracy < olderAccuracy - 3
+              ? "declining"
+              : "steady"
+    };
+  });
+}
+
+function getLearnerSnapshot() {
+  if (
+    !window.CFZLearnerModel ||
+    typeof window.CFZLearnerModel.buildSnapshot !== "function"
+  ) {
+    return null;
+  }
+
+  const localAnalytics = window.CFZLearningModel
+    ? window.CFZLearningModel.getSkillAnalytics(
+        scholarProfile,
+        selectedLevel
+      )
+    : [];
+  const backendSessions =
+    backendLearningSummary &&
+    Array.isArray(backendLearningSummary.recentSessions)
+      ? backendLearningSummary.recentSessions
+      : [];
+  const nextUnit = curriculum ? getNextUnit() : null;
+
+  return window.CFZLearnerModel.buildSnapshot({
+    currentLevel: selectedLevel,
+    personalization,
+    assessment: scholarProfile,
+    localAnalytics,
+    backendSessions,
+    dueCount: getDueWords().length,
+    course: {
+      completedUnits: progress.completedUnits.length,
+      totalUnits: curriculum ? curriculum.units.length : 0,
+      nextUnitId: nextUnit ? nextUnit.id : null
+    }
+  });
+}
+
+function getCombinedSkillAnalytics() {
+  const learnerSnapshot = getLearnerSnapshot();
+
+  if (learnerSnapshot) {
+    return learnerSnapshot.skills;
+  }
+
+  const localAnalytics = window.CFZLearningModel
+    ? window.CFZLearningModel.getSkillAnalytics(
+        scholarProfile,
+        selectedLevel
+      )
+    : [];
+  const backendAnalytics = getBackendSkillAnalytics();
+
+  return LEARNING_SKILLS.map(function (skill) {
+    const local =
+      localAnalytics.find(function (item) {
+        return item.skill === skill;
+      }) || {
+        skill,
+        label: formatScholarSkill(skill),
+        accuracy: null,
+        attempts: 0,
+        reliable: false,
+        assessmentAccuracy: null,
+        assessmentItems: 0,
+        trend: "baseline"
+      };
+    const backend =
+      backendAnalytics.find(function (item) {
+        return item.skill === skill;
+      }) || { attempts: 0 };
+
+    if (local.attempts > 0) {
+      return {
+        ...local,
+        backendAttempts: backend.attempts,
+        source: "weighted on-device practice"
+      };
+    }
+
+    if (backend.attempts > 0) {
+      const backendConfidence = Math.min(
+        80,
+        Math.round((backend.attempts / 15) * 55)
+      );
+
+      return {
+        ...local,
+        ...backend,
+        masteryScore: backend.accuracy,
+        displayScore: backend.attempts >= 3 ? backend.accuracy : null,
+        confidence: backendConfidence,
+        confidenceLabel:
+          backend.attempts >= 5
+            ? "Reliable"
+            : backend.attempts >= 3
+              ? "Building"
+              : "Early",
+        evidenceStage:
+          backend.attempts >= 5
+            ? "Reliable"
+            : backend.attempts >= 3
+              ? "Building"
+              : "Early",
+        reliable: backend.attempts >= 5,
+        errorCount: Math.max(
+          backend.attempts -
+            Math.round((backend.accuracy / 100) * backend.attempts),
+          0
+        ),
+        topError: null,
+        assessmentAccuracy: local.assessmentAccuracy,
+        assessmentItems: local.assessmentItems
+      };
+    }
+
+    return {
+      ...local,
+      source: local.attempts ? "on-device practice" : "placement estimate"
+    };
+  });
+}
+
+function getAdaptiveStudyPlan() {
+  const learnerSnapshot = getLearnerSnapshot();
+  const analytics = getCombinedSkillAnalytics();
+  const practiced = analytics.filter(function (item) {
+    return item.attempts > 0;
+  });
+  const evidenceReadyPractice = practiced.filter(function (item) {
+    return item.attempts >= 4;
+  });
+  const totalPracticeAttempts = practiced.reduce(function (total, item) {
+    return total + item.attempts;
+  }, 0);
+  const preferenceSkill =
+    personalization.focusSkill === "balanced" && learningGoal === "everyday"
+      ? "production"
+      : getPersonalizationSkill();
+  const masteryPriority =
+    window.CFZMasteryEngine &&
+    typeof window.CFZMasteryEngine.choosePriority === "function"
+      ? window.CFZMasteryEngine.choosePriority(analytics, preferenceSkill)
+      : null;
+  const lowestPracticed =
+    masteryPriority && masteryPriority.source === "practice"
+      ? masteryPriority.item
+      : evidenceReadyPractice.slice().sort(function (a, b) {
+          const leftScore = Number.isFinite(a.masteryScore)
+            ? a.masteryScore
+            : a.accuracy;
+          const rightScore = Number.isFinite(b.masteryScore)
+            ? b.masteryScore
+            : b.accuracy;
+          return leftScore - rightScore || b.attempts - a.attempts;
+        })[0];
+  const assessmentSkill =
+    scholarProfile &&
+    Number(scholarProfile.answeredCount) > 0 &&
+    scholarProfile.weakestSkill
+      ? scholarProfile.weakestSkill
+      : null;
+  const assessmentScore =
+    assessmentSkill && scholarProfile && scholarProfile.skillScores
+      ? Number(scholarProfile.skillScores[assessmentSkill])
+      : null;
+  const assessmentItemCount =
+    assessmentSkill &&
+    scholarProfile &&
+    scholarProfile.skillEvidence &&
+    scholarProfile.skillEvidence[assessmentSkill]
+      ? Number(
+          scholarProfile.skillEvidence[assessmentSkill].answeredCount
+        ) || 0
+      : 0;
+  const goalLabel =
+    PERSONALIZATION_LABELS.learningGoal[learningGoal] ||
+    PERSONALIZATION_LABELS.learningGoal.both;
+  const interestLabel =
+    PERSONALIZATION_LABELS.interest[personalization.interest];
+  let prioritySkill = preferenceSkill;
+  let source = "preference";
+  let sourceLabel = "YOUR CHOSEN PLAN";
+  let reason =
+    "You selected " +
+    formatScholarSkill(preferenceSkill).toLowerCase() +
+    " as your priority. Practice evidence will gradually refine this choice.";
+  let evidence =
+    goalLabel +
+    " · " +
+    PERSONALIZATION_LABELS.focusSkill[personalization.focusSkill] +
+    " · " +
+    interestLabel;
+
+  if (
+    learnerSnapshot &&
+    learnerSnapshot.recommendation
+  ) {
+    prioritySkill = learnerSnapshot.recommendation.prioritySkill;
+    source = learnerSnapshot.recommendation.source;
+    sourceLabel = learnerSnapshot.recommendation.sourceLabel;
+    reason = learnerSnapshot.recommendation.reason;
+    evidence = learnerSnapshot.recommendation.evidence;
+  } else if (
+    lowestPracticed &&
+    (Number.isFinite(lowestPracticed.masteryScore)
+      ? lowestPracticed.masteryScore < 88 ||
+        lowestPracticed.trend === "declining"
+      : lowestPracticed.accuracy < 85)
+  ) {
+    const masteryValue = Number.isFinite(lowestPracticed.masteryScore)
+      ? lowestPracticed.masteryScore
+      : lowestPracticed.accuracy;
+    const confidenceCopy =
+      lowestPracticed.confidenceLabel ||
+      (lowestPracticed.reliable ? "Useful evidence" : "Early signal");
+    const topErrorCopy = lowestPracticed.topError
+      ? " The most common repair is " +
+        lowestPracticed.topError.label.toLowerCase() +
+        "."
+      : "";
+
+    prioritySkill = lowestPracticed.skill;
+    source = "practice";
+    sourceLabel = "PRACTICE-ADAPTED PLAN";
+    reason =
+      "Recent " +
+      lowestPracticed.label.toLowerCase() +
+      " mastery is " +
+      masteryValue +
+      "% with " +
+      confidenceCopy.toLowerCase() +
+      " across " +
+      lowestPracticed.attempts +
+      " attempts, so this skill receives the next focused session." +
+      topErrorCopy;
+    evidence =
+      lowestPracticed.attempts +
+      " recent " +
+      lowestPracticed.label.toLowerCase() +
+      " attempts · " +
+      masteryValue +
+      "% mastery · " +
+      confidenceCopy +
+      " · " +
+      lowestPracticed.trend +
+      " trend · " +
+      lowestPracticed.source;
+  } else if (
+    assessmentSkill &&
+    assessmentItemCount >= 2 &&
+    Number.isFinite(assessmentScore) &&
+    assessmentScore < 90
+  ) {
+    prioritySkill = assessmentSkill;
+    source = "assessment";
+    sourceLabel = "ASSESSMENT-ADAPTED PLAN";
+    reason =
+      formatScholarSkill(assessmentSkill) +
+      " is the lowest early placement signal across " +
+      assessmentItemCount +
+      " answered items. Real practice will replace this estimate as stronger evidence arrives.";
+    evidence =
+      "Placement assessment · " +
+      (Number(scholarProfile.answeredCount) || 0) +
+      " answered questions";
+  } else if (
+    lowestPracticed &&
+    (Number.isFinite(lowestPracticed.masteryScore)
+      ? lowestPracticed.masteryScore >= 88
+      : lowestPracticed.accuracy >= 85)
+  ) {
+    reason =
+      "Your recent practised skills are performing well, so the route follows your chosen " +
+      formatScholarSkill(preferenceSkill).toLowerCase() +
+      " focus instead of inventing a weakness.";
+    evidence =
+      totalPracticeAttempts +
+      " recent practice attempts · learner preference retained";
+  }
+
+  const focusLabel = formatScholarSkill(prioritySkill);
+  const sessionMinutes = getSessionMinutes();
+  const practiceCount = getSessionPracticeCount(sessionMinutes);
+  const dueCount = getDueWords().length;
+  const stepsBySkill = {
+    vocabulary: [
+      "Review " + practiceCount + " priority words",
+      "Answer active-recall questions",
+      "Save missed words for the next review"
+    ],
+    listening: [
+      "Hear Mandarin before seeing the answer",
+      "Connect sound and tone to meaning",
+      "Replay and repair missed sounds"
+    ],
+    reading: [
+      "Recall meaning from Chinese",
+      "Read the current examples in context",
+      "Save uncertain words for review"
+    ],
+    grammar: [
+      "Find the sentence that is wrong",
+      "Study the corrected structure",
+      "Retry the weak grammar rule"
+    ],
+    hanzi: [
+      "Recall the Chinese characters",
+      "Connect each form to sound",
+      "Review the Hanzi you miss"
+    ],
+    production: [
+      "Enter a guided real-life roleplay",
+      "Choose replies that sound natural",
+      "Repeat the model Chinese aloud"
+    ]
+  };
+
+  return {
+    prioritySkill,
+    focusLabel,
+    selectedLevel:
+      learnerSnapshot &&
+      learnerSnapshot.recommendation &&
+      learnerSnapshot.recommendation.selectedLevel
+        ? learnerSnapshot.recommendation.selectedLevel
+        : selectedLevel,
+    source,
+    sourceLabel,
+    reason,
+    evidence,
+    goalLabel,
+    interestLabel,
+    minutes: sessionMinutes,
+    practiceCount,
+    dueCount,
+    steps: stepsBySkill[prioritySkill] || stepsBySkill.vocabulary
+  };
 }
 
 function renderScholarStatus(dueWords) {
@@ -2700,10 +5499,7 @@ function renderDailyObjectiveProgress() {
   ensureDailyActivity();
 
   const activity = progress.dailyActivity;
-  const completedObjectives =
-    Number(activity.words >= 10) +
-    Number(activity.quizzes >= 1) +
-    Number(activity.grammarReviews >= 1);
+  const completedObjectives = activity.planMissions.length;
   const percentage = Math.round((completedObjectives / 3) * 100);
 
   elements.todayObjectiveStatus.textContent =
@@ -2716,12 +5512,18 @@ function renderDailyObjectiveProgress() {
 }
 
 function renderPersonalizedQuestLine(dueWords) {
-  const minutes = personalization.dailyMinutes;
-  const durations = minutes === 5 ? [2, 1, 2] : minutes === 20 ? [8, 6, 6] : [4, 3, 3];
-  const focus = personalization.focusSkill;
-  const focusLabel = PERSONALIZATION_LABELS.focusSkill[focus];
+  const adaptivePlan = getAdaptiveStudyPlan();
+  const minutes = adaptivePlan.minutes;
+  const durations =
+    minutes <= 5
+      ? [2, 1, 2]
+      : minutes >= 20
+        ? [Math.ceil(minutes * 0.4), Math.ceil(minutes * 0.3), Math.floor(minutes * 0.3)]
+        : [4, 3, 3];
+  const focus = adaptivePlan.prioritySkill;
+  const focusLabel = adaptivePlan.focusLabel;
   const interestLabel = PERSONALIZATION_LABELS.interest[personalization.interest];
-  const practiceCount = getPersonalizedPracticeCount();
+  const practiceCount = adaptivePlan.practiceCount;
   let order = [
     elements.todayCourseCard,
     elements.todayReviewCard,
@@ -2730,9 +5532,9 @@ function renderPersonalizedQuestLine(dueWords) {
 
   elements.todayPlanTitle.textContent = "More ways to practise";
   elements.todayPlanMeta.textContent =
-    "Optional · " + focusLabel + " · " + interestLabel;
+    adaptivePlan.sourceLabel + " · " + focusLabel + " · " + interestLabel;
   elements.todayCourseType.textContent =
-    (focus === "characters" ? "CHARACTER PATH" : "CORE LESSON") +
+    (focus === "hanzi" ? "CHARACTER PATH" : "CORE LESSON") +
     " · " +
     durations[0] +
     " MIN";
@@ -2744,7 +5546,7 @@ function renderPersonalizedQuestLine(dueWords) {
   elements.todayConversationType.textContent =
     (focus === "listening"
       ? "LISTENING + RESPONSE"
-      : focus === "speaking"
+      : focus === "production"
         ? "SPEAKING MISSION"
         : "USE YOUR CHINESE") +
     " · " +
@@ -2757,7 +5559,7 @@ function renderPersonalizedQuestLine(dueWords) {
       elements.todayReviewCard,
       elements.todayConversationCard
     ];
-  } else if (["listening", "speaking"].includes(focus)) {
+  } else if (["listening", "production"].includes(focus)) {
     order = [
       elements.todayConversationCard,
       elements.todayCourseCard,
@@ -2773,7 +5575,7 @@ function renderPersonalizedQuestLine(dueWords) {
     elements.todayReviewDetail.textContent =
       "Practise sentence structure with immediate explanations and corrections.";
     elements.todayReviewButton.textContent = "Start grammar quest";
-  } else if (focus === "characters") {
+  } else if (focus === "hanzi") {
     elements.todayCourseDetail.textContent =
       "Meet the next words through Hanzi, sound, meaning, and useful examples.";
   }
@@ -2792,17 +5594,16 @@ function renderPersonalizedQuestLine(dueWords) {
 }
 
 function renderPersonalizedPrimaryMission() {
-  if (personalization.focusSkill === "grammar") {
+  const adaptivePlan = getAdaptiveStudyPlan();
+
+  if (adaptivePlan.prioritySkill === "grammar") {
     elements.todayTitle.textContent = elements.todayReviewTitle.textContent;
     elements.todayDescription.textContent = elements.todayReviewDetail.textContent;
     elements.todayPrimaryButton.textContent = elements.todayReviewButton.textContent;
     return;
   }
 
-  if (
-    learningGoal === "everyday" ||
-    ["listening", "speaking"].includes(personalization.focusSkill)
-  ) {
+  if (["listening", "production"].includes(adaptivePlan.prioritySkill)) {
     elements.todayTitle.textContent = elements.todayConversationTitle.textContent;
     elements.todayDescription.textContent =
       elements.todayConversationDetail.textContent;
@@ -2821,11 +5622,7 @@ function formatPossessive(name) {
 }
 
 function getPersonalizedPracticeCount() {
-  return personalization.dailyMinutes === 5
-    ? 5
-    : personalization.dailyMinutes === 20
-      ? 15
-      : 10;
+  return getSessionPracticeCount(getSessionMinutes());
 }
 
 function renderJourneyRoute(coursePercentage, courseComplete, nextUnit) {
@@ -3506,14 +6303,21 @@ function completeFoundationLesson(lesson) {
 
   ensureDailyActivity();
   progress.dailyActivity.words += newWordCount;
+  if (activeDailyPathMissionId) {
+    recordAdaptiveTodayMissionCompletion(activeDailyPathMissionId);
+    activeDailyPathMissionId = "";
+  }
   progress.bonusXp += 40;
   saveProgress();
+  markFirstLessonCompleted("foundations");
   if (window.CFZMotion) {
     window.CFZMotion.react("complete", elements.foundationFocusStage);
   }
 }
 
 function startTodayPrimaryAction() {
+  const adaptivePlan = getAdaptiveStudyPlan();
+
   if (learnerPath === "beginner") {
     if (areFoundationsComplete()) {
       showView("learn-view");
@@ -3523,20 +6327,23 @@ function startTodayPrimaryAction() {
     return;
   }
 
-  if (
-    personalization.focusSkill === "grammar" ||
-    (scholarProfile && scholarProfile.weakestSkill === "grammar")
-  ) {
+  if (adaptivePlan.prioritySkill === "grammar") {
     startTodayReview();
     return;
   }
 
-  if (
-    learningGoal === "everyday" ||
-    ["listening", "speaking"].includes(personalization.focusSkill) ||
-    (scholarProfile &&
-      ["listening", "production"].includes(scholarProfile.weakestSkill))
-  ) {
+  if (adaptivePlan.prioritySkill === "listening") {
+    startPractice({
+      scope: "all",
+      mode: "listening",
+      review: false,
+      kind: "practice",
+      count: adaptivePlan.practiceCount
+    });
+    return;
+  }
+
+  if (adaptivePlan.prioritySkill === "production") {
     startConversation();
     return;
   }
@@ -3558,16 +6365,15 @@ function startTodayCourseAction() {
 }
 
 function startTodayReview() {
-  if (
-    personalization.focusSkill === "grammar" ||
-    (scholarProfile && scholarProfile.weakestSkill === "grammar")
-  ) {
+  const adaptivePlan = getAdaptiveStudyPlan();
+
+  if (adaptivePlan.prioritySkill === "grammar") {
     startPractice({
       scope: grammarBand ? grammarBand.id : "grammar",
       mode: "grammar",
       review: false,
       kind: "grammar",
-      count: getPersonalizedPracticeCount()
+      count: adaptivePlan.practiceCount
     });
     return;
   }
@@ -3578,7 +6384,7 @@ function startTodayReview() {
       mode: "mixed",
       review: true,
       kind: "practice",
-      count: getPersonalizedPracticeCount()
+      count: adaptivePlan.practiceCount
     });
     return;
   }
@@ -4434,6 +7240,7 @@ function changeLevel() {
   };
   elements.wordSearch.value = "";
   progress = loadProgress();
+  learnerProfileV2 = initializeLearnerProfileV2();
   bootstrap();
 }
 
@@ -4494,6 +7301,11 @@ async function bootstrap() {
     });
     migrateSeenWordsToSrs();
     initializeFoundationState();
+    await Promise.all([
+      syncBackendLearningSummary(),
+      loadTutorCapability(),
+      syncLearnerProfileV2()
+    ]);
 
     renderPracticeScopes();
     renderAll();
@@ -4502,13 +7314,11 @@ async function bootstrap() {
     elements.mainContent.classList.remove("hidden");
     elements.bottomNav.classList.remove("hidden");
     const initialView =
-      pendingViewAfterBootstrap ||
-      (!learningGoal
-        ? "goal-setup-view"
-        : !learnerPath
-          ? "learner-start-view"
-          : "today-view");
+      pendingViewAfterBootstrap || getOnboardingInitialView();
     pendingViewAfterBootstrap = null;
+    if (initialView === "path-ready-view") {
+      renderPathReady();
+    }
     showView(initialView, {
       scroll: false
     });
@@ -4606,9 +7416,56 @@ function renderAll() {
   renderConversationCard();
   renderReviewCard();
   renderGrammarReviewCard();
+  renderPracticeRecommendation();
   renderBrainAnalysis();
   renderProgress();
   renderProductScreens();
+}
+
+function renderPracticeRecommendation() {
+  const plan = getAdaptiveStudyPlan();
+  const actionLabels = {
+    vocabulary: "Start vocabulary focus",
+    listening: "Start listening focus",
+    reading: "Start reading focus",
+    grammar: "Start grammar repair",
+    hanzi: "Start Hanzi focus",
+    production: "Start conversation"
+  };
+  const recommendationCard =
+    elements.practiceRecommendationTitle.closest(".practice-recommendation");
+
+  if (recommendationCard) {
+    recommendationCard.dataset.planSource = plan.source;
+  }
+
+  if (plan.source === "review" && plan.dueCount > 0) {
+    const wordLabel = plan.dueCount === 1 ? "word" : "words";
+    const planLevel = plan.selectedLevel || selectedLevel || "hsk1";
+    const level =
+      LEVELS[planLevel] && LEVELS[planLevel].label
+        ? LEVELS[planLevel].label
+        : planLevel.toUpperCase();
+
+    elements.practiceRecommendationSource.textContent = "DUE FOR REVIEW";
+    elements.practiceRecommendationTitle.textContent =
+      plan.dueCount + " " + wordLabel + " are ready";
+    elements.practiceRecommendationReason.textContent =
+      "Review them now before they become harder to recall.";
+    elements.practiceRecommendationEvidence.textContent =
+      plan.dueCount + " due \u00b7 " + level;
+    elements.practiceRecommendationButton.textContent =
+      "Review " + plan.dueCount + " " + wordLabel;
+    return;
+  }
+
+  elements.practiceRecommendationSource.textContent = plan.sourceLabel;
+  elements.practiceRecommendationTitle.textContent =
+    plan.focusLabel + " is your next best practice";
+  elements.practiceRecommendationReason.textContent = plan.reason;
+  elements.practiceRecommendationEvidence.textContent = plan.evidence;
+  elements.practiceRecommendationButton.textContent =
+    actionLabels[plan.prioritySkill] || "Start recommended practice";
 }
 
 function renderMasterySystem() {
@@ -4632,36 +7489,39 @@ function renderMasterySystem() {
     ? (nextRank.minimum - xp).toLocaleString() + " XP to " + nextRank.name
     : "Highest mastery rank reached";
 
-  const activity = progress.dailyActivity;
-  const wordsDone = Math.min(activity.words, 10);
-  const quizzesDone = Math.min(activity.quizzes, 1);
-  const grammarDone = Math.min(activity.grammarReviews, 1);
-  const completedMissions =
-    Number(wordsDone >= 10) +
-    Number(quizzesDone >= 1) +
-    Number(grammarDone >= 1);
+  const todayPlan = getAdaptiveTodayPlan(getCurrentTodayContext());
+  const focusMission = todayPlan.missions[0];
+  const repairMission = todayPlan.missions[1];
+  const growthMission = todayPlan.missions[2];
 
-  elements.missionCompletion.textContent = completedMissions + "/3 complete";
+  elements.missionWords.querySelector("strong").textContent =
+    focusMission.title;
+  elements.missionQuiz.querySelector("strong").textContent =
+    repairMission.title;
+  elements.missionGrammar.querySelector("strong").textContent =
+    growthMission.title;
+  elements.missionCompletion.textContent =
+    todayPlan.completedCount + "/3 complete";
   renderMissionState(
     elements.missionWords,
     elements.missionWordsStatus,
-    wordsDone,
-    10,
-    "word"
+    Number(focusMission.completed),
+    1,
+    "mission"
   );
   renderMissionState(
     elements.missionQuiz,
     elements.missionQuizStatus,
-    quizzesDone,
+    Number(repairMission.completed),
     1,
-    "challenge"
+    "mission"
   );
   renderMissionState(
     elements.missionGrammar,
     elements.missionGrammarStatus,
-    grammarDone,
+    Number(growthMission.completed),
     1,
-    "repair"
+    "mission"
   );
 }
 
@@ -4669,7 +7529,7 @@ function renderMissionState(card, status, value, target, noun) {
   const complete = value >= target;
   card.classList.toggle("complete", complete);
   status.textContent = complete
-    ? "Mission complete · +50 XP"
+    ? "Mission complete · +60 XP"
     : value + "/" + target + " " + noun + (target === 1 ? "" : "s") + " today";
 }
 
@@ -4796,8 +7656,24 @@ function ensureDailyActivity() {
       words: 0,
       quizzes: 0,
       grammarReviews: 0,
-      awarded: []
+      awarded: [],
+      planMissions: [],
+      varietyPlan: null
     };
+    return;
+  }
+
+  if (!Array.isArray(progress.dailyActivity.awarded)) {
+    progress.dailyActivity.awarded = [];
+  }
+  if (!Array.isArray(progress.dailyActivity.planMissions)) {
+    progress.dailyActivity.planMissions = [];
+  }
+  if (
+    !progress.dailyActivity.varietyPlan ||
+    typeof progress.dailyActivity.varietyPlan !== "object"
+  ) {
+    progress.dailyActivity.varietyPlan = null;
   }
 }
 
@@ -4930,8 +7806,12 @@ function renderUnits() {
   const nextUnitIndex = curriculum.units.findIndex(function (unit) {
     return unit.id === nextUnit.id;
   });
-  const currentChapterIndex = Math.floor(Math.max(0, nextUnitIndex) / 10);
-  const chapterCount = Math.ceil(curriculum.units.length / 10);
+  const currentChapterIndex = Math.floor(
+    Math.max(0, nextUnitIndex) / PATH_CHAPTER_SIZE
+  );
+  const chapterCount = Math.ceil(
+    curriculum.units.length / PATH_CHAPTER_SIZE
+  );
 
   if (
     selectedChapterIndex === null ||
@@ -4941,8 +7821,11 @@ function renderUnits() {
     selectedChapterIndex = currentChapterIndex;
   }
 
-  const chapterStartIndex = selectedChapterIndex * 10;
-  const chapterUnits = curriculum.units.slice(chapterStartIndex, chapterStartIndex + 10);
+  const chapterStartIndex = selectedChapterIndex * PATH_CHAPTER_SIZE;
+  const chapterUnits = curriculum.units.slice(
+    chapterStartIndex,
+    chapterStartIndex + PATH_CHAPTER_SIZE
+  );
   const chapterStart = chapterStartIndex + 1;
   const chapterEnd = chapterStartIndex + chapterUnits.length;
   const realmName = REALM_NAMES[selectedChapterIndex] || "Mastery Realm";
@@ -5022,15 +7905,16 @@ function renderUnits() {
           !completed &&
           !current &&
           !hasUnitLearningEvidence(unit);
+        const checkpoint = index === chapterUnits.length - 1;
         const stateClass = completed
           ? " completed"
           : current
-            ? " current" + (resumable ? " resumable" : "")
+            ? " current recommended" + (resumable ? " resumable" : "")
             : resumable
               ? " resumable"
               : locked
                 ? " locked"
-                : " upcoming";
+                : " optional";
         const status = completed
           ? "Mastered ✓"
           : resumable
@@ -5048,7 +7932,9 @@ function renderUnits() {
                 : "Continue quest"
               : locked
                 ? "Locked · Complete Unit " + nextUnit.order
-                : "Ready to explore";
+                : checkpoint
+                  ? "Optional chapter checkpoint"
+                  : "Optional practice";
         const alignment = ["path-left", "path-right", "path-left", "path-right"][
           index % 4
         ];
@@ -5064,8 +7950,10 @@ function renderUnits() {
           : getUnitDisplayTitle(unit);
         const nodeKicker = journeyActivity
           ? journeyActivity.type.toUpperCase() + " · UNIT " + unit.order
-          : goldLesson
-            ? "COMPLETE LESSON · UNIT " + unit.order
+          : checkpoint
+            ? "CHAPTER CHECKPOINT · UNIT " + unit.order
+            : goldLesson
+              ? "COMPLETE LESSON · UNIT " + unit.order
             : "UNIT " + unit.order + " · " + landmark.name.toUpperCase();
         const primaryAttributes = locked
           ? ' disabled aria-disabled="true"'
@@ -5090,6 +7978,7 @@ function renderUnits() {
         const cardMarkup =
           '<button class="unit-card' +
           stateClass +
+          (checkpoint ? " checkpoint" : "") +
           '" type="button"' +
           primaryAttributes +
           (current ? ' aria-current="step"' : "") +
@@ -5164,12 +8053,32 @@ function renderUnits() {
     completedInChapter +
     " of " +
     chapterUnits.length +
-    " seals collected</p></div></footer>" +
+    " seals collected</p><button class=\"realm-reward-button\" type=\"button\" data-realm-reward=\"" +
+    selectedChapterIndex +
+    "\"" +
+    (chapterComplete ? "" : " disabled") +
+    ">" +
+    (chapterComplete
+      ? "Open " + escapeHtml(realmName) + " bonus conversation"
+      : "Complete all 5 stages to unlock the conversation") +
+    "</button></div></footer>" +
     "</div></div>";
+
+  Array.from(
+    elements.unitGrid.querySelectorAll("[data-realm-reward]")
+  ).forEach(function (button) {
+    button.addEventListener("click", launchRealmReward);
+  });
+}
+
+function launchRealmReward() {
+  startConversation();
 }
 
 function changeChapter(direction) {
-  const chapterCount = Math.ceil(curriculum.units.length / 10);
+  const chapterCount = Math.ceil(
+    curriculum.units.length / PATH_CHAPTER_SIZE
+  );
   selectedChapterIndex = Math.max(
     0,
     Math.min(chapterCount - 1, selectedChapterIndex + direction)
@@ -5183,7 +8092,9 @@ function showCurrentChapter() {
     return unit.id === nextUnit.id;
   });
 
-  selectedChapterIndex = Math.floor(Math.max(0, nextUnitIndex) / 10);
+  selectedChapterIndex = Math.floor(
+    Math.max(0, nextUnitIndex) / PATH_CHAPTER_SIZE
+  );
   renderUnits();
 }
 
@@ -5409,17 +8320,11 @@ function buildPersonalizedGuidedSequence(unit) {
 
 function renderPersonalizedLessonBrief(unit) {
   const weakWords = getUnitWeakWords(unit);
-  const preferenceSkill = mapPersonalizationFocusToSkill(
-    personalization.focusSkill
-  );
-  const primarySkill =
-    scholarProfile && scholarProfile.weakestSkill
-      ? scholarProfile.weakestSkill
-      : preferenceSkill;
+  const adaptivePlan = getAdaptiveStudyPlan();
+  const primarySkill = adaptivePlan.prioritySkill;
   const focusLabel = formatScholarSkill(primarySkill);
   const interestLabel =
     PERSONALIZATION_LABELS.interest[personalization.interest];
-  const goal = LEARNING_GOALS[learningGoal] || LEARNING_GOALS.both;
   const learnerName = personalization.displayName || "Scholar";
   let reason;
   let evidence;
@@ -5436,21 +8341,13 @@ function renderPersonalizedLessonBrief(unit) {
       weakWords.length +
       (weakWords.length === 1 ? " weak word" : " weak words") +
       " prioritized";
-  } else if (scholarProfile) {
-    reason =
-      focusLabel +
-      " is currently your clearest growth opportunity. This unit keeps that skill visible while building the next ten words.";
-    evidence = "Assessment + practice";
   } else {
     reason =
-      "This " +
+      adaptivePlan.reason +
+      " This " +
       LEVELS[selectedLevel].label +
-      " unit matches your " +
-      goal.label.toLowerCase() +
-      " goal and your chosen " +
-      focusLabel.toLowerCase() +
-      " focus.";
-    evidence = "Level + preferences";
+      " unit keeps that focus visible while you build the next word set.";
+    evidence = adaptivePlan.evidence;
   }
 
   const routeCopy = {
@@ -5520,10 +8417,9 @@ function renderPersonalizedLessonBrief(unit) {
 
 function isGoldStandardLessonUnit(unit) {
   return Boolean(
-    selectedLevel === "hsk1" &&
-      unit &&
+    unit &&
       unit.lesson &&
-      unit.lesson.version === "gold-standard-1" &&
+      /^gold-standard-\d+$/.test(String(unit.lesson.version || "")) &&
       Array.isArray(unit.lesson.stageOrder)
   );
 }
@@ -5560,10 +8456,18 @@ function createGoldLessonState(unit = activeUnit) {
     completedBuildIds: [],
     buildFeedback: "",
     dialogueAnswer: null,
+    checkpointAnswer: null,
     productionText: "",
     productionChecks: checklist.map(function () {
       return false;
     }),
+    tutorStatus: "",
+    tutorFeedback: null,
+    tutorError: "",
+    tutorSourceText: "",
+    pronunciationStatus: "",
+    pronunciationHeard: "",
+    pronunciationSimilarity: 0,
     completed: false,
     updatedAt: ""
   };
@@ -5578,9 +8482,16 @@ function loadGoldLessonState(unit) {
 
   if (
     !saved ||
-    typeof saved !== "object" ||
-    saved.lessonVersion !== unit.lesson.version
+    typeof saved !== "object"
   ) {
+    return freshState;
+  }
+
+  const canMigrate =
+    unit.lesson.generatedBy === "editorial-pilot" &&
+    saved.lessonVersion === "gold-standard-2";
+
+  if (saved.lessonVersion !== unit.lesson.version && !canMigrate) {
     return freshState;
   }
 
@@ -5777,6 +8688,11 @@ function loadGoldLessonState(unit) {
     dialogueAnswer: unit.lesson.dialogue.options.includes(saved.dialogueAnswer)
       ? saved.dialogueAnswer
       : null,
+    checkpointAnswer:
+      unit.lesson.checkpoint &&
+      unit.lesson.checkpoint.options.includes(saved.checkpointAnswer)
+        ? saved.checkpointAnswer
+        : null,
     productionText:
       typeof saved.productionText === "string"
         ? saved.productionText.slice(0, 100)
@@ -5787,6 +8703,18 @@ function loadGoldLessonState(unit) {
           saved.productionChecks[index] === true
       );
     }),
+    pronunciationStatus:
+      typeof saved.pronunciationStatus === "string" &&
+      saved.pronunciationStatus === "complete"
+        ? "complete"
+        : "",
+    pronunciationHeard:
+      typeof saved.pronunciationHeard === "string"
+        ? saved.pronunciationHeard.slice(0, 100)
+        : "",
+    pronunciationSimilarity: Number.isFinite(saved.pronunciationSimilarity)
+      ? Math.max(0, Math.min(100, saved.pronunciationSimilarity))
+      : 0,
     completed: saved.completed === true,
     updatedAt: typeof saved.updatedAt === "string" ? saved.updatedAt : ""
   };
@@ -5875,6 +8803,8 @@ function renderGoldLesson() {
     renderGoldBuildStage(stage);
   } else if (stageId === "dialogue") {
     renderGoldDialogueStage(stage);
+  } else if (stageId === "checkpoint") {
+    renderGoldCheckpointStage(stage);
   } else {
     renderGoldProduceStage(stage);
   }
@@ -5934,10 +8864,41 @@ function renderGoldWordsStage(stage) {
       .map(function (word) {
         const learned = goldLessonState.learnedWordIds.includes(word.id);
         const priority = getWordPriorityScore(word) > 0;
+        const example = word.example || null;
+        const expanded = learned && activeGoldWordContextId === word.id;
+        const wordContext = expanded
+          ? '<span class="gold-word-context">' +
+            (example
+              ? '<span class="gold-word-example"><strong>' +
+                escapeHtml(example.hanzi) +
+                "</strong><small>" +
+                escapeHtml(example.pinyin) +
+                "</small><em>" +
+                escapeHtml(example.meaning) +
+                "</em></span>"
+              : "") +
+            (word.collocation
+              ? '<span class="gold-word-usage"><b>USE IT</b><strong>' +
+                escapeHtml(word.collocation) +
+                "</strong></span>"
+              : "") +
+            (word.usageNote
+              ? '<span class="gold-word-note">' +
+                escapeHtml(word.usageNote) +
+                "</span>"
+              : "") +
+            (word.confusedWith
+              ? '<span class="gold-word-contrast"><b>NOTICE</b>' +
+                escapeHtml(word.confusedWith) +
+                "</span>"
+              : "") +
+            "</span>"
+          : "";
 
         return (
           '<button class="gold-word-card' +
           (learned ? " complete" : "") +
+          (expanded && (example || word.usageNote) ? " expanded" : "") +
           (priority ? " priority" : "") +
           '" type="button" data-gold-word-id="' +
           escapeAttribute(word.id) +
@@ -5949,7 +8910,9 @@ function renderGoldWordsStage(stage) {
           escapeHtml(word.meaning) +
           "</small></span><b>" +
           (learned ? "Learned ✓" : priority ? "Priority · Hear" : "Hear + learn") +
-          "</b></button>"
+          "</b>" +
+          wordContext +
+          "</button>"
         );
       })
       .join("") +
@@ -6551,21 +9514,131 @@ function renderGoldDialogueStage(stage) {
     "</div>";
 }
 
+function renderGoldCheckpointStage(stage) {
+  const selectedAnswer = goldLessonState.checkpointAnswer;
+  const correct = selectedAnswer === stage.answer;
+
+  elements.goldLessonContent.innerHTML =
+    '<div class="gold-stage-intro"><span aria-hidden="true">试</span><div><small>ONE LAST RELATIONSHIP CHECK</small><p>' +
+    escapeHtml(stage.instruction) +
+    "</p></div></div>" +
+    '<article class="gold-checkpoint-card"><h3>' +
+    escapeHtml(stage.question) +
+    '</h3><div class="gold-dialogue-options">' +
+    stage.options
+      .map(function (option, index) {
+        const selected = selectedAnswer === option;
+
+        return (
+          '<button class="' +
+          (selected ? (option === stage.answer ? "correct" : "incorrect") : "") +
+          '" type="button" data-gold-checkpoint-answer="' +
+          escapeAttribute(option) +
+          '"><span>' +
+          String.fromCharCode(65 + index) +
+          "</span>" +
+          escapeHtml(option) +
+          "</button>"
+        );
+      })
+      .join("") +
+    "</div>" +
+    (selectedAnswer
+      ? '<div class="gold-checkpoint-feedback ' +
+        (correct ? "correct" : "incorrect") +
+        '"><strong>' +
+        (correct ? "Relationship understood" : "Compare the two relationships") +
+        "</strong><p>" +
+        escapeHtml(correct ? stage.explanation : stage.contrast || stage.explanation) +
+        "</p></div>"
+      : "") +
+    "</article>";
+}
+
 function renderGoldProduceStage(stage) {
   const productionReady = isGoldProductionReady();
+  const unitVocabularyProgress = getGoldUnitVocabularyProgress(stage);
+  const productionAnalysis = getGoldProductionAnalysis(stage);
+  const unitContext =
+    stage.unitContext && typeof stage.unitContext === "object"
+      ? '<section class="gold-unit-context"><small>APPLY IT TO THIS UNIT</small><strong>' +
+        escapeHtml(stage.unitContext.title || activeUnit.title) +
+        "</strong><p>" +
+        escapeHtml(stage.unitContext.description || activeUnit.description) +
+        "</p></section>"
+      : "";
+  const pronunciationResult =
+    goldLessonState.pronunciationStatus === "complete"
+      ? '<p class="gold-pronunciation-result ' +
+        (goldLessonState.pronunciationSimilarity >= 80 ? "matched" : "") +
+        '"><strong>Browser heard: ' +
+        escapeHtml(goldLessonState.pronunciationHeard || "No transcript") +
+        "</strong><span>Transcript match " +
+        goldLessonState.pronunciationSimilarity +
+        "% · this does not score tones.</span></p>"
+      : goldLessonState.pronunciationStatus === "listening"
+        ? '<p class="gold-pronunciation-result"><strong>Listening…</strong><span>Read the model sentence aloud.</span></p>'
+        : goldLessonState.pronunciationStatus
+          ? '<p class="gold-pronunciation-result"><strong>' +
+            escapeHtml(goldLessonState.pronunciationStatus) +
+            "</strong></p>"
+          : "";
+  const unitVocabularyMarkup = unitVocabularyProgress.words.length
+    ? '<section class="gold-unit-vocabulary"><div><small>UNIT VOCABULARY CHALLENGE</small><strong>Use ' +
+      unitVocabularyProgress.minimum +
+      " different words from this unit</strong><span>" +
+      unitVocabularyProgress.matched.length +
+      " detected · " +
+      unitVocabularyProgress.minimum +
+      ' required</span></div><div class="gold-unit-vocabulary-chips">' +
+      unitVocabularyProgress.words
+        .map(function (word) {
+          const matched = unitVocabularyProgress.matched.some(function (
+            candidate
+          ) {
+            return candidate.id === word.id;
+          });
+
+          return (
+            '<span class="' +
+            (matched ? "matched" : "") +
+            '" data-unit-word-id="' +
+            escapeAttribute(word.id) +
+            '" title="' +
+            escapeAttribute(word.meaning) +
+            '"><b>' +
+            escapeHtml(word.hanzi) +
+            "</b><small>" +
+            escapeHtml(word.pinyin) +
+            "</small></span>"
+          );
+        })
+        .join("") +
+      "</div></section>"
+    : "";
 
   elements.goldLessonContent.innerHTML =
     '<div class="gold-production-layout"><article class="gold-production-frame"><small>YOUR SPEAKING FRAME</small><strong>' +
     escapeHtml(stage.frame) +
     '</strong><button type="button" data-gold-speak="' +
     escapeAttribute(stage.model) +
-    '">🔊 Hear a model</button></article><div class="gold-production-work"><label for="gold-production-input">' +
+    '">🔊 Hear a model</button><button class="gold-pronunciation-button" type="button" data-gold-pronunciation="' +
+    escapeAttribute(stage.model) +
+    '">🎙 Quick transcript check</button>' +
+    pronunciationResult +
+    '<small class="gold-pronunciation-note">Hear the model to open Speaking Studio for Azure accuracy, fluency, completeness, word, and phoneme feedback. Quick transcript check remains a browser-only fallback. Azure does not return a separate Mandarin tone score.</small></article><div class="gold-production-work">' +
+    unitContext +
+    '<label for="gold-production-input">' +
     escapeHtml(stage.inputLabel || "Write your answer") +
-    '</label><textarea id="gold-production-input" data-gold-production-input rows="3" maxlength="100" placeholder="' +
+    '</label><textarea id="gold-production-input" data-gold-production-input rows="4" maxlength="240" placeholder="' +
     escapeAttribute(stage.placeholder || stage.frame) +
     '">' +
     escapeHtml(goldLessonState.productionText) +
-    '</textarea><div class="gold-production-checklist">' +
+    "</textarea>" +
+    unitVocabularyMarkup +
+    renderGoldProductionFeedback(productionAnalysis) +
+    renderGoldTutorPanel(stage) +
+    '<div class="gold-production-checklist">' +
     stage.checklist
       .map(function (item, index) {
         return (
@@ -6590,9 +9663,280 @@ function renderGoldProduceStage(stage) {
       : '<p class="gold-stage-status">' +
         escapeHtml(
           stage.readinessHint ||
-            "Complete your response and both speaking checks."
+            "Complete your response, use the required unit words, and finish both speaking checks."
         ) +
         "</p>");
+}
+
+function getGoldProductionAnalysis(stage) {
+  if (window.CfzLanguageTools) {
+    return window.CfzLanguageTools.analyzeProduction(
+      goldLessonState ? goldLessonState.productionText : "",
+      stage,
+      allWords
+    );
+  }
+
+  return {
+    matchedWords: [],
+    checks: [],
+    ready: false,
+    limitation:
+      "The offline language checker could not load. Refresh the page and try again."
+  };
+}
+
+function renderGoldProductionFeedback(analysis) {
+  const passedCount = analysis.checks.filter(function (check) {
+    return check.passed;
+  }).length;
+
+  return (
+    '<section class="gold-production-analysis" aria-live="polite"><div><small>OFFLINE STRUCTURE CHECK</small><strong>' +
+    passedCount +
+    "/" +
+    analysis.checks.length +
+    ' requirements ready</strong></div><ul>' +
+    analysis.checks
+      .map(function (check) {
+        return (
+          '<li class="' +
+          (check.passed ? "passed" : "missing") +
+          '"><span aria-hidden="true">' +
+          (check.passed ? "✓" : "○") +
+          "</span><div><strong>" +
+          escapeHtml(check.label) +
+          "</strong><small>" +
+          escapeHtml(check.detail) +
+          "</small></div></li>"
+        );
+      })
+      .join("") +
+    '</ul><p class="gold-production-limit">' +
+    escapeHtml(analysis.limitation) +
+    "</p></section>"
+  );
+}
+
+function renderGoldTutorPanel(stage) {
+  const productionText = goldLessonState
+    ? goldLessonState.productionText.trim()
+    : "";
+  const feedback = goldLessonState ? goldLessonState.tutorFeedback : null;
+  const status = goldLessonState ? goldLessonState.tutorStatus : "";
+  const canRequest = tutorCapability.enabled && productionText.length >= 2;
+  const providerLabel =
+    tutorCapability.provider === "ollama" ? "LOCAL OLLAMA" : "OPTIONAL AI";
+
+  let body = "";
+
+  if (!tutorCapability.enabled) {
+    body =
+      '<div class="gold-ai-tutor-empty"><p>' +
+      escapeHtml(tutorCapability.message) +
+      '</p><button type="button" disabled>AI tutor not configured</button><small>The offline structure check above remains fully available and does not need an AI model.</small></div>';
+  } else if (status === "loading") {
+    body =
+      '<div class="gold-ai-tutor-empty loading"><p>LÃ³ng is checking grammar, word choice, and naturalness.</p><button type="button" disabled><span class="gold-ai-spinner" aria-hidden="true"></span>Checking your Chineseâ€¦</button><small>Keep this lesson open while the local model responds.</small></div>';
+  } else if (status === "complete" && feedback) {
+    body = renderGoldTutorResult(feedback);
+  } else {
+    body =
+      '<div class="gold-ai-tutor-empty">' +
+      (status === "error"
+        ? '<p class="gold-ai-tutor-error">' +
+          escapeHtml(
+            goldLessonState.tutorError ||
+              "The tutor could not complete this request."
+          ) +
+          "</p>"
+        : '<p>Ask for a second opinion on whether your Chinese sounds natural, with a correction and one focused retry.</p>') +
+      '<button type="button" data-gold-tutor' +
+      (canRequest ? "" : " disabled") +
+      ">" +
+      (status === "error" ? "Try AI feedback again" : "Check with AI tutor") +
+      '</button><small>Your sentence travels from this page to Express, then only to the configured local Ollama model. It is not saved to lesson history.</small></div>';
+  }
+
+  return (
+    '<section class="gold-ai-tutor ' +
+    (tutorCapability.enabled ? "available" : "offline") +
+    '" aria-live="polite"><header><div><small>' +
+    providerLabel +
+    "</small><strong>Natural Chinese coach</strong></div><span>" +
+    escapeHtml(tutorCapability.enabled ? tutorCapability.model || "Ready" : "Off") +
+    "</span></header>" +
+    body +
+    "</section>"
+  );
+}
+
+function renderGoldTutorResult(feedback) {
+  const verdictLabels = {
+    natural: "Sounds natural",
+    understandable: "Understandable",
+    needs_revision: "Needs a revision"
+  };
+  const categoryLabels = {
+    word_choice: "Word choice",
+    word_order: "Word order",
+    grammar: "Grammar",
+    missing_word: "Missing word",
+    punctuation: "Punctuation",
+    naturalness: "Naturalness",
+    register: "Register"
+  };
+  const strengths = Array.isArray(feedback.strengths)
+    ? feedback.strengths
+    : [];
+  const issues = Array.isArray(feedback.issues) ? feedback.issues : [];
+  const practice = feedback.practice || {};
+
+  return (
+    '<div class="gold-ai-tutor-result"><div class="gold-ai-verdict ' +
+    escapeAttribute(feedback.verdict || "needs_revision") +
+    '"><span>' +
+    escapeHtml(verdictLabels[feedback.verdict] || "Tutor feedback") +
+    "</span><small>" +
+    escapeHtml((feedback.confidence || "low") + " confidence") +
+    "</small></div><p class=\"gold-ai-summary\">" +
+    escapeHtml(feedback.summary || "Review the suggestion below.") +
+    '</p><div class="gold-ai-sentence-grid"><article><small>CORRECTED</small><strong lang="zh-Hans">' +
+    escapeHtml(feedback.corrected || feedback.original || "") +
+    "</strong></article><article><small>NATURAL ALTERNATIVE</small><strong lang=\"zh-Hans\">" +
+    escapeHtml(feedback.naturalAlternative || feedback.corrected || "") +
+    "</strong></article></div>" +
+    (feedback.translation
+      ? '<p class="gold-ai-translation"><small>MEANING</small>' +
+        escapeHtml(feedback.translation) +
+        "</p>"
+      : "") +
+    (strengths.length
+      ? '<div class="gold-ai-strengths"><small>WHAT WORKED</small><ul>' +
+        strengths
+          .map(function (strength) {
+            return "<li>" + escapeHtml(strength) + "</li>";
+          })
+          .join("") +
+        "</ul></div>"
+      : "") +
+    (issues.length
+      ? '<div class="gold-ai-issues"><small>WHAT TO REPAIR</small>' +
+        issues
+          .map(function (issue) {
+            return (
+              '<article><span>' +
+              escapeHtml(categoryLabels[issue.category] || "Grammar") +
+              "</span><strong>" +
+              escapeHtml(issue.correction || issue.originalFragment || "") +
+              "</strong><p>" +
+              escapeHtml(issue.explanation || "") +
+              "</p></article>"
+            );
+          })
+          .join("") +
+        "</div>"
+      : "") +
+    (practice.prompt
+      ? '<details class="gold-ai-practice"><summary>Try one focused follow-up</summary><p>' +
+        escapeHtml(practice.prompt) +
+        "</p>" +
+        (practice.answer
+          ? '<div><small>MODEL ANSWER</small><strong lang="zh-Hans">' +
+            escapeHtml(practice.answer) +
+            "</strong></div>"
+          : "") +
+        "</details>"
+      : "") +
+    '<button class="gold-ai-again" type="button" data-gold-tutor>Check this sentence again</button><small class="gold-ai-advisory">AI feedback can be wrong. Use it as coaching, not as an official HSK score.</small></div>'
+  );
+}
+
+function updateGoldTutorPanel(stage) {
+  const container = elements.goldLessonContent.querySelector(".gold-ai-tutor");
+
+  if (!container) {
+    return;
+  }
+
+  const temporary = document.createElement("div");
+  temporary.innerHTML = renderGoldTutorPanel(stage);
+  container.replaceWith(temporary.firstElementChild);
+}
+
+function updateGoldProductionFeedback(stage) {
+  const container = elements.goldLessonContent.querySelector(
+    ".gold-production-analysis"
+  );
+
+  if (!container) {
+    return;
+  }
+
+  const temporary = document.createElement("div");
+  temporary.innerHTML = renderGoldProductionFeedback(
+    getGoldProductionAnalysis(stage)
+  );
+  container.replaceWith(temporary.firstElementChild);
+}
+
+function getGoldUnitVocabularyProgress(stage) {
+  const words =
+    stage && Array.isArray(stage.unitVocabulary)
+      ? stage.unitVocabulary.filter(function (word) {
+          return word && typeof word.hanzi === "string" && word.hanzi.trim();
+        })
+      : [];
+  const minimum =
+    stage && Number.isInteger(stage.unitWordMinimum)
+      ? Math.max(0, Math.min(stage.unitWordMinimum, words.length))
+      : 0;
+  const matched = window.CfzLanguageTools
+    ? window.CfzLanguageTools.getMatchedTargets(
+        goldLessonState ? goldLessonState.productionText : "",
+        words,
+        allWords
+      )
+    : [];
+
+  return { words, minimum, matched };
+}
+
+function updateGoldUnitVocabularyFeedback(stage) {
+  const challenge = elements.goldLessonContent.querySelector(
+    ".gold-unit-vocabulary"
+  );
+
+  if (!challenge) {
+    return;
+  }
+
+  const progress = getGoldUnitVocabularyProgress(stage);
+  const count = challenge.querySelector(
+    ".gold-unit-vocabulary > div:first-child > span"
+  );
+  const matchedIds = new Set(
+    progress.matched.map(function (word) {
+      return word.id;
+    })
+  );
+
+  if (count) {
+    count.textContent =
+      progress.matched.length +
+      " detected · " +
+      progress.minimum +
+      " required";
+  }
+
+  challenge
+    .querySelectorAll("[data-unit-word-id]")
+    .forEach(function (wordChip) {
+      wordChip.classList.toggle(
+        "matched",
+        matchedIds.has(wordChip.dataset.unitWordId)
+      );
+    });
 }
 
 function isGoldProductionReady() {
@@ -6600,50 +9944,9 @@ function isGoldProductionReady() {
     return false;
   }
 
-  const stage = activeUnit?.lesson?.produce;
-  const introduction = goldLessonState.productionText.replace(/\s+/g, "");
-  const requiredText =
-    stage && Array.isArray(stage.requiredText) ? stage.requiredText : [];
-  const requiredAny =
-    stage && Array.isArray(stage.requiredAny) ? stage.requiredAny : [];
-  const requiredGroups =
-    stage && Array.isArray(stage.requiredGroups) ? stage.requiredGroups : [];
-  const minimumLength =
-    stage && Number.isInteger(stage.minimumLength) ? stage.minimumLength : 4;
-  const requiredCharacters =
-    stage && Array.isArray(stage.requiredCharacters)
-      ? stage.requiredCharacters
-      : [];
-  const minimumCharacterCount =
-    stage && Number.isInteger(stage.minimumCharacterCount)
-      ? stage.minimumCharacterCount
-      : 0;
-  const requiredCharacterCount = Array.from(introduction).filter(function (
-    character
-  ) {
-    return requiredCharacters.includes(character);
-  }).length;
+  const analysis = getGoldProductionAnalysis(activeUnit?.lesson?.produce);
 
-  return (
-    introduction.length >= minimumLength &&
-    requiredCharacterCount >= minimumCharacterCount &&
-    requiredText.every(function (text) {
-      return introduction.includes(text);
-    }) &&
-    (!requiredAny.length ||
-      requiredAny.some(function (text) {
-        return introduction.includes(text);
-      })) &&
-    requiredGroups.every(function (group) {
-      return (
-        Array.isArray(group) &&
-        group.some(function (text) {
-          return introduction.includes(text);
-        })
-      );
-    }) &&
-    goldLessonState.productionChecks.every(Boolean)
-  );
+  return analysis.ready && goldLessonState.productionChecks.every(Boolean);
 }
 
 function canAdvanceGoldLessonStage() {
@@ -6710,6 +10013,10 @@ function canAdvanceGoldLessonStage() {
     return goldLessonState.dialogueAnswer === stage.answer;
   }
 
+  if (stageId === "checkpoint") {
+    return goldLessonState.checkpointAnswer === stage.answer;
+  }
+
   return isGoldProductionReady();
 }
 
@@ -6724,7 +10031,9 @@ function renderGoldLessonActions() {
   elements.goldLessonBackButton.disabled = goldLessonState.stageIndex === 0;
   elements.goldLessonNextButton.disabled = !canAdvanceGoldLessonStage();
   elements.goldLessonNextButton.textContent = lastStage
-    ? "Enter adaptive checkpoint →"
+    ? activeUnit.lesson.stageOrder[lastIndex] === "checkpoint"
+      ? "Finish with adaptive practice →"
+      : "Enter adaptive checkpoint →"
     : "Continue to " +
       GOLD_LESSON_STAGE_META[
         activeUnit.lesson.stageOrder[goldLessonState.stageIndex + 1]
@@ -6739,9 +10048,16 @@ function handleGoldLessonClick(event) {
   const listenButton = event.target.closest("[data-gold-listen-id]");
   const wordButton = event.target.closest("[data-gold-word-id]");
   const speakButton = event.target.closest("[data-gold-speak]");
+  const pronunciationButton = event.target.closest(
+    "[data-gold-pronunciation]"
+  );
+  const tutorButton = event.target.closest("[data-gold-tutor]");
   const tokenButton = event.target.closest("[data-gold-token]");
   const builtTokenButton = event.target.closest("[data-gold-built-token]");
   const dialogueButton = event.target.closest("[data-gold-dialogue-answer]");
+  const checkpointButton = event.target.closest(
+    "[data-gold-checkpoint-answer]"
+  );
   const numberDigitButton = event.target.closest("[data-gold-number-digit]");
   const numberHanziButton = event.target.closest("[data-gold-number-hanzi]");
   const timeClockButton = event.target.closest("[data-gold-time-clock]");
@@ -6754,6 +10070,11 @@ function handleGoldLessonClick(event) {
   const menuItemButton = event.target.closest("[data-gold-menu-item]");
   const routeClueButton = event.target.closest("[data-gold-route-clue]");
   const routeTargetButton = event.target.closest("[data-gold-route-target]");
+
+  if (tutorButton) {
+    requestGoldTutorFeedback();
+    return;
+  }
 
   if (listenButton) {
     const phraseId = listenButton.dataset.goldListenId;
@@ -6784,6 +10105,8 @@ function handleGoldLessonClick(event) {
     }
 
     const previousSeenCount = progress.seenWords.length;
+    activeGoldWordContextId =
+      activeGoldWordContextId === word.id ? "" : word.id;
     addUnique(goldLessonState.learnedWordIds, word.id);
     addUnique(progress.seenWords, word.id);
     if (!progress.wordMastery[word.id]) {
@@ -7217,9 +10540,176 @@ function handleGoldLessonClick(event) {
     return;
   }
 
+  if (checkpointButton) {
+    const stage = activeUnit.lesson.checkpoint;
+    const answer = checkpointButton.dataset.goldCheckpointAnswer;
+    const correct = answer === stage.answer;
+    goldLessonState.checkpointAnswer = answer;
+
+    if (window.CFZLearningModel) {
+      window.CFZLearningModel.recordEvent({
+        skill: "grammar",
+        level: selectedLevel,
+        source: "lesson-checkpoint",
+        itemId: activeUnit.id + "-checkpoint",
+        correct
+      });
+    }
+
+    saveGoldLessonState();
+    renderGoldLesson();
+    return;
+  }
+
+  if (pronunciationButton) {
+    startGoldPronunciationCheck(
+      pronunciationButton.dataset.goldPronunciation
+    );
+    return;
+  }
+
   if (speakButton) {
     speakWord(speakButton.dataset.goldSpeak);
   }
+}
+
+async function requestGoldTutorFeedback() {
+  if (!goldLessonState || !activeUnit?.lesson?.produce) {
+    return;
+  }
+
+  const text = goldLessonState.productionText.trim();
+  const stage = activeUnit.lesson.produce;
+
+  if (!tutorCapability.enabled || text.length < 2) {
+    return;
+  }
+
+  goldLessonState.tutorStatus = "loading";
+  goldLessonState.tutorFeedback = null;
+  goldLessonState.tutorError = "";
+  goldLessonState.tutorSourceText = text;
+  renderGoldLesson();
+
+  try {
+    const grammarFocus = [
+      stage.frame,
+      Array.isArray(stage.grammarMarkers)
+        ? stage.grammarMarkers.join(" / ")
+        : ""
+    ]
+      .filter(Boolean)
+      .join(" Â· ")
+      .slice(0, 160);
+    const targetVocabulary = Array.isArray(stage.unitVocabulary)
+      ? stage.unitVocabulary
+          .map(function (word) {
+            return word && typeof word.hanzi === "string" ? word.hanzi : "";
+          })
+          .filter(Boolean)
+          .slice(0, 12)
+      : [];
+    const response = await fetch("/api/tutor/correct", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        text,
+        level: selectedLevel,
+        targetVocabulary,
+        grammarFocus
+      })
+    });
+    const payload = await response.json().catch(function () {
+      return {};
+    });
+
+    if (!response.ok || !payload.feedback) {
+      throw new Error(
+        payload.error ||
+          "The AI tutor could not complete this check. Try again."
+      );
+    }
+
+    if (
+      !goldLessonState ||
+      goldLessonState.tutorSourceText !== text ||
+      goldLessonState.productionText.trim() !== text
+    ) {
+      return;
+    }
+
+    goldLessonState.tutorStatus = "complete";
+    goldLessonState.tutorFeedback = payload.feedback;
+    goldLessonState.tutorError = "";
+  } catch (error) {
+    if (!goldLessonState || goldLessonState.tutorSourceText !== text) {
+      return;
+    }
+
+    goldLessonState.tutorStatus = "error";
+    goldLessonState.tutorFeedback = null;
+    goldLessonState.tutorError =
+      error && error.message
+        ? error.message
+        : "The optional AI tutor is unavailable. Offline checks still work.";
+  }
+
+  renderGoldLesson();
+}
+
+function startGoldPronunciationCheck(expectedText) {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    goldLessonState.pronunciationStatus =
+      "Speech recognition is not available in this browser.";
+    saveGoldLessonState();
+    renderGoldLesson();
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "zh-CN";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+  goldLessonState.pronunciationStatus = "listening";
+  goldLessonState.pronunciationHeard = "";
+  goldLessonState.pronunciationSimilarity = 0;
+  saveGoldLessonState();
+  renderGoldLesson();
+
+  recognition.addEventListener("result", function (event) {
+    const heard =
+      event.results &&
+      event.results[0] &&
+      event.results[0][0] &&
+      event.results[0][0].transcript
+        ? event.results[0][0].transcript
+        : "";
+    const comparison = window.CfzLanguageTools
+      ? window.CfzLanguageTools.compareTranscript(expectedText, heard)
+      : { heard, similarity: 0 };
+
+    goldLessonState.pronunciationStatus = "complete";
+    goldLessonState.pronunciationHeard = comparison.heard;
+    goldLessonState.pronunciationSimilarity = comparison.similarity;
+    saveGoldLessonState();
+    renderGoldLesson();
+  });
+
+  recognition.addEventListener("error", function (event) {
+    goldLessonState.pronunciationStatus =
+      event.error === "not-allowed"
+        ? "Microphone permission was not granted."
+        : "The browser could not recognize that attempt. Try again.";
+    saveGoldLessonState();
+    renderGoldLesson();
+  });
+
+  recognition.start();
 }
 
 function checkGoldBuildExercise() {
@@ -7316,7 +10806,7 @@ function openUnit(unitId) {
     ? loadGoldLessonState(activeUnit)
     : null;
 
-  if (!guidedWordQuest) {
+  if (!guidedWordQuest && !isGoldStandardLessonUnit(activeUnit)) {
     const previousSeenCount = progress.seenWords.length;
 
     activeUnit.words.forEach(function (word) {
@@ -7373,6 +10863,9 @@ function isGuidedWordQuestUnit(unit) {
 function configureUnitLearningExperience(guidedWordQuest) {
   const goldLesson = isGoldStandardLessonUnit(activeUnit);
 
+  elements.goldLesson
+    .closest("#unit-view")
+    .classList.toggle("complete-lesson-active", goldLesson);
   elements.goldLesson.classList.toggle("hidden", !goldLesson);
   elements.guidedWordQuest.classList.toggle(
     "hidden",
@@ -7488,6 +10981,12 @@ function renderGuidedWordQuest() {
   }
 
   elements.revealGuidedWordButton.classList.toggle("hidden", guidedWordRevealed);
+  elements.revealGuidedWordButton.textContent =
+    personalization.supportMode === "guided"
+      ? "Show guided pinyin and meaning"
+      : personalization.supportMode === "independent"
+        ? "Use a pinyin and meaning hint"
+        : "Reveal pinyin and meaning";
   elements.guidedWordCheck.classList.toggle("hidden", !guidedWordRevealed);
   elements.guidedAgainButton.classList.toggle("selected", rating === "again");
   elements.guidedRememberedButton.classList.toggle(
@@ -7511,7 +11010,11 @@ function renderGuidedWordQuest() {
         ? "Good choice. This word stays in your near-term review queue."
         : "";
   elements.guidedWordInstruction.textContent = !guidedWordRevealed
-    ? "Listen first. Try to recognise the word before revealing it."
+    ? personalization.supportMode === "guided"
+      ? "Listen once, then open the guided support when you are ready."
+      : personalization.supportMode === "independent"
+        ? "Chinese first: listen and retrieve before requesting a hint."
+        : "Listen first. Try to recognise the word before revealing it."
     : rating
       ? "Say the word and its example once more before moving on."
       : "Read the example, say the word aloud, then check your memory honestly.";
@@ -7749,7 +11252,7 @@ function renderConversationCard() {
     : "The conversation lesson for this level could not be loaded.";
 }
 
-function startConversation() {
+function startConversation(dailyMissionId) {
   if (!conversationLesson) {
     return;
   }
@@ -7759,7 +11262,10 @@ function startConversation() {
     score: 0,
     answered: false,
     selectedIndex: null,
-    history: []
+    history: [],
+    dailyMissionId:
+      typeof dailyMissionId === "string" ? dailyMissionId : "",
+    completionRecorded: false
   };
 
   elements.conversationSessionTitle.textContent = conversationLesson.title;
@@ -7990,6 +11496,17 @@ function renderConversationComplete() {
   const totalTurns = conversationLesson.turns.length;
   const score = conversationState.score;
 
+  if (
+    conversationState.dailyMissionId &&
+    !conversationState.completionRecorded
+  ) {
+    recordAdaptiveTodayMissionCompletion(
+      conversationState.dailyMissionId
+    );
+    conversationState.completionRecorded = true;
+    saveProgress();
+  }
+  markFirstLessonCompleted("conversation");
   elements.conversationTurn.classList.add("hidden");
   elements.conversationComplete.classList.remove("hidden");
   elements.conversationCount.textContent = "Conversation complete";
@@ -8010,6 +11527,13 @@ function startPractice(config) {
   const kind = ["test", "grammar", "trial"].includes(config.kind)
     ? config.kind
     : "practice";
+  const requestedDailyMissionId = ["focus", "repair", "growth"].includes(
+    config.dailyMissionId
+  )
+    ? config.dailyMissionId
+    : ["focus", "repair", "growth"].includes(activeDailyPathMissionId)
+      ? activeDailyPathMissionId
+      : "";
   const normalizedConfig = {
     scope: config.scope || "all",
     mode:
@@ -8021,7 +11545,9 @@ function startPractice(config) {
     review: Boolean(config.review),
     kind: kind,
     count: kind === "test" ? 40 : Number(config.count) || 10,
-    origin: ["journey", "brain"].includes(config.origin)
+    personalized: Boolean(config.personalized),
+    dailyMissionId: requestedDailyMissionId,
+    origin: ["journey", "brain", "today"].includes(config.origin)
       ? config.origin
       : "practice"
   };
@@ -8044,6 +11570,10 @@ function startPractice(config) {
       : buildSessionWords(sourceWords, normalizedConfig.count);
   const mixedModes = shuffle(["meaning", "hanzi", "pinyin"]);
 
+  if (requestedDailyMissionId === activeDailyPathMissionId) {
+    activeDailyPathMissionId = "";
+  }
+
   quizState = {
     config: normalizedConfig,
     questions: sessionWords.map(function (word, index) {
@@ -8060,10 +11590,17 @@ function startPractice(config) {
     }),
     index: 0,
     score: 0,
+    streak: 0,
+    bestStreak: 0,
+    originalQuestionCount: sessionWords.length,
+    repairAttempts: 0,
+    repairRecovered: 0,
     locked: false,
-    responses: []
+    responses: [],
+    practicePlan: buildPracticePlanSnapshot(normalizedConfig)
   };
 
+  lastPracticePlan = quizState.practicePlan;
   lastPracticeConfig = normalizedConfig;
   elements.exitQuizButton.textContent =
     normalizedConfig.kind === "test"
@@ -8075,6 +11612,156 @@ function startPractice(config) {
           : "← Exit practice";
   showView("quiz-view");
   renderQuestion();
+}
+
+function buildPracticePlanSnapshot(config) {
+  const adaptivePlan = getAdaptiveStudyPlan();
+  const sessionSkill = mapPracticeModeToSkill(config.mode);
+  const sessionFocusLabel = formatScholarSkill(sessionSkill);
+  const followsAdaptivePlan =
+    config.personalized ||
+    config.origin === "journey" ||
+    config.origin === "today";
+
+  return {
+    source: followsAdaptivePlan ? adaptivePlan.source : "manual",
+    sourceLabel: followsAdaptivePlan
+      ? adaptivePlan.sourceLabel
+      : "SELF-DIRECTED MISSION",
+    focusLabel: sessionFocusLabel,
+    reason: followsAdaptivePlan
+      ? adaptivePlan.reason
+      : "You opened this " +
+        sessionFocusLabel.toLowerCase() +
+        " session directly. Its results will still become evidence for your adaptive plan.",
+    evidence: followsAdaptivePlan
+      ? adaptivePlan.evidence
+      : "Learner-selected activity · evidence begins with this session",
+    goalLabel: adaptivePlan.goalLabel,
+    interestLabel: adaptivePlan.interestLabel,
+    minutes: adaptivePlan.minutes,
+    steps: getQuizMissionSteps(sessionSkill, config)
+  };
+}
+
+function getQuizMissionSteps(skill, config) {
+  if (config.kind === "test") {
+    return [
+      "Recall across several skills",
+      "Hold accuracy through mixed questions",
+      "Use the score to guide the next route"
+    ];
+  }
+
+  const steps = {
+    vocabulary: [
+      "Retrieve meaning before guessing",
+      "Strengthen uncertain words",
+      "Save misses for targeted review"
+    ],
+    listening: [
+      "Hear the complete sound first",
+      "Connect tone and sound to meaning",
+      "Repair sounds that slipped"
+    ],
+    reading: [
+      "Read before checking choices",
+      "Switch between word directions",
+      "Prove flexible recognition"
+    ],
+    grammar: [
+      "Read the whole sentence",
+      "Find the broken relationship",
+      "Save the corrected pattern"
+    ],
+    hanzi: [
+      "Picture the character form",
+      "Connect form, sound, and meaning",
+      "Repair uncertain characters"
+    ]
+  };
+
+  return steps[skill] || steps.vocabulary;
+}
+
+function renderQuizMissionContext() {
+  if (!quizState || !quizState.practicePlan) {
+    return;
+  }
+
+  const plan = quizState.practicePlan;
+  elements.quizSessionBrandLabel.textContent = plan.sourceLabel;
+  elements.quizSessionBrandTitle.textContent =
+    plan.focusLabel + " mission";
+  elements.quizFocusLabel.textContent = plan.focusLabel;
+  elements.quizMissionSource.textContent = plan.sourceLabel;
+  elements.quizMissionTitle.textContent =
+    plan.focusLabel + " · " + quizState.questions.length + "-challenge route";
+  elements.quizMissionReason.textContent = plan.reason;
+  elements.quizMissionGoal.textContent = plan.goalLabel;
+  elements.quizMissionContext.textContent = plan.interestLabel;
+  elements.quizMissionTime.textContent = plan.minutes + " minutes";
+
+  elements.quizMissionStages.forEach(function (stage, index) {
+    const title = stage.querySelector("strong");
+    if (title) {
+      title.textContent = plan.steps[index];
+    }
+  });
+}
+
+function updateQuizMissionStage() {
+  if (!quizState || !elements.quizMissionStages.length) {
+    return;
+  }
+
+  const total = quizState.questions.length;
+  const stageIndex =
+    total <= 1
+      ? 0
+      : Math.min(2, Math.floor((quizState.index * 3) / total));
+
+  elements.quizMissionStages.forEach(function (stage, index) {
+    stage.classList.toggle("active", index === stageIndex);
+    stage.classList.toggle("complete", index < stageIndex);
+  });
+}
+
+function getQuizCoachCopy(modePresentation) {
+  if (!quizState || !quizState.practicePlan) {
+    return modePresentation.coach;
+  }
+
+  const visibleNumber = quizState.index + 1;
+  const total = quizState.questions.length;
+  const plan = quizState.practicePlan;
+
+  if (visibleNumber === 1) {
+    return (
+      "Your " +
+      plan.focusLabel.toLowerCase() +
+      " mission starts with retrieval. " +
+      modePresentation.coach
+    );
+  }
+
+  if (visibleNumber === total) {
+    return (
+      "Final proof: answer from memory before checking the choices. " +
+      modePresentation.coach
+    );
+  }
+
+  if (visibleNumber === Math.ceil(total / 2)) {
+    return (
+      "You are halfway through your " +
+      plan.minutes +
+      "-minute route. " +
+      modePresentation.coach
+    );
+  }
+
+  return modePresentation.coach;
 }
 
 function getPracticeWords(config) {
@@ -8096,7 +11783,10 @@ function getPracticeWords(config) {
 
   if (config.scope.startsWith("realm-")) {
     const realmIndex = Number(config.scope.replace("realm-", ""));
-    const realmUnits = curriculum.units.slice(realmIndex * 10, realmIndex * 10 + 10);
+    const realmUnits = curriculum.units.slice(
+      realmIndex * PATH_CHAPTER_SIZE,
+      realmIndex * PATH_CHAPTER_SIZE + PATH_CHAPTER_SIZE
+    );
 
     return realmUnits.flatMap(function (unit) {
       return unit.words;
@@ -8167,6 +11857,130 @@ function buildSessionWords(sourceWords, count) {
   return selected;
 }
 
+function normalizeQuizOption(value) {
+  return String(value || "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[^a-z0-9\u3400-\u9fff]/g, "");
+}
+
+function getDistractorPriority(candidate, word, mode) {
+  const candidateValue = getAnswerValue(candidate, mode);
+  const correctValue = getAnswerValue(word, mode);
+  let score = 0;
+
+  if (candidate.unitId && candidate.unitId === word.unitId) {
+    score += 1000;
+  }
+
+  if (
+    Number.isFinite(Number(candidate.officialOrder)) &&
+    Number.isFinite(Number(word.officialOrder))
+  ) {
+    score += Math.max(
+      0,
+      80 - Math.abs(Number(candidate.officialOrder) - Number(word.officialOrder))
+    );
+  }
+
+  score += Math.max(
+    0,
+    20 - Math.abs(Array.from(candidateValue).length - Array.from(correctValue).length)
+  );
+
+  return score;
+}
+
+function buildQuestionDistractors(word, mode, correctAnswer) {
+  const seenAnswers = new Set([normalizeQuizOption(correctAnswer)]);
+  const distractors = [];
+  const candidates = shuffle(
+    allWords.filter(function (candidate) {
+      return candidate.id !== word.id;
+    })
+  ).sort(function (left, right) {
+    return (
+      getDistractorPriority(right, word, mode) -
+      getDistractorPriority(left, word, mode)
+    );
+  });
+
+  candidates.forEach(function (candidate) {
+    if (distractors.length >= 3) {
+      return;
+    }
+
+    const value = getAnswerValue(candidate, mode);
+    const normalizedValue = normalizeQuizOption(value);
+
+    if (!normalizedValue || seenAnswers.has(normalizedValue)) {
+      return;
+    }
+
+    seenAnswers.add(normalizedValue);
+    distractors.push(value);
+  });
+
+  return distractors;
+}
+
+function buildVocabularyQuestionExplanation(word, mode) {
+  let explanation;
+
+  if (mode === "hanzi") {
+    explanation =
+      "The Chinese word for “" +
+      word.meaning +
+      "” is " +
+      word.hanzi +
+      ", pronounced " +
+      word.pinyin +
+      ".";
+  } else if (mode === "pinyin") {
+    explanation =
+      word.hanzi +
+      " is pronounced " +
+      word.pinyin +
+      " and means “" +
+      word.meaning +
+      ".”";
+  } else if (mode === "listening") {
+    explanation =
+      "You heard " +
+      word.hanzi +
+      " (" +
+      word.pinyin +
+      "), meaning “" +
+      word.meaning +
+      ".”";
+  } else {
+    explanation =
+      word.hanzi +
+      " (" +
+      word.pinyin +
+      ") means “" +
+      word.meaning +
+      ".”";
+  }
+
+  if (
+    word.example &&
+    word.example.hanzi &&
+    word.example.pinyin &&
+    word.example.meaning
+  ) {
+    explanation +=
+      "\nExample: " +
+      word.example.hanzi +
+      " (" +
+      word.example.pinyin +
+      ") — " +
+      word.example.meaning;
+  }
+
+  return explanation;
+}
+
 function buildQuestion(word, mode) {
   let prompt = word.hanzi;
   let support = word.pinyin;
@@ -8194,20 +12008,7 @@ function buildQuestion(word, mode) {
     correctAnswer = word.meaning;
   }
 
-  const distractors = [];
-
-  shuffle(allWords).forEach(function (candidate) {
-    const value = getAnswerValue(candidate, mode);
-
-    if (
-      candidate.id !== word.id &&
-      value !== correctAnswer &&
-      !distractors.includes(value) &&
-      distractors.length < 3
-    ) {
-      distractors.push(value);
-    }
-  });
+  const distractors = buildQuestionDistractors(word, mode, correctAnswer);
 
   return {
     word: word,
@@ -8216,7 +12017,8 @@ function buildQuestion(word, mode) {
     support: support,
     direction: direction,
     correctAnswer: correctAnswer,
-    options: shuffle([correctAnswer].concat(distractors))
+    options: shuffle([correctAnswer].concat(distractors)),
+    explanation: buildVocabularyQuestionExplanation(word, mode)
   };
 }
 
@@ -8289,24 +12091,34 @@ function renderQuestion() {
     (visibleNumber / quizState.questions.length) * 100
   );
   const modePresentation = getQuizModePresentation(question.mode);
+  const isRepairRetry = Boolean(question.repairRetry);
 
   quizState.locked = false;
+  quizState.questionStartedAt = Date.now();
+  elements.quizMissionBrief.open = visibleNumber === 1;
+  renderQuizMissionContext();
+  updateQuizMissionStage();
   elements.quizSessionShell.dataset.mode = question.mode;
   elements.quizModeSymbol.textContent = modePresentation.symbol;
-  elements.quizCoachCopy.textContent = modePresentation.coach;
+  elements.quizCoachCopy.textContent = isRepairRetry
+    ? "Delayed retrieval: recall the correction before looking for clues."
+    : getQuizCoachCopy(modePresentation);
   elements.quizCount.textContent =
     "Question " + visibleNumber + " of " + quizState.questions.length;
   elements.quizScore.textContent =
     quizState.config.kind === "test"
       ? "Score hidden"
       : quizState.score + " correct";
+  renderQuizMomentum();
   elements.quizProgressTrack.setAttribute("aria-valuenow", String(visibleNumber));
   elements.quizProgressTrack.setAttribute(
     "aria-valuemax",
     String(quizState.questions.length)
   );
   elements.quizProgressFill.style.width = percentage + "%";
-  elements.quizDirection.textContent = question.direction;
+  elements.quizDirection.textContent = isRepairRetry
+    ? "Memory repair"
+    : question.direction;
   elements.quizQuestion.textContent = question.prompt;
   elements.quizQuestion.classList.toggle(
     "long-question",
@@ -8315,7 +12127,17 @@ function renderQuestion() {
   elements.quizQuestion
     .closest(".quiz-card")
     .classList.toggle("grammar-quiz", question.mode === "grammar");
-  elements.quizSupport.textContent = question.support;
+  const quizSupport = isRepairRetry
+    ? "You missed this earlier. Retrieve it again without reopening the explanation."
+    : question.support;
+  elements.quizSupport.textContent =
+    personalization.supportMode === "guided"
+      ? quizSupport +
+        " Use the direction, choices, and available audio as support."
+      : personalization.supportMode === "independent" && !isRepairRetry
+        ? "Chinese first. Retrieve your answer before using the choices. " +
+          quizSupport
+        : quizSupport;
   elements.quizAudioButton.classList.toggle(
     "hidden",
     question.mode !== "listening"
@@ -8328,6 +12150,15 @@ function renderQuestion() {
   );
   elements.quizFeedback.className = "quiz-feedback hidden";
   elements.quizFeedbackSymbol.textContent = "✓";
+  elements.quizFeedbackCoach.textContent = "";
+  elements.quizFeedbackCoach.classList.add("hidden");
+  elements.quizCard.classList.remove(
+    "question-entering",
+    "question-resolved-correct",
+    "question-resolved-incorrect"
+  );
+  void elements.quizCard.offsetWidth;
+  elements.quizCard.classList.add("question-entering");
   elements.nextQuestionButton.classList.add("hidden");
   elements.nextQuestionButton.textContent =
     visibleNumber === quizState.questions.length
@@ -8366,6 +12197,23 @@ function renderQuestion() {
   elements.quizQuestion.focus();
 }
 
+function renderQuizMomentum() {
+  if (!quizState || !elements.quizMomentum) {
+    return;
+  }
+
+  const streak = Number(quizState.streak) || 0;
+  const label = elements.quizMomentum.querySelector("span");
+
+  elements.quizMomentum.classList.toggle("is-hot", streak >= 3);
+  label.textContent =
+    streak >= 3
+      ? streak + " answer chain"
+      : streak > 0
+        ? streak + " correct"
+        : "Build a chain";
+}
+
 function checkAnswer(selectedAnswer) {
   if (!quizState || quizState.locked) {
     return;
@@ -8375,9 +12223,32 @@ function checkAnswer(selectedAnswer) {
   const question = quizState.questions[quizState.index];
   const isCorrect = selectedAnswer === question.correctAnswer;
   const isTest = quizState.config.kind === "test";
-  const isGrammar = quizState.config.kind === "grammar";
+  const isRepairRetry = Boolean(question.repairRetry);
+  const questionIsGrammar = question.mode === "grammar";
+  const responseTimeMs = Number.isFinite(quizState.questionStartedAt)
+    ? Math.max(Date.now() - quizState.questionStartedAt, 0)
+    : null;
+  const mistake =
+    !isCorrect &&
+    window.CFZMasteryEngine &&
+    typeof window.CFZMasteryEngine.classifyMistake === "function"
+      ? window.CFZMasteryEngine.classifyMistake(question.mode)
+      : null;
   const answerButtons = Array.from(
     elements.quizAnswers.querySelectorAll(".answer-button")
+  );
+
+  quizState.streak = isCorrect ? (Number(quizState.streak) || 0) + 1 : 0;
+  quizState.bestStreak = Math.max(
+    Number(quizState.bestStreak) || 0,
+    quizState.streak
+  );
+  renderQuizMomentum();
+  elements.quizCard.classList.remove("question-entering");
+  elements.quizCard.classList.add(
+    isCorrect
+      ? "question-resolved-correct"
+      : "question-resolved-incorrect"
   );
 
   answerButtons.forEach(function (button) {
@@ -8404,73 +12275,123 @@ function checkAnswer(selectedAnswer) {
     questionNumber: quizState.index + 1,
     question: question,
     selectedAnswer: selectedAnswer,
-    correct: isCorrect
+    correct: isCorrect,
+    repairRetry: isRepairRetry,
+    repairSourceQuestion: question.repairSourceQuestion || null,
+    responseTimeMs: responseTimeMs,
+    mistakeType: mistake ? mistake.id : null,
+    mistakeLabel: mistake ? mistake.label : null
   });
 
-  if (window.CFZLearningModel) {
+  if (!isTest && !isRepairRetry && !isCorrect) {
+    quizState.questions.push({
+      ...question,
+      repairRetry: true,
+      repairSourceQuestion: quizState.index + 1
+    });
+  }
+
+  if (isRepairRetry) {
+    quizState.repairAttempts += 1;
+    quizState.repairRecovered += Number(isCorrect);
+  }
+
+  if (window.CFZLearningModel && !isRepairRetry) {
     window.CFZLearningModel.recordEvent({
       skill: mapPracticeModeToSkill(question.mode),
       level: selectedLevel,
-      source: quizState.config.kind || "practice",
-      itemId: isGrammar ? question.grammarId : question.word.id,
-      correct: isCorrect
+      source: quizState.config.review
+        ? "review"
+        : quizState.config.kind || "practice",
+      itemId: questionIsGrammar
+        ? question.grammarId
+        : question.word
+          ? question.word.id
+          : "",
+      correct: isCorrect,
+      mode: question.mode,
+      responseTimeMs: responseTimeMs,
+      mistakeType: mistake ? mistake.id : "",
+      mistakeLabel: mistake ? mistake.label : "",
+      repair: mistake ? mistake.repair : ""
     });
   }
   if (window.CFZMotion && !isTest) {
     window.CFZMotion.react(isCorrect ? "correct" : "incorrect");
   }
 
-  progress.totalQuestions += 1;
+  if (!isRepairRetry) {
+    progress.totalQuestions += 1;
+  }
 
   if (isCorrect) {
-    quizState.score += 1;
-    progress.totalCorrect += 1;
-    if (isGrammar) {
-      reduceGrammarMistakeSignal(question.grammarId);
-    } else {
-      reduceMistakeSignal(question.word.id);
+    if (!isRepairRetry) {
+      quizState.score += 1;
+      progress.totalCorrect += 1;
+      if (questionIsGrammar) {
+        reduceGrammarMistakeSignal(question.grammarId);
+      } else {
+        reduceMistakeSignal(question.word.id);
+      }
     }
     if (!isTest) {
       elements.quizFeedback.className = "quiz-feedback correct";
       elements.quizFeedbackSymbol.textContent = "✓";
-      elements.quizFeedbackTitle.textContent = isGrammar
-        ? "Well spotted"
-        : "Memory strengthened";
+      elements.quizFeedbackTitle.textContent = isRepairRetry
+        ? "Memory recovered"
+        : questionIsGrammar
+          ? "Well spotted"
+          : "Memory strengthened";
     }
   } else {
-    if (isGrammar) {
-      progress.grammarMistakes[question.grammarId] =
-        (progress.grammarMistakes[question.grammarId] || 0) + 1;
-    } else {
-      progress.mistakes[question.word.id] =
-        (progress.mistakes[question.word.id] || 0) + 1;
+    if (!isRepairRetry) {
+      if (questionIsGrammar) {
+        progress.grammarMistakes[question.grammarId] =
+          (progress.grammarMistakes[question.grammarId] || 0) + 1;
+      } else {
+        progress.mistakes[question.word.id] =
+          (progress.mistakes[question.word.id] || 0) + 1;
+      }
     }
     if (!isTest) {
       elements.quizFeedback.className = "quiz-feedback incorrect";
       elements.quizFeedbackSymbol.textContent = "修";
-      elements.quizFeedbackTitle.textContent = isGrammar
-        ? "Let’s repair this pattern"
-        : "Let’s connect this one";
+      elements.quizFeedbackTitle.textContent = isRepairRetry
+        ? "Keep this in review"
+        : questionIsGrammar
+          ? "Let’s repair this pattern"
+          : "Let’s connect this one";
     }
   }
 
-  if (!isGrammar) {
+  if (!isRepairRetry && !questionIsGrammar && question.word) {
     addUnique(progress.seenWords, question.word.id);
     updateWordMastery(question.word.id, isCorrect);
   }
   if (!isTest) {
-    elements.quizFeedbackDetail.textContent = isGrammar
+    elements.quizFeedbackDetail.textContent = questionIsGrammar
       ? "Sentence to fix: " +
         question.correctAnswer +
         "\nCorrection: " +
         question.correction +
         "\nRule: " +
         question.explanation
-      : question.word.hanzi +
-        " · " +
-        question.word.pinyin +
-        " = " +
-        question.word.meaning;
+      : (isCorrect ? "" : "Your answer: " + selectedAnswer + "\n") +
+        question.explanation;
+    elements.quizFeedbackCoach.textContent = isRepairRetry
+      ? isCorrect
+        ? "Recovery confirmed: you retrieved the correction after a delay. The original miss stays in today’s evidence and this item remains in review."
+        : "Keep this item in review. Compare the answer once, then retrieve it again in a future session."
+      : questionIsGrammar
+        ? isCorrect
+          ? "Coach move: read the corrected relationship once more before continuing."
+          : "Repair move: compare the original and corrected word order aloud. This question will return later."
+        : isCorrect
+          ? quizState.streak >= 3
+            ? "Momentum: " + quizState.streak + " correct answers in a row. Keep retrieving before looking."
+            : "Memory move: say the Chinese, pinyin, and meaning together once."
+          : "Repair move: cover the explanation, recall the answer, then say the example aloud. This word will return later.";
+    elements.quizFeedbackCoach.classList.remove("hidden");
     elements.quizScore.textContent = quizState.score + " correct";
   }
   elements.nextQuestionButton.classList.remove("hidden");
@@ -8508,6 +12429,366 @@ function nextQuestion() {
 
   quizState.index += 1;
   renderQuestion();
+}
+
+function buildSessionEvidence(responses, config, percentage) {
+  const breakdown = LEARNING_SKILLS.map(function (skill) {
+    const skillResponses = responses.filter(function (response) {
+      return mapPracticeModeToSkill(response.question.mode) === skill;
+    });
+    const correct = skillResponses.filter(function (response) {
+      return response.correct;
+    }).length;
+    const timedResponses = skillResponses
+      .map(function (response) {
+        return Number(response.responseTimeMs);
+      })
+      .filter(function (value) {
+        return Number.isFinite(value);
+      });
+    const mistakeTypes = skillResponses.reduce(function (summary, response) {
+      if (!response.correct && response.mistakeLabel) {
+        summary[response.mistakeLabel] =
+          (summary[response.mistakeLabel] || 0) + 1;
+      }
+      return summary;
+    }, {});
+
+    return {
+      skill,
+      label: formatScholarSkill(skill),
+      correct,
+      total: skillResponses.length,
+      accuracy: skillResponses.length
+        ? Math.round((correct / skillResponses.length) * 100)
+        : null,
+      averageResponseTimeMs: timedResponses.length
+        ? Math.round(
+            timedResponses.reduce(function (total, value) {
+              return total + value;
+            }, 0) / timedResponses.length
+          )
+        : null,
+      mistakeTypes
+    };
+  });
+  const testedSkills = breakdown
+    .filter(function (item) {
+      return item.total > 0;
+    })
+    .sort(function (left, right) {
+      return right.total - left.total || left.accuracy - right.accuracy;
+    });
+  const primarySkill = testedSkills.length
+    ? testedSkills[0].skill
+    : mapPracticeModeToSkill(config.mode);
+  const previousSession = progress.sessionHistory
+    .slice()
+    .reverse()
+    .find(function (session) {
+      return (
+        session.level === selectedLevel &&
+        session.mode === config.mode &&
+        session.kind === config.kind
+      );
+    });
+
+  return {
+    completedAt: new Date().toISOString(),
+    level: selectedLevel,
+    mode: config.mode,
+    kind: config.kind,
+    primarySkill,
+    percentage,
+    previousPercentage: previousSession
+      ? Number(previousSession.percentage)
+      : null,
+    breakdown
+  };
+}
+
+function recordSessionEvidence(evidence) {
+  progress.sessionHistory.push({
+    completedAt: evidence.completedAt,
+    level: evidence.level,
+    mode: evidence.mode,
+    kind: evidence.kind,
+    primarySkill: evidence.primarySkill,
+    percentage: evidence.percentage,
+    breakdown: evidence.breakdown.map(function (item) {
+      return {
+        skill: item.skill,
+        correct: item.correct,
+        total: item.total,
+        accuracy: item.accuracy,
+        averageResponseTimeMs: item.averageResponseTimeMs,
+        mistakeTypes: item.mistakeTypes
+      };
+    })
+  });
+  progress.sessionHistory = progress.sessionHistory.slice(
+    -SESSION_HISTORY_LIMIT
+  );
+}
+
+function renderResultLearningEvidence(evidence, mistakes) {
+  const previous = evidence.previousPercentage;
+  const currentMastery = getCombinedSkillAnalytics();
+  const change =
+    Number.isFinite(previous) ? evidence.percentage - previous : null;
+
+  if (change === null) {
+    elements.resultComparisonValue.textContent = "First baseline";
+    elements.resultComparisonCopy.textContent =
+      "This is your first comparable " +
+      formatModeLabel(evidence.mode).toLowerCase() +
+      " session at " +
+      LEVELS[evidence.level].label +
+      ". Your next attempt will be measured against it.";
+  } else {
+    elements.resultComparisonValue.textContent =
+      (change > 0 ? "+" : "") + change + " points";
+    elements.resultComparisonCopy.textContent =
+      "Previous comparable attempt: " +
+      previous +
+      "%. This attempt: " +
+      evidence.percentage +
+      "%." +
+      (change > 0
+        ? " Your recall improved."
+        : change < 0
+          ? " The weaker questions have been moved into focused repair."
+          : " Your accuracy is steady; changing question direction is the best next challenge.");
+  }
+
+  elements.resultSkillBreakdown.innerHTML = evidence.breakdown
+    .map(function (item) {
+      const tested = item.total > 0;
+      const mastery = currentMastery.find(function (skill) {
+        return skill.skill === item.skill;
+      });
+      const masteryCopy =
+        tested && mastery && Number.isFinite(mastery.displayScore)
+          ? " · " +
+            mastery.displayScore +
+            "% mastery · " +
+            mastery.confidenceLabel
+          : "";
+
+      return (
+        '<article class="result-skill-row' +
+        (tested ? " tested" : " untested") +
+        '"><span><strong>' +
+        escapeHtml(item.label) +
+        "</strong><small>" +
+        (tested
+          ? item.correct + " of " + item.total + " correct" + masteryCopy
+          : "Not tested in this session") +
+        '</small></span><div aria-hidden="true"><i style="width:' +
+        (tested ? item.accuracy : 0) +
+        '%"></i></div><b>' +
+        (tested ? item.accuracy + "%" : "—") +
+        "</b></article>"
+      );
+    })
+    .join("");
+
+  if (!mistakes.length) {
+    elements.resultQueueTitle.textContent = "Nothing added";
+    elements.resultQueueCopy.textContent =
+      "No repair is needed. A different question direction will make this knowledge more flexible.";
+    return;
+  }
+
+  const queueByCause = mistakes.reduce(function (summary, response) {
+    const label =
+      response.mistakeLabel ||
+      (window.CFZMasteryEngine
+        ? window.CFZMasteryEngine.classifyMistake(response.question.mode).label
+        : formatScholarSkill(mapPracticeModeToSkill(response.question.mode)));
+    summary[label] = (summary[label] || 0) + 1;
+    return summary;
+  }, {});
+  const queueParts = Object.keys(queueByCause).map(function (label) {
+    return queueByCause[label] + " " + label.toLowerCase();
+  });
+
+  elements.resultQueueTitle.textContent =
+    mistakes.length +
+    (mistakes.length === 1
+      ? " exact question added"
+      : " exact questions added");
+  elements.resultQueueCopy.textContent =
+    queueParts.join(" · ") +
+    ". Retry only these questions after reading the causes below.";
+}
+
+function getMistakeCause(response) {
+  const question = response.question;
+
+  if (question.mode === "grammar") {
+    return (
+      "Grammar relationship: " +
+      question.explanation +
+      " Use the corrected sentence as the model."
+    );
+  }
+
+  if (question.mode === "listening") {
+    return (
+      "Sound-to-meaning recall: connect " +
+      question.word.pinyin +
+      " with “" +
+      question.word.meaning +
+      "” before replaying it."
+    );
+  }
+
+  if (question.mode === "hanzi") {
+    return (
+      "Character-form recall: you knew the English cue but selected the wrong written form. Compare the shape of " +
+      question.word.hanzi +
+      " with the other choices."
+    );
+  }
+
+  if (question.mode === "pinyin") {
+    return (
+      "Pronunciation recall: match the syllables and tone marks in " +
+      question.word.pinyin +
+      " to " +
+      question.word.hanzi +
+      "."
+    );
+  }
+
+  return (
+    "Meaning recall: connect " +
+    question.word.hanzi +
+    " directly with “" +
+    question.word.meaning +
+    "” before looking at the choices."
+  );
+}
+
+function getMistakeRepairModel(response) {
+  const question = response.question;
+
+  if (question.mode === "grammar") {
+    return (
+      question.correction +
+      " Read the corrected relationship once, then change one noun or time phrase and say it again."
+    );
+  }
+
+  if (
+    question.word &&
+    question.word.example &&
+    question.word.example.hanzi
+  ) {
+    return (
+      question.word.example.hanzi +
+      " · " +
+      question.word.example.meaning
+    );
+  }
+
+  if (question.word) {
+    return (
+      question.word.hanzi +
+      " (" +
+      question.word.pinyin +
+      ") means “" +
+      question.word.meaning +
+      "”. Say the Chinese before looking at the meaning."
+    );
+  }
+
+  return "Read the corrected answer, cover it, and retrieve the complete relationship once more.";
+}
+
+function startExactMistakeRepair() {
+  if (!lastResultMistakes.length || !lastPracticeConfig) {
+    return false;
+  }
+
+  const questions = lastResultMistakes.map(function (response) {
+    return response.question;
+  });
+  const grammarOnly = questions.every(function (question) {
+    return question.mode === "grammar";
+  });
+  const repairConfig = {
+    scope: "last-result",
+    mode: grammarOnly ? "grammar" : lastPracticeConfig.mode,
+    review: true,
+    kind: grammarOnly ? "grammar" : "practice",
+    count: questions.length,
+    personalized: true,
+    dailyMissionId: "",
+    origin: lastPracticeConfig.origin || "practice"
+  };
+
+  quizState = {
+    config: repairConfig,
+    questions: questions,
+    index: 0,
+    score: 0,
+    streak: 0,
+    bestStreak: 0,
+    originalQuestionCount: questions.length,
+    repairAttempts: 0,
+    repairRecovered: 0,
+    locked: false,
+    responses: [],
+    practicePlan: buildPracticePlanSnapshot(repairConfig)
+  };
+  lastPracticePlan = quizState.practicePlan;
+  lastPracticeConfig = repairConfig;
+  elements.exitQuizButton.textContent = grammarOnly
+    ? "← Exit grammar repair"
+    : "← Exit exact repair";
+  showView("quiz-view");
+  renderQuestion();
+  return true;
+}
+
+function startResultRepair() {
+  if (!lastPracticeConfig) {
+    return;
+  }
+
+  if (startExactMistakeRepair()) {
+    return;
+  }
+
+  const isGrammar =
+    lastPracticeConfig.kind === "grammar" ||
+    lastPracticeConfig.mode === "grammar";
+  const repairItems = isGrammar
+    ? getGrammarMistakeExercises()
+    : getMistakeWords();
+
+  if (!repairItems.length) {
+    startPractice(lastPracticeConfig);
+    return;
+  }
+
+  startPractice({
+    scope: isGrammar ? "grammar" : "review",
+    mode: isGrammar
+      ? "grammar"
+      : ["meaning", "hanzi", "pinyin", "listening"].includes(
+            lastPracticeConfig.mode
+          )
+        ? lastPracticeConfig.mode
+        : "meaning",
+    review: true,
+    kind: isGrammar ? "grammar" : "practice",
+    count: Math.min(repairItems.length, 10),
+    personalized: true,
+    origin: lastPracticeConfig.origin
+  });
 }
 
 function getPersonalizedResultGuidance(
@@ -8560,20 +12841,124 @@ function getPersonalizedResultGuidance(
   );
 }
 
+function renderAdaptiveResultResponse(
+  percentage,
+  score,
+  total,
+  reviewCount,
+  stageCompleted,
+  practicePlan,
+  nextPlan
+) {
+  const plan = practicePlan || {
+    sourceLabel: "SESSION PLAN",
+    focusLabel: "Balanced Chinese",
+    evidence: "This completed session",
+    minutes: personalization.dailyMinutes
+  };
+  const updatedPlan = nextPlan || getAdaptiveStudyPlan();
+  let outcomeTitle;
+  let outcomeDetail;
+  let nextTitle;
+  let nextDetail;
+
+  if (percentage === 100) {
+    outcomeTitle = "Clean evidence";
+    outcomeDetail =
+      score + " of " + total + " correct with no repair queue created.";
+    nextTitle = stageCompleted ? "Advance the path" : "Change direction";
+    nextDetail = stageCompleted
+      ? "The next unlocked stage can now build on this result."
+      : "Practise the same material through a different question direction.";
+  } else if (percentage >= 80) {
+    outcomeTitle = "Strong evidence";
+    outcomeDetail =
+      score +
+      " of " +
+      total +
+      " correct; " +
+      reviewCount +
+      (reviewCount === 1 ? " item needs" : " items need") +
+      " a short repair.";
+    nextTitle = "Repair, then advance";
+    nextDetail =
+      "Missed material receives priority without blocking new learning.";
+  } else if (percentage >= 60) {
+    outcomeTitle = "Developing evidence";
+    outcomeDetail =
+      score +
+      " of " +
+      total +
+      " correct; the weak items now have a clearer signal.";
+    nextTitle = "Strengthen this route";
+    nextDetail =
+      "Review the corrections, then repeat once before expanding the path.";
+  } else {
+    outcomeTitle = "Rebuild signal";
+    outcomeDetail =
+      score +
+      " of " +
+      total +
+      " correct; this focus needs a slower second pass.";
+    nextTitle = "Relearn, then retry";
+    nextDetail =
+      "Return to the lesson material before repeating this mission.";
+  }
+
+  const routeChanged =
+    plan.focusLabel.toLowerCase() !== updatedPlan.focusLabel.toLowerCase();
+  nextTitle = routeChanged
+    ? "Switch to " + updatedPlan.focusLabel
+    : "Continue " + updatedPlan.focusLabel;
+  nextDetail = updatedPlan.reason;
+
+  elements.resultPlanSource.textContent = plan.sourceLabel;
+  elements.resultPlanFocus.textContent =
+    plan.focusLabel + " led this " + plan.minutes + "-minute route.";
+  elements.resultPlanOutcome.textContent = outcomeTitle;
+  elements.resultPlanOutcomeDetail.textContent = outcomeDetail;
+  elements.resultPlanNext.textContent = nextTitle;
+  elements.resultPlanNextDetail.textContent = nextDetail;
+  elements.resultPlanEvidence.textContent =
+    "Before this session: " +
+    plan.evidence +
+    ". Updated evidence: " +
+    updatedPlan.evidence +
+    ". This plan changed locally without an account or cloud AI.";
+}
+
 function finishPractice() {
   if (!quizState) {
     return;
   }
 
-  const score = quizState.score;
-  const total = quizState.questions.length;
-  const percentage = Math.round((score / total) * 100);
+  const bestStreak = Number(quizState.bestStreak) || 0;
   const config = quizState.config;
+  const practicePlan = quizState.practicePlan || lastPracticePlan;
   const responses = quizState.responses.slice();
+  const originalResponses = responses.filter(function (response) {
+    return !response.repairRetry;
+  });
+  const score = originalResponses.filter(function (response) {
+    return response.correct;
+  }).length;
+  const total =
+    Number(quizState.originalQuestionCount) || originalResponses.length;
+  const percentage = total ? Math.round((score / total) * 100) : 0;
+  const repairAttempts = Number(quizState.repairAttempts) || 0;
+  const repairRecovered = Number(quizState.repairRecovered) || 0;
   const isTest = config.kind === "test";
   const isGrammar = config.kind === "grammar";
   const isTrial = config.kind === "trial";
   const isBrain = config.origin === "brain";
+  const resultEvidence = buildSessionEvidence(
+    originalResponses,
+    config,
+    percentage
+  );
+  lastResultMistakes = originalResponses.filter(function (response) {
+    return !response.correct;
+  });
   const completedUnit =
     !isTest && !isGrammar && !config.review
       ? curriculum.units.find(function (unit) {
@@ -8619,6 +13004,11 @@ function finishPractice() {
   if (isGrammar && config.review && score > 0) {
     trackDailyActivity("grammarReviews", 1);
   }
+  if (config.dailyMissionId) {
+    recordAdaptiveTodayMissionCompletion(config.dailyMissionId);
+  }
+  recordSessionEvidence(resultEvidence);
+  lastResultAdaptivePlan = getAdaptiveStudyPlan();
   saveProgress();
   saveQuizResult({
     level: selectedLevel,
@@ -8628,8 +13018,28 @@ function finishPractice() {
     scope: config.scope,
     review: config.review
   });
+  syncLearnerProfileV2();
 
   elements.resultScore.textContent = score + "/" + total + " correct";
+  const performanceRank =
+    percentage === 100
+      ? "Golden mastery"
+      : percentage >= 80
+        ? "Jade clear"
+        : percentage >= 60
+          ? "Growing scholar"
+          : "Foundation training";
+  elements.resultPerformanceRank.textContent = performanceRank;
+  elements.resultBestStreak.textContent =
+    bestStreak + (bestStreak === 1 ? " answer" : " answers");
+  elements.resultSavedReview.textContent =
+    total - score + (total - score === 1 ? " item" : " items");
+  elements.resultScoreRing
+    .closest(".result-card")
+    .setAttribute(
+      "data-performance",
+      percentage === 100 ? "gold" : percentage >= 80 ? "jade" : "building"
+    );
   elements.resultAccuracy.textContent = percentage + "%";
   elements.resultCorrectStat.textContent = String(score);
   elements.resultReviewStat.textContent = String(total - score);
@@ -8638,6 +13048,14 @@ function finishPractice() {
     : percentage >= 80
       ? "Advance"
       : "Review";
+  elements.resultRepairButton.classList.toggle(
+    "hidden",
+    total - score === 0
+  );
+  elements.resultRepairButton.textContent =
+    "Retry " +
+    (total - score) +
+    ((total - score) === 1 ? " weak question now" : " weak questions now");
   elements.resultScoreRing.style.setProperty(
     "--result-progress",
     percentage * 3.6 + "deg"
@@ -8667,11 +13085,7 @@ function finishPractice() {
   elements.resultProgressButton.textContent =
     unlockedUnit
       ? "Start Unit " + unlockedUnit.order + " →"
-      : config.origin === "journey"
-      ? "Return to realm"
-      : config.origin === "brain"
-        ? "Return to Brain"
-        : "View progress";
+      : "Start " + lastResultAdaptivePlan.focusLabel.toLowerCase() + " next →";
 
   if (stageCompleted) {
     elements.resultTitle.textContent = "Stage mastered";
@@ -8714,15 +13128,37 @@ function finishPractice() {
       "Open the unit vocabulary again, listen to each word, and return when you feel ready.";
   }
 
-  elements.resultPersonalNote.textContent = getPersonalizedResultGuidance(
+  elements.resultPersonalNote.textContent =
+    getPersonalizedResultGuidance(
+      percentage,
+      config,
+      total - score,
+      stageCompleted
+    ) +
+    (repairAttempts
+      ? " Delayed repair: you recovered " +
+        repairRecovered +
+        " of " +
+        repairAttempts +
+        " retried " +
+        (repairAttempts === 1 ? "item" : "items") +
+        ". The original mistakes remain in your review evidence until a future session confirms durable recall."
+      : "");
+  renderAdaptiveResultResponse(
     percentage,
-    config,
+    score,
+    total,
     total - score,
-    stageCompleted
+    stageCompleted,
+    practicePlan,
+    lastResultAdaptivePlan
   );
+  renderResultLearningEvidence(resultEvidence, lastResultMistakes);
+  lastPracticePlan = practicePlan;
   lastPracticeConfig = config;
-  renderResultReview(responses, isTest || isGrammar || isTrial, isGrammar);
+  renderResultReview(originalResponses, true, isGrammar);
   quizState = null;
+  markFirstLessonCompleted(config.kind || "practice");
   renderAll();
   showView("result-view");
 }
@@ -8828,6 +13264,10 @@ function renderResultReview(responses, showReview, isGrammar) {
             escapeHtml(question.word.pinyin) +
             " = " +
             escapeHtml(question.word.meaning)) +
+        '</p><p class="review-cause"><span>Cause</span>' +
+        escapeHtml(getMistakeCause(response)) +
+        '</p><p class="review-repair-model"><span>Repair model</span>' +
+        escapeHtml(getMistakeRepairModel(response)) +
         "</p></div></article>"
       );
     })
@@ -8848,6 +13288,8 @@ async function saveQuizResult(result) {
     if (!response.ok) {
       throw new Error("Result API returned HTTP " + response.status);
     }
+
+    await syncBackendLearningSummary();
   } catch (error) {
     console.warn("Quiz result was not saved to the backend.", error);
   }
@@ -8929,11 +13371,26 @@ function renderScholarProfile() {
   }
 
   const consistency = window.CFZLearningModel
-    ? window.CFZLearningModel.getConsistency()
+    ? window.CFZLearningModel.getConsistency(selectedLevel)
     : { activeDays: 0, days: [] };
-  const analytics = window.CFZLearningModel
-    ? window.CFZLearningModel.getSkillAnalytics(scholarProfile)
-    : [];
+  const analytics = getCombinedSkillAnalytics();
+  const adaptivePlan = getAdaptiveStudyPlan();
+  const currentCourseLabel =
+    learnerPath === "beginner" ? "Foundations" : LEVELS[selectedLevel].label;
+  const reliableSkills = analytics
+    .filter(function (item) {
+      return item.reliable;
+    })
+    .sort(function (a, b) {
+      return b.accuracy - a.accuracy || b.attempts - a.attempts;
+    });
+
+  elements.scholarCurrentCourse.textContent = currentCourseLabel;
+  elements.scholarCurrentCourseDetail.textContent =
+    progress.completedUnits.length +
+    " of " +
+    curriculum.units.length +
+    " units completed · this is the course you chose to study.";
 
   elements.weeklyRhythmCount.textContent =
     consistency.activeDays + " / 7 days";
@@ -8966,16 +13423,15 @@ function renderScholarProfile() {
       '<p class="empty-state">Your six skill estimates will appear here after the short placement assessment.</p>';
     elements.scholarStrongestSkill.textContent = "Waiting for evidence";
     elements.scholarWeakestSkill.textContent =
-      "Start with a balanced lesson";
+      adaptivePlan.focusLabel;
     elements.scholarNextMissionReason.textContent =
-      "The recommendation currently follows your chosen goal, level, and daily study time.";
+      adaptivePlan.reason;
     return;
   }
 
   elements.scholarProfileSummary.textContent =
-    "This estimate combines your assessment answers with verified practice events saved on this device.";
-  elements.scholarProfileReadiness.textContent =
-    scholarProfile.overallReadiness + "%";
+    "Your placement estimate and chosen course are shown separately. Skill bars use practice evidence; assessment-only estimates are clearly labelled.";
+  elements.scholarProfileReadiness.textContent = "Placement only";
   elements.scholarProfileLevel.textContent =
     scholarProfile.estimatedLevelLabel;
   elements.scholarProfileConfidence.textContent =
@@ -8985,31 +13441,89 @@ function renderScholarProfile() {
     " assessment answers";
   elements.retakeAssessmentButton.textContent = "Refresh assessment";
   elements.scholarSkillRiver.innerHTML = analytics.length
-    ? analytics
-        .map(function (item) {
-          return (
-            '<div class="awakening-skill-row"><span>' +
-            escapeHtml(item.label) +
-            '</span><div class="awakening-skill-track"><i style="width:' +
-            item.accuracy +
-            '%"></i></div><strong>' +
-            item.accuracy +
-            "%</strong></div>"
-          );
-        })
-        .join("")
-    : buildSkillBarsMarkup(scholarProfile.skillScores);
-  elements.scholarStrongestSkill.textContent = formatScholarSkill(
-    scholarProfile.strongestSkill
+    ? analytics.map(renderScholarSkillEvidenceRow).join("")
+    : buildSkillBarsMarkup(
+        scholarProfile.skillScores,
+        scholarProfile.skillEvidence
+      );
+  elements.scholarStrongestSkill.textContent = reliableSkills.length
+    ? reliableSkills[0].label +
+      " · " +
+      reliableSkills[0].accuracy +
+      "%"
+    : "Complete 5 practice attempts";
+  elements.scholarWeakestSkill.textContent = adaptivePlan.focusLabel;
+  elements.scholarNextMissionReason.textContent = adaptivePlan.reason;
+}
+
+function renderScholarSkillEvidenceRow(item) {
+  const hasPractice = item.attempts > 0;
+  const hasDisplayScore = Number.isFinite(item.displayScore);
+  const scoreLabel = hasPractice
+    ? hasDisplayScore
+      ? item.displayScore + "%"
+      : item.evidenceStage || "Early"
+    : item.assessmentItems
+      ? item.assessmentItems < 3
+        ? "Early signal"
+        : "Estimate"
+      : "—";
+  const evidence = hasPractice
+    ? item.attempts +
+      (item.attempts === 1 ? " practice attempt" : " practice attempts") +
+      " · " +
+      (item.evidenceStage || (item.reliable ? "Reliable" : "Building"))
+    : item.assessmentItems
+      ? item.assessmentItems +
+        (item.assessmentItems === 1
+          ? " assessment item · not enough for a skill score"
+          : " assessment items · early placement evidence")
+      : "No evidence yet";
+
+  return (
+    '<div class="awakening-skill-row ' +
+    (hasPractice ? (item.reliable ? "verified" : "building") : "estimate-only") +
+    '"><span><b>' +
+    escapeHtml(item.label) +
+    "</b><small>" +
+    escapeHtml(evidence) +
+    '</small></span><div class="awakening-skill-track"><i style="width:' +
+    (hasDisplayScore ? item.displayScore : 0) +
+    '%"></i></div><strong>' +
+    scoreLabel +
+    "</strong></div>"
   );
-  elements.scholarWeakestSkill.textContent = formatScholarSkill(
-    scholarProfile.weakestSkill
-  );
-  elements.scholarNextMissionReason.textContent =
-    formatScholarSkill(scholarProfile.weakestSkill) +
-    " is currently your lowest verified skill. The mission also fits your " +
-    personalization.dailyMinutes +
-    "-minute daily plan.";
+}
+
+async function loadTutorCapability() {
+  try {
+    const response = await fetch("/api/tutor/status");
+
+    if (!response.ok) {
+      throw new Error("Tutor status returned HTTP " + response.status);
+    }
+
+    const status = await response.json();
+    tutorCapability = {
+      enabled: status.enabled === true,
+      provider: status.provider === "ollama" ? "ollama" : "disabled",
+      model: typeof status.model === "string" ? status.model : null,
+      mode: status.mode === "local-ai" ? "local-ai" : "offline-only",
+      message:
+        typeof status.message === "string"
+          ? status.message
+          : "Offline structure checks are available."
+    };
+  } catch (error) {
+    tutorCapability = {
+      enabled: false,
+      provider: "disabled",
+      model: null,
+      mode: "offline-only",
+      message:
+        "The optional AI tutor is unavailable. Offline structure checks still work."
+    };
+  }
 }
 
 async function loadBackendProgressSummary() {
@@ -9022,18 +13536,22 @@ async function loadBackendProgressSummary() {
   elements.backendSummaryStatus.textContent = "Loading saved practice sessions...";
 
   try {
-    const response = await fetch("/api/progress/summary", {
-      cache: "no-store",
-      headers: {
-        "X-Learner-Id": anonymousLearnerId
+    const response = await fetch(
+      "/api/progress/summary?level=" + encodeURIComponent(selectedLevel),
+      {
+        cache: "no-store",
+        headers: {
+          "X-Learner-Id": anonymousLearnerId
+        }
       }
-    });
+    );
 
     if (!response.ok) {
       throw new Error("Summary API returned HTTP " + response.status);
     }
 
     const summary = await response.json();
+    backendLearningSummary = summary;
 
     if (requestId !== backendSummaryRequestId) {
       return;
@@ -9064,7 +13582,27 @@ async function loadBackendProgressSummary() {
   }
 }
 
+async function syncBackendLearningSummary() {
+  try {
+    const response = await fetch(
+      "/api/progress/summary?level=" + encodeURIComponent(selectedLevel),
+      {
+        cache: "no-store",
+        headers: {
+          "X-Learner-Id": anonymousLearnerId
+        }
+      }
+    );
+
+    backendLearningSummary = response.ok ? await response.json() : null;
+  } catch (error) {
+    backendLearningSummary = null;
+  }
+}
+
 function renderBackendProgressSummary(summary) {
+  elements.backendCurrentLevelTitle.textContent =
+    LEVELS[selectedLevel].label + " course";
   elements.backendStatSessions.textContent = String(summary.totalSessions);
   elements.backendStatQuestions.textContent = String(summary.totalQuestions);
   elements.backendStatAccuracy.textContent = formatAccuracy(summary.accuracy);
@@ -9072,12 +13610,7 @@ function renderBackendProgressSummary(summary) {
     String(summary.bestSessionPercentage) + "%";
 
   elements.backendLevelSummary.innerHTML = renderSummaryRows([
-    ["HSK 1", summary.levels.hsk1],
-    ["HSK 2", summary.levels.hsk2],
-    ["HSK 3", summary.levels.hsk3],
-    ["HSK 4", summary.levels.hsk4],
-    ["HSK 5", summary.levels.hsk5],
-    ["HSK 6", summary.levels.hsk6]
+    [LEVELS[selectedLevel].label, summary.levels[selectedLevel]]
   ]);
   elements.backendModeSummary.innerHTML = renderSummaryRows([
     ["Meaning", summary.questionModes.meaning],
@@ -9123,6 +13656,7 @@ async function deleteBackendHistory() {
         (result.deletedCount === 1 ? " saved session was" : " saved sessions were") +
         " permanently deleted."
       : "There was no saved practice history to delete.";
+    backendLearningSummary = null;
     await loadBackendProgressSummary();
   } catch (error) {
     console.warn("Saved practice history could not be deleted.", error);
@@ -9233,6 +13767,13 @@ function resetProgress() {
 function showView(viewId, options) {
   const settings = options || {};
 
+  if (
+    activeDailyPathMissionId &&
+    !["unit-view", "foundations-view", "quiz-view"].includes(viewId)
+  ) {
+    activeDailyPathMissionId = "";
+  }
+
   document.body.classList.toggle(
     "journey-system-active",
     ["today-view", "personalization-view", "path-ready-view"].includes(viewId)
@@ -9292,6 +13833,7 @@ function showView(viewId, options) {
 
   if (viewId === "today-view") {
     renderToday();
+    maybeShowWorldGateway();
   }
 
   if (viewId === "practice-view") {
@@ -9305,7 +13847,7 @@ function showView(viewId, options) {
   }
 
   if (settings.scroll !== false) {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
 }
 
@@ -9335,7 +13877,17 @@ function connectSpeakButtons(container) {
   );
 }
 
-function speakWord(text) {
+function speakWord(text, pinyin) {
+  if (window.CFZAudio && typeof window.CFZAudio.speak === "function") {
+    window.CFZAudio.speak(text, {
+      rate: 0.82,
+      pinyin: pinyin || ""
+    }).catch(function () {
+      // The shared audio controller reports a visible, accessible error.
+    });
+    return;
+  }
+
   if (!("speechSynthesis" in window)) {
     window.alert("Speech is not available in this browser.");
     return;
@@ -9348,6 +13900,93 @@ function speakWord(text) {
   window.speechSynthesis.speak(utterance);
 }
 
+function exportDeviceBackup() {
+  const values = {};
+
+  for (let index = 0; index < localStorage.length; index += 1) {
+    const key = localStorage.key(index);
+
+    if (key && key.startsWith("chinese-from-zero-")) {
+      values[key] = localStorage.getItem(key);
+    }
+  }
+
+  const backup = {
+    format: "chinese-from-zero-device-backup",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    values
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], {
+    type: "application/json"
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download =
+    "chinese-from-zero-backup-" + getTodayKey() + ".json";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+async function importDeviceBackup(event) {
+  const file = event.target.files && event.target.files[0];
+  event.target.value = "";
+
+  if (!file) {
+    return;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    window.alert("That backup is too large. Choose a Chinese From Zero JSON backup under 2 MB.");
+    return;
+  }
+
+  try {
+    const backup = JSON.parse(await file.text());
+    const entries =
+      backup &&
+      backup.format === "chinese-from-zero-device-backup" &&
+      backup.version === 1 &&
+      backup.values &&
+      typeof backup.values === "object"
+        ? Object.entries(backup.values)
+        : [];
+    const safeEntries = entries.filter(function ([key, value]) {
+      return (
+        key.startsWith("chinese-from-zero-") &&
+        typeof value === "string"
+      );
+    });
+
+    if (!safeEntries.length) {
+      throw new Error("No supported progress data was found.");
+    }
+
+    if (
+      !window.confirm(
+        "Restore " +
+          safeEntries.length +
+          " local app records? This replaces matching progress on this device."
+      )
+    ) {
+      return;
+    }
+
+    safeEntries.forEach(function ([key, value]) {
+      localStorage.setItem(key, value);
+    });
+    window.location.reload();
+  } catch (error) {
+    console.error(error);
+    window.alert(
+      "This file is not a valid Chinese From Zero device backup."
+    );
+  }
+}
+
 function loadProgress() {
   try {
     const saved = JSON.parse(
@@ -9358,57 +13997,179 @@ function loadProgress() {
       return cloneDefaultProgress();
     }
 
-    return {
+    const migrated = migrateSavedWordIds(saved);
+    const hydrated = {
       ...cloneDefaultProgress(),
-      ...saved,
-      completedUnits: Array.isArray(saved.completedUnits)
-        ? saved.completedUnits
+      ...migrated,
+      completedUnits: Array.isArray(migrated.completedUnits)
+        ? migrated.completedUnits
         : [],
-      foundationLessons: Array.isArray(saved.foundationLessons)
-        ? saved.foundationLessons
+      foundationLessons: Array.isArray(migrated.foundationLessons)
+        ? migrated.foundationLessons
         : [],
-      seenWords: Array.isArray(saved.seenWords) ? saved.seenWords : [],
+      seenWords: Array.isArray(migrated.seenWords) ? migrated.seenWords : [],
       mistakes:
-        saved.mistakes && typeof saved.mistakes === "object"
-          ? saved.mistakes
+        migrated.mistakes && typeof migrated.mistakes === "object"
+          ? migrated.mistakes
           : {},
       grammarMistakes:
-        saved.grammarMistakes && typeof saved.grammarMistakes === "object"
-          ? saved.grammarMistakes
+        migrated.grammarMistakes &&
+        typeof migrated.grammarMistakes === "object"
+          ? migrated.grammarMistakes
           : {},
       wordMastery:
-        saved.wordMastery && typeof saved.wordMastery === "object"
-          ? saved.wordMastery
+        migrated.wordMastery && typeof migrated.wordMastery === "object"
+          ? migrated.wordMastery
           : {},
       unitBestScores:
-        saved.unitBestScores && typeof saved.unitBestScores === "object"
-          ? saved.unitBestScores
+        migrated.unitBestScores &&
+        typeof migrated.unitBestScores === "object"
+          ? migrated.unitBestScores
           : {},
       lessonProgress:
-        saved.lessonProgress && typeof saved.lessonProgress === "object"
-          ? saved.lessonProgress
+        migrated.lessonProgress &&
+        typeof migrated.lessonProgress === "object"
+          ? migrated.lessonProgress
           : {},
-      bonusXp: Number.isFinite(saved.bonusXp) ? saved.bonusXp : 0,
+      sessionHistory: Array.isArray(migrated.sessionHistory)
+        ? migrated.sessionHistory.slice(-SESSION_HISTORY_LIMIT)
+        : [],
+      bonusXp: Number.isFinite(migrated.bonusXp) ? migrated.bonusXp : 0,
       dailyActivity:
-        saved.dailyActivity && typeof saved.dailyActivity === "object"
+        migrated.dailyActivity && typeof migrated.dailyActivity === "object"
           ? {
               date:
-                typeof saved.dailyActivity.date === "string"
-                  ? saved.dailyActivity.date
+                typeof migrated.dailyActivity.date === "string"
+                  ? migrated.dailyActivity.date
                   : "",
-              words: Number(saved.dailyActivity.words) || 0,
-              quizzes: Number(saved.dailyActivity.quizzes) || 0,
+              words: Number(migrated.dailyActivity.words) || 0,
+              quizzes: Number(migrated.dailyActivity.quizzes) || 0,
               grammarReviews:
-                Number(saved.dailyActivity.grammarReviews) || 0,
-              awarded: Array.isArray(saved.dailyActivity.awarded)
-                ? saved.dailyActivity.awarded
-                : []
+                Number(migrated.dailyActivity.grammarReviews) || 0,
+              awarded: Array.isArray(migrated.dailyActivity.awarded)
+                ? migrated.dailyActivity.awarded
+                : [],
+              planMissions: Array.isArray(
+                migrated.dailyActivity.planMissions
+              )
+                ? migrated.dailyActivity.planMissions.filter(function (
+                    missionId
+                  ) {
+                    return ["focus", "repair", "growth"].includes(
+                      missionId
+                    );
+                  })
+                : [],
+              varietyPlan:
+                migrated.dailyActivity.varietyPlan &&
+                typeof migrated.dailyActivity.varietyPlan === "object" &&
+                typeof migrated.dailyActivity.varietyPlan.signature ===
+                  "string" &&
+                Array.isArray(migrated.dailyActivity.varietyPlan.families)
+                  ? {
+                      signature:
+                        migrated.dailyActivity.varietyPlan.signature,
+                      families:
+                        migrated.dailyActivity.varietyPlan.families.filter(
+                          function (family) {
+                            return [
+                              "discover",
+                              "recognize",
+                              "build",
+                              "understand",
+                              "produce"
+                            ].includes(family);
+                          }
+                        ).slice(0, 3),
+                      reason:
+                        typeof migrated.dailyActivity.varietyPlan.reason ===
+                        "string"
+                          ? migrated.dailyActivity.varietyPlan.reason
+                          : ""
+                    }
+                  : null
             }
           : cloneDefaultProgress().dailyActivity
     };
+
+    if (migrated !== saved) {
+      localStorage.setItem(
+        LEVELS[selectedLevel].storageKey,
+        JSON.stringify(hydrated)
+      );
+    }
+
+    return hydrated;
   } catch (error) {
     console.warn("Saved progress could not be read.", error);
     return cloneDefaultProgress();
+  }
+}
+
+function migrateSavedWordIds(saved) {
+  if (
+    !window.CFZProgressMigration ||
+    typeof window.CFZProgressMigration.migrateProgress !== "function"
+  ) {
+    return saved;
+  }
+
+  const result = window.CFZProgressMigration.migrateProgress(
+    saved,
+    curriculum
+  );
+
+  if (!result.changed) {
+    return saved;
+  }
+
+  migrateStoredLearningEventIds(result.globalIdMap, result.retiredMap);
+  migrateStudyLibraryIds(result.globalIdMap, result.retiredMap);
+  return result.progress;
+}
+
+function migrateStoredLearningEventIds(globalIdMap, retiredMap) {
+  [
+    "chinese-from-zero-learning-events-v1",
+    "chinese-from-zero-pending-learning-events-v2"
+  ].forEach(function (storageKey) {
+    try {
+      const stored = JSON.parse(localStorage.getItem(storageKey));
+
+      if (!Array.isArray(stored)) {
+        return;
+      }
+
+      const migrated = window.CFZProgressMigration.migrateEvents(
+        stored,
+        globalIdMap,
+        retiredMap
+      );
+      localStorage.setItem(storageKey, JSON.stringify(migrated));
+    } catch (error) {
+      console.warn("Stored learning evidence could not be migrated.", error);
+    }
+  });
+}
+
+function migrateStudyLibraryIds(globalIdMap, retiredMap) {
+  try {
+    const stored = JSON.parse(
+      localStorage.getItem(STUDY_LIBRARY_STORAGE_KEY) || "[]"
+    );
+
+    if (!Array.isArray(stored)) {
+      return;
+    }
+
+    const migrated = window.CFZProgressMigration.migrateStudyLibrary(
+      stored,
+      globalIdMap,
+      retiredMap
+    );
+    localStorage.setItem(STUDY_LIBRARY_STORAGE_KEY, JSON.stringify(migrated));
+  } catch (error) {
+    console.warn("Saved Study Library IDs could not be migrated.", error);
   }
 }
 

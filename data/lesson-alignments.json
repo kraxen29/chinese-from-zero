@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "reviewStatus": "editorial",
+  "alignments": {
+    "hsk3:hsk3-unit-03": {
+      "blueprint": "increasingly",
+      "reason": "Connect change, participation, and performance through visible development over time."
+    },
+    "hsk3:hsk3-unit-05": {
+      "blueprint": "although",
+      "reason": "Use plans, worry, and expected outcomes to practise a real obstacle followed by a contrasting result."
+    },
+    "hsk3:hsk3-unit-07": {
+      "blueprint": "although",
+      "reason": "Connect health difficulties with continued exercise and everyday decisions."
+    },
+    "hsk3:hsk3-unit-08": {
+      "blueprint": "early-jiu",
+      "reason": "Connect a health or study trigger to the immediate next action: becoming ill, feeling reassured, or beginning review."
+    },
+    "hsk3:hsk3-unit-10": {
+      "blueprint": "shi-de",
+      "reason": "Use countries, passports, gardens, and art to emphasize where or when past experiences happened."
+    },
+    "hsk3:hsk3-unit-15": {
+      "blueprint": "bi",
+      "reason": "Compare clothing, colors, gifts, and guest preferences."
+    },
+    "hsk3:hsk3-unit-17": {
+      "blueprint": "result-complements",
+      "reason": "Connect shopping and food choices to whether the learner understood, finished, or selected successfully."
+    },
+    "hsk3:hsk3-unit-18": {
+      "blueprint": "increasingly",
+      "reason": "Describe changes in feelings, effort, age, weight, and school experience."
+    },
+    "hsk3:hsk3-unit-19": {
+      "blueprint": "result-complements",
+      "reason": "Use language and reactions to show whether something was heard, understood, or made clear."
+    },
+    "hsk3:hsk3-unit-20": {
+      "blueprint": "although",
+      "reason": "Contrast opinions, difficulty, emotion, and the resulting action."
+    },
+    "hsk3:hsk3-unit-21": {
+      "blueprint": "bi",
+      "reason": "Compare comfort, study subjects, professional roles, and learning level."
+    },
+    "hsk3:hsk3-unit-22": {
+      "blueprint": "increasingly",
+      "reason": "Connect 提高 and changing health, work, and physical ability to development over time."
+    },
+    "hsk3:hsk3-unit-23": {
+      "blueprint": "result-complements",
+      "reason": "Connect agreement, completion, and forgetting to the result of an action."
+    },
+    "hsk3:hsk3-unit-24": {
+      "blueprint": "besides",
+      "reason": "Add cultural habits, seasons, directions, and shared features."
+    },
+    "hsk3:hsk3-unit-28": {
+      "blueprint": "increasingly",
+      "reason": "The unit explicitly contains 越 and focuses on changing influence, willingness, and experience."
+    },
+    "hsk4:hsk4-unit-03": {
+      "blueprint": "although",
+      "reason": "Contrast expression, praise, obligation, and unexpected limits."
+    },
+    "hsk4:hsk4-unit-05": {
+      "blueprint": "increasingly",
+      "reason": "Describe growing maturity, success, surprise, and changing behavior."
+    },
+    "hsk4:hsk4-unit-07": {
+      "blueprint": "ba",
+      "reason": "Apply service actions such as printing, replacing, representing, and arranging treatment to specific objects."
+    },
+    "hsk4:hsk4-unit-11": {
+      "blueprint": "increasingly",
+      "reason": "Describe development, expanding scope, and improving methods over time."
+    },
+    "hsk4:hsk4-unit-13": {
+      "blueprint": "increasingly",
+      "reason": "Use 改变, responsibility, work, and payment to describe how a situation develops."
+    },
+    "hsk4:hsk4-unit-14": {
+      "blueprint": "increasingly",
+      "reason": "Describe changing feelings, quality, seniority, height, tools, and wages."
+    },
+    "hsk4:hsk4-unit-15": {
+      "blueprint": "bi",
+      "reason": "Compare prices, quantities, customers, shopping choices, and product shortcomings."
+    },
+    "hsk4:hsk4-unit-16": {
+      "blueprint": "ba",
+      "reason": "Use management, media, rules, advertisements, and hanging objects as affected targets."
+    },
+    "hsk4:hsk4-unit-17": {
+      "blueprint": "shi-de",
+      "reason": "Emphasize when and how journeys, flights, holidays, and useful experiences happened."
+    },
+    "hsk4:hsk4-unit-18": {
+      "blueprint": "although",
+      "reason": "Contrast suitability, regret, surprise, and continued cooperation."
+    },
+    "hsk4:hsk4-unit-19": {
+      "blueprint": "increasingly",
+      "reason": "Describe the gradual accumulation of memories, activity, benefits, and foundations."
+    },
+    "hsk4:hsk4-unit-20": {
+      "blueprint": "early-jiu",
+      "reason": "Connect timely plans, technology, meetings, and immediate next actions."
+    },
+    "hsk4:hsk4-unit-21": {
+      "blueprint": "bi",
+      "reason": "Compare work schedules, prices, furniture, plans, and future choices."
+    },
+    "hsk4:hsk4-unit-22": {
+      "blueprint": "bei",
+      "reason": "Focus on transport, education, prizes, exchange, and ideas received by people."
+    },
+    "hsk4:hsk4-unit-24": {
+      "blueprint": "bei",
+      "reason": "Describe events being organized, decisions being rejected, and experiences being evaluated."
+    },
+    "hsk4:hsk4-unit-26": {
+      "blueprint": "increasingly",
+      "reason": "Describe increasing certainty, difficulty, width, scope, and environmental pressure."
+    },
+    "hsk4:hsk4-unit-27": {
+      "blueprint": "although",
+      "reason": "Contrast limited time, laziness, waste, romance, calmness, and manners."
+    },
+    "hsk4:hsk4-unit-29": {
+      "blueprint": "besides",
+      "reason": "Use 另外 to add information about gatherings, study abroad, language ability, and legal help."
+    },
+    "hsk4:hsk4-unit-30": {
+      "blueprint": "shi-de",
+      "reason": "Emphasize past details connected to appearance, dreams, identity, and purpose."
+    },
+    "hsk4:hsk4-unit-32": {
+      "blueprint": "bei",
+      "reason": "Focus on judgments, criticism, company, deception, and sporting actions received by a person."
+    },
+    "hsk4:hsk4-unit-33": {
+      "blueprint": "bi",
+      "reason": "Compare ordinary routines, containers, flights, climate, and general conditions."
+    },
+    "hsk4:hsk4-unit-34": {
+      "blueprint": "shi-de",
+      "reason": "Emphasize where, when, or how travel, visas, family visits, and situations occurred."
+    },
+    "hsk4:hsk4-unit-35": {
+      "blueprint": "besides",
+      "reason": "Add differences, missing qualities, groups, districts, and requests as related information."
+    },
+    "hsk4:hsk4-unit-40": {
+      "blueprint": "result-complements",
+      "reason": "Connect 收拾, 输, familiarity, and quantities to whether an action was finished or achieved."
+    },
+    "hsk4:hsk4-unit-41": {
+      "blueprint": "bi",
+      "reason": "Compare numbers, order, speed, materials, and successful progress."
+    },
+    "hsk4:hsk4-unit-42": {
+      "blueprint": "increasingly",
+      "reason": "The unit explicitly includes 随着 and focuses on changing taste, quantity, and attitude."
+    },
+    "hsk4:hsk4-unit-43": {
+      "blueprint": "ba",
+      "reason": "Apply discussion, reminders, forms, soup, and scheduling actions to clear objects."
+    },
+    "hsk4:hsk4-unit-44": {
+      "blueprint": "bei",
+      "reason": "Describe plans, notifications, clothing, and schedules being changed or delayed."
+    },
+    "hsk4:hsk4-unit-46": {
+      "blueprint": "simultaneous",
+      "reason": "Use 同时 to connect two actions or conditions involving the environment, home, and modern life."
+    },
+    "hsk4:hsk4-unit-47": {
+      "blueprint": "even-lian",
+      "reason": "Emphasize surprising limits, detailed news, stories, effects, and reactions."
+    },
+    "hsk4:hsk4-unit-48": {
+      "blueprint": "increasingly",
+      "reason": "Describe developing trust, confidence, excitement, mood, and happiness."
+    },
+    "hsk4:hsk4-unit-49": {
+      "blueprint": "increasingly",
+      "reason": "Describe rising pressure, severity, strictness, and changing health."
+    },
+    "hsk4:hsk4-unit-50": {
+      "blueprint": "bei",
+      "reason": "Describe performances, invitations, research, and people being supported or invited."
+    },
+    "hsk4:hsk4-unit-52": {
+      "blueprint": "bi",
+      "reason": "Compare success, courage, advantages, excellence, hardness, and humor."
+    },
+    "hsk4:hsk4-unit-53": {
+      "blueprint": "interested",
+      "reason": "Use 有趣 and the unit's hobbies, language, friendship, and sports to express personal interest."
+    },
+    "hsk4:hsk4-unit-55": {
+      "blueprint": "increasingly",
+      "reason": "Describe growth, increase, responsibility, organization, cleanliness, and order."
+    },
+    "hsk4:hsk4-unit-56": {
+      "blueprint": "bei",
+      "reason": "Focus on claims, evidence, support, knowledge, and values received or demonstrated."
+    },
+    "hsk4:hsk4-unit-58": {
+      "blueprint": "increasingly",
+      "reason": "Describe growing attention, recognition, initiative, fame, and changing priorities."
+    },
+    "hsk4:hsk4-unit-59": {
+      "blueprint": "increasingly",
+      "reason": "Describe improving accuracy, punctuality, care, professional skill, and natural development."
+    },
+    "hsk4:hsk4-unit-60": {
+      "blueprint": "bei",
+      "reason": "Focus on people, authors, seats, organizations, and businesses being formed or respected."
+    }
+  }
+}

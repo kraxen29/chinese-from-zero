@@ -7,8 +7,11 @@
   "cumulativeWordCount": 300,
   "unitCount": 15,
   "source": {
-    "name": "Chinese Test Service official HSK 2 cumulative vocabulary list, entries 151–300",
-    "url": "https://www.chinesetest.cn/userfiles/file/cihui.pdf"
+    "name": "Chinese Test Service HSK Vocabulary List (2015) target baseline",
+    "url": "https://admin.chinesetest.cn/userfiles/file/HSK/HSK-2015.xlsx",
+    "version": "2015",
+    "alignmentStatus": "aligned",
+    "note": "Membership and official order match the recorded 2015 HSK workbook. Dictionary-derived fields and affected lessons require qualified-teacher review."
   },
   "units": [
     {
@@ -17,17 +20,255 @@
       "title": "Core Descriptions and Actions",
       "description": "Use essential descriptions, comparisons, help, and everyday actions.",
       "words": [
-        { "id": "hsk2-151", "officialOrder": 151, "hanzi": "吧", "pinyin": "ba", "meaning": "modal particle for suggestions or assumptions" },
-        { "id": "hsk2-152", "officialOrder": 152, "hanzi": "白", "pinyin": "bái", "meaning": "white" },
-        { "id": "hsk2-153", "officialOrder": 153, "hanzi": "百", "pinyin": "bǎi", "meaning": "hundred" },
-        { "id": "hsk2-154", "officialOrder": 154, "hanzi": "帮助", "pinyin": "bāngzhù", "meaning": "to help; assistance" },
-        { "id": "hsk2-155", "officialOrder": 155, "hanzi": "报纸", "pinyin": "bàozhǐ", "meaning": "newspaper" },
-        { "id": "hsk2-156", "officialOrder": 156, "hanzi": "比", "pinyin": "bǐ", "meaning": "to compare; compared with" },
-        { "id": "hsk2-157", "officialOrder": 157, "hanzi": "便宜", "pinyin": "piányi", "meaning": "cheap; inexpensive" },
-        { "id": "hsk2-158", "officialOrder": 158, "hanzi": "别", "pinyin": "bié", "meaning": "do not; other" },
-        { "id": "hsk2-159", "officialOrder": 159, "hanzi": "长", "pinyin": "cháng", "meaning": "long" },
-        { "id": "hsk2-160", "officialOrder": 160, "hanzi": "唱歌", "pinyin": "chànggē", "meaning": "to sing" }
-      ]
+        {
+          "id": "hsk2-151",
+          "officialOrder": 151,
+          "hanzi": "吧",
+          "pinyin": "ba",
+          "meaning": "modal particle for suggestions or assumptions"
+        },
+        {
+          "id": "hsk2-152",
+          "officialOrder": 152,
+          "hanzi": "白",
+          "pinyin": "bái",
+          "meaning": "white"
+        },
+        {
+          "id": "hsk2-153",
+          "officialOrder": 153,
+          "hanzi": "百",
+          "pinyin": "bǎi",
+          "meaning": "hundred"
+        },
+        {
+          "id": "hsk2-154",
+          "officialOrder": 154,
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù",
+          "meaning": "to help; assistance"
+        },
+        {
+          "id": "hsk2-155",
+          "officialOrder": 155,
+          "hanzi": "报纸",
+          "pinyin": "bàozhǐ",
+          "meaning": "newspaper"
+        },
+        {
+          "id": "hsk2-156",
+          "officialOrder": 156,
+          "hanzi": "比",
+          "pinyin": "bǐ",
+          "meaning": "to compare; compared with"
+        },
+        {
+          "id": "hsk2-229",
+          "officialOrder": 229,
+          "hanzi": "便宜",
+          "pinyin": "piányi",
+          "meaning": "cheap; inexpensive",
+          "legacyIds": [
+            "hsk2-157"
+          ]
+        },
+        {
+          "id": "hsk2-157",
+          "officialOrder": 157,
+          "hanzi": "别",
+          "pinyin": "bié",
+          "meaning": "do not; other",
+          "legacyIds": [
+            "hsk2-158"
+          ]
+        },
+        {
+          "id": "hsk2-159",
+          "officialOrder": 159,
+          "hanzi": "长（形容词）",
+          "pinyin": "cháng",
+          "meaning": "long"
+        },
+        {
+          "id": "hsk2-160",
+          "officialOrder": 160,
+          "hanzi": "唱歌",
+          "pinyin": "chànggē",
+          "meaning": "to sing"
+        }
+      ],
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear comparisons and suggestions in context",
+          "instruction": "Listen for 比 when two things are compared, 别 before a negative request, and 吧 at the end of a suggestion.",
+          "phrases": [
+            {
+              "id": "h2u01-cheaper",
+              "hanzi": "这件衣服比那件便宜。",
+              "pinyin": "Zhè jiàn yīfu bǐ nà jiàn piányi.",
+              "meaning": "This item of clothing is cheaper than that one."
+            },
+            {
+              "id": "h2u01-dont-read",
+              "hanzi": "别看报纸了。",
+              "pinyin": "Bié kàn bàozhǐ le.",
+              "meaning": "Don't read the newspaper now."
+            },
+            {
+              "id": "h2u01-sing",
+              "hanzi": "我们唱歌吧！",
+              "pinyin": "Wǒmen chànggē ba!",
+              "meaning": "Let's sing!"
+            }
+          ]
+        },
+        "words": {
+          "title": "Build a compare-and-suggest toolkit",
+          "instruction": "Connect each new word to a comparison, request, quantity, description, or everyday action."
+        },
+        "pattern": {
+          "title": "Compare two things with 比",
+          "instruction": "Put the first item before 比, the comparison item after 比, and the result at the end.",
+          "formula": "A + 比 + B + adjective",
+          "explanation": "比 marks the comparison. Chinese does not add a separate word matching English “than.” Do not put 很 directly before the comparison adjective.",
+          "confirmation": "I can compare two people or things with 比",
+          "examples": [
+            {
+              "hanzi": "今天比昨天冷。",
+              "pinyin": "Jīntiān bǐ zuótiān lěng.",
+              "meaning": "Today is colder than yesterday."
+            },
+            {
+              "hanzi": "这件衣服比那件便宜。",
+              "pinyin": "Zhè jiàn yīfu bǐ nà jiàn piányi.",
+              "meaning": "This item of clothing is cheaper than that one."
+            },
+            {
+              "hanzi": "哥哥比弟弟高。",
+              "pinyin": "Gēge bǐ dìdi gāo.",
+              "meaning": "The older brother is taller than the younger brother."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build a comparison and a suggestion",
+          "instruction": "Keep A + 比 + B together, then use 吧 only at the end of the suggested action.",
+          "exercises": [
+            {
+              "id": "h2u01-build-cheaper",
+              "meaning": "This newspaper is cheaper than that one.",
+              "tokens": [
+                "便宜",
+                "这张报纸",
+                "。",
+                "比",
+                "那张"
+              ],
+              "answer": [
+                "这张报纸",
+                "比",
+                "那张",
+                "便宜",
+                "。"
+              ],
+              "sentence": "这张报纸比那张便宜。",
+              "hint": "Use A + 比 + B + adjective."
+            },
+            {
+              "id": "h2u01-build-sing",
+              "meaning": "Let's sing.",
+              "tokens": [
+                "唱歌",
+                "我们",
+                "吧",
+                "！"
+              ],
+              "answer": [
+                "我们",
+                "唱歌",
+                "吧",
+                "！"
+              ],
+              "sentence": "我们唱歌吧！",
+              "hint": "Put 吧 at the end of the suggestion."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Choose between two items",
+          "instruction": "Choose the reply that makes a complete comparison and answers the shopper.",
+          "settingLabel": "MARKET ROLEPLAY",
+          "settingSeal": "比",
+          "scenario": "A friend asks which of two shirts is cheaper.",
+          "lines": [
+            {
+              "speaker": "Friend",
+              "hanzi": "哪件衣服便宜？",
+              "pinyin": "Nǎ jiàn yīfu piányi?",
+              "meaning": "Which item of clothing is cheap?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "白的比红的便宜。",
+              "pinyin": "Bái de bǐ hóng de piányi.",
+              "meaning": "The white one is cheaper than the red one."
+            }
+          ],
+          "question": "Which reply makes the comparison naturally?",
+          "options": [
+            "白的比红的便宜。",
+            "白的很比红的便宜。",
+            "比白的红的便宜。",
+            "白的便宜比红的。"
+          ],
+          "answer": "白的比红的便宜。",
+          "explanation": "白的 is item A, 红的 is item B, and 便宜 is the comparison result.",
+          "retryHint": "Look for A + 比 + B + adjective, without 很 before the adjective."
+        },
+        "produce": {
+          "title": "Make one comparison and one suggestion",
+          "prompt": "Compare two familiar things, then suggest an activity.",
+          "frame": "____比____ ____。我们____吧！",
+          "model": "今天比昨天冷。我们唱歌吧！",
+          "inputLabel": "Write your comparison and suggestion",
+          "placeholder": "……比…… ……。我们……吧！",
+          "requiredText": [
+            "比",
+            "吧"
+          ],
+          "requiredGroups": [
+            [
+              "冷",
+              "热",
+              "高",
+              "长",
+              "便宜",
+              "贵"
+            ],
+            [
+              "唱歌",
+              "看电影",
+              "打篮球",
+              "学习"
+            ]
+          ],
+          "minimumLength": 10,
+          "readinessHint": "Use 比 in the comparison, 吧 in the suggestion, and complete both self-checks.",
+          "checklist": [
+            "I placed the comparison result after B.",
+            "I put 吧 at the end of the suggestion."
+          ]
+        }
+      }
     },
     {
       "id": "hsk2-unit-02",
@@ -35,17 +276,289 @@
       "title": "Movement and Connections",
       "description": "Go out, travel, connect ideas, and describe where actions lead.",
       "words": [
-        { "id": "hsk2-161", "officialOrder": 161, "hanzi": "出", "pinyin": "chū", "meaning": "to go out; to come out" },
-        { "id": "hsk2-162", "officialOrder": 162, "hanzi": "穿", "pinyin": "chuān", "meaning": "to wear; to put on" },
-        { "id": "hsk2-163", "officialOrder": 163, "hanzi": "船", "pinyin": "chuán", "meaning": "boat; ship" },
-        { "id": "hsk2-164", "officialOrder": 164, "hanzi": "次", "pinyin": "cì", "meaning": "time; occurrence" },
-        { "id": "hsk2-165", "officialOrder": 165, "hanzi": "从", "pinyin": "cóng", "meaning": "from; since" },
-        { "id": "hsk2-166", "officialOrder": 166, "hanzi": "错", "pinyin": "cuò", "meaning": "wrong; mistake" },
-        { "id": "hsk2-167", "officialOrder": 167, "hanzi": "打篮球", "pinyin": "dǎ lánqiú", "meaning": "to play basketball" },
-        { "id": "hsk2-168", "officialOrder": 168, "hanzi": "大家", "pinyin": "dàjiā", "meaning": "everyone" },
-        { "id": "hsk2-169", "officialOrder": 169, "hanzi": "但是", "pinyin": "dànshì", "meaning": "but; however" },
-        { "id": "hsk2-170", "officialOrder": 170, "hanzi": "到", "pinyin": "dào", "meaning": "to arrive; to reach" }
-      ]
+        {
+          "id": "hsk2-161",
+          "officialOrder": 161,
+          "hanzi": "出",
+          "pinyin": "chū",
+          "meaning": "to go out; to come out"
+        },
+        {
+          "id": "hsk2-162",
+          "officialOrder": 162,
+          "hanzi": "穿",
+          "pinyin": "chuān",
+          "meaning": "to wear; to put on"
+        },
+        {
+          "id": "hsk2-191",
+          "officialOrder": 191,
+          "hanzi": "火车站",
+          "pinyin": "huǒ chē zhàn",
+          "meaning": "train station",
+          "lexicalSource": "complete-hsk-vocabulary",
+          "reviewStatus": "dictionary-derived",
+          "reviewNote": "Official membership is verified; pinyin, meaning, examples, and pedagogy require qualified-teacher review."
+        },
+        {
+          "id": "hsk2-163",
+          "officialOrder": 163,
+          "hanzi": "次",
+          "pinyin": "cì",
+          "meaning": "time; occurrence",
+          "legacyIds": [
+            "hsk2-164"
+          ]
+        },
+        {
+          "id": "hsk2-164",
+          "officialOrder": 164,
+          "hanzi": "从",
+          "pinyin": "cóng",
+          "meaning": "from; since",
+          "legacyIds": [
+            "hsk2-165"
+          ]
+        },
+        {
+          "id": "hsk2-165",
+          "officialOrder": 165,
+          "hanzi": "错",
+          "pinyin": "cuò",
+          "meaning": "wrong; mistake",
+          "legacyIds": [
+            "hsk2-166"
+          ]
+        },
+        {
+          "id": "hsk2-166",
+          "officialOrder": 166,
+          "hanzi": "打篮球",
+          "pinyin": "dǎ lánqiú",
+          "meaning": "to play basketball",
+          "legacyIds": [
+            "hsk2-167"
+          ]
+        },
+        {
+          "id": "hsk2-167",
+          "officialOrder": 167,
+          "hanzi": "大家",
+          "pinyin": "dàjiā",
+          "meaning": "everyone",
+          "legacyIds": [
+            "hsk2-168"
+          ]
+        },
+        {
+          "id": "hsk2-249",
+          "officialOrder": 249,
+          "hanzi": "虽然……但是……",
+          "pinyin": "suīrán……dànshì……",
+          "meaning": "although...; but...",
+          "lexicalSource": "cfz-grammar-editorial",
+          "reviewStatus": "dictionary-derived",
+          "reviewNote": "Official membership is verified; pinyin, meaning, examples, and pedagogy require qualified-teacher review."
+        },
+        {
+          "id": "hsk2-168",
+          "officialOrder": 168,
+          "hanzi": "到",
+          "pinyin": "dào",
+          "meaning": "to arrive; to reach",
+          "legacyIds": [
+            "hsk2-170"
+          ]
+        }
+      ],
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear routes, contrast, and completed mistakes",
+          "instruction": "Listen for 从 as the starting point, 到 as the destination, and 但是 when the second idea contrasts with the first.",
+          "phrases": [
+            {
+              "id": "h2u02-route",
+              "hanzi": "我从北京坐船到上海。",
+              "pinyin": "Wǒ cóng Běijīng zuò chuán dào Shànghǎi.",
+              "meaning": "I travel by boat from Beijing to Shanghai."
+            },
+            {
+              "id": "h2u02-contrast",
+              "hanzi": "大家喜欢打篮球，但是我喜欢游泳。",
+              "pinyin": "Dàjiā xǐhuan dǎ lánqiú, dànshì wǒ xǐhuan yóuyǒng.",
+              "meaning": "Everyone likes basketball, but I like swimming."
+            },
+            {
+              "id": "h2u02-wrong-clothes",
+              "hanzi": "他穿错衣服了。",
+              "pinyin": "Tā chuān cuò yīfu le.",
+              "meaning": "He put on the wrong clothes."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build your route-and-connection toolkit",
+          "instruction": "Link movement words into routes and connection words into complete two-part ideas."
+        },
+        "pattern": {
+          "title": "Describe a route from start to destination",
+          "instruction": "Use 从 before the starting point and 到 before the endpoint.",
+          "formula": "Person + 从 + start + 到 + destination",
+          "explanation": "从 and 到 work as a pair: 从 answers “from where,” while 到 answers “to where.” A travel method can appear between the person and 到.",
+          "confirmation": "I can describe a complete route with 从 and 到",
+          "examples": [
+            {
+              "hanzi": "我从家走到学校。",
+              "pinyin": "Wǒ cóng jiā zǒu dào xuéxiào.",
+              "meaning": "I walk from home to school."
+            },
+            {
+              "hanzi": "她从公司坐车到机场。",
+              "pinyin": "Tā cóng gōngsī zuò chē dào jīchǎng.",
+              "meaning": "She rides from the company to the airport."
+            },
+            {
+              "hanzi": "我们从北京到上海旅游。",
+              "pinyin": "Wǒmen cóng Běijīng dào Shànghǎi lǚyóu.",
+              "meaning": "We travel from Beijing to Shanghai."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build a route and a contrast",
+          "instruction": "Keep 从 with the start, 到 with the destination, and 但是 between contrasting clauses.",
+          "exercises": [
+            {
+              "id": "h2u02-build-route",
+              "meaning": "I walk from home to school.",
+              "tokens": [
+                "学校",
+                "从",
+                "我",
+                "。",
+                "走",
+                "家",
+                "到"
+              ],
+              "answer": [
+                "我",
+                "从",
+                "家",
+                "走",
+                "到",
+                "学校",
+                "。"
+              ],
+              "sentence": "我从家走到学校。",
+              "hint": "Use person → 从 + start → movement → 到 + destination."
+            },
+            {
+              "id": "h2u02-build-contrast",
+              "meaning": "Everyone likes basketball, but I like swimming.",
+              "tokens": [
+                "喜欢游泳",
+                "大家",
+                "，",
+                "我",
+                "。",
+                "但是",
+                "喜欢打篮球"
+              ],
+              "answer": [
+                "大家",
+                "喜欢打篮球",
+                "，",
+                "但是",
+                "我",
+                "喜欢游泳",
+                "。"
+              ],
+              "sentence": "大家喜欢打篮球，但是我喜欢游泳。",
+              "hint": "Put 但是 before the contrasting second clause."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Explain how you reach the airport",
+          "instruction": "Choose the reply that includes both the starting point and destination.",
+          "settingLabel": "TRAVEL ROLEPLAY",
+          "settingSeal": "到",
+          "scenario": "A friend asks how you travel from home to the airport.",
+          "lines": [
+            {
+              "speaker": "Friend",
+              "hanzi": "你怎么去机场？",
+              "pinyin": "Nǐ zěnme qù jīchǎng?",
+              "meaning": "How do you go to the airport?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "我从家坐公共汽车到机场。",
+              "pinyin": "Wǒ cóng jiā zuò gōnggòng qìchē dào jīchǎng.",
+              "meaning": "I take a bus from home to the airport."
+            }
+          ],
+          "question": "Which reply gives a complete route?",
+          "options": [
+            "我从家坐公共汽车到机场。",
+            "我到家从机场公共汽车。",
+            "从我机场到家坐。",
+            "我但是机场从家。"
+          ],
+          "answer": "我从家坐公共汽车到机场。",
+          "explanation": "从家 gives the start, 坐公共汽车 gives the method, and 到机场 gives the destination.",
+          "retryHint": "Find 从 + starting place and 到 + destination in the same sentence."
+        },
+        "produce": {
+          "title": "Describe a route and a contrasting preference",
+          "prompt": "Write one journey with 从…到…, then contrast your preference with someone else's.",
+          "frame": "我从____到____。____喜欢____，但是我喜欢____。",
+          "model": "我从家到学校。大家喜欢打篮球，但是我喜欢游泳。",
+          "inputLabel": "Write your route and contrast",
+          "placeholder": "我从……到……。……，但是……。",
+          "requiredText": [
+            "从",
+            "到",
+            "但是"
+          ],
+          "requiredGroups": [
+            [
+              "家",
+              "学校",
+              "公司",
+              "机场",
+              "北京",
+              "上海"
+            ],
+            [
+              "打篮球",
+              "游泳",
+              "唱歌",
+              "旅游"
+            ]
+          ],
+          "minimumLength": 14,
+          "readinessHint": "Use 从, 到, 但是, a place pair, and an activity.",
+          "checklist": [
+            "I clearly marked the route's start and endpoint.",
+            "I placed 但是 before the contrasting idea."
+          ]
+        }
+      },
+      "migrationReview": {
+        "status": "qualified-review-required",
+        "migrationId": "official-hsk-2015-hsk2-6-v2",
+        "note": "The official vocabulary membership changed in this unit. Existing lesson context remains available but must be checked against the new target-word set."
+      }
     },
     {
       "id": "hsk2-unit-03",
@@ -53,17 +566,278 @@
       "title": "Grammar, People, and Places",
       "description": "Build fuller sentences and talk about people, rooms, and service.",
       "words": [
-        { "id": "hsk2-171", "officialOrder": 171, "hanzi": "得", "pinyin": "de", "meaning": "particle linking a verb with a complement" },
-        { "id": "hsk2-172", "officialOrder": 172, "hanzi": "等", "pinyin": "děng", "meaning": "to wait" },
-        { "id": "hsk2-173", "officialOrder": 173, "hanzi": "弟弟", "pinyin": "dìdi", "meaning": "younger brother" },
-        { "id": "hsk2-174", "officialOrder": 174, "hanzi": "第一", "pinyin": "dì-yī", "meaning": "first; number one" },
-        { "id": "hsk2-175", "officialOrder": 175, "hanzi": "懂", "pinyin": "dǒng", "meaning": "to understand" },
-        { "id": "hsk2-176", "officialOrder": 176, "hanzi": "对", "pinyin": "duì", "meaning": "correct; right; toward" },
-        { "id": "hsk2-177", "officialOrder": 177, "hanzi": "房间", "pinyin": "fángjiān", "meaning": "room" },
-        { "id": "hsk2-178", "officialOrder": 178, "hanzi": "非常", "pinyin": "fēicháng", "meaning": "very; extremely" },
-        { "id": "hsk2-179", "officialOrder": 179, "hanzi": "服务员", "pinyin": "fúwùyuán", "meaning": "waiter; attendant" },
-        { "id": "hsk2-180", "officialOrder": 180, "hanzi": "高", "pinyin": "gāo", "meaning": "tall; high" }
-      ]
+        {
+          "id": "hsk2-169",
+          "officialOrder": 169,
+          "hanzi": "得（助词）",
+          "pinyin": "de",
+          "meaning": "particle linking a verb with a complement",
+          "legacyIds": [
+            "hsk2-171"
+          ]
+        },
+        {
+          "id": "hsk2-170",
+          "officialOrder": 170,
+          "hanzi": "等（动词）",
+          "pinyin": "děng",
+          "meaning": "to wait",
+          "legacyIds": [
+            "hsk2-172"
+          ]
+        },
+        {
+          "id": "hsk2-171",
+          "officialOrder": 171,
+          "hanzi": "弟弟",
+          "pinyin": "dìdi",
+          "meaning": "younger brother",
+          "legacyIds": [
+            "hsk2-173"
+          ]
+        },
+        {
+          "id": "hsk2-172",
+          "officialOrder": 172,
+          "hanzi": "第一",
+          "pinyin": "dì-yī",
+          "meaning": "first; number one",
+          "legacyIds": [
+            "hsk2-174"
+          ]
+        },
+        {
+          "id": "hsk2-173",
+          "officialOrder": 173,
+          "hanzi": "懂",
+          "pinyin": "dǒng",
+          "meaning": "to understand",
+          "legacyIds": [
+            "hsk2-175"
+          ]
+        },
+        {
+          "id": "hsk2-174",
+          "officialOrder": 174,
+          "hanzi": "对",
+          "pinyin": "duì",
+          "meaning": "correct; right; toward",
+          "legacyIds": [
+            "hsk2-176"
+          ]
+        },
+        {
+          "id": "hsk2-175",
+          "officialOrder": 175,
+          "hanzi": "房间",
+          "pinyin": "fángjiān",
+          "meaning": "room",
+          "legacyIds": [
+            "hsk2-177"
+          ]
+        },
+        {
+          "id": "hsk2-176",
+          "officialOrder": 176,
+          "hanzi": "非常",
+          "pinyin": "fēicháng",
+          "meaning": "very; extremely",
+          "legacyIds": [
+            "hsk2-178"
+          ]
+        },
+        {
+          "id": "hsk2-177",
+          "officialOrder": 177,
+          "hanzi": "服务员",
+          "pinyin": "fúwùyuán",
+          "meaning": "waiter; attendant",
+          "legacyIds": [
+            "hsk2-179"
+          ]
+        },
+        {
+          "id": "hsk2-178",
+          "officialOrder": 178,
+          "hanzi": "高",
+          "pinyin": "gāo",
+          "meaning": "tall; high",
+          "legacyIds": [
+            "hsk2-180"
+          ]
+        }
+      ],
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear how an action is performed",
+          "instruction": "Listen for 得 after the verb and the description that evaluates the action.",
+          "phrases": [
+            {
+              "id": "h2u03-sing-well",
+              "hanzi": "弟弟唱歌唱得非常好。",
+              "pinyin": "Dìdi chànggē chàng de fēicháng hǎo.",
+              "meaning": "The younger brother sings very well."
+            },
+            {
+              "id": "h2u03-understand",
+              "hanzi": "第一题我看懂了。",
+              "pinyin": "Dì-yī tí wǒ kàn dǒng le.",
+              "meaning": "I understood the first question."
+            },
+            {
+              "id": "h2u03-wait-room",
+              "hanzi": "服务员在房间外等。",
+              "pinyin": "Fúwùyuán zài fángjiān wài děng.",
+              "meaning": "The attendant is waiting outside the room."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build your performance-and-service toolkit",
+          "instruction": "Connect people and places to actions, then use 得 to describe how well an action happens."
+        },
+        "pattern": {
+          "title": "Describe how well someone performs an action",
+          "instruction": "Repeat a verb after its object when needed, then place 得 before the description.",
+          "formula": "Person + verb (+ object) + verb + 得 + description",
+          "explanation": "得 introduces a complement describing the result or manner of an action. With an object, everyday Chinese often repeats the verb: 唱歌唱得很好.",
+          "confirmation": "I can use 得 to describe an action",
+          "examples": [
+            {
+              "hanzi": "她说汉语说得很好。",
+              "pinyin": "Tā shuō Hànyǔ shuō de hěn hǎo.",
+              "meaning": "She speaks Chinese very well."
+            },
+            {
+              "hanzi": "哥哥跑得很快。",
+              "pinyin": "Gēge pǎo de hěn kuài.",
+              "meaning": "The older brother runs quickly."
+            },
+            {
+              "hanzi": "我写字写得不太好。",
+              "pinyin": "Wǒ xiě zì xiě de bú tài hǎo.",
+              "meaning": "I do not write characters very well."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build two performance descriptions",
+          "instruction": "Put 得 after the action verb and before the description.",
+          "exercises": [
+            {
+              "id": "h2u03-build-run",
+              "meaning": "The older brother runs quickly.",
+              "tokens": [
+                "跑",
+                "哥哥",
+                "。",
+                "很快",
+                "得"
+              ],
+              "answer": [
+                "哥哥",
+                "跑",
+                "得",
+                "很快",
+                "。"
+              ],
+              "sentence": "哥哥跑得很快。",
+              "hint": "Use person + verb + 得 + description."
+            },
+            {
+              "id": "h2u03-build-chinese",
+              "meaning": "She speaks Chinese very well.",
+              "tokens": [
+                "说得很好",
+                "汉语",
+                "她",
+                "。",
+                "说"
+              ],
+              "answer": [
+                "她",
+                "说",
+                "汉语",
+                "说得很好",
+                "。"
+              ],
+              "sentence": "她说汉语说得很好。",
+              "hint": "After the object 汉语, repeat 说 inside 说得很好."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Describe a classmate's Chinese",
+          "instruction": "Choose the reply that evaluates how the classmate speaks.",
+          "settingLabel": "CLASSROOM ROLEPLAY",
+          "settingSeal": "得",
+          "scenario": "A teacher asks how well a new classmate speaks Chinese.",
+          "lines": [
+            {
+              "speaker": "Teacher",
+              "hanzi": "她汉语说得怎么样？",
+              "pinyin": "Tā Hànyǔ shuō de zěnmeyàng?",
+              "meaning": "How well does she speak Chinese?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "她汉语说得非常好。",
+              "pinyin": "Tā Hànyǔ shuō de fēicháng hǎo.",
+              "meaning": "She speaks Chinese extremely well."
+            }
+          ],
+          "question": "Which reply uses the complement naturally?",
+          "options": [
+            "她汉语说得非常好。",
+            "她得汉语说非常好。",
+            "她汉语非常得说好。",
+            "她是说得汉语。"
+          ],
+          "answer": "她汉语说得非常好。",
+          "explanation": "说得 introduces the evaluation 非常好 after the topic 她汉语.",
+          "retryHint": "Look for the verb immediately before 得 and the description after it."
+        },
+        "produce": {
+          "title": "Describe two abilities",
+          "prompt": "Write how well two people perform familiar actions.",
+          "frame": "我____得____。____唱歌 / 说汉语____得____。",
+          "model": "我跑得很快。弟弟唱歌唱得非常好。",
+          "inputLabel": "Write your two performance descriptions",
+          "placeholder": "我……得……。……唱歌唱得……。",
+          "requiredText": [
+            "得"
+          ],
+          "requiredGroups": [
+            [
+              "跑",
+              "写",
+              "说",
+              "唱歌"
+            ],
+            [
+              "好",
+              "快",
+              "慢",
+              "非常好"
+            ]
+          ],
+          "minimumLength": 10,
+          "readinessHint": "Use 得 in both ideas, include an action and a description, then finish both checks.",
+          "checklist": [
+            "I put 得 after the action verb.",
+            "I checked whether an object requires the verb to be repeated."
+          ]
+        }
+      }
     },
     {
       "id": "hsk2-unit-04",
@@ -71,17 +845,284 @@
       "title": "Work and Everyday Life",
       "description": "Communicate with family and handle transport, work, prices, and food.",
       "words": [
-        { "id": "hsk2-181", "officialOrder": 181, "hanzi": "告诉", "pinyin": "gàosu", "meaning": "to tell; to inform" },
-        { "id": "hsk2-182", "officialOrder": 182, "hanzi": "哥哥", "pinyin": "gēge", "meaning": "older brother" },
-        { "id": "hsk2-183", "officialOrder": 183, "hanzi": "给", "pinyin": "gěi", "meaning": "to give; for" },
-        { "id": "hsk2-184", "officialOrder": 184, "hanzi": "公共汽车", "pinyin": "gōnggòng qìchē", "meaning": "bus" },
-        { "id": "hsk2-185", "officialOrder": 185, "hanzi": "公斤", "pinyin": "gōngjīn", "meaning": "kilogram" },
-        { "id": "hsk2-186", "officialOrder": 186, "hanzi": "公司", "pinyin": "gōngsī", "meaning": "company" },
-        { "id": "hsk2-187", "officialOrder": 187, "hanzi": "贵", "pinyin": "guì", "meaning": "expensive" },
-        { "id": "hsk2-188", "officialOrder": 188, "hanzi": "过", "pinyin": "guo", "meaning": "experiential aspect particle; to pass" },
-        { "id": "hsk2-189", "officialOrder": 189, "hanzi": "孩子", "pinyin": "háizi", "meaning": "child" },
-        { "id": "hsk2-190", "officialOrder": 190, "hanzi": "好吃", "pinyin": "hǎochī", "meaning": "delicious" }
-      ]
+        {
+          "id": "hsk2-179",
+          "officialOrder": 179,
+          "hanzi": "告诉",
+          "pinyin": "gàosu",
+          "meaning": "to tell; to inform",
+          "legacyIds": [
+            "hsk2-181"
+          ]
+        },
+        {
+          "id": "hsk2-180",
+          "officialOrder": 180,
+          "hanzi": "哥哥",
+          "pinyin": "gēge",
+          "meaning": "older brother",
+          "legacyIds": [
+            "hsk2-182"
+          ]
+        },
+        {
+          "id": "hsk2-181",
+          "officialOrder": 181,
+          "hanzi": "给",
+          "pinyin": "gěi",
+          "meaning": "to give; for",
+          "legacyIds": [
+            "hsk2-183"
+          ]
+        },
+        {
+          "id": "hsk2-182",
+          "officialOrder": 182,
+          "hanzi": "公共汽车",
+          "pinyin": "gōnggòng qìchē",
+          "meaning": "bus",
+          "legacyIds": [
+            "hsk2-184"
+          ]
+        },
+        {
+          "id": "hsk2-213",
+          "officialOrder": 213,
+          "hanzi": "零",
+          "pinyin": "líng",
+          "meaning": "zero; nought",
+          "lexicalSource": "complete-hsk-vocabulary",
+          "reviewStatus": "dictionary-derived",
+          "reviewNote": "Official membership is verified; pinyin, meaning, examples, and pedagogy require qualified-teacher review."
+        },
+        {
+          "id": "hsk2-183",
+          "officialOrder": 183,
+          "hanzi": "公司",
+          "pinyin": "gōngsī",
+          "meaning": "company",
+          "legacyIds": [
+            "hsk2-186"
+          ]
+        },
+        {
+          "id": "hsk2-184",
+          "officialOrder": 184,
+          "hanzi": "贵",
+          "pinyin": "guì",
+          "meaning": "expensive",
+          "legacyIds": [
+            "hsk2-187"
+          ]
+        },
+        {
+          "id": "hsk2-185",
+          "officialOrder": 185,
+          "hanzi": "过（助词）",
+          "pinyin": "guo",
+          "meaning": "experiential aspect particle; to pass",
+          "legacyIds": [
+            "hsk2-188"
+          ]
+        },
+        {
+          "id": "hsk2-187",
+          "officialOrder": 187,
+          "hanzi": "孩子",
+          "pinyin": "háizi",
+          "meaning": "child",
+          "legacyIds": [
+            "hsk2-189"
+          ]
+        },
+        {
+          "id": "hsk2-188",
+          "officialOrder": 188,
+          "hanzi": "好吃",
+          "pinyin": "hǎochī",
+          "meaning": "delicious",
+          "legacyIds": [
+            "hsk2-190"
+          ]
+        }
+      ],
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear experience and giving in everyday life",
+          "instruction": "Listen for 过 after an experienced action and 给 before the person receiving something.",
+          "phrases": [
+            {
+              "id": "h2u04-bus-experience",
+              "hanzi": "我坐过公共汽车。",
+              "pinyin": "Wǒ zuò guo gōnggòng qìchē.",
+              "meaning": "I have ridden a bus before."
+            },
+            {
+              "id": "h2u04-give-child",
+              "hanzi": "哥哥给孩子买了鸡蛋。",
+              "pinyin": "Gēge gěi háizi mǎi le jīdàn.",
+              "meaning": "The older brother bought eggs for the child."
+            },
+            {
+              "id": "h2u04-company",
+              "hanzi": "我姐姐在公司工作过。",
+              "pinyin": "Wǒ jiějie zài gōngsī gōngzuò guo.",
+              "meaning": "My older sister has worked at a company before."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build your work, transport, and experience toolkit",
+          "instruction": "Connect people, workplaces, prices, food, and transport to things someone has done before."
+        },
+        "pattern": {
+          "title": "Talk about past experience with 过",
+          "instruction": "Place 过 directly after the experienced verb. The exact time is usually not the focus.",
+          "formula": "Person + verb + 过 + object",
+          "explanation": "过 says an experience has happened at least once. It differs from 了, which often presents one completed event.",
+          "confirmation": "I can describe something someone has experienced",
+          "examples": [
+            {
+              "hanzi": "我坐过公共汽车。",
+              "pinyin": "Wǒ zuò guo gōnggòng qìchē.",
+              "meaning": "I have ridden a bus before."
+            },
+            {
+              "hanzi": "她去过北京。",
+              "pinyin": "Tā qù guo Běijīng.",
+              "meaning": "She has been to Beijing."
+            },
+            {
+              "hanzi": "你吃过羊肉吗？",
+              "pinyin": "Nǐ chī guo yángròu ma?",
+              "meaning": "Have you eaten mutton before?"
+            }
+          ]
+        },
+        "build": {
+          "title": "Build experience and giving sentences",
+          "instruction": "Place 过 after the experienced verb; place 给 before the receiver.",
+          "exercises": [
+            {
+              "id": "h2u04-build-beijing",
+              "meaning": "She has been to Beijing.",
+              "tokens": [
+                "北京",
+                "她",
+                "。",
+                "去过"
+              ],
+              "answer": [
+                "她",
+                "去过",
+                "北京",
+                "。"
+              ],
+              "sentence": "她去过北京。",
+              "hint": "Use person + experienced verb with 过 + place."
+            },
+            {
+              "id": "h2u04-build-buy-child",
+              "meaning": "The older brother bought eggs for the child.",
+              "tokens": [
+                "鸡蛋",
+                "哥哥",
+                "。",
+                "给",
+                "买了",
+                "孩子"
+              ],
+              "answer": [
+                "哥哥",
+                "给",
+                "孩子",
+                "买了",
+                "鸡蛋",
+                "。"
+              ],
+              "sentence": "哥哥给孩子买了鸡蛋。",
+              "hint": "Use giver + 给 + receiver + action + object."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Talk about transport experience",
+          "instruction": "Choose the reply that answers whether the experience has happened before.",
+          "settingLabel": "BUS STOP ROLEPLAY",
+          "settingSeal": "过",
+          "scenario": "A friend asks whether you have ever taken a bus.",
+          "lines": [
+            {
+              "speaker": "Friend",
+              "hanzi": "你坐过公共汽车吗？",
+              "pinyin": "Nǐ zuò guo gōnggòng qìchē ma?",
+              "meaning": "Have you taken a bus before?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "坐过，我坐过很多次。",
+              "pinyin": "Zuò guo, wǒ zuò guo hěn duō cì.",
+              "meaning": "Yes, I have. I have taken one many times."
+            }
+          ],
+          "question": "Which reply answers the experience question?",
+          "options": [
+            "坐过，我坐过很多次。",
+            "我坐公共汽车明天。",
+            "过我很多公共汽车。",
+            "我给公共汽车坐。"
+          ],
+          "answer": "坐过，我坐过很多次。",
+          "explanation": "坐过 directly confirms the experience, and 很多次 says it happened many times.",
+          "retryHint": "Choose the reply with 过 after the experienced verb."
+        },
+        "produce": {
+          "title": "Share an experience and something done for someone",
+          "prompt": "Write one thing you have experienced and one action involving 给.",
+          "frame": "我____过____。我给____买 / 做____。",
+          "model": "我去过北京。我给孩子买鸡蛋。",
+          "inputLabel": "Write your experience and giving sentence",
+          "placeholder": "我……过……。我给……买……。",
+          "requiredText": [
+            "过",
+            "给"
+          ],
+          "requiredGroups": [
+            [
+              "去",
+              "坐",
+              "吃",
+              "看"
+            ],
+            [
+              "孩子",
+              "哥哥",
+              "姐姐",
+              "朋友"
+            ]
+          ],
+          "minimumLength": 11,
+          "readinessHint": "Use 过 after an experienced verb, 给 before a receiver, and complete both checks.",
+          "checklist": [
+            "I used 过 for experience rather than a dated event.",
+            "I placed 给 before the person receiving the action."
+          ]
+        }
+      },
+      "migrationReview": {
+        "status": "qualified-review-required",
+        "migrationId": "official-hsk-2015-hsk2-6-v2",
+        "note": "The official vocabulary membership changed in this unit. Existing lesson context remains available but must be checked against the new target-word set."
+      }
     },
     {
       "id": "hsk2-unit-05",
@@ -89,17 +1130,284 @@
       "title": "Welcome, Places, and Objects",
       "description": "Welcome people, answer questions, and name common places and objects.",
       "words": [
-        { "id": "hsk2-191", "officialOrder": 191, "hanzi": "号", "pinyin": "hào", "meaning": "number; date" },
-        { "id": "hsk2-192", "officialOrder": 192, "hanzi": "黑", "pinyin": "hēi", "meaning": "black" },
-        { "id": "hsk2-193", "officialOrder": 193, "hanzi": "红", "pinyin": "hóng", "meaning": "red" },
-        { "id": "hsk2-194", "officialOrder": 194, "hanzi": "欢迎", "pinyin": "huānyíng", "meaning": "to welcome" },
-        { "id": "hsk2-195", "officialOrder": 195, "hanzi": "还", "pinyin": "hái", "meaning": "still; also" },
-        { "id": "hsk2-196", "officialOrder": 196, "hanzi": "回答", "pinyin": "huídá", "meaning": "to answer; reply" },
-        { "id": "hsk2-197", "officialOrder": 197, "hanzi": "机场", "pinyin": "jīchǎng", "meaning": "airport" },
-        { "id": "hsk2-198", "officialOrder": 198, "hanzi": "鸡蛋", "pinyin": "jīdàn", "meaning": "egg" },
-        { "id": "hsk2-199", "officialOrder": 199, "hanzi": "件", "pinyin": "jiàn", "meaning": "measure word for clothes and items" },
-        { "id": "hsk2-200", "officialOrder": 200, "hanzi": "教室", "pinyin": "jiàoshì", "meaning": "classroom" }
-      ]
+        {
+          "id": "hsk2-238",
+          "officialOrder": 238,
+          "hanzi": "日",
+          "pinyin": "Rì",
+          "meaning": "abbr. for 本, Japan",
+          "lexicalSource": "complete-hsk-vocabulary",
+          "reviewStatus": "dictionary-derived",
+          "reviewNote": "Official membership is verified; pinyin, meaning, examples, and pedagogy require qualified-teacher review."
+        },
+        {
+          "id": "hsk2-189",
+          "officialOrder": 189,
+          "hanzi": "黑",
+          "pinyin": "hēi",
+          "meaning": "black",
+          "legacyIds": [
+            "hsk2-192"
+          ]
+        },
+        {
+          "id": "hsk2-190",
+          "officialOrder": 190,
+          "hanzi": "红",
+          "pinyin": "hóng",
+          "meaning": "red",
+          "legacyIds": [
+            "hsk2-193"
+          ]
+        },
+        {
+          "id": "hsk2-158",
+          "officialOrder": 158,
+          "hanzi": "宾馆",
+          "pinyin": "bīnguǎn",
+          "meaning": "guesthouse; lodge",
+          "legacyIds": [
+            "hsk3-325"
+          ]
+        },
+        {
+          "id": "hsk2-186",
+          "officialOrder": 186,
+          "hanzi": "还（副词）",
+          "pinyin": "hái",
+          "meaning": "still; also",
+          "legacyIds": [
+            "hsk2-195"
+          ]
+        },
+        {
+          "id": "hsk2-234",
+          "officialOrder": 234,
+          "hanzi": "铅笔",
+          "pinyin": "qiānbǐ",
+          "meaning": "(lead) pencil",
+          "legacyIds": [
+            "hsk3-486"
+          ]
+        },
+        {
+          "id": "hsk2-192",
+          "officialOrder": 192,
+          "hanzi": "机场",
+          "pinyin": "jīchǎng",
+          "meaning": "airport",
+          "legacyIds": [
+            "hsk2-197"
+          ]
+        },
+        {
+          "id": "hsk2-193",
+          "officialOrder": 193,
+          "hanzi": "鸡蛋",
+          "pinyin": "jīdàn",
+          "meaning": "egg",
+          "legacyIds": [
+            "hsk2-198"
+          ]
+        },
+        {
+          "id": "hsk2-194",
+          "officialOrder": 194,
+          "hanzi": "件",
+          "pinyin": "jiàn",
+          "meaning": "measure word for clothes and items",
+          "legacyIds": [
+            "hsk2-199"
+          ]
+        },
+        {
+          "id": "hsk2-195",
+          "officialOrder": 195,
+          "hanzi": "教室",
+          "pinyin": "jiàoshì",
+          "meaning": "classroom",
+          "legacyIds": [
+            "hsk2-200"
+          ]
+        }
+      ],
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear welcoming, additional information, and item descriptions",
+          "instruction": "Listen for 欢迎 in a greeting and 还 when the speaker adds or continues information.",
+          "phrases": [
+            {
+              "id": "h2u05-welcome",
+              "hanzi": "欢迎来到我们的教室！",
+              "pinyin": "Huānyíng lái dào wǒmen de jiàoshì!",
+              "meaning": "Welcome to our classroom!"
+            },
+            {
+              "id": "h2u05-still-eggs",
+              "hanzi": "家里还有三个鸡蛋。",
+              "pinyin": "Jiā li hái yǒu sān ge jīdàn.",
+              "meaning": "There are still three eggs at home."
+            },
+            {
+              "id": "h2u05-airport-item",
+              "hanzi": "机场还有一件黑衣服。",
+              "pinyin": "Jīchǎng hái yǒu yí jiàn hēi yīfu.",
+              "meaning": "There is also one black item of clothing at the airport."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build your welcome-and-description toolkit",
+          "instruction": "Use colors, places, measure words, and 还 to add precise information to a situation."
+        },
+        "pattern": {
+          "title": "Add or continue information with 还",
+          "instruction": "Place 还 before the verb or adjective it modifies.",
+          "formula": "Subject / place + 还 + verb / adjective",
+          "explanation": "还 can mean “still” when a situation continues or “also” when another fact is added. Context tells you which meaning fits.",
+          "confirmation": "I can use 还 for continuing or additional information",
+          "examples": [
+            {
+              "hanzi": "他还在教室。",
+              "pinyin": "Tā hái zài jiàoshì.",
+              "meaning": "He is still in the classroom."
+            },
+            {
+              "hanzi": "我还想吃鸡蛋。",
+              "pinyin": "Wǒ hái xiǎng chī jīdàn.",
+              "meaning": "I also want to eat eggs."
+            },
+            {
+              "hanzi": "机场还有一家商店。",
+              "pinyin": "Jīchǎng hái yǒu yì jiā shāngdiàn.",
+              "meaning": "There is also a shop at the airport."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build two added-information sentences",
+          "instruction": "Place 还 immediately before 在, 想, or 有.",
+          "exercises": [
+            {
+              "id": "h2u05-build-classroom",
+              "meaning": "He is still in the classroom.",
+              "tokens": [
+                "教室",
+                "还",
+                "。",
+                "他",
+                "在"
+              ],
+              "answer": [
+                "他",
+                "还",
+                "在",
+                "教室",
+                "。"
+              ],
+              "sentence": "他还在教室。",
+              "hint": "Use subject + 还 + 在 + place."
+            },
+            {
+              "id": "h2u05-build-eggs",
+              "meaning": "There are also three eggs at home.",
+              "tokens": [
+                "三个鸡蛋",
+                "家里",
+                "有",
+                "。",
+                "还"
+              ],
+              "answer": [
+                "家里",
+                "还",
+                "有",
+                "三个鸡蛋",
+                "。"
+              ],
+              "sentence": "家里还有三个鸡蛋。",
+              "hint": "Use place + 还 + 有 + quantity."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Welcome a visitor to class",
+          "instruction": "Choose the reply that welcomes the visitor and adds where the class is.",
+          "settingLabel": "CLASSROOM ROLEPLAY",
+          "settingSeal": "迎",
+          "scenario": "A new student arrives and asks whether this is classroom number eight.",
+          "lines": [
+            {
+              "speaker": "New student",
+              "hanzi": "这是八号教室吗？",
+              "pinyin": "Zhè shì bā hào jiàoshì ma?",
+              "meaning": "Is this classroom number eight?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "是，欢迎！老师还在教室里。",
+              "pinyin": "Shì, huānyíng! Lǎoshī hái zài jiàoshì li.",
+              "meaning": "Yes, welcome! The teacher is still in the classroom."
+            }
+          ],
+          "question": "Which reply welcomes the student and adds useful information?",
+          "options": [
+            "是，欢迎！老师还在教室里。",
+            "欢迎老师教室八号还。",
+            "黑衣服是鸡蛋。",
+            "机场回答红色。"
+          ],
+          "answer": "是，欢迎！老师还在教室里。",
+          "explanation": "欢迎 greets the student, and 还在 says the teacher remains in the classroom.",
+          "retryHint": "Look for a direct yes, 欢迎, and 还 before 在."
+        },
+        "produce": {
+          "title": "Welcome someone and add one fact",
+          "prompt": "Write a short welcome, then add something that is still or also true.",
+          "frame": "欢迎来到____！____还在 / 还有____。",
+          "model": "欢迎来到我们的教室！老师还在教室里。",
+          "inputLabel": "Write your welcome and added fact",
+          "placeholder": "欢迎来到……！……还……。",
+          "requiredText": [
+            "欢迎",
+            "还"
+          ],
+          "requiredGroups": [
+            [
+              "教室",
+              "机场",
+              "公司",
+              "家"
+            ],
+            [
+              "在",
+              "有",
+              "想",
+              "是"
+            ]
+          ],
+          "minimumLength": 10,
+          "readinessHint": "Use 欢迎, 还, a place, and a continuing or additional fact.",
+          "checklist": [
+            "I placed 还 before the verb it modifies.",
+            "I read the welcome as one natural exchange."
+          ]
+        }
+      },
+      "migrationReview": {
+        "status": "qualified-review-required",
+        "migrationId": "official-hsk-2015-hsk2-6-v2",
+        "note": "The official vocabulary membership changed in this unit. Existing lesson context remains available but must be checked against the new target-word set."
+      }
     },
     {
       "id": "hsk2-unit-06",
@@ -107,17 +1415,280 @@
       "title": "Learning and Possibility",
       "description": "Introduce people, describe distance, and talk about study and possibility.",
       "words": [
-        { "id": "hsk2-201", "officialOrder": 201, "hanzi": "姐姐", "pinyin": "jiějie", "meaning": "older sister" },
-        { "id": "hsk2-202", "officialOrder": 202, "hanzi": "介绍", "pinyin": "jièshào", "meaning": "to introduce" },
-        { "id": "hsk2-203", "officialOrder": 203, "hanzi": "近", "pinyin": "jìn", "meaning": "near; close" },
-        { "id": "hsk2-204", "officialOrder": 204, "hanzi": "进", "pinyin": "jìn", "meaning": "to enter" },
-        { "id": "hsk2-205", "officialOrder": 205, "hanzi": "就", "pinyin": "jiù", "meaning": "then; right away" },
-        { "id": "hsk2-206", "officialOrder": 206, "hanzi": "觉得", "pinyin": "juéde", "meaning": "to feel; to think" },
-        { "id": "hsk2-207", "officialOrder": 207, "hanzi": "咖啡", "pinyin": "kāfēi", "meaning": "coffee" },
-        { "id": "hsk2-208", "officialOrder": 208, "hanzi": "开始", "pinyin": "kāishǐ", "meaning": "to begin; start" },
-        { "id": "hsk2-209", "officialOrder": 209, "hanzi": "考试", "pinyin": "kǎoshì", "meaning": "exam; to take a test" },
-        { "id": "hsk2-210", "officialOrder": 210, "hanzi": "可能", "pinyin": "kěnéng", "meaning": "possible; maybe" }
-      ]
+        {
+          "id": "hsk2-196",
+          "officialOrder": 196,
+          "hanzi": "姐姐",
+          "pinyin": "jiějie",
+          "meaning": "older sister",
+          "legacyIds": [
+            "hsk2-201"
+          ]
+        },
+        {
+          "id": "hsk2-197",
+          "officialOrder": 197,
+          "hanzi": "介绍",
+          "pinyin": "jièshào",
+          "meaning": "to introduce",
+          "legacyIds": [
+            "hsk2-202"
+          ]
+        },
+        {
+          "id": "hsk2-199",
+          "officialOrder": 199,
+          "hanzi": "近",
+          "pinyin": "jìn",
+          "meaning": "near; close",
+          "legacyIds": [
+            "hsk2-203"
+          ]
+        },
+        {
+          "id": "hsk2-198",
+          "officialOrder": 198,
+          "hanzi": "进",
+          "pinyin": "jìn",
+          "meaning": "to enter",
+          "legacyIds": [
+            "hsk2-204"
+          ]
+        },
+        {
+          "id": "hsk2-200",
+          "officialOrder": 200,
+          "hanzi": "就",
+          "pinyin": "jiù",
+          "meaning": "then; right away",
+          "legacyIds": [
+            "hsk2-205"
+          ]
+        },
+        {
+          "id": "hsk2-201",
+          "officialOrder": 201,
+          "hanzi": "觉得",
+          "pinyin": "juéde",
+          "meaning": "to feel; to think",
+          "legacyIds": [
+            "hsk2-206"
+          ]
+        },
+        {
+          "id": "hsk2-202",
+          "officialOrder": 202,
+          "hanzi": "咖啡",
+          "pinyin": "kāfēi",
+          "meaning": "coffee",
+          "legacyIds": [
+            "hsk2-207"
+          ]
+        },
+        {
+          "id": "hsk2-203",
+          "officialOrder": 203,
+          "hanzi": "开始",
+          "pinyin": "kāishǐ",
+          "meaning": "to begin; start",
+          "legacyIds": [
+            "hsk2-208"
+          ]
+        },
+        {
+          "id": "hsk2-204",
+          "officialOrder": 204,
+          "hanzi": "考试",
+          "pinyin": "kǎoshì",
+          "meaning": "exam; to take a test",
+          "legacyIds": [
+            "hsk2-209"
+          ]
+        },
+        {
+          "id": "hsk2-205",
+          "officialOrder": 205,
+          "hanzi": "可能",
+          "pinyin": "kěnéng",
+          "meaning": "possible; maybe",
+          "legacyIds": [
+            "hsk2-210"
+          ]
+        }
+      ],
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear opinions and possibilities",
+          "instruction": "Listen for 觉得 before an opinion and 可能 before something that may happen.",
+          "phrases": [
+            {
+              "id": "h2u06-exam",
+              "hanzi": "我觉得这次考试可能很难。",
+              "pinyin": "Wǒ juéde zhè cì kǎoshì kěnéng hěn nán.",
+              "meaning": "I think this exam may be difficult."
+            },
+            {
+              "id": "h2u06-near",
+              "hanzi": "教室离这儿很近。",
+              "pinyin": "Jiàoshì lí zhèr hěn jìn.",
+              "meaning": "The classroom is close to here."
+            },
+            {
+              "id": "h2u06-introduce",
+              "hanzi": "姐姐开始介绍新同学。",
+              "pinyin": "Jiějie kāishǐ jièshào xīn tóngxué.",
+              "meaning": "The older sister begins introducing the new classmate."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build your opinion-and-possibility toolkit",
+          "instruction": "Connect introductions, beginnings, distance, exams, and possibilities to complete personal statements."
+        },
+        "pattern": {
+          "title": "Express an opinion with 觉得",
+          "instruction": "Place the complete idea you believe or feel directly after 觉得.",
+          "formula": "Person + 觉得 + complete idea",
+          "explanation": "觉得 introduces a personal judgment or feeling. 可能 can appear inside that idea when the speaker is uncertain.",
+          "confirmation": "I can state an opinion and mark uncertainty",
+          "examples": [
+            {
+              "hanzi": "我觉得咖啡很好喝。",
+              "pinyin": "Wǒ juéde kāfēi hěn hǎohē.",
+              "meaning": "I think coffee tastes good."
+            },
+            {
+              "hanzi": "她觉得考试很难。",
+              "pinyin": "Tā juéde kǎoshì hěn nán.",
+              "meaning": "She thinks the exam is difficult."
+            },
+            {
+              "hanzi": "我觉得他可能不来。",
+              "pinyin": "Wǒ juéde tā kěnéng bù lái.",
+              "meaning": "I think he may not come."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build an opinion and a possibility",
+          "instruction": "Put 觉得 before a complete clause and 可能 before the uncertain action.",
+          "exercises": [
+            {
+              "id": "h2u06-build-exam",
+              "meaning": "I think the exam is difficult.",
+              "tokens": [
+                "很难",
+                "我",
+                "。",
+                "考试",
+                "觉得"
+              ],
+              "answer": [
+                "我",
+                "觉得",
+                "考试",
+                "很难",
+                "。"
+              ],
+              "sentence": "我觉得考试很难。",
+              "hint": "Use person + 觉得 + complete idea."
+            },
+            {
+              "id": "h2u06-build-maybe",
+              "meaning": "She may not come today.",
+              "tokens": [
+                "不来",
+                "她",
+                "。",
+                "今天",
+                "可能"
+              ],
+              "answer": [
+                "她",
+                "今天",
+                "可能",
+                "不来",
+                "。"
+              ],
+              "sentence": "她今天可能不来。",
+              "hint": "Place 可能 before the uncertain action."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Share an opinion about an exam",
+          "instruction": "Choose the reply that gives an opinion and a possible result.",
+          "settingLabel": "STUDY ROLEPLAY",
+          "settingSeal": "想",
+          "scenario": "A classmate asks what you think about tomorrow's exam.",
+          "lines": [
+            {
+              "speaker": "Classmate",
+              "hanzi": "你觉得明天的考试怎么样？",
+              "pinyin": "Nǐ juéde míngtiān de kǎoshì zěnmeyàng?",
+              "meaning": "What do you think about tomorrow's exam?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "我觉得可能有一点儿难。",
+              "pinyin": "Wǒ juéde kěnéng yǒu yìdiǎnr nán.",
+              "meaning": "I think it may be a little difficult."
+            }
+          ],
+          "question": "Which reply expresses an opinion naturally?",
+          "options": [
+            "我觉得可能有一点儿难。",
+            "我可能觉得考试吗。",
+            "觉得我难可能。",
+            "考试开始姐姐介绍。"
+          ],
+          "answer": "我觉得可能有一点儿难。",
+          "explanation": "我觉得 introduces the opinion and 可能 softens the judgment as uncertain.",
+          "retryHint": "Look for 我觉得 followed by a complete idea."
+        },
+        "produce": {
+          "title": "State an opinion and a possibility",
+          "prompt": "Write what you think about something, then say what may happen.",
+          "frame": "我觉得____。____可能____。",
+          "model": "我觉得考试很难。明天可能下雪。",
+          "inputLabel": "Write your opinion and possibility",
+          "placeholder": "我觉得……。……可能……。",
+          "requiredText": [
+            "觉得",
+            "可能"
+          ],
+          "requiredGroups": [
+            [
+              "考试",
+              "咖啡",
+              "汉语",
+              "旅游"
+            ],
+            [
+              "来",
+              "去",
+              "下雪",
+              "很难",
+              "很好"
+            ]
+          ],
+          "minimumLength": 10,
+          "readinessHint": "Use 觉得, 可能, a topic, and a possible action or description.",
+          "checklist": [
+            "I placed a complete idea after 觉得.",
+            "I put 可能 before the uncertain part."
+          ]
+        }
+      }
     },
     {
       "id": "hsk2-unit-07",
@@ -125,17 +1696,281 @@
       "title": "Ability, Pace, and Travel",
       "description": "Express ability, speed, distance, travel, and buying or selling.",
       "words": [
-        { "id": "hsk2-211", "officialOrder": 211, "hanzi": "可以", "pinyin": "kěyǐ", "meaning": "can; may" },
-        { "id": "hsk2-212", "officialOrder": 212, "hanzi": "课", "pinyin": "kè", "meaning": "class; lesson" },
-        { "id": "hsk2-213", "officialOrder": 213, "hanzi": "快", "pinyin": "kuài", "meaning": "fast; quick" },
-        { "id": "hsk2-214", "officialOrder": 214, "hanzi": "快乐", "pinyin": "kuàilè", "meaning": "happy; joyful" },
-        { "id": "hsk2-215", "officialOrder": 215, "hanzi": "累", "pinyin": "lèi", "meaning": "tired" },
-        { "id": "hsk2-216", "officialOrder": 216, "hanzi": "离", "pinyin": "lí", "meaning": "to be away from; from" },
-        { "id": "hsk2-217", "officialOrder": 217, "hanzi": "两", "pinyin": "liǎng", "meaning": "two" },
-        { "id": "hsk2-218", "officialOrder": 218, "hanzi": "路", "pinyin": "lù", "meaning": "road; route" },
-        { "id": "hsk2-219", "officialOrder": 219, "hanzi": "旅游", "pinyin": "lǚyóu", "meaning": "to travel; tourism" },
-        { "id": "hsk2-220", "officialOrder": 220, "hanzi": "卖", "pinyin": "mài", "meaning": "to sell" }
-      ]
+        {
+          "id": "hsk2-206",
+          "officialOrder": 206,
+          "hanzi": "可以",
+          "pinyin": "kěyǐ",
+          "meaning": "can; may",
+          "legacyIds": [
+            "hsk2-211"
+          ]
+        },
+        {
+          "id": "hsk2-207",
+          "officialOrder": 207,
+          "hanzi": "课",
+          "pinyin": "kè",
+          "meaning": "class; lesson",
+          "legacyIds": [
+            "hsk2-212"
+          ]
+        },
+        {
+          "id": "hsk2-208",
+          "officialOrder": 208,
+          "hanzi": "快",
+          "pinyin": "kuài",
+          "meaning": "fast; quick",
+          "legacyIds": [
+            "hsk2-213"
+          ]
+        },
+        {
+          "id": "hsk2-209",
+          "officialOrder": 209,
+          "hanzi": "快乐",
+          "pinyin": "kuàilè",
+          "meaning": "happy; joyful",
+          "legacyIds": [
+            "hsk2-214"
+          ]
+        },
+        {
+          "id": "hsk2-210",
+          "officialOrder": 210,
+          "hanzi": "累",
+          "pinyin": "lèi",
+          "meaning": "tired",
+          "legacyIds": [
+            "hsk2-215"
+          ]
+        },
+        {
+          "id": "hsk2-211",
+          "officialOrder": 211,
+          "hanzi": "离",
+          "pinyin": "lí",
+          "meaning": "to be away from; from",
+          "legacyIds": [
+            "hsk2-216"
+          ]
+        },
+        {
+          "id": "hsk2-212",
+          "officialOrder": 212,
+          "hanzi": "两",
+          "pinyin": "liǎng",
+          "meaning": "two",
+          "legacyIds": [
+            "hsk2-217"
+          ]
+        },
+        {
+          "id": "hsk2-214",
+          "officialOrder": 214,
+          "hanzi": "路",
+          "pinyin": "lù",
+          "meaning": "road; route",
+          "legacyIds": [
+            "hsk2-218"
+          ]
+        },
+        {
+          "id": "hsk2-215",
+          "officialOrder": 215,
+          "hanzi": "旅游",
+          "pinyin": "lǚyóu",
+          "meaning": "to travel; tourism",
+          "legacyIds": [
+            "hsk2-219"
+          ]
+        },
+        {
+          "id": "hsk2-216",
+          "officialOrder": 216,
+          "hanzi": "卖",
+          "pinyin": "mài",
+          "meaning": "to sell",
+          "legacyIds": [
+            "hsk2-220"
+          ]
+        }
+      ],
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear permission, distance, and pace",
+          "instruction": "Listen for 可以 in a permission question and 离 between two places in a distance statement.",
+          "phrases": [
+            {
+              "id": "h2u07-permission",
+              "hanzi": "我可以进教室吗？",
+              "pinyin": "Wǒ kěyǐ jìn jiàoshì ma?",
+              "meaning": "May I enter the classroom?"
+            },
+            {
+              "id": "h2u07-distance",
+              "hanzi": "学校离我家很远。",
+              "pinyin": "Xuéxiào lí wǒ jiā hěn yuǎn.",
+              "meaning": "The school is far from my home."
+            },
+            {
+              "id": "h2u07-speed",
+              "hanzi": "坐公共汽车比走路快。",
+              "pinyin": "Zuò gōnggòng qìchē bǐ zǒulù kuài.",
+              "meaning": "Taking the bus is faster than walking."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build your permission-and-travel toolkit",
+          "instruction": "Connect ability, lessons, speed, distance, routes, travel, and selling to practical movement decisions."
+        },
+        "pattern": {
+          "title": "Describe distance with 离",
+          "instruction": "Place the reference point after 离 and finish with 近 or 远.",
+          "formula": "Place A + 离 + place B + 近 / 远",
+          "explanation": "离 marks the relationship between two locations. The distance description comes last.",
+          "confirmation": "I can say whether two places are near or far",
+          "examples": [
+            {
+              "hanzi": "学校离我家很近。",
+              "pinyin": "Xuéxiào lí wǒ jiā hěn jìn.",
+              "meaning": "The school is near my home."
+            },
+            {
+              "hanzi": "机场离这儿很远。",
+              "pinyin": "Jīchǎng lí zhèr hěn yuǎn.",
+              "meaning": "The airport is far from here."
+            },
+            {
+              "hanzi": "公司离机场不远。",
+              "pinyin": "Gōngsī lí jīchǎng bù yuǎn.",
+              "meaning": "The company is not far from the airport."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build a distance and a permission question",
+          "instruction": "Keep place A + 离 + place B together, and place 可以 before the requested action.",
+          "exercises": [
+            {
+              "id": "h2u07-build-distance",
+              "meaning": "The airport is far from here.",
+              "tokens": [
+                "这儿",
+                "机场",
+                "。",
+                "很远",
+                "离"
+              ],
+              "answer": [
+                "机场",
+                "离",
+                "这儿",
+                "很远",
+                "。"
+              ],
+              "sentence": "机场离这儿很远。",
+              "hint": "Use place A + 离 + place B + distance."
+            },
+            {
+              "id": "h2u07-build-enter",
+              "meaning": "May I enter the classroom?",
+              "tokens": [
+                "教室",
+                "吗",
+                "我",
+                "？",
+                "可以",
+                "进"
+              ],
+              "answer": [
+                "我",
+                "可以",
+                "进",
+                "教室",
+                "吗",
+                "？"
+              ],
+              "sentence": "我可以进教室吗？",
+              "hint": "Place 可以 before the action and 吗 at the end."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Choose transport for a distant place",
+          "instruction": "Choose the reply that describes the distance and gives a practical travel decision.",
+          "settingLabel": "TRAVEL ROLEPLAY",
+          "settingSeal": "路",
+          "scenario": "A visitor asks whether the airport is near.",
+          "lines": [
+            {
+              "speaker": "Visitor",
+              "hanzi": "机场离这儿近吗？",
+              "pinyin": "Jīchǎng lí zhèr jìn ma?",
+              "meaning": "Is the airport near here?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "不近，机场离这儿很远。可以坐公共汽车去。",
+              "pinyin": "Bù jìn, jīchǎng lí zhèr hěn yuǎn. Kěyǐ zuò gōnggòng qìchē qù.",
+              "meaning": "No. The airport is far from here. You can take a bus."
+            }
+          ],
+          "question": "Which reply answers the distance question helpfully?",
+          "options": [
+            "不近，机场离这儿很远。可以坐公共汽车去。",
+            "机场可以离公共汽车。",
+            "很远这儿机场离吗。",
+            "机场快乐两课。"
+          ],
+          "answer": "不近，机场离这儿很远。可以坐公共汽车去。",
+          "explanation": "The reply gives place A + 离 + place B + distance, then offers possible transport.",
+          "retryHint": "Look for 离 between the two places and 远 at the end of the distance statement."
+        },
+        "produce": {
+          "title": "Describe distance and ask permission",
+          "prompt": "Write one near-or-far statement and one permission question.",
+          "frame": "____离____很近 / 远。我可以____吗？",
+          "model": "学校离我家很近。我可以进去吗？",
+          "inputLabel": "Write your distance and permission",
+          "placeholder": "……离……很……。我可以……吗？",
+          "requiredText": [
+            "离",
+            "可以",
+            "吗"
+          ],
+          "requiredGroups": [
+            [
+              "近",
+              "远"
+            ],
+            [
+              "进",
+              "坐",
+              "买",
+              "旅游",
+              "休息"
+            ]
+          ],
+          "minimumLength": 11,
+          "readinessHint": "Use 离 with a distance and 可以…吗 with an action.",
+          "checklist": [
+            "I placed 离 between two locations.",
+            "I placed 可以 before the requested action."
+          ]
+        }
+      }
     },
     {
       "id": "hsk2-unit-08",
@@ -143,17 +1978,286 @@
       "title": "Daily Life and People",
       "description": "Describe pace, schedules, family, food, and nearby positions.",
       "words": [
-        { "id": "hsk2-221", "officialOrder": 221, "hanzi": "慢", "pinyin": "màn", "meaning": "slow" },
-        { "id": "hsk2-222", "officialOrder": 222, "hanzi": "忙", "pinyin": "máng", "meaning": "busy" },
-        { "id": "hsk2-223", "officialOrder": 223, "hanzi": "每", "pinyin": "měi", "meaning": "every; each" },
-        { "id": "hsk2-224", "officialOrder": 224, "hanzi": "妹妹", "pinyin": "mèimei", "meaning": "younger sister" },
-        { "id": "hsk2-225", "officialOrder": 225, "hanzi": "门", "pinyin": "mén", "meaning": "door" },
-        { "id": "hsk2-226", "officialOrder": 226, "hanzi": "男人", "pinyin": "nánrén", "meaning": "man" },
-        { "id": "hsk2-227", "officialOrder": 227, "hanzi": "您", "pinyin": "nín", "meaning": "you, polite" },
-        { "id": "hsk2-228", "officialOrder": 228, "hanzi": "牛奶", "pinyin": "niúnǎi", "meaning": "milk" },
-        { "id": "hsk2-229", "officialOrder": 229, "hanzi": "女人", "pinyin": "nǚrén", "meaning": "woman" },
-        { "id": "hsk2-230", "officialOrder": 230, "hanzi": "旁边", "pinyin": "pángbiān", "meaning": "beside; next to" }
-      ]
+        {
+          "id": "hsk2-217",
+          "officialOrder": 217,
+          "hanzi": "慢",
+          "pinyin": "màn",
+          "meaning": "slow",
+          "legacyIds": [
+            "hsk2-221"
+          ]
+        },
+        {
+          "id": "hsk2-218",
+          "officialOrder": 218,
+          "hanzi": "忙",
+          "pinyin": "máng",
+          "meaning": "busy",
+          "legacyIds": [
+            "hsk2-222"
+          ]
+        },
+        {
+          "id": "hsk2-219",
+          "officialOrder": 219,
+          "hanzi": "每",
+          "pinyin": "měi",
+          "meaning": "every; each",
+          "legacyIds": [
+            "hsk2-223"
+          ]
+        },
+        {
+          "id": "hsk2-220",
+          "officialOrder": 220,
+          "hanzi": "妹妹",
+          "pinyin": "mèimei",
+          "meaning": "younger sister",
+          "legacyIds": [
+            "hsk2-224"
+          ]
+        },
+        {
+          "id": "hsk2-221",
+          "officialOrder": 221,
+          "hanzi": "门",
+          "pinyin": "mén",
+          "meaning": "door",
+          "legacyIds": [
+            "hsk2-225"
+          ]
+        },
+        {
+          "id": "hsk2-223",
+          "officialOrder": 223,
+          "hanzi": "男",
+          "pinyin": "nán",
+          "meaning": "male; Baron, lowest of five orders of nobility 位",
+          "lexicalSource": "complete-hsk-vocabulary",
+          "reviewStatus": "dictionary-derived",
+          "reviewNote": "Official membership is verified; pinyin, meaning, examples, and pedagogy require qualified-teacher review."
+        },
+        {
+          "id": "hsk2-224",
+          "officialOrder": 224,
+          "hanzi": "您",
+          "pinyin": "nín",
+          "meaning": "you, polite",
+          "legacyIds": [
+            "hsk2-227"
+          ]
+        },
+        {
+          "id": "hsk2-225",
+          "officialOrder": 225,
+          "hanzi": "牛奶",
+          "pinyin": "niúnǎi",
+          "meaning": "milk",
+          "legacyIds": [
+            "hsk2-228"
+          ]
+        },
+        {
+          "id": "hsk2-226",
+          "officialOrder": 226,
+          "hanzi": "女",
+          "pinyin": "nǚ",
+          "meaning": "female; woman",
+          "lexicalSource": "complete-hsk-vocabulary",
+          "reviewStatus": "dictionary-derived",
+          "reviewNote": "Official membership is verified; pinyin, meaning, examples, and pedagogy require qualified-teacher review."
+        },
+        {
+          "id": "hsk2-227",
+          "officialOrder": 227,
+          "hanzi": "旁边",
+          "pinyin": "pángbiān",
+          "meaning": "beside; next to",
+          "legacyIds": [
+            "hsk2-230"
+          ]
+        }
+      ],
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear repeated routines and polite descriptions",
+          "instruction": "Listen for 每 before a time period and 都 before the repeated result.",
+          "phrases": [
+            {
+              "id": "h2u08-every-day",
+              "hanzi": "我每天都很忙。",
+              "pinyin": "Wǒ měitiān dōu hěn máng.",
+              "meaning": "I am busy every day."
+            },
+            {
+              "id": "h2u08-milk",
+              "hanzi": "妹妹每天早上都喝牛奶。",
+              "pinyin": "Mèimei měitiān zǎoshang dōu hē niúnǎi.",
+              "meaning": "The younger sister drinks milk every morning."
+            },
+            {
+              "id": "h2u08-next-door",
+              "hanzi": "那个女人住在我们旁边。",
+              "pinyin": "Nà ge nǚrén zhù zài wǒmen pángbiān.",
+              "meaning": "That woman lives next to us."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build your routine-and-people toolkit",
+          "instruction": "Use 每 for schedules, polite 您 for people, and 旁边 to place people or objects beside something."
+        },
+        "pattern": {
+          "title": "Describe regular patterns with 每…都…",
+          "instruction": "Place 每 before the repeated time or group and 都 before the shared action or description.",
+          "formula": "Person + 每 + time + 都 + action / description",
+          "explanation": "每 identifies each repeated occasion, while 都 says the same result applies every time.",
+          "confirmation": "I can describe a repeated routine with 每…都…",
+          "examples": [
+            {
+              "hanzi": "我每天都学习汉语。",
+              "pinyin": "Wǒ měitiān dōu xuéxí Hànyǔ.",
+              "meaning": "I study Chinese every day."
+            },
+            {
+              "hanzi": "他每个星期都运动。",
+              "pinyin": "Tā měi ge xīngqī dōu yùndòng.",
+              "meaning": "He exercises every week."
+            },
+            {
+              "hanzi": "我们每天晚上都很累。",
+              "pinyin": "Wǒmen měitiān wǎnshang dōu hěn lèi.",
+              "meaning": "We are tired every evening."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build two repeated routines",
+          "instruction": "Keep 每 with the time phrase and place 都 before the repeated action.",
+          "exercises": [
+            {
+              "id": "h2u08-build-busy",
+              "meaning": "I am busy every day.",
+              "tokens": [
+                "很忙",
+                "每天",
+                "我",
+                "。",
+                "都"
+              ],
+              "answer": [
+                "我",
+                "每天",
+                "都",
+                "很忙",
+                "。"
+              ],
+              "sentence": "我每天都很忙。",
+              "hint": "Use person + 每天 + 都 + description."
+            },
+            {
+              "id": "h2u08-build-milk",
+              "meaning": "The younger sister drinks milk every morning.",
+              "tokens": [
+                "喝牛奶",
+                "每天早上",
+                "妹妹",
+                "。",
+                "都"
+              ],
+              "answer": [
+                "妹妹",
+                "每天早上",
+                "都",
+                "喝牛奶",
+                "。"
+              ],
+              "sentence": "妹妹每天早上都喝牛奶。",
+              "hint": "Place 都 immediately before the repeated action."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Talk politely about a routine",
+          "instruction": "Choose the reply that answers a polite question with 每…都….",
+          "settingLabel": "NEIGHBOURHOOD ROLEPLAY",
+          "settingSeal": "每",
+          "scenario": "An older neighbour politely asks when you exercise.",
+          "lines": [
+            {
+              "speaker": "Neighbour",
+              "hanzi": "您什么时候运动？",
+              "pinyin": "Nín shénme shíhou yùndòng?",
+              "meaning": "When do you exercise?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "我每天早上都运动。",
+              "pinyin": "Wǒ měitiān zǎoshang dōu yùndòng.",
+              "meaning": "I exercise every morning."
+            }
+          ],
+          "question": "Which reply gives a clear routine?",
+          "options": [
+            "我每天早上都运动。",
+            "我都每天运动早上。",
+            "每天我早上运动每。",
+            "您旁边牛奶很慢。"
+          ],
+          "answer": "我每天早上都运动。",
+          "explanation": "每天早上 marks each repeated time and 都 introduces the regular action.",
+          "retryHint": "Find 每 + time before 都 + action."
+        },
+        "produce": {
+          "title": "Write two regular habits",
+          "prompt": "Describe one morning habit and one evening habit using 每…都….",
+          "frame": "我每天早上都____。我每天晚上都____。",
+          "model": "我每天早上都喝牛奶。我每天晚上都学习汉语。",
+          "inputLabel": "Write your two habits",
+          "placeholder": "我每天早上都……。我每天晚上都……。",
+          "requiredText": [
+            "每天",
+            "都",
+            "早上",
+            "晚上"
+          ],
+          "requiredGroups": [
+            [
+              "喝牛奶",
+              "跑步",
+              "上班",
+              "学习"
+            ],
+            [
+              "休息",
+              "学习",
+              "看电影",
+              "睡觉"
+            ]
+          ],
+          "minimumLength": 13,
+          "readinessHint": "Use 每天…都 in both habits, include morning and evening, and finish both checks.",
+          "checklist": [
+            "I placed 都 before each repeated action.",
+            "I used two realistic habits."
+          ]
+        }
+      },
+      "migrationReview": {
+        "status": "qualified-review-required",
+        "migrationId": "official-hsk-2015-hsk2-6-v2",
+        "note": "The official vocabulary membership changed in this unit. Existing lesson context remains available but must be checked against the new target-word set."
+      }
     },
     {
       "id": "hsk2-unit-09",
@@ -161,17 +2265,273 @@
       "title": "Health, Dates, and Routines",
       "description": "Talk about exercise, tickets, family, weather, work, and health.",
       "words": [
-        { "id": "hsk2-231", "officialOrder": 231, "hanzi": "跑步", "pinyin": "pǎobù", "meaning": "to run; jog" },
-        { "id": "hsk2-232", "officialOrder": 232, "hanzi": "票", "pinyin": "piào", "meaning": "ticket" },
-        { "id": "hsk2-233", "officialOrder": 233, "hanzi": "妻子", "pinyin": "qīzi", "meaning": "wife" },
-        { "id": "hsk2-234", "officialOrder": 234, "hanzi": "起床", "pinyin": "qǐchuáng", "meaning": "to get up" },
-        { "id": "hsk2-235", "officialOrder": 235, "hanzi": "千", "pinyin": "qiān", "meaning": "thousand" },
-        { "id": "hsk2-236", "officialOrder": 236, "hanzi": "晴", "pinyin": "qíng", "meaning": "clear; sunny" },
-        { "id": "hsk2-237", "officialOrder": 237, "hanzi": "去年", "pinyin": "qùnián", "meaning": "last year" },
-        { "id": "hsk2-238", "officialOrder": 238, "hanzi": "让", "pinyin": "ràng", "meaning": "to let; allow" },
-        { "id": "hsk2-239", "officialOrder": 239, "hanzi": "上班", "pinyin": "shàngbān", "meaning": "to go to work" },
-        { "id": "hsk2-240", "officialOrder": 240, "hanzi": "身体", "pinyin": "shēntǐ", "meaning": "body; health" }
-      ]
+        {
+          "id": "hsk2-228",
+          "officialOrder": 228,
+          "hanzi": "跑步",
+          "pinyin": "pǎobù",
+          "meaning": "to run; jog",
+          "legacyIds": [
+            "hsk2-231"
+          ]
+        },
+        {
+          "id": "hsk2-230",
+          "officialOrder": 230,
+          "hanzi": "票",
+          "pinyin": "piào",
+          "meaning": "ticket",
+          "legacyIds": [
+            "hsk2-232"
+          ]
+        },
+        {
+          "id": "hsk2-231",
+          "officialOrder": 231,
+          "hanzi": "妻子",
+          "pinyin": "qīzi",
+          "meaning": "wife",
+          "legacyIds": [
+            "hsk2-233"
+          ]
+        },
+        {
+          "id": "hsk2-232",
+          "officialOrder": 232,
+          "hanzi": "起床",
+          "pinyin": "qǐchuáng",
+          "meaning": "to get up",
+          "legacyIds": [
+            "hsk2-234"
+          ]
+        },
+        {
+          "id": "hsk2-233",
+          "officialOrder": 233,
+          "hanzi": "千",
+          "pinyin": "qiān",
+          "meaning": "thousand",
+          "legacyIds": [
+            "hsk2-235"
+          ]
+        },
+        {
+          "id": "hsk2-235",
+          "officialOrder": 235,
+          "hanzi": "晴",
+          "pinyin": "qíng",
+          "meaning": "clear; sunny",
+          "legacyIds": [
+            "hsk2-236"
+          ]
+        },
+        {
+          "id": "hsk2-236",
+          "officialOrder": 236,
+          "hanzi": "去年",
+          "pinyin": "qùnián",
+          "meaning": "last year",
+          "legacyIds": [
+            "hsk2-237"
+          ]
+        },
+        {
+          "id": "hsk2-237",
+          "officialOrder": 237,
+          "hanzi": "让",
+          "pinyin": "ràng",
+          "meaning": "to let; allow",
+          "legacyIds": [
+            "hsk2-238"
+          ]
+        },
+        {
+          "id": "hsk2-239",
+          "officialOrder": 239,
+          "hanzi": "上班",
+          "pinyin": "shàngbān",
+          "meaning": "to go to work"
+        },
+        {
+          "id": "hsk2-240",
+          "officialOrder": 240,
+          "hanzi": "身体",
+          "pinyin": "shēntǐ",
+          "meaning": "body; health"
+        }
+      ],
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear causes that make someone act",
+          "instruction": "Listen for 让 before the person who is caused or allowed to do something.",
+          "phrases": [
+            {
+              "id": "h2u09-doctor-rest",
+              "hanzi": "医生让我多休息。",
+              "pinyin": "Yīshēng ràng wǒ duō xiūxi.",
+              "meaning": "The doctor told me to rest more."
+            },
+            {
+              "id": "h2u09-running-health",
+              "hanzi": "每天跑步让我很快乐。",
+              "pinyin": "Měitiān pǎobù ràng wǒ hěn kuàilè.",
+              "meaning": "Running every day makes me happy."
+            },
+            {
+              "id": "h2u09-last-year",
+              "hanzi": "去年妻子让我买了两张票。",
+              "pinyin": "Qùnián qīzi ràng wǒ mǎi le liǎng zhāng piào.",
+              "meaning": "Last year my wife asked me to buy two tickets."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build your health-and-routine toolkit",
+          "instruction": "Connect exercise, health, work, dates, weather, family, and tickets to actions someone permits or requests."
+        },
+        "pattern": {
+          "title": "Cause or allow an action with 让",
+          "instruction": "Place the person receiving the instruction after 让 and the action after that person.",
+          "formula": "Person A + 让 + person B + action",
+          "explanation": "让 can mean “let,” “allow,” “ask,” or “make,” depending on the situation. The affected person comes immediately after 让.",
+          "confirmation": "I can say who causes or allows an action",
+          "examples": [
+            {
+              "hanzi": "老师让我回答问题。",
+              "pinyin": "Lǎoshī ràng wǒ huídá wèntí.",
+              "meaning": "The teacher asked me to answer the question."
+            },
+            {
+              "hanzi": "妈妈不让我买。",
+              "pinyin": "Māma bù ràng wǒ mǎi.",
+              "meaning": "Mum does not allow me to buy it."
+            },
+            {
+              "hanzi": "运动让我很快乐。",
+              "pinyin": "Yùndòng ràng wǒ hěn kuàilè.",
+              "meaning": "Exercise makes me happy."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build an instruction and permission sentence",
+          "instruction": "Put the affected person between 让 and the action.",
+          "exercises": [
+            {
+              "id": "h2u09-build-rest",
+              "meaning": "The doctor told me to rest more.",
+              "tokens": [
+                "多休息",
+                "医生",
+                "。",
+                "让我"
+              ],
+              "answer": [
+                "医生",
+                "让我",
+                "多休息",
+                "。"
+              ],
+              "sentence": "医生让我多休息。",
+              "hint": "Use person A + 让 + person B + action."
+            },
+            {
+              "id": "h2u09-build-ticket",
+              "meaning": "My wife asked me to buy two tickets.",
+              "tokens": [
+                "两张票",
+                "妻子",
+                "。",
+                "买",
+                "让我"
+              ],
+              "answer": [
+                "妻子",
+                "让我",
+                "买",
+                "两张票",
+                "。"
+              ],
+              "sentence": "妻子让我买两张票。",
+              "hint": "Keep 我 after 让 inside 让我."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Follow health advice",
+          "instruction": "Choose the reply that reports the doctor's instruction naturally.",
+          "settingLabel": "CLINIC ROLEPLAY",
+          "settingSeal": "身",
+          "scenario": "A friend asks what the doctor told you to do.",
+          "lines": [
+            {
+              "speaker": "Friend",
+              "hanzi": "医生让你做什么？",
+              "pinyin": "Yīshēng ràng nǐ zuò shénme?",
+              "meaning": "What did the doctor tell you to do?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "医生让我休息，不让我跑步。",
+              "pinyin": "Yīshēng ràng wǒ xiūxi, bù ràng wǒ pǎobù.",
+              "meaning": "The doctor told me to rest and not to run."
+            }
+          ],
+          "question": "Which reply reports the instructions clearly?",
+          "options": [
+            "医生让我休息，不让我跑步。",
+            "医生我让休息跑步。",
+            "让我医生身体票。",
+            "休息让跑步医生我。"
+          ],
+          "answer": "医生让我休息，不让我跑步。",
+          "explanation": "让我 places the affected person before each requested or prohibited action.",
+          "retryHint": "Look for 让 + person + action in both parts."
+        },
+        "produce": {
+          "title": "Report two instructions",
+          "prompt": "Write one action someone asks you to do and one action they do not allow.",
+          "frame": "____让我____，不让我____。",
+          "model": "医生让我休息，不让我跑步。",
+          "inputLabel": "Write your two instructions",
+          "placeholder": "……让我……，不让我……。",
+          "requiredText": [
+            "让我",
+            "不让我"
+          ],
+          "requiredGroups": [
+            [
+              "医生",
+              "老师",
+              "妈妈",
+              "妻子",
+              "丈夫"
+            ],
+            [
+              "休息",
+              "跑步",
+              "上班",
+              "买",
+              "吃药"
+            ]
+          ],
+          "minimumLength": 10,
+          "readinessHint": "Use 让我 and 不让我 with a person and two actions.",
+          "checklist": [
+            "I put the affected person after 让.",
+            "I made the positive and negative instructions clear."
+          ]
+        }
+      }
     },
     {
       "id": "hsk2-unit-10",
@@ -179,17 +2539,272 @@
       "title": "Time, Objects, and Reasons",
       "description": "Discuss health, events, devices, reasons, and sports.",
       "words": [
-        { "id": "hsk2-241", "officialOrder": 241, "hanzi": "生病", "pinyin": "shēngbìng", "meaning": "to become ill" },
-        { "id": "hsk2-242", "officialOrder": 242, "hanzi": "生日", "pinyin": "shēngrì", "meaning": "birthday" },
-        { "id": "hsk2-243", "officialOrder": 243, "hanzi": "时间", "pinyin": "shíjiān", "meaning": "time" },
-        { "id": "hsk2-244", "officialOrder": 244, "hanzi": "事情", "pinyin": "shìqing", "meaning": "matter; thing" },
-        { "id": "hsk2-245", "officialOrder": 245, "hanzi": "手表", "pinyin": "shǒubiǎo", "meaning": "wristwatch" },
-        { "id": "hsk2-246", "officialOrder": 246, "hanzi": "手机", "pinyin": "shǒujī", "meaning": "mobile phone" },
-        { "id": "hsk2-247", "officialOrder": 247, "hanzi": "送", "pinyin": "sòng", "meaning": "to give; deliver; see off" },
-        { "id": "hsk2-248", "officialOrder": 248, "hanzi": "所以", "pinyin": "suǒyǐ", "meaning": "so; therefore" },
-        { "id": "hsk2-249", "officialOrder": 249, "hanzi": "它", "pinyin": "tā", "meaning": "it" },
-        { "id": "hsk2-250", "officialOrder": 250, "hanzi": "踢足球", "pinyin": "tī zúqiú", "meaning": "to play football; to play soccer" }
-      ]
+        {
+          "id": "hsk2-241",
+          "officialOrder": 241,
+          "hanzi": "生病",
+          "pinyin": "shēngbìng",
+          "meaning": "to become ill"
+        },
+        {
+          "id": "hsk2-242",
+          "officialOrder": 242,
+          "hanzi": "生日",
+          "pinyin": "shēngrì",
+          "meaning": "birthday"
+        },
+        {
+          "id": "hsk2-243",
+          "officialOrder": 243,
+          "hanzi": "时间",
+          "pinyin": "shíjiān",
+          "meaning": "time"
+        },
+        {
+          "id": "hsk2-244",
+          "officialOrder": 244,
+          "hanzi": "事情",
+          "pinyin": "shìqing",
+          "meaning": "matter; thing"
+        },
+        {
+          "id": "hsk2-245",
+          "officialOrder": 245,
+          "hanzi": "手表",
+          "pinyin": "shǒubiǎo",
+          "meaning": "wristwatch"
+        },
+        {
+          "id": "hsk2-246",
+          "officialOrder": 246,
+          "hanzi": "手机",
+          "pinyin": "shǒujī",
+          "meaning": "mobile phone"
+        },
+        {
+          "id": "hsk2-248",
+          "officialOrder": 248,
+          "hanzi": "送",
+          "pinyin": "sòng",
+          "meaning": "to give; deliver; see off",
+          "legacyIds": [
+            "hsk2-247"
+          ]
+        },
+        {
+          "id": "hsk2-281",
+          "officialOrder": 281,
+          "hanzi": "因为……所以……",
+          "pinyin": "yīnwèi……suǒyǐ……",
+          "meaning": "because...; therefore...",
+          "lexicalSource": "cfz-grammar-editorial",
+          "reviewStatus": "dictionary-derived",
+          "reviewNote": "Official membership is verified; pinyin, meaning, examples, and pedagogy require qualified-teacher review."
+        },
+        {
+          "id": "hsk2-250",
+          "officialOrder": 250,
+          "hanzi": "它",
+          "pinyin": "tā",
+          "meaning": "it",
+          "legacyIds": [
+            "hsk2-249"
+          ]
+        },
+        {
+          "id": "hsk2-251",
+          "officialOrder": 251,
+          "hanzi": "踢足球",
+          "pinyin": "tī zúqiú",
+          "meaning": "to play football; to play soccer",
+          "legacyIds": [
+            "hsk2-250"
+          ]
+        }
+      ],
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear reasons and results as one relationship",
+          "instruction": "Listen for 因为 before the reason and 所以 before the result.",
+          "phrases": [
+            {
+              "id": "h2u10-sick",
+              "hanzi": "因为他生病了，所以今天不踢足球。",
+              "pinyin": "Yīnwèi tā shēngbìng le, suǒyǐ jīntiān bù tī zúqiú.",
+              "meaning": "Because he is ill, he is not playing football today."
+            },
+            {
+              "id": "h2u10-birthday",
+              "hanzi": "因为今天是她的生日，所以我送她一块手表。",
+              "pinyin": "Yīnwèi jīntiān shì tā de shēngrì, suǒyǐ wǒ sòng tā yí kuài shǒubiǎo.",
+              "meaning": "Because today is her birthday, I am giving her a watch."
+            },
+            {
+              "id": "h2u10-time",
+              "hanzi": "我没有手表，所以不知道时间。",
+              "pinyin": "Wǒ méiyǒu shǒubiǎo, suǒyǐ bù zhīdào shíjiān.",
+              "meaning": "I do not have a watch, so I do not know the time."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build your reason-and-event toolkit",
+          "instruction": "Connect health, birthdays, time, devices, gifts, and sport through clear reasons and results."
+        },
+        "pattern": {
+          "title": "Connect a reason and result with 因为…所以…",
+          "instruction": "State the cause after 因为 and the consequence after 所以.",
+          "formula": "因为 + reason， 所以 + result",
+          "explanation": "因为 and 所以 make the relationship explicit. In casual Chinese, one may be omitted, but using both is useful while learning the structure.",
+          "confirmation": "I can connect a clear reason to its result",
+          "examples": [
+            {
+              "hanzi": "因为下雨，所以我不去。",
+              "pinyin": "Yīnwèi xiàyǔ, suǒyǐ wǒ bù qù.",
+              "meaning": "Because it is raining, I am not going."
+            },
+            {
+              "hanzi": "因为他生病了，所以要休息。",
+              "pinyin": "Yīnwèi tā shēngbìng le, suǒyǐ yào xiūxi.",
+              "meaning": "Because he is ill, he needs to rest."
+            },
+            {
+              "hanzi": "因为今天是她的生日，所以我送她礼物。",
+              "pinyin": "Yīnwèi jīntiān shì tā de shēngrì, suǒyǐ wǒ sòng tā lǐwù.",
+              "meaning": "Because today is her birthday, I am giving her a gift."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build two cause-and-result sentences",
+          "instruction": "Keep the reason before the comma and the result after 所以.",
+          "exercises": [
+            {
+              "id": "h2u10-build-sick",
+              "meaning": "Because he is ill, he needs to rest.",
+              "tokens": [
+                "要休息",
+                "他生病了",
+                "，",
+                "。",
+                "因为",
+                "所以"
+              ],
+              "answer": [
+                "因为",
+                "他生病了",
+                "，",
+                "所以",
+                "要休息",
+                "。"
+              ],
+              "sentence": "因为他生病了，所以要休息。",
+              "hint": "Use 因为 + reason， 所以 + result."
+            },
+            {
+              "id": "h2u10-build-birthday",
+              "meaning": "Because today is her birthday, I am giving her a watch.",
+              "tokens": [
+                "我送她一块手表",
+                "，",
+                "今天是她的生日",
+                "。",
+                "所以",
+                "因为"
+              ],
+              "answer": [
+                "因为",
+                "今天是她的生日",
+                "，",
+                "所以",
+                "我送她一块手表",
+                "。"
+              ],
+              "sentence": "因为今天是她的生日，所以我送她一块手表。",
+              "hint": "Put the birthday reason before the gift result."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Explain why a friend is not playing",
+          "instruction": "Choose the reply that gives both the reason and result.",
+          "settingLabel": "SPORT ROLEPLAY",
+          "settingSeal": "因",
+          "scenario": "A teammate asks why Wang Ming is not playing football.",
+          "lines": [
+            {
+              "speaker": "Teammate",
+              "hanzi": "王明为什么不踢足球？",
+              "pinyin": "Wáng Míng wèishénme bù tī zúqiú?",
+              "meaning": "Why isn't Wang Ming playing football?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "因为他生病了，所以要休息。",
+              "pinyin": "Yīnwèi tā shēngbìng le, suǒyǐ yào xiūxi.",
+              "meaning": "Because he is ill, he needs to rest."
+            }
+          ],
+          "question": "Which reply explains the relationship completely?",
+          "options": [
+            "因为他生病了，所以要休息。",
+            "所以他因为休息生病。",
+            "他手机生日手表。",
+            "踢足球所以为什么。"
+          ],
+          "answer": "因为他生病了，所以要休息。",
+          "explanation": "因为 introduces the illness and 所以 introduces the necessary rest.",
+          "retryHint": "Find 因为 before the cause and 所以 before its result."
+        },
+        "produce": {
+          "title": "Explain two connected events",
+          "prompt": "Write one personal reason and the result it causes.",
+          "frame": "因为____，所以我____。",
+          "model": "因为我没有手表，所以我不知道时间。",
+          "inputLabel": "Write your reason and result",
+          "placeholder": "因为……，所以我……。",
+          "requiredText": [
+            "因为",
+            "所以"
+          ],
+          "requiredGroups": [
+            [
+              "生病",
+              "下雨",
+              "生日",
+              "手机",
+              "时间"
+            ],
+            [
+              "休息",
+              "不去",
+              "不知道",
+              "送",
+              "准备"
+            ]
+          ],
+          "minimumLength": 11,
+          "readinessHint": "Use 因为 and 所以 with a sensible cause and result.",
+          "checklist": [
+            "I stated the cause before the result.",
+            "I checked that the result logically follows the reason."
+          ]
+        }
+      },
+      "migrationReview": {
+        "status": "qualified-review-required",
+        "migrationId": "official-hsk-2015-hsk2-6-v2",
+        "note": "The official vocabulary membership changed in this unit. Existing lesson context remains available but must be checked against the new target-word set."
+      }
     },
     {
       "id": "hsk2-unit-11",
@@ -197,17 +2812,280 @@
       "title": "Activities and Questions",
       "description": "Finish tasks, enjoy activities, and ask useful questions.",
       "words": [
-        { "id": "hsk2-251", "officialOrder": 251, "hanzi": "题", "pinyin": "tí", "meaning": "question; exercise" },
-        { "id": "hsk2-252", "officialOrder": 252, "hanzi": "跳舞", "pinyin": "tiàowǔ", "meaning": "to dance" },
-        { "id": "hsk2-253", "officialOrder": 253, "hanzi": "外", "pinyin": "wài", "meaning": "outside" },
-        { "id": "hsk2-254", "officialOrder": 254, "hanzi": "完", "pinyin": "wán", "meaning": "to finish" },
-        { "id": "hsk2-255", "officialOrder": 255, "hanzi": "玩", "pinyin": "wán", "meaning": "to play; have fun" },
-        { "id": "hsk2-256", "officialOrder": 256, "hanzi": "晚上", "pinyin": "wǎnshang", "meaning": "evening" },
-        { "id": "hsk2-257", "officialOrder": 257, "hanzi": "为什么", "pinyin": "wèishénme", "meaning": "why" },
-        { "id": "hsk2-258", "officialOrder": 258, "hanzi": "问", "pinyin": "wèn", "meaning": "to ask" },
-        { "id": "hsk2-259", "officialOrder": 259, "hanzi": "问题", "pinyin": "wèntí", "meaning": "question; problem" },
-        { "id": "hsk2-260", "officialOrder": 260, "hanzi": "西瓜", "pinyin": "xīguā", "meaning": "watermelon" }
-      ]
+        {
+          "id": "hsk2-252",
+          "officialOrder": 252,
+          "hanzi": "题",
+          "pinyin": "tí",
+          "meaning": "question; exercise",
+          "legacyIds": [
+            "hsk2-251"
+          ]
+        },
+        {
+          "id": "hsk2-253",
+          "officialOrder": 253,
+          "hanzi": "跳舞",
+          "pinyin": "tiàowǔ",
+          "meaning": "to dance",
+          "legacyIds": [
+            "hsk2-252"
+          ]
+        },
+        {
+          "id": "hsk2-254",
+          "officialOrder": 254,
+          "hanzi": "外",
+          "pinyin": "wài",
+          "meaning": "outside",
+          "legacyIds": [
+            "hsk2-253"
+          ]
+        },
+        {
+          "id": "hsk2-255",
+          "officialOrder": 255,
+          "hanzi": "完",
+          "pinyin": "wán",
+          "meaning": "to finish",
+          "legacyIds": [
+            "hsk2-254"
+          ]
+        },
+        {
+          "id": "hsk2-256",
+          "officialOrder": 256,
+          "hanzi": "玩",
+          "pinyin": "wán",
+          "meaning": "to play; have fun",
+          "legacyIds": [
+            "hsk2-255"
+          ]
+        },
+        {
+          "id": "hsk2-257",
+          "officialOrder": 257,
+          "hanzi": "晚上",
+          "pinyin": "wǎnshang",
+          "meaning": "evening",
+          "legacyIds": [
+            "hsk2-256"
+          ]
+        },
+        {
+          "id": "hsk2-259",
+          "officialOrder": 259,
+          "hanzi": "为什么",
+          "pinyin": "wèishénme",
+          "meaning": "why",
+          "legacyIds": [
+            "hsk2-257"
+          ]
+        },
+        {
+          "id": "hsk2-260",
+          "officialOrder": 260,
+          "hanzi": "问",
+          "pinyin": "wèn",
+          "meaning": "to ask",
+          "legacyIds": [
+            "hsk2-258"
+          ]
+        },
+        {
+          "id": "hsk2-261",
+          "officialOrder": 261,
+          "hanzi": "问题",
+          "pinyin": "wèntí",
+          "meaning": "question; problem",
+          "legacyIds": [
+            "hsk2-259"
+          ]
+        },
+        {
+          "id": "hsk2-262",
+          "officialOrder": 262,
+          "hanzi": "西瓜",
+          "pinyin": "xīguā",
+          "meaning": "watermelon",
+          "legacyIds": [
+            "hsk2-260"
+          ]
+        }
+      ],
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear completed actions and useful questions",
+          "instruction": "Listen for 完 after the action it completes and 为什么 before the reason being requested.",
+          "phrases": [
+            {
+              "id": "h2u11-finish",
+              "hanzi": "我做完题了。",
+              "pinyin": "Wǒ zuò wán tí le.",
+              "meaning": "I finished the exercises."
+            },
+            {
+              "id": "h2u11-evening",
+              "hanzi": "晚上我们一起跳舞。",
+              "pinyin": "Wǎnshang wǒmen yìqǐ tiàowǔ.",
+              "meaning": "We dance together in the evening."
+            },
+            {
+              "id": "h2u11-why-ask",
+              "hanzi": "你为什么问这个问题？",
+              "pinyin": "Nǐ wèishénme wèn zhè ge wèntí?",
+              "meaning": "Why do you ask this question?"
+            }
+          ]
+        },
+        "words": {
+          "title": "Build your completion-and-question toolkit",
+          "instruction": "Connect tasks, questions, play, evening activities, and finishing into complete events."
+        },
+        "pattern": {
+          "title": "Mark an action as finished with 完",
+          "instruction": "Place 完 directly after the action verb and before its object.",
+          "formula": "Person + verb + 完 + object + 了",
+          "explanation": "完 is a result complement: it says the action reached its endpoint. 了 can then present the completed event.",
+          "confirmation": "I can say that an action was fully completed",
+          "examples": [
+            {
+              "hanzi": "我做完作业了。",
+              "pinyin": "Wǒ zuò wán zuòyè le.",
+              "meaning": "I finished my homework."
+            },
+            {
+              "hanzi": "她吃完西瓜了。",
+              "pinyin": "Tā chī wán xīguā le.",
+              "meaning": "She finished eating the watermelon."
+            },
+            {
+              "hanzi": "你看完这本书了吗？",
+              "pinyin": "Nǐ kàn wán zhè běn shū le ma?",
+              "meaning": "Have you finished reading this book?"
+            }
+          ]
+        },
+        "build": {
+          "title": "Build two completed actions",
+          "instruction": "Keep the action verb and 完 together before the object.",
+          "exercises": [
+            {
+              "id": "h2u11-build-homework",
+              "meaning": "I finished my homework.",
+              "tokens": [
+                "作业",
+                "我",
+                "了",
+                "。",
+                "做完"
+              ],
+              "answer": [
+                "我",
+                "做完",
+                "作业",
+                "了",
+                "。"
+              ],
+              "sentence": "我做完作业了。",
+              "hint": "Use person + verb with 完 + object + 了."
+            },
+            {
+              "id": "h2u11-build-watermelon",
+              "meaning": "She finished eating the watermelon.",
+              "tokens": [
+                "西瓜",
+                "吃完",
+                "。",
+                "她",
+                "了"
+              ],
+              "answer": [
+                "她",
+                "吃完",
+                "西瓜",
+                "了",
+                "。"
+              ],
+              "sentence": "她吃完西瓜了。",
+              "hint": "Place 吃完 before the object 西瓜."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Check whether a task is finished",
+          "instruction": "Choose the reply that answers the completion question directly.",
+          "settingLabel": "HOMEWORK ROLEPLAY",
+          "settingSeal": "完",
+          "scenario": "A classmate asks whether you finished today's exercises.",
+          "lines": [
+            {
+              "speaker": "Classmate",
+              "hanzi": "你做完今天的题了吗？",
+              "pinyin": "Nǐ zuò wán jīntiān de tí le ma?",
+              "meaning": "Have you finished today's exercises?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "做完了，我现在可以出去玩。",
+              "pinyin": "Zuò wán le, wǒ xiànzài kěyǐ chūqu wán.",
+              "meaning": "Yes. I can go out and play now."
+            }
+          ],
+          "question": "Which reply confirms the completed result?",
+          "options": [
+            "做完了，我现在可以出去玩。",
+            "我做题完现在吗。",
+            "为什么问题晚上西瓜。",
+            "完我出去题做。"
+          ],
+          "answer": "做完了，我现在可以出去玩。",
+          "explanation": "做完了 directly confirms that the task reached completion.",
+          "retryHint": "Look for verb + 完 + 了 before the next action."
+        },
+        "produce": {
+          "title": "Describe two finished activities",
+          "prompt": "Write one study task and one everyday action that you completed.",
+          "frame": "我____完____了。____已经____完了。",
+          "model": "我做完题了。我已经吃完西瓜了。",
+          "inputLabel": "Write your two completed actions",
+          "placeholder": "我……完……了。……已经……完了。",
+          "requiredText": [
+            "完",
+            "了"
+          ],
+          "requiredGroups": [
+            [
+              "做",
+              "看",
+              "写",
+              "吃"
+            ],
+            [
+              "题",
+              "书",
+              "作业",
+              "西瓜",
+              "饭"
+            ]
+          ],
+          "minimumLength": 10,
+          "readinessHint": "Use 完 after an action, include a completed object, and finish both checks.",
+          "checklist": [
+            "I placed 完 immediately after the action.",
+            "I used 了 to present the completed event."
+          ]
+        }
+      }
     },
     {
       "id": "hsk2-unit-12",
@@ -215,17 +3093,283 @@
       "title": "Plans and Descriptions",
       "description": "Express hopes, directions, duration, identity, rest, weather, and color.",
       "words": [
-        { "id": "hsk2-261", "officialOrder": 261, "hanzi": "希望", "pinyin": "xīwàng", "meaning": "to hope; wish" },
-        { "id": "hsk2-262", "officialOrder": 262, "hanzi": "洗", "pinyin": "xǐ", "meaning": "to wash" },
-        { "id": "hsk2-263", "officialOrder": 263, "hanzi": "向", "pinyin": "xiàng", "meaning": "toward; in the direction of" },
-        { "id": "hsk2-264", "officialOrder": 264, "hanzi": "小时", "pinyin": "xiǎoshí", "meaning": "hour" },
-        { "id": "hsk2-265", "officialOrder": 265, "hanzi": "笑", "pinyin": "xiào", "meaning": "to laugh; smile" },
-        { "id": "hsk2-266", "officialOrder": 266, "hanzi": "新", "pinyin": "xīn", "meaning": "new" },
-        { "id": "hsk2-267", "officialOrder": 267, "hanzi": "姓", "pinyin": "xìng", "meaning": "surname; to be surnamed" },
-        { "id": "hsk2-268", "officialOrder": 268, "hanzi": "休息", "pinyin": "xiūxi", "meaning": "to rest" },
-        { "id": "hsk2-269", "officialOrder": 269, "hanzi": "雪", "pinyin": "xuě", "meaning": "snow" },
-        { "id": "hsk2-270", "officialOrder": 270, "hanzi": "颜色", "pinyin": "yánsè", "meaning": "color" }
-      ]
+        {
+          "id": "hsk2-263",
+          "officialOrder": 263,
+          "hanzi": "希望",
+          "pinyin": "xīwàng",
+          "meaning": "to hope; wish",
+          "legacyIds": [
+            "hsk2-261"
+          ]
+        },
+        {
+          "id": "hsk2-264",
+          "officialOrder": 264,
+          "hanzi": "洗",
+          "pinyin": "xǐ",
+          "meaning": "to wash",
+          "legacyIds": [
+            "hsk2-262"
+          ]
+        },
+        {
+          "id": "hsk2-258",
+          "officialOrder": 258,
+          "hanzi": "往",
+          "pinyin": "wǎng",
+          "meaning": "to go (in a direction); to",
+          "legacyIds": [
+            "hsk4-1044"
+          ]
+        },
+        {
+          "id": "hsk2-265",
+          "officialOrder": 265,
+          "hanzi": "小时",
+          "pinyin": "xiǎoshí",
+          "meaning": "hour",
+          "legacyIds": [
+            "hsk2-264"
+          ]
+        },
+        {
+          "id": "hsk2-266",
+          "officialOrder": 266,
+          "hanzi": "笑",
+          "pinyin": "xiào",
+          "meaning": "to laugh; smile",
+          "legacyIds": [
+            "hsk2-265"
+          ]
+        },
+        {
+          "id": "hsk2-267",
+          "officialOrder": 267,
+          "hanzi": "新",
+          "pinyin": "xīn",
+          "meaning": "new",
+          "legacyIds": [
+            "hsk2-266"
+          ]
+        },
+        {
+          "id": "hsk2-268",
+          "officialOrder": 268,
+          "hanzi": "姓",
+          "pinyin": "xìng",
+          "meaning": "surname; to be surnamed",
+          "legacyIds": [
+            "hsk2-267"
+          ]
+        },
+        {
+          "id": "hsk2-269",
+          "officialOrder": 269,
+          "hanzi": "休息",
+          "pinyin": "xiūxi",
+          "meaning": "to rest",
+          "legacyIds": [
+            "hsk2-268"
+          ]
+        },
+        {
+          "id": "hsk2-270",
+          "officialOrder": 270,
+          "hanzi": "雪",
+          "pinyin": "xuě",
+          "meaning": "snow",
+          "legacyIds": [
+            "hsk2-269"
+          ]
+        },
+        {
+          "id": "hsk2-271",
+          "officialOrder": 271,
+          "hanzi": "颜色",
+          "pinyin": "yánsè",
+          "meaning": "color",
+          "legacyIds": [
+            "hsk2-270"
+          ]
+        }
+      ],
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear direction, duration, and personal information",
+          "instruction": "Listen for 向 before a direction and a number + 小时 for duration.",
+          "phrases": [
+            {
+              "id": "h2u12-direction",
+              "hanzi": "请向右边走。",
+              "pinyin": "Qǐng xiàng yòubian zǒu.",
+              "meaning": "Please walk toward the right."
+            },
+            {
+              "id": "h2u12-rest",
+              "hanzi": "我休息了两个小时。",
+              "pinyin": "Wǒ xiūxi le liǎng ge xiǎoshí.",
+              "meaning": "I rested for two hours."
+            },
+            {
+              "id": "h2u12-surname",
+              "hanzi": "她姓王，喜欢白色。",
+              "pinyin": "Tā xìng Wáng, xǐhuan báisè.",
+              "meaning": "Her surname is Wang, and she likes white."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build your plan-and-direction toolkit",
+          "instruction": "Connect hopes, directions, duration, names, rest, weather, and colors to useful plans."
+        },
+        "pattern": {
+          "title": "Move toward a direction with 向",
+          "instruction": "Place 向 before the direction and the movement verb after it.",
+          "formula": "Person + 向 + direction + movement",
+          "explanation": "向 introduces the direction an action faces or moves toward. It differs from 到, which emphasizes reaching a destination.",
+          "confirmation": "I can give a movement direction with 向",
+          "examples": [
+            {
+              "hanzi": "请向左边走。",
+              "pinyin": "Qǐng xiàng zuǒbian zǒu.",
+              "meaning": "Please walk toward the left."
+            },
+            {
+              "hanzi": "他向教室外走。",
+              "pinyin": "Tā xiàng jiàoshì wài zǒu.",
+              "meaning": "He walks toward the outside of the classroom."
+            },
+            {
+              "hanzi": "她向我笑。",
+              "pinyin": "Tā xiàng wǒ xiào.",
+              "meaning": "She smiles at me."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build a direction and a duration",
+          "instruction": "Place 向 before the direction; place the duration after the action.",
+          "exercises": [
+            {
+              "id": "h2u12-build-left",
+              "meaning": "Please walk toward the left.",
+              "tokens": [
+                "走",
+                "左边",
+                "。",
+                "请",
+                "向"
+              ],
+              "answer": [
+                "请",
+                "向",
+                "左边",
+                "走",
+                "。"
+              ],
+              "sentence": "请向左边走。",
+              "hint": "Use 请 + 向 + direction + movement."
+            },
+            {
+              "id": "h2u12-build-rest",
+              "meaning": "I rested for two hours.",
+              "tokens": [
+                "两个小时",
+                "休息了",
+                "我",
+                "。"
+              ],
+              "answer": [
+                "我",
+                "休息了",
+                "两个小时",
+                "。"
+              ],
+              "sentence": "我休息了两个小时。",
+              "hint": "Place the duration after the completed action."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Give directions to a rest area",
+          "instruction": "Choose the reply that gives a clear direction using 向.",
+          "settingLabel": "DIRECTION ROLEPLAY",
+          "settingSeal": "向",
+          "scenario": "A visitor asks how to reach the rest area.",
+          "lines": [
+            {
+              "speaker": "Visitor",
+              "hanzi": "休息的地方怎么走？",
+              "pinyin": "Xiūxi de dìfang zěnme zǒu?",
+              "meaning": "How do I get to the rest area?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "请向右边走，再走五分钟。",
+              "pinyin": "Qǐng xiàng yòubian zǒu, zài zǒu wǔ fēnzhōng.",
+              "meaning": "Please walk to the right, then continue for five minutes."
+            }
+          ],
+          "question": "Which reply gives the direction naturally?",
+          "options": [
+            "请向右边走，再走五分钟。",
+            "右边请走向分钟。",
+            "小时姓颜色希望。",
+            "向请走右边吗五。"
+          ],
+          "answer": "请向右边走，再走五分钟。",
+          "explanation": "向 introduces the direction 右边, and 走 gives the movement.",
+          "retryHint": "Look for 向 immediately before the direction."
+        },
+        "produce": {
+          "title": "Give a direction and state a duration",
+          "prompt": "Write where someone should move and how long an activity lasts.",
+          "frame": "请向____走。我____了____个小时。",
+          "model": "请向右边走。我休息了两个小时。",
+          "inputLabel": "Write your direction and duration",
+          "placeholder": "请向……走。我……了……个小时。",
+          "requiredText": [
+            "向",
+            "走",
+            "小时"
+          ],
+          "requiredGroups": [
+            [
+              "左边",
+              "右边",
+              "外",
+              "教室"
+            ],
+            [
+              "休息",
+              "学习",
+              "工作",
+              "运动"
+            ]
+          ],
+          "minimumLength": 11,
+          "readinessHint": "Use 向 with a direction and 小时 after an activity.",
+          "checklist": [
+            "I placed 向 before the direction.",
+            "I placed the duration after the activity."
+          ]
+        }
+      },
+      "migrationReview": {
+        "status": "qualified-review-required",
+        "migrationId": "official-hsk-2015-hsk2-6-v2",
+        "note": "The official vocabulary membership changed in this unit. Existing lesson context remains available but must be checked against the new target-word set."
+      }
     },
     {
       "id": "hsk2-unit-13",
@@ -233,17 +3377,284 @@
       "title": "Body, Food, and Connections",
       "description": "Talk about the body, food, medicine, needs, reasons, and weather.",
       "words": [
-        { "id": "hsk2-271", "officialOrder": 271, "hanzi": "眼睛", "pinyin": "yǎnjing", "meaning": "eye" },
-        { "id": "hsk2-272", "officialOrder": 272, "hanzi": "羊肉", "pinyin": "yángròu", "meaning": "mutton" },
-        { "id": "hsk2-273", "officialOrder": 273, "hanzi": "药", "pinyin": "yào", "meaning": "medicine" },
-        { "id": "hsk2-274", "officialOrder": 274, "hanzi": "要", "pinyin": "yào", "meaning": "to want; need; will" },
-        { "id": "hsk2-275", "officialOrder": 275, "hanzi": "也", "pinyin": "yě", "meaning": "also; too" },
-        { "id": "hsk2-276", "officialOrder": 276, "hanzi": "一起", "pinyin": "yìqǐ", "meaning": "together" },
-        { "id": "hsk2-277", "officialOrder": 277, "hanzi": "已经", "pinyin": "yǐjīng", "meaning": "already" },
-        { "id": "hsk2-278", "officialOrder": 278, "hanzi": "意思", "pinyin": "yìsi", "meaning": "meaning; idea" },
-        { "id": "hsk2-279", "officialOrder": 279, "hanzi": "因为", "pinyin": "yīnwèi", "meaning": "because" },
-        { "id": "hsk2-280", "officialOrder": 280, "hanzi": "阴", "pinyin": "yīn", "meaning": "cloudy; overcast" }
-      ]
+        {
+          "id": "hsk2-272",
+          "officialOrder": 272,
+          "hanzi": "眼睛",
+          "pinyin": "yǎnjing",
+          "meaning": "eye",
+          "legacyIds": [
+            "hsk2-271"
+          ]
+        },
+        {
+          "id": "hsk2-273",
+          "officialOrder": 273,
+          "hanzi": "羊肉",
+          "pinyin": "yángròu",
+          "meaning": "mutton",
+          "legacyIds": [
+            "hsk2-272"
+          ]
+        },
+        {
+          "id": "hsk2-274",
+          "officialOrder": 274,
+          "hanzi": "药",
+          "pinyin": "yào",
+          "meaning": "medicine",
+          "legacyIds": [
+            "hsk2-273"
+          ]
+        },
+        {
+          "id": "hsk2-275",
+          "officialOrder": 275,
+          "hanzi": "要",
+          "pinyin": "yào",
+          "meaning": "to want; need; will",
+          "legacyIds": [
+            "hsk2-274"
+          ]
+        },
+        {
+          "id": "hsk2-276",
+          "officialOrder": 276,
+          "hanzi": "也",
+          "pinyin": "yě",
+          "meaning": "also; too",
+          "legacyIds": [
+            "hsk2-275"
+          ]
+        },
+        {
+          "id": "hsk2-277",
+          "officialOrder": 277,
+          "hanzi": "一起",
+          "pinyin": "yìqǐ",
+          "meaning": "together",
+          "legacyIds": [
+            "hsk2-276"
+          ]
+        },
+        {
+          "id": "hsk2-279",
+          "officialOrder": 279,
+          "hanzi": "已经",
+          "pinyin": "yǐjīng",
+          "meaning": "already",
+          "legacyIds": [
+            "hsk2-277"
+          ]
+        },
+        {
+          "id": "hsk2-280",
+          "officialOrder": 280,
+          "hanzi": "意思",
+          "pinyin": "yìsi",
+          "meaning": "meaning; idea",
+          "legacyIds": [
+            "hsk2-278"
+          ]
+        },
+        {
+          "id": "hsk2-222",
+          "officialOrder": 222,
+          "hanzi": "面条",
+          "pinyin": "miàntiáo",
+          "meaning": "noodles",
+          "legacyIds": [
+            "hsk3-465"
+          ]
+        },
+        {
+          "id": "hsk2-282",
+          "officialOrder": 282,
+          "hanzi": "阴",
+          "pinyin": "yīn",
+          "meaning": "cloudy; overcast",
+          "legacyIds": [
+            "hsk2-280"
+          ]
+        }
+      ],
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear actions that are already complete",
+          "instruction": "Listen for 已经 before the completed situation and 了 near the end.",
+          "phrases": [
+            {
+              "id": "h2u13-medicine",
+              "hanzi": "我已经吃药了。",
+              "pinyin": "Wǒ yǐjīng chī yào le.",
+              "meaning": "I have already taken the medicine."
+            },
+            {
+              "id": "h2u13-cloudy",
+              "hanzi": "因为天阴，所以我已经回家了。",
+              "pinyin": "Yīnwèi tiān yīn, suǒyǐ wǒ yǐjīng huí jiā le.",
+              "meaning": "Because it is cloudy, I have already gone home."
+            },
+            {
+              "id": "h2u13-mutton",
+              "hanzi": "我们已经一起吃过羊肉了。",
+              "pinyin": "Wǒmen yǐjīng yìqǐ chī guo yángròu le.",
+              "meaning": "We have already eaten mutton together before."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build your health-and-completion toolkit",
+          "instruction": "Connect body, food, medicine, reasons, shared actions, and completed situations."
+        },
+        "pattern": {
+          "title": "Say something has already happened with 已经…了",
+          "instruction": "Place 已经 before the completed action or state and 了 near the end.",
+          "formula": "Person + 已经 + action / state + 了",
+          "explanation": "已经 says the event happened earlier than expected or is now complete. 了 presents the new completed situation.",
+          "confirmation": "I can report an already-completed situation",
+          "examples": [
+            {
+              "hanzi": "我已经吃药了。",
+              "pinyin": "Wǒ yǐjīng chī yào le.",
+              "meaning": "I have already taken the medicine."
+            },
+            {
+              "hanzi": "她已经到公司了。",
+              "pinyin": "Tā yǐjīng dào gōngsī le.",
+              "meaning": "She has already arrived at the company."
+            },
+            {
+              "hanzi": "我们已经知道了。",
+              "pinyin": "Wǒmen yǐjīng zhīdào le.",
+              "meaning": "We already know."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build two already-completed events",
+          "instruction": "Place 已经 before the action and 了 after the completed idea.",
+          "exercises": [
+            {
+              "id": "h2u13-build-medicine",
+              "meaning": "I have already taken the medicine.",
+              "tokens": [
+                "吃药",
+                "我",
+                "。",
+                "已经",
+                "了"
+              ],
+              "answer": [
+                "我",
+                "已经",
+                "吃药",
+                "了",
+                "。"
+              ],
+              "sentence": "我已经吃药了。",
+              "hint": "Use person + 已经 + action + 了."
+            },
+            {
+              "id": "h2u13-build-arrived",
+              "meaning": "She has already arrived at the company.",
+              "tokens": [
+                "到公司",
+                "她",
+                "。",
+                "已经",
+                "了"
+              ],
+              "answer": [
+                "她",
+                "已经",
+                "到公司",
+                "了",
+                "。"
+              ],
+              "sentence": "她已经到公司了。",
+              "hint": "Keep 已经 before the completed arrival."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Answer a health reminder",
+          "instruction": "Choose the reply that confirms the medicine was already taken.",
+          "settingLabel": "HEALTH ROLEPLAY",
+          "settingSeal": "药",
+          "scenario": "A family member reminds you to take your medicine.",
+          "lines": [
+            {
+              "speaker": "Family member",
+              "hanzi": "你要吃药。",
+              "pinyin": "Nǐ yào chī yào.",
+              "meaning": "You need to take your medicine."
+            },
+            {
+              "speaker": "You",
+              "hanzi": "我已经吃药了。",
+              "pinyin": "Wǒ yǐjīng chī yào le.",
+              "meaning": "I have already taken the medicine."
+            }
+          ],
+          "question": "Which reply confirms the completed action?",
+          "options": [
+            "我已经吃药了。",
+            "我吃已经药。",
+            "药要眼睛羊肉。",
+            "已经我了吗药。"
+          ],
+          "answer": "我已经吃药了。",
+          "explanation": "已经 appears before 吃药 and 了 presents it as completed.",
+          "retryHint": "Look for 已经 before the action and 了 after it."
+        },
+        "produce": {
+          "title": "Report two completed situations",
+          "prompt": "Write one health action and one other action that have already happened.",
+          "frame": "我已经____了。____也已经____了。",
+          "model": "我已经吃药了。姐姐也已经回家了。",
+          "inputLabel": "Write your completed situations",
+          "placeholder": "我已经……了。……也已经……了。",
+          "requiredText": [
+            "已经",
+            "了"
+          ],
+          "requiredGroups": [
+            [
+              "吃药",
+              "休息",
+              "运动",
+              "回家"
+            ],
+            [
+              "姐姐",
+              "哥哥",
+              "朋友",
+              "我们"
+            ]
+          ],
+          "minimumLength": 12,
+          "readinessHint": "Use 已经…了 in both ideas and include a health action and another person or group.",
+          "checklist": [
+            "I placed 已经 before each completed action.",
+            "I used 了 to close each completed situation."
+          ]
+        }
+      },
+      "migrationReview": {
+        "status": "qualified-review-required",
+        "migrationId": "official-hsk-2015-hsk2-6-v2",
+        "note": "The official vocabulary membership changed in this unit. Existing lesson context remains available but must be checked against the new target-word set."
+      }
     },
     {
       "id": "hsk2-unit-14",
@@ -251,17 +3662,282 @@
       "title": "Movement and Direction",
       "description": "Move, exercise, describe directions and distance, and talk about family.",
       "words": [
-        { "id": "hsk2-281", "officialOrder": 281, "hanzi": "游泳", "pinyin": "yóuyǒng", "meaning": "to swim" },
-        { "id": "hsk2-282", "officialOrder": 282, "hanzi": "右边", "pinyin": "yòubian", "meaning": "right side" },
-        { "id": "hsk2-283", "officialOrder": 283, "hanzi": "鱼", "pinyin": "yú", "meaning": "fish" },
-        { "id": "hsk2-284", "officialOrder": 284, "hanzi": "元", "pinyin": "yuán", "meaning": "yuan; unit of currency" },
-        { "id": "hsk2-285", "officialOrder": 285, "hanzi": "远", "pinyin": "yuǎn", "meaning": "far" },
-        { "id": "hsk2-286", "officialOrder": 286, "hanzi": "运动", "pinyin": "yùndòng", "meaning": "exercise; sports" },
-        { "id": "hsk2-287", "officialOrder": 287, "hanzi": "再", "pinyin": "zài", "meaning": "again" },
-        { "id": "hsk2-288", "officialOrder": 288, "hanzi": "早上", "pinyin": "zǎoshang", "meaning": "morning" },
-        { "id": "hsk2-289", "officialOrder": 289, "hanzi": "张", "pinyin": "zhāng", "meaning": "measure word for flat objects" },
-        { "id": "hsk2-290", "officialOrder": 290, "hanzi": "丈夫", "pinyin": "zhàngfu", "meaning": "husband" }
-      ]
+        {
+          "id": "hsk2-283",
+          "officialOrder": 283,
+          "hanzi": "游泳",
+          "pinyin": "yóuyǒng",
+          "meaning": "to swim",
+          "legacyIds": [
+            "hsk2-281"
+          ]
+        },
+        {
+          "id": "hsk2-284",
+          "officialOrder": 284,
+          "hanzi": "右边",
+          "pinyin": "yòubian",
+          "meaning": "right side",
+          "legacyIds": [
+            "hsk2-282"
+          ]
+        },
+        {
+          "id": "hsk2-285",
+          "officialOrder": 285,
+          "hanzi": "鱼",
+          "pinyin": "yú",
+          "meaning": "fish",
+          "legacyIds": [
+            "hsk2-283"
+          ]
+        },
+        {
+          "id": "hsk2-278",
+          "officialOrder": 278,
+          "hanzi": "一下",
+          "pinyin": "yī xià",
+          "meaning": "(after a verb) a bit; a little (indicating brief duration, or softening the tone, or suggesting giving sth a try); all at once; suddenly",
+          "lexicalSource": "cc-cedict",
+          "reviewStatus": "dictionary-derived",
+          "reviewNote": "Official membership is verified; pinyin, meaning, examples, and pedagogy require qualified-teacher review."
+        },
+        {
+          "id": "hsk2-286",
+          "officialOrder": 286,
+          "hanzi": "远",
+          "pinyin": "yuǎn",
+          "meaning": "far",
+          "legacyIds": [
+            "hsk2-285"
+          ]
+        },
+        {
+          "id": "hsk2-287",
+          "officialOrder": 287,
+          "hanzi": "运动",
+          "pinyin": "yùndòng",
+          "meaning": "exercise; sports",
+          "legacyIds": [
+            "hsk2-286"
+          ]
+        },
+        {
+          "id": "hsk2-288",
+          "officialOrder": 288,
+          "hanzi": "再",
+          "pinyin": "zài",
+          "meaning": "again",
+          "legacyIds": [
+            "hsk2-287"
+          ]
+        },
+        {
+          "id": "hsk2-289",
+          "officialOrder": 289,
+          "hanzi": "早上",
+          "pinyin": "zǎoshang",
+          "meaning": "morning",
+          "legacyIds": [
+            "hsk2-288"
+          ]
+        },
+        {
+          "id": "hsk2-295",
+          "officialOrder": 295,
+          "hanzi": "只（量词）",
+          "pinyin": "zhī",
+          "meaning": "measure word for animals, birds, and certain objects",
+          "legacyIds": [
+            "hsk4-1163"
+          ]
+        },
+        {
+          "id": "hsk2-290",
+          "officialOrder": 290,
+          "hanzi": "丈夫",
+          "pinyin": "zhàngfu",
+          "meaning": "husband"
+        }
+      ],
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear future repetition and practical direction",
+          "instruction": "Listen for 再 before an action that will happen again or next.",
+          "phrases": [
+            {
+              "id": "h2u14-swim-again",
+              "hanzi": "明天我们再一起游泳。",
+              "pinyin": "Míngtiān wǒmen zài yìqǐ yóuyǒng.",
+              "meaning": "Tomorrow we will swim together again."
+            },
+            {
+              "id": "h2u14-right",
+              "hanzi": "向右边走，再走一百米。",
+              "pinyin": "Xiàng yòubian zǒu, zài zǒu yìbǎi mǐ.",
+              "meaning": "Walk to the right, then walk another hundred metres."
+            },
+            {
+              "id": "h2u14-ticket",
+              "hanzi": "这张票二十元。",
+              "pinyin": "Zhè zhāng piào èrshí yuán.",
+              "meaning": "This ticket costs twenty yuan."
+            }
+          ]
+        },
+        "words": {
+          "title": "Build your repeat-and-direction toolkit",
+          "instruction": "Connect exercise, directions, distance, prices, flat-object measure words, and repeated plans."
+        },
+        "pattern": {
+          "title": "Say an action will happen again with 再",
+          "instruction": "Place 再 immediately before the action that will repeat or happen next.",
+          "formula": "Person + time + 再 + action",
+          "explanation": "再 normally points forward to a repeated or next action. 又 usually describes repetition that already happened.",
+          "confirmation": "I can use 再 for a future or next action",
+          "examples": [
+            {
+              "hanzi": "明天我再来。",
+              "pinyin": "Míngtiān wǒ zài lái.",
+              "meaning": "I will come again tomorrow."
+            },
+            {
+              "hanzi": "请再说一次。",
+              "pinyin": "Qǐng zài shuō yí cì.",
+              "meaning": "Please say it one more time."
+            },
+            {
+              "hanzi": "我们休息一下再走。",
+              "pinyin": "Wǒmen xiūxi yíxià zài zǒu.",
+              "meaning": "Let's rest briefly and then leave."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build a repeated plan and a direction",
+          "instruction": "Place 再 before the repeated action and 向 before the direction.",
+          "exercises": [
+            {
+              "id": "h2u14-build-swim",
+              "meaning": "Tomorrow we will swim together again.",
+              "tokens": [
+                "一起游泳",
+                "明天",
+                "。",
+                "再",
+                "我们"
+              ],
+              "answer": [
+                "明天",
+                "我们",
+                "再",
+                "一起游泳",
+                "。"
+              ],
+              "sentence": "明天我们再一起游泳。",
+              "hint": "Use time + person + 再 + repeated action."
+            },
+            {
+              "id": "h2u14-build-right",
+              "meaning": "Walk to the right, then walk another hundred metres.",
+              "tokens": [
+                "一百米",
+                "向右边走",
+                "。",
+                "再走",
+                "，"
+              ],
+              "answer": [
+                "向右边走",
+                "，",
+                "再走",
+                "一百米",
+                "。"
+              ],
+              "sentence": "向右边走，再走一百米。",
+              "hint": "Give the direction first, then use 再 before the next action."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Plan another exercise session",
+          "instruction": "Choose the reply that schedules a future repeated activity.",
+          "settingLabel": "SPORT ROLEPLAY",
+          "settingSeal": "再",
+          "scenario": "A friend asks whether you want to swim together another time.",
+          "lines": [
+            {
+              "speaker": "Friend",
+              "hanzi": "我们什么时候再一起游泳？",
+              "pinyin": "Wǒmen shénme shíhou zài yìqǐ yóuyǒng?",
+              "meaning": "When will we swim together again?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "明天早上我们再一起游泳吧。",
+              "pinyin": "Míngtiān zǎoshang wǒmen zài yìqǐ yóuyǒng ba.",
+              "meaning": "Let's swim together again tomorrow morning."
+            }
+          ],
+          "question": "Which reply schedules the repeated activity?",
+          "options": [
+            "明天早上我们再一起游泳吧。",
+            "我们游泳明天再早上。",
+            "右边鱼票二十元。",
+            "再我们吗游泳昨天。"
+          ],
+          "answer": "明天早上我们再一起游泳吧。",
+          "explanation": "The future time comes first and 再 appears before the repeated activity.",
+          "retryHint": "Look for a future time followed by 再 + action."
+        },
+        "produce": {
+          "title": "Plan a repeated activity and give a direction",
+          "prompt": "Write one thing you will do again, then give a two-step direction.",
+          "frame": "明天我再____。向____走，再____。",
+          "model": "明天我再游泳。向右边走，再走一百米。",
+          "inputLabel": "Write your repeated plan and direction",
+          "placeholder": "明天我再……。向……走，再……。",
+          "requiredText": [
+            "再",
+            "向",
+            "走"
+          ],
+          "requiredGroups": [
+            [
+              "游泳",
+              "运动",
+              "来",
+              "学习"
+            ],
+            [
+              "左边",
+              "右边",
+              "前面",
+              "外"
+            ]
+          ],
+          "minimumLength": 12,
+          "readinessHint": "Use 再 for a future repeat and 向 for a direction.",
+          "checklist": [
+            "I placed 再 directly before the repeated action.",
+            "I used 向 before the direction."
+          ]
+        }
+      },
+      "migrationReview": {
+        "status": "qualified-review-required",
+        "migrationId": "official-hsk-2015-hsk2-6-v2",
+        "note": "The official vocabulary membership changed in this unit. Existing lesson context remains available but must be checked against the new target-word set."
+      }
     },
     {
       "id": "hsk2-unit-15",
@@ -269,17 +3945,1229 @@
       "title": "Knowledge and Completion",
       "description": "Find information, describe ongoing actions, prepare, and finish the level.",
       "words": [
-        { "id": "hsk2-291", "officialOrder": 291, "hanzi": "找", "pinyin": "zhǎo", "meaning": "to look for" },
-        { "id": "hsk2-292", "officialOrder": 292, "hanzi": "真", "pinyin": "zhēn", "meaning": "really; true" },
-        { "id": "hsk2-293", "officialOrder": 293, "hanzi": "正在", "pinyin": "zhèngzài", "meaning": "in the process of" },
-        { "id": "hsk2-294", "officialOrder": 294, "hanzi": "知道", "pinyin": "zhīdào", "meaning": "to know" },
-        { "id": "hsk2-295", "officialOrder": 295, "hanzi": "准备", "pinyin": "zhǔnbèi", "meaning": "to prepare" },
-        { "id": "hsk2-296", "officialOrder": 296, "hanzi": "着", "pinyin": "zhe", "meaning": "aspect particle indicating an ongoing state" },
-        { "id": "hsk2-297", "officialOrder": 297, "hanzi": "自行车", "pinyin": "zìxíngchē", "meaning": "bicycle" },
-        { "id": "hsk2-298", "officialOrder": 298, "hanzi": "走", "pinyin": "zǒu", "meaning": "to walk; leave" },
-        { "id": "hsk2-299", "officialOrder": 299, "hanzi": "最", "pinyin": "zuì", "meaning": "most" },
-        { "id": "hsk2-300", "officialOrder": 300, "hanzi": "左边", "pinyin": "zuǒbian", "meaning": "left side" }
-      ]
+        {
+          "id": "hsk2-291",
+          "officialOrder": 291,
+          "hanzi": "找",
+          "pinyin": "zhǎo",
+          "meaning": "to look for"
+        },
+        {
+          "id": "hsk2-293",
+          "officialOrder": 293,
+          "hanzi": "真",
+          "pinyin": "zhēn",
+          "meaning": "really; true",
+          "legacyIds": [
+            "hsk2-292"
+          ]
+        },
+        {
+          "id": "hsk2-294",
+          "officialOrder": 294,
+          "hanzi": "正在",
+          "pinyin": "zhèngzài",
+          "meaning": "in the process of",
+          "legacyIds": [
+            "hsk2-293"
+          ]
+        },
+        {
+          "id": "hsk2-296",
+          "officialOrder": 296,
+          "hanzi": "知道",
+          "pinyin": "zhīdào",
+          "meaning": "to know",
+          "legacyIds": [
+            "hsk2-294"
+          ]
+        },
+        {
+          "id": "hsk2-297",
+          "officialOrder": 297,
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaning": "to prepare",
+          "legacyIds": [
+            "hsk2-295"
+          ]
+        },
+        {
+          "id": "hsk2-292",
+          "officialOrder": 292,
+          "hanzi": "着",
+          "pinyin": "zhe",
+          "meaning": "aspect particle indicating an ongoing state",
+          "legacyIds": [
+            "hsk2-296"
+          ]
+        },
+        {
+          "id": "hsk2-247",
+          "officialOrder": 247,
+          "hanzi": "说话",
+          "pinyin": "shuō huà",
+          "meaning": "to speak; to say",
+          "lexicalSource": "complete-hsk-vocabulary",
+          "reviewStatus": "dictionary-derived",
+          "reviewNote": "Official membership is verified; pinyin, meaning, examples, and pedagogy require qualified-teacher review."
+        },
+        {
+          "id": "hsk2-298",
+          "officialOrder": 298,
+          "hanzi": "走",
+          "pinyin": "zǒu",
+          "meaning": "to walk; leave"
+        },
+        {
+          "id": "hsk2-299",
+          "officialOrder": 299,
+          "hanzi": "最",
+          "pinyin": "zuì",
+          "meaning": "most"
+        },
+        {
+          "id": "hsk2-300",
+          "officialOrder": 300,
+          "hanzi": "左边",
+          "pinyin": "zuǒbian",
+          "meaning": "left side"
+        }
+      ],
+      "lesson": {
+        "version": "gold-standard-1",
+        "stageOrder": [
+          "listen",
+          "words",
+          "pattern",
+          "build",
+          "dialogue",
+          "produce"
+        ],
+        "listen": {
+          "title": "Hear an action in progress and a continuing state",
+          "instruction": "Listen for 正在 before an action happening now and 着 after a verb describing a continuing state.",
+          "phrases": [
+            {
+              "id": "h2u15-finding-bike",
+              "hanzi": "我正在找自行车。",
+              "pinyin": "Wǒ zhèngzài zhǎo zìxíngchē.",
+              "meaning": "I am looking for the bicycle now."
+            },
+            {
+              "id": "h2u15-standing",
+              "hanzi": "他在门左边站着。",
+              "pinyin": "Tā zài mén zuǒbian zhànzhe.",
+              "meaning": "He is standing to the left of the door."
+            },
+            {
+              "id": "h2u15-preparing",
+              "hanzi": "姐姐正在准备考试。",
+              "pinyin": "Jiějie zhèngzài zhǔnbèi kǎoshì.",
+              "meaning": "The older sister is preparing for an exam."
+            }
+          ]
+        },
+        "words": {
+          "title": "Complete your HSK 2 action toolkit",
+          "instruction": "Connect finding, knowing, preparing, walking, bicycles, superlatives, and ongoing actions or states."
+        },
+        "pattern": {
+          "title": "Distinguish an action in progress from a continuing state",
+          "instruction": "Use 正在 before an active process; use verb + 着 for a state that remains in place.",
+          "formula": "正在 + action / verb + 着 + continuing state",
+          "explanation": "正在 focuses on an action unfolding now, such as 正在找. 着 describes the maintained result or posture, such as 门开着 or 他站着.",
+          "confirmation": "I can choose 正在 for an action and 着 for a continuing state",
+          "examples": [
+            {
+              "hanzi": "我正在找手机。",
+              "pinyin": "Wǒ zhèngzài zhǎo shǒujī.",
+              "meaning": "I am looking for my phone."
+            },
+            {
+              "hanzi": "门开着。",
+              "pinyin": "Mén kāizhe.",
+              "meaning": "The door is open."
+            },
+            {
+              "hanzi": "他在门左边站着。",
+              "pinyin": "Tā zài mén zuǒbian zhànzhe.",
+              "meaning": "He is standing to the left of the door."
+            }
+          ]
+        },
+        "build": {
+          "title": "Build a current action and a continuing state",
+          "instruction": "Place 正在 before the active process and attach 着 to the state verb.",
+          "exercises": [
+            {
+              "id": "h2u15-build-looking",
+              "meaning": "I am looking for the bicycle now.",
+              "tokens": [
+                "自行车",
+                "我",
+                "。",
+                "正在",
+                "找"
+              ],
+              "answer": [
+                "我",
+                "正在",
+                "找",
+                "自行车",
+                "。"
+              ],
+              "sentence": "我正在找自行车。",
+              "hint": "Use person + 正在 + action + object."
+            },
+            {
+              "id": "h2u15-build-door",
+              "meaning": "The door is open.",
+              "tokens": [
+                "门",
+                "。",
+                "开着"
+              ],
+              "answer": [
+                "门",
+                "开着",
+                "。"
+              ],
+              "sentence": "门开着。",
+              "hint": "Attach 着 to the state verb 开."
+            }
+          ]
+        },
+        "dialogue": {
+          "title": "Explain what is happening now",
+          "instruction": "Choose the reply that reports both an active search and a continuing location.",
+          "settingLabel": "STREET ROLEPLAY",
+          "settingSeal": "正",
+          "scenario": "A friend asks what you are doing and where your bicycle is.",
+          "lines": [
+            {
+              "speaker": "Friend",
+              "hanzi": "你在做什么？自行车在哪儿？",
+              "pinyin": "Nǐ zài zuò shénme? Zìxíngchē zài nǎr?",
+              "meaning": "What are you doing? Where is the bicycle?"
+            },
+            {
+              "speaker": "You",
+              "hanzi": "我正在找自行车。它在门左边放着。",
+              "pinyin": "Wǒ zhèngzài zhǎo zìxíngchē. Tā zài mén zuǒbian fàngzhe.",
+              "meaning": "I am looking for the bicycle. It has been left to the left of the door."
+            }
+          ],
+          "question": "Which reply distinguishes the action and state?",
+          "options": [
+            "我正在找自行车。它在门左边放着。",
+            "我找着正在自行车。",
+            "自行车最知道准备。",
+            "门正在左边自行车吗。"
+          ],
+          "answer": "我正在找自行车。它在门左边放着。",
+          "explanation": "正在 marks the active search, while 放着 describes the bicycle remaining in a location.",
+          "retryHint": "Look for 正在 before the action and a verb with 着 for the continuing state."
+        },
+        "produce": {
+          "title": "Describe what is happening right now",
+          "prompt": "Write one active process with 正在 and one continuing state with 着.",
+          "frame": "我正在____。____在____着。",
+          "model": "我正在准备考试。老师在门旁边站着。",
+          "inputLabel": "Write your current action and state",
+          "placeholder": "我正在……。……在……着。",
+          "requiredText": [
+            "正在",
+            "着"
+          ],
+          "requiredGroups": [
+            [
+              "找",
+              "准备",
+              "走",
+              "学习"
+            ],
+            [
+              "站",
+              "坐",
+              "开",
+              "放"
+            ]
+          ],
+          "minimumLength": 10,
+          "readinessHint": "Use 正在 before an active process and 着 after a state verb.",
+          "checklist": [
+            "I used 正在 for something unfolding now.",
+            "I attached 着 to a continuing posture or state."
+          ]
+        }
+      },
+      "migrationReview": {
+        "status": "qualified-review-required",
+        "migrationId": "official-hsk-2015-hsk2-6-v2",
+        "note": "The official vocabulary membership changed in this unit. Existing lesson context remains available but must be checked against the new target-word set."
+      }
     }
-  ]
+  ],
+  "curriculumRevision": "hsk-2015-aligned-v2",
+  "lexicalSources": [
+    "official-hsk-2015",
+    "complete-hsk-vocabulary",
+    "cc-cedict"
+  ],
+  "legacyMigration": {
+    "migrationId": "official-hsk-2015-hsk2-6-v2",
+    "fromRevision": "legacy-pre-official-alignment",
+    "toRevision": "hsk-2015-aligned-v2",
+    "sameLevelIdMap": {
+      "hsk2-157": "hsk2-229",
+      "hsk2-158": "hsk2-157",
+      "hsk2-164": "hsk2-163",
+      "hsk2-165": "hsk2-164",
+      "hsk2-166": "hsk2-165",
+      "hsk2-167": "hsk2-166",
+      "hsk2-168": "hsk2-167",
+      "hsk2-170": "hsk2-168",
+      "hsk2-171": "hsk2-169",
+      "hsk2-172": "hsk2-170",
+      "hsk2-173": "hsk2-171",
+      "hsk2-174": "hsk2-172",
+      "hsk2-175": "hsk2-173",
+      "hsk2-176": "hsk2-174",
+      "hsk2-177": "hsk2-175",
+      "hsk2-178": "hsk2-176",
+      "hsk2-179": "hsk2-177",
+      "hsk2-180": "hsk2-178",
+      "hsk2-181": "hsk2-179",
+      "hsk2-182": "hsk2-180",
+      "hsk2-183": "hsk2-181",
+      "hsk2-184": "hsk2-182",
+      "hsk2-186": "hsk2-183",
+      "hsk2-187": "hsk2-184",
+      "hsk2-188": "hsk2-185",
+      "hsk2-189": "hsk2-187",
+      "hsk2-190": "hsk2-188",
+      "hsk2-192": "hsk2-189",
+      "hsk2-193": "hsk2-190",
+      "hsk2-195": "hsk2-186",
+      "hsk2-197": "hsk2-192",
+      "hsk2-198": "hsk2-193",
+      "hsk2-199": "hsk2-194",
+      "hsk2-200": "hsk2-195",
+      "hsk2-201": "hsk2-196",
+      "hsk2-202": "hsk2-197",
+      "hsk2-203": "hsk2-199",
+      "hsk2-204": "hsk2-198",
+      "hsk2-205": "hsk2-200",
+      "hsk2-206": "hsk2-201",
+      "hsk2-207": "hsk2-202",
+      "hsk2-208": "hsk2-203",
+      "hsk2-209": "hsk2-204",
+      "hsk2-210": "hsk2-205",
+      "hsk2-211": "hsk2-206",
+      "hsk2-212": "hsk2-207",
+      "hsk2-213": "hsk2-208",
+      "hsk2-214": "hsk2-209",
+      "hsk2-215": "hsk2-210",
+      "hsk2-216": "hsk2-211",
+      "hsk2-217": "hsk2-212",
+      "hsk2-218": "hsk2-214",
+      "hsk2-219": "hsk2-215",
+      "hsk2-220": "hsk2-216",
+      "hsk2-221": "hsk2-217",
+      "hsk2-222": "hsk2-218",
+      "hsk2-223": "hsk2-219",
+      "hsk2-224": "hsk2-220",
+      "hsk2-225": "hsk2-221",
+      "hsk2-227": "hsk2-224",
+      "hsk2-228": "hsk2-225",
+      "hsk2-230": "hsk2-227",
+      "hsk2-231": "hsk2-228",
+      "hsk2-232": "hsk2-230",
+      "hsk2-233": "hsk2-231",
+      "hsk2-234": "hsk2-232",
+      "hsk2-235": "hsk2-233",
+      "hsk2-236": "hsk2-235",
+      "hsk2-237": "hsk2-236",
+      "hsk2-238": "hsk2-237",
+      "hsk2-247": "hsk2-248",
+      "hsk2-249": "hsk2-250",
+      "hsk2-250": "hsk2-251",
+      "hsk2-251": "hsk2-252",
+      "hsk2-252": "hsk2-253",
+      "hsk2-253": "hsk2-254",
+      "hsk2-254": "hsk2-255",
+      "hsk2-255": "hsk2-256",
+      "hsk2-256": "hsk2-257",
+      "hsk2-257": "hsk2-259",
+      "hsk2-258": "hsk2-260",
+      "hsk2-259": "hsk2-261",
+      "hsk2-260": "hsk2-262",
+      "hsk2-261": "hsk2-263",
+      "hsk2-262": "hsk2-264",
+      "hsk2-264": "hsk2-265",
+      "hsk2-265": "hsk2-266",
+      "hsk2-266": "hsk2-267",
+      "hsk2-267": "hsk2-268",
+      "hsk2-268": "hsk2-269",
+      "hsk2-269": "hsk2-270",
+      "hsk2-270": "hsk2-271",
+      "hsk2-271": "hsk2-272",
+      "hsk2-272": "hsk2-273",
+      "hsk2-273": "hsk2-274",
+      "hsk2-274": "hsk2-275",
+      "hsk2-275": "hsk2-276",
+      "hsk2-276": "hsk2-277",
+      "hsk2-277": "hsk2-279",
+      "hsk2-278": "hsk2-280",
+      "hsk2-280": "hsk2-282",
+      "hsk2-281": "hsk2-283",
+      "hsk2-282": "hsk2-284",
+      "hsk2-283": "hsk2-285",
+      "hsk2-285": "hsk2-286",
+      "hsk2-286": "hsk2-287",
+      "hsk2-287": "hsk2-288",
+      "hsk2-288": "hsk2-289",
+      "hsk2-292": "hsk2-293",
+      "hsk2-293": "hsk2-294",
+      "hsk2-294": "hsk2-296",
+      "hsk2-295": "hsk2-297",
+      "hsk2-296": "hsk2-292"
+    },
+    "globalIdMap": {
+      "hsk2-151": {
+        "id": "hsk2-151",
+        "level": "hsk2",
+        "hanzi": "吧"
+      },
+      "hsk2-152": {
+        "id": "hsk2-152",
+        "level": "hsk2",
+        "hanzi": "白"
+      },
+      "hsk2-153": {
+        "id": "hsk2-153",
+        "level": "hsk2",
+        "hanzi": "百"
+      },
+      "hsk2-154": {
+        "id": "hsk2-154",
+        "level": "hsk2",
+        "hanzi": "帮助"
+      },
+      "hsk2-155": {
+        "id": "hsk2-155",
+        "level": "hsk2",
+        "hanzi": "报纸"
+      },
+      "hsk2-156": {
+        "id": "hsk2-156",
+        "level": "hsk2",
+        "hanzi": "比"
+      },
+      "hsk2-157": {
+        "id": "hsk2-229",
+        "level": "hsk2",
+        "hanzi": "便宜"
+      },
+      "hsk2-158": {
+        "id": "hsk2-157",
+        "level": "hsk2",
+        "hanzi": "别"
+      },
+      "hsk2-159": {
+        "id": "hsk2-159",
+        "level": "hsk2",
+        "hanzi": "长（形容词）"
+      },
+      "hsk2-160": {
+        "id": "hsk2-160",
+        "level": "hsk2",
+        "hanzi": "唱歌"
+      },
+      "hsk2-161": {
+        "id": "hsk2-161",
+        "level": "hsk2",
+        "hanzi": "出"
+      },
+      "hsk2-162": {
+        "id": "hsk2-162",
+        "level": "hsk2",
+        "hanzi": "穿"
+      },
+      "hsk2-163": {
+        "id": "hsk3-338",
+        "level": "hsk3",
+        "hanzi": "船"
+      },
+      "hsk2-164": {
+        "id": "hsk2-163",
+        "level": "hsk2",
+        "hanzi": "次"
+      },
+      "hsk2-165": {
+        "id": "hsk2-164",
+        "level": "hsk2",
+        "hanzi": "从"
+      },
+      "hsk2-166": {
+        "id": "hsk2-165",
+        "level": "hsk2",
+        "hanzi": "错"
+      },
+      "hsk2-167": {
+        "id": "hsk2-166",
+        "level": "hsk2",
+        "hanzi": "打篮球"
+      },
+      "hsk2-168": {
+        "id": "hsk2-167",
+        "level": "hsk2",
+        "hanzi": "大家"
+      },
+      "hsk2-170": {
+        "id": "hsk2-168",
+        "level": "hsk2",
+        "hanzi": "到"
+      },
+      "hsk2-171": {
+        "id": "hsk2-169",
+        "level": "hsk2",
+        "hanzi": "得（助词）"
+      },
+      "hsk2-172": {
+        "id": "hsk2-170",
+        "level": "hsk2",
+        "hanzi": "等（动词）"
+      },
+      "hsk2-173": {
+        "id": "hsk2-171",
+        "level": "hsk2",
+        "hanzi": "弟弟"
+      },
+      "hsk2-174": {
+        "id": "hsk2-172",
+        "level": "hsk2",
+        "hanzi": "第一"
+      },
+      "hsk2-175": {
+        "id": "hsk2-173",
+        "level": "hsk2",
+        "hanzi": "懂"
+      },
+      "hsk2-176": {
+        "id": "hsk2-174",
+        "level": "hsk2",
+        "hanzi": "对"
+      },
+      "hsk2-177": {
+        "id": "hsk2-175",
+        "level": "hsk2",
+        "hanzi": "房间"
+      },
+      "hsk2-178": {
+        "id": "hsk2-176",
+        "level": "hsk2",
+        "hanzi": "非常"
+      },
+      "hsk2-179": {
+        "id": "hsk2-177",
+        "level": "hsk2",
+        "hanzi": "服务员"
+      },
+      "hsk2-180": {
+        "id": "hsk2-178",
+        "level": "hsk2",
+        "hanzi": "高"
+      },
+      "hsk2-181": {
+        "id": "hsk2-179",
+        "level": "hsk2",
+        "hanzi": "告诉"
+      },
+      "hsk2-182": {
+        "id": "hsk2-180",
+        "level": "hsk2",
+        "hanzi": "哥哥"
+      },
+      "hsk2-183": {
+        "id": "hsk2-181",
+        "level": "hsk2",
+        "hanzi": "给"
+      },
+      "hsk2-184": {
+        "id": "hsk2-182",
+        "level": "hsk2",
+        "hanzi": "公共汽车"
+      },
+      "hsk2-185": {
+        "id": "hsk3-381",
+        "level": "hsk3",
+        "hanzi": "公斤"
+      },
+      "hsk2-186": {
+        "id": "hsk2-183",
+        "level": "hsk2",
+        "hanzi": "公司"
+      },
+      "hsk2-187": {
+        "id": "hsk2-184",
+        "level": "hsk2",
+        "hanzi": "贵"
+      },
+      "hsk2-188": {
+        "id": "hsk2-185",
+        "level": "hsk2",
+        "hanzi": "过（助词）"
+      },
+      "hsk2-189": {
+        "id": "hsk2-187",
+        "level": "hsk2",
+        "hanzi": "孩子"
+      },
+      "hsk2-190": {
+        "id": "hsk2-188",
+        "level": "hsk2",
+        "hanzi": "好吃"
+      },
+      "hsk2-192": {
+        "id": "hsk2-189",
+        "level": "hsk2",
+        "hanzi": "黑"
+      },
+      "hsk2-193": {
+        "id": "hsk2-190",
+        "level": "hsk2",
+        "hanzi": "红"
+      },
+      "hsk2-194": {
+        "id": "hsk3-401",
+        "level": "hsk3",
+        "hanzi": "欢迎"
+      },
+      "hsk2-195": {
+        "id": "hsk2-186",
+        "level": "hsk2",
+        "hanzi": "还（副词）"
+      },
+      "hsk2-196": {
+        "id": "hsk3-406",
+        "level": "hsk3",
+        "hanzi": "回答"
+      },
+      "hsk2-197": {
+        "id": "hsk2-192",
+        "level": "hsk2",
+        "hanzi": "机场"
+      },
+      "hsk2-198": {
+        "id": "hsk2-193",
+        "level": "hsk2",
+        "hanzi": "鸡蛋"
+      },
+      "hsk2-199": {
+        "id": "hsk2-194",
+        "level": "hsk2",
+        "hanzi": "件"
+      },
+      "hsk2-200": {
+        "id": "hsk2-195",
+        "level": "hsk2",
+        "hanzi": "教室"
+      },
+      "hsk2-201": {
+        "id": "hsk2-196",
+        "level": "hsk2",
+        "hanzi": "姐姐"
+      },
+      "hsk2-202": {
+        "id": "hsk2-197",
+        "level": "hsk2",
+        "hanzi": "介绍"
+      },
+      "hsk2-203": {
+        "id": "hsk2-199",
+        "level": "hsk2",
+        "hanzi": "近"
+      },
+      "hsk2-204": {
+        "id": "hsk2-198",
+        "level": "hsk2",
+        "hanzi": "进"
+      },
+      "hsk2-205": {
+        "id": "hsk2-200",
+        "level": "hsk2",
+        "hanzi": "就"
+      },
+      "hsk2-206": {
+        "id": "hsk2-201",
+        "level": "hsk2",
+        "hanzi": "觉得"
+      },
+      "hsk2-207": {
+        "id": "hsk2-202",
+        "level": "hsk2",
+        "hanzi": "咖啡"
+      },
+      "hsk2-208": {
+        "id": "hsk2-203",
+        "level": "hsk2",
+        "hanzi": "开始"
+      },
+      "hsk2-209": {
+        "id": "hsk2-204",
+        "level": "hsk2",
+        "hanzi": "考试"
+      },
+      "hsk2-210": {
+        "id": "hsk2-205",
+        "level": "hsk2",
+        "hanzi": "可能"
+      },
+      "hsk2-211": {
+        "id": "hsk2-206",
+        "level": "hsk2",
+        "hanzi": "可以"
+      },
+      "hsk2-212": {
+        "id": "hsk2-207",
+        "level": "hsk2",
+        "hanzi": "课"
+      },
+      "hsk2-213": {
+        "id": "hsk2-208",
+        "level": "hsk2",
+        "hanzi": "快"
+      },
+      "hsk2-214": {
+        "id": "hsk2-209",
+        "level": "hsk2",
+        "hanzi": "快乐"
+      },
+      "hsk2-215": {
+        "id": "hsk2-210",
+        "level": "hsk2",
+        "hanzi": "累"
+      },
+      "hsk2-216": {
+        "id": "hsk2-211",
+        "level": "hsk2",
+        "hanzi": "离"
+      },
+      "hsk2-217": {
+        "id": "hsk2-212",
+        "level": "hsk2",
+        "hanzi": "两"
+      },
+      "hsk2-218": {
+        "id": "hsk2-214",
+        "level": "hsk2",
+        "hanzi": "路"
+      },
+      "hsk2-219": {
+        "id": "hsk2-215",
+        "level": "hsk2",
+        "hanzi": "旅游"
+      },
+      "hsk2-220": {
+        "id": "hsk2-216",
+        "level": "hsk2",
+        "hanzi": "卖"
+      },
+      "hsk2-221": {
+        "id": "hsk2-217",
+        "level": "hsk2",
+        "hanzi": "慢"
+      },
+      "hsk2-222": {
+        "id": "hsk2-218",
+        "level": "hsk2",
+        "hanzi": "忙"
+      },
+      "hsk2-223": {
+        "id": "hsk2-219",
+        "level": "hsk2",
+        "hanzi": "每"
+      },
+      "hsk2-224": {
+        "id": "hsk2-220",
+        "level": "hsk2",
+        "hanzi": "妹妹"
+      },
+      "hsk2-225": {
+        "id": "hsk2-221",
+        "level": "hsk2",
+        "hanzi": "门"
+      },
+      "hsk2-227": {
+        "id": "hsk2-224",
+        "level": "hsk2",
+        "hanzi": "您"
+      },
+      "hsk2-228": {
+        "id": "hsk2-225",
+        "level": "hsk2",
+        "hanzi": "牛奶"
+      },
+      "hsk2-230": {
+        "id": "hsk2-227",
+        "level": "hsk2",
+        "hanzi": "旁边"
+      },
+      "hsk2-231": {
+        "id": "hsk2-228",
+        "level": "hsk2",
+        "hanzi": "跑步"
+      },
+      "hsk2-232": {
+        "id": "hsk2-230",
+        "level": "hsk2",
+        "hanzi": "票"
+      },
+      "hsk2-233": {
+        "id": "hsk2-231",
+        "level": "hsk2",
+        "hanzi": "妻子"
+      },
+      "hsk2-234": {
+        "id": "hsk2-232",
+        "level": "hsk2",
+        "hanzi": "起床"
+      },
+      "hsk2-235": {
+        "id": "hsk2-233",
+        "level": "hsk2",
+        "hanzi": "千"
+      },
+      "hsk2-236": {
+        "id": "hsk2-235",
+        "level": "hsk2",
+        "hanzi": "晴"
+      },
+      "hsk2-237": {
+        "id": "hsk2-236",
+        "level": "hsk2",
+        "hanzi": "去年"
+      },
+      "hsk2-238": {
+        "id": "hsk2-237",
+        "level": "hsk2",
+        "hanzi": "让"
+      },
+      "hsk2-239": {
+        "id": "hsk2-239",
+        "level": "hsk2",
+        "hanzi": "上班"
+      },
+      "hsk2-240": {
+        "id": "hsk2-240",
+        "level": "hsk2",
+        "hanzi": "身体"
+      },
+      "hsk2-241": {
+        "id": "hsk2-241",
+        "level": "hsk2",
+        "hanzi": "生病"
+      },
+      "hsk2-242": {
+        "id": "hsk2-242",
+        "level": "hsk2",
+        "hanzi": "生日"
+      },
+      "hsk2-243": {
+        "id": "hsk2-243",
+        "level": "hsk2",
+        "hanzi": "时间"
+      },
+      "hsk2-244": {
+        "id": "hsk2-244",
+        "level": "hsk2",
+        "hanzi": "事情"
+      },
+      "hsk2-245": {
+        "id": "hsk2-245",
+        "level": "hsk2",
+        "hanzi": "手表"
+      },
+      "hsk2-246": {
+        "id": "hsk2-246",
+        "level": "hsk2",
+        "hanzi": "手机"
+      },
+      "hsk2-247": {
+        "id": "hsk2-248",
+        "level": "hsk2",
+        "hanzi": "送"
+      },
+      "hsk2-249": {
+        "id": "hsk2-250",
+        "level": "hsk2",
+        "hanzi": "它"
+      },
+      "hsk2-250": {
+        "id": "hsk2-251",
+        "level": "hsk2",
+        "hanzi": "踢足球"
+      },
+      "hsk2-251": {
+        "id": "hsk2-252",
+        "level": "hsk2",
+        "hanzi": "题"
+      },
+      "hsk2-252": {
+        "id": "hsk2-253",
+        "level": "hsk2",
+        "hanzi": "跳舞"
+      },
+      "hsk2-253": {
+        "id": "hsk2-254",
+        "level": "hsk2",
+        "hanzi": "外"
+      },
+      "hsk2-254": {
+        "id": "hsk2-255",
+        "level": "hsk2",
+        "hanzi": "完"
+      },
+      "hsk2-255": {
+        "id": "hsk2-256",
+        "level": "hsk2",
+        "hanzi": "玩"
+      },
+      "hsk2-256": {
+        "id": "hsk2-257",
+        "level": "hsk2",
+        "hanzi": "晚上"
+      },
+      "hsk2-257": {
+        "id": "hsk2-259",
+        "level": "hsk2",
+        "hanzi": "为什么"
+      },
+      "hsk2-258": {
+        "id": "hsk2-260",
+        "level": "hsk2",
+        "hanzi": "问"
+      },
+      "hsk2-259": {
+        "id": "hsk2-261",
+        "level": "hsk2",
+        "hanzi": "问题"
+      },
+      "hsk2-260": {
+        "id": "hsk2-262",
+        "level": "hsk2",
+        "hanzi": "西瓜"
+      },
+      "hsk2-261": {
+        "id": "hsk2-263",
+        "level": "hsk2",
+        "hanzi": "希望"
+      },
+      "hsk2-262": {
+        "id": "hsk2-264",
+        "level": "hsk2",
+        "hanzi": "洗"
+      },
+      "hsk2-263": {
+        "id": "hsk3-542",
+        "level": "hsk3",
+        "hanzi": "向"
+      },
+      "hsk2-264": {
+        "id": "hsk2-265",
+        "level": "hsk2",
+        "hanzi": "小时"
+      },
+      "hsk2-265": {
+        "id": "hsk2-266",
+        "level": "hsk2",
+        "hanzi": "笑"
+      },
+      "hsk2-266": {
+        "id": "hsk2-267",
+        "level": "hsk2",
+        "hanzi": "新"
+      },
+      "hsk2-267": {
+        "id": "hsk2-268",
+        "level": "hsk2",
+        "hanzi": "姓"
+      },
+      "hsk2-268": {
+        "id": "hsk2-269",
+        "level": "hsk2",
+        "hanzi": "休息"
+      },
+      "hsk2-269": {
+        "id": "hsk2-270",
+        "level": "hsk2",
+        "hanzi": "雪"
+      },
+      "hsk2-270": {
+        "id": "hsk2-271",
+        "level": "hsk2",
+        "hanzi": "颜色"
+      },
+      "hsk2-271": {
+        "id": "hsk2-272",
+        "level": "hsk2",
+        "hanzi": "眼睛"
+      },
+      "hsk2-272": {
+        "id": "hsk2-273",
+        "level": "hsk2",
+        "hanzi": "羊肉"
+      },
+      "hsk2-273": {
+        "id": "hsk2-274",
+        "level": "hsk2",
+        "hanzi": "药"
+      },
+      "hsk2-274": {
+        "id": "hsk2-275",
+        "level": "hsk2",
+        "hanzi": "要"
+      },
+      "hsk2-275": {
+        "id": "hsk2-276",
+        "level": "hsk2",
+        "hanzi": "也"
+      },
+      "hsk2-276": {
+        "id": "hsk2-277",
+        "level": "hsk2",
+        "hanzi": "一起"
+      },
+      "hsk2-277": {
+        "id": "hsk2-279",
+        "level": "hsk2",
+        "hanzi": "已经"
+      },
+      "hsk2-278": {
+        "id": "hsk2-280",
+        "level": "hsk2",
+        "hanzi": "意思"
+      },
+      "hsk2-280": {
+        "id": "hsk2-282",
+        "level": "hsk2",
+        "hanzi": "阴"
+      },
+      "hsk2-281": {
+        "id": "hsk2-283",
+        "level": "hsk2",
+        "hanzi": "游泳"
+      },
+      "hsk2-282": {
+        "id": "hsk2-284",
+        "level": "hsk2",
+        "hanzi": "右边"
+      },
+      "hsk2-283": {
+        "id": "hsk2-285",
+        "level": "hsk2",
+        "hanzi": "鱼"
+      },
+      "hsk2-284": {
+        "id": "hsk3-573",
+        "level": "hsk3",
+        "hanzi": "元"
+      },
+      "hsk2-285": {
+        "id": "hsk2-286",
+        "level": "hsk2",
+        "hanzi": "远"
+      },
+      "hsk2-286": {
+        "id": "hsk2-287",
+        "level": "hsk2",
+        "hanzi": "运动"
+      },
+      "hsk2-287": {
+        "id": "hsk2-288",
+        "level": "hsk2",
+        "hanzi": "再"
+      },
+      "hsk2-288": {
+        "id": "hsk2-289",
+        "level": "hsk2",
+        "hanzi": "早上"
+      },
+      "hsk2-289": {
+        "id": "hsk3-578",
+        "level": "hsk3",
+        "hanzi": "张"
+      },
+      "hsk2-290": {
+        "id": "hsk2-290",
+        "level": "hsk2",
+        "hanzi": "丈夫"
+      },
+      "hsk2-291": {
+        "id": "hsk2-291",
+        "level": "hsk2",
+        "hanzi": "找"
+      },
+      "hsk2-292": {
+        "id": "hsk2-293",
+        "level": "hsk2",
+        "hanzi": "真"
+      },
+      "hsk2-293": {
+        "id": "hsk2-294",
+        "level": "hsk2",
+        "hanzi": "正在"
+      },
+      "hsk2-294": {
+        "id": "hsk2-296",
+        "level": "hsk2",
+        "hanzi": "知道"
+      },
+      "hsk2-295": {
+        "id": "hsk2-297",
+        "level": "hsk2",
+        "hanzi": "准备"
+      },
+      "hsk2-296": {
+        "id": "hsk2-292",
+        "level": "hsk2",
+        "hanzi": "着"
+      },
+      "hsk2-297": {
+        "id": "hsk3-595",
+        "level": "hsk3",
+        "hanzi": "自行车"
+      },
+      "hsk2-298": {
+        "id": "hsk2-298",
+        "level": "hsk2",
+        "hanzi": "走"
+      },
+      "hsk2-299": {
+        "id": "hsk2-299",
+        "level": "hsk2",
+        "hanzi": "最"
+      },
+      "hsk2-300": {
+        "id": "hsk2-300",
+        "level": "hsk2",
+        "hanzi": "左边"
+      }
+    },
+    "movedLegacyWords": [
+      {
+        "id": "hsk2-163",
+        "hanzi": "船",
+        "pinyin": "chuán",
+        "meaning": "boat; ship",
+        "movedToLevel": "hsk3",
+        "movedToId": "hsk3-338",
+        "movedToHanzi": "船"
+      },
+      {
+        "id": "hsk2-185",
+        "hanzi": "公斤",
+        "pinyin": "gōngjīn",
+        "meaning": "kilogram",
+        "movedToLevel": "hsk3",
+        "movedToId": "hsk3-381",
+        "movedToHanzi": "公斤"
+      },
+      {
+        "id": "hsk2-194",
+        "hanzi": "欢迎",
+        "pinyin": "huānyíng",
+        "meaning": "to welcome",
+        "movedToLevel": "hsk3",
+        "movedToId": "hsk3-401",
+        "movedToHanzi": "欢迎"
+      },
+      {
+        "id": "hsk2-196",
+        "hanzi": "回答",
+        "pinyin": "huídá",
+        "meaning": "to answer; reply",
+        "movedToLevel": "hsk3",
+        "movedToId": "hsk3-406",
+        "movedToHanzi": "回答"
+      },
+      {
+        "id": "hsk2-263",
+        "hanzi": "向",
+        "pinyin": "xiàng",
+        "meaning": "toward; in the direction of",
+        "movedToLevel": "hsk3",
+        "movedToId": "hsk3-542",
+        "movedToHanzi": "向"
+      },
+      {
+        "id": "hsk2-284",
+        "hanzi": "元",
+        "pinyin": "yuán",
+        "meaning": "yuan; unit of currency",
+        "movedToLevel": "hsk3",
+        "movedToId": "hsk3-573",
+        "movedToHanzi": "元"
+      },
+      {
+        "id": "hsk2-289",
+        "hanzi": "张",
+        "pinyin": "zhāng",
+        "meaning": "measure word for flat objects",
+        "movedToLevel": "hsk3",
+        "movedToId": "hsk3-578",
+        "movedToHanzi": "张"
+      },
+      {
+        "id": "hsk2-297",
+        "hanzi": "自行车",
+        "pinyin": "zìxíngchē",
+        "meaning": "bicycle",
+        "movedToLevel": "hsk3",
+        "movedToId": "hsk3-595",
+        "movedToHanzi": "自行车"
+      }
+    ],
+    "retiredLegacyWords": [
+      {
+        "id": "hsk2-169",
+        "hanzi": "但是",
+        "pinyin": "dànshì",
+        "meaning": "but; however"
+      },
+      {
+        "id": "hsk2-191",
+        "hanzi": "号",
+        "pinyin": "hào",
+        "meaning": "number; date"
+      },
+      {
+        "id": "hsk2-226",
+        "hanzi": "男人",
+        "pinyin": "nánrén",
+        "meaning": "man"
+      },
+      {
+        "id": "hsk2-229",
+        "hanzi": "女人",
+        "pinyin": "nǚrén",
+        "meaning": "woman"
+      },
+      {
+        "id": "hsk2-248",
+        "hanzi": "所以",
+        "pinyin": "suǒyǐ",
+        "meaning": "so; therefore"
+      },
+      {
+        "id": "hsk2-279",
+        "hanzi": "因为",
+        "pinyin": "yīnwèi",
+        "meaning": "because"
+      }
+    ],
+    "mappingCount": 144
+  }
 }

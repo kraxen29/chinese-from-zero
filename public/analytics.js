@@ -2,6 +2,8 @@
 
 (function exposeLearningModel() {
   const EVENT_STORAGE_KEY = "chinese-from-zero-learning-events-v1";
+  const JOURNEY_EVENT_STORAGE_KEY =
+    "chinese-from-zero-journey-events-v1";
   const MAX_EVENTS = 1500;
   const SKILLS = [
     "vocabulary",
@@ -18,26 +20,87 @@
     }
 
     const events = readEvents();
-    events.push({
+    const normalizedEvent = {
       timestamp: new Date().toISOString(),
       skill: event.skill,
       level: normalizeLevel(event.level),
       source: String(event.source || "lesson").slice(0, 40),
       itemId: String(event.itemId || "").slice(0, 100),
       correct: Boolean(event.correct),
+      mode: String(event.mode || "").slice(0, 30),
+      mistakeType: String(event.mistakeType || "").slice(0, 60),
+      mistakeLabel: String(event.mistakeLabel || "").slice(0, 80),
+      repair: String(event.repair || "").slice(0, 180),
       responseTimeMs: Number.isFinite(event.responseTimeMs)
         ? Math.max(Math.round(event.responseTimeMs), 0)
         : null
-    });
+    };
+
+    events.push(normalizedEvent);
 
     writeEvents(events.slice(-MAX_EVENTS));
+
+    if (
+      window.CFZLearnerProfileStore &&
+      typeof window.CFZLearnerProfileStore.recordLearningEvent === "function"
+    ) {
+      window.CFZLearnerProfileStore.recordLearningEvent(normalizedEvent);
+    }
   }
 
-  function getSkillAnalytics(profile) {
-    const events = readEvents();
+  function recordJourneyEvent(name, details) {
+    const eventName = String(name || "").trim().slice(0, 60);
+
+    if (!eventName) {
+      return;
+    }
+
+    const events = readJourneyEvents();
+    const safeDetails = {};
+
+    Object.entries(details && typeof details === "object" ? details : {})
+      .slice(0, 8)
+      .forEach(function (entry) {
+        const key = String(entry[0]).slice(0, 40);
+        const value = entry[1];
+
+        if (["string", "number", "boolean"].includes(typeof value)) {
+          safeDetails[key] = String(value).slice(0, 100);
+        }
+      });
+
+    events.push({
+      timestamp: new Date().toISOString(),
+      name: eventName,
+      details: safeDetails
+    });
+    writeJourneyEvents(events.slice(-250));
+  }
+
+  function getSkillAnalytics(profile, level) {
+    const requestedLevel = normalizeOptionalLevel(level);
+    const events = readEvents().filter(function (event) {
+      return !requestedLevel || event.level === requestedLevel;
+    });
+
+    if (
+      window.CFZMasteryEngine &&
+      typeof window.CFZMasteryEngine.buildAnalytics === "function"
+    ) {
+      return window.CFZMasteryEngine.buildAnalytics(events, profile, {
+        level: requestedLevel
+      });
+    }
+
     const profileScores =
       profile && profile.skillScores && typeof profile.skillScores === "object"
         ? profile.skillScores
+        : {};
+    const profileEvidence =
+      profile &&
+      profile.skillEvidence &&
+      typeof profile.skillEvidence === "object"
+        ? profile.skillEvidence
         : {};
 
     return SKILLS.map(function (skill) {
@@ -50,7 +113,7 @@
       }).length;
       const accuracy = recent.length
         ? Math.round((recentCorrect / recent.length) * 100)
-        : Number(profileScores[skill]) || 0;
+        : null;
       const previous = matching.slice(-60, -30);
       const previousCorrect = previous.filter(function (event) {
         return event.correct;
@@ -58,12 +121,46 @@
       const previousAccuracy = previous.length
         ? Math.round((previousCorrect / previous.length) * 100)
         : null;
+      const assessmentScore = Number(profileScores[skill]);
+      const assessmentEvidence =
+        profileEvidence[skill] && typeof profileEvidence[skill] === "object"
+          ? profileEvidence[skill]
+          : {};
+      const assessmentItems = Number.isFinite(
+        Number(assessmentEvidence.answeredCount)
+      )
+        ? Math.max(Number(assessmentEvidence.answeredCount), 0)
+        : Number.isFinite(assessmentScore)
+          ? 1
+          : 0;
 
       return {
         skill: skill,
         label: formatSkill(skill),
         accuracy: accuracy,
         attempts: recent.length,
+        displayScore: recent.length >= 3 ? accuracy : null,
+        evidenceStage:
+          recent.length >= 5
+            ? "Reliable"
+            : recent.length >= 3
+              ? "Building"
+              : recent.length
+                ? "Early"
+                : "No evidence",
+        confidenceLabel:
+          recent.length >= 5
+            ? "Reliable"
+            : recent.length >= 3
+              ? "Building"
+              : recent.length
+                ? "Early"
+                : "No evidence",
+        reliable: recent.length >= 5,
+        assessmentAccuracy: Number.isFinite(assessmentScore)
+          ? assessmentScore
+          : null,
+        assessmentItems: assessmentItems,
         trend:
           previousAccuracy === null
             ? "baseline"
@@ -76,11 +173,16 @@
     });
   }
 
-  function getConsistency() {
+  function getConsistency(level) {
+    const requestedLevel = normalizeOptionalLevel(level);
     const dates = new Set(
-      readEvents().map(function (event) {
-        return event.timestamp.slice(0, 10);
-      })
+      readEvents()
+        .filter(function (event) {
+          return !requestedLevel || event.level === requestedLevel;
+        })
+        .map(function (event) {
+          return event.timestamp.slice(0, 10);
+        })
     );
     const recentDays = [];
 
@@ -112,6 +214,23 @@
     }
   }
 
+  function readJourneyEvents() {
+    try {
+      const events = JSON.parse(localStorage.getItem(JOURNEY_EVENT_STORAGE_KEY));
+      return Array.isArray(events) ? events : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function writeJourneyEvents(events) {
+    try {
+      localStorage.setItem(JOURNEY_EVENT_STORAGE_KEY, JSON.stringify(events));
+    } catch (error) {
+      console.warn("Journey events could not be saved on this device.");
+    }
+  }
+
   function writeEvents(events) {
     try {
       localStorage.setItem(EVENT_STORAGE_KEY, JSON.stringify(events));
@@ -133,6 +252,11 @@
     return /^hsk[1-6]$/.test(level) ? level : "hsk1";
   }
 
+  function normalizeOptionalLevel(value) {
+    const level = String(value || "").trim().toLowerCase();
+    return /^hsk[1-6]$/.test(level) ? level : null;
+  }
+
   function formatSkill(skill) {
     return skill === "hanzi"
       ? "Hanzi"
@@ -149,7 +273,10 @@
   window.CFZLearningModel = {
     clearEvents: clearEvents,
     getConsistency: getConsistency,
+    getJourneyEvents: readJourneyEvents,
+    getLearningEvents: readEvents,
     getSkillAnalytics: getSkillAnalytics,
-    recordEvent: recordEvent
+    recordEvent: recordEvent,
+    recordJourneyEvent: recordJourneyEvent
   };
 })();
