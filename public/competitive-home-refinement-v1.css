@@ -1,0 +1,131 @@
+/* Version 0.96.0 — calmer hierarchy informed by leading Mandarin products. */
+
+/* The recommendation now explains exact position instead of relying on an empty bar. */
+
+.ui-v96 #today-view .adaptive-plan-heading > div {
+  min-width: 0;
+}
+
+.ui-v96 #today-view .home-course-position {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 13px;
+  padding: 7px 10px;
+  border: 1px solid rgba(24, 57, 49, 0.11);
+  border-radius: 9px;
+  color: #365a51;
+  background: #f3f6ef;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.ui-v96 #today-view .adaptive-plan-progress {
+  margin-top: 12px;
+  background: #e7ebe4;
+}
+
+/* Momentum is supporting evidence, so it uses a quiet paper surface. */
+
+.ui-v96 #today-view .village-momentum {
+  border-color: rgba(24, 57, 49, 0.11);
+  background:
+    radial-gradient(circle at 112% -8%, rgba(var(--studio-personal-accent-rgb), 0.1), transparent 11rem),
+    #fff;
+  box-shadow: 0 14px 38px rgba(25, 42, 39, 0.075);
+}
+
+.ui-v96 #today-view .village-momentum::before {
+  color: var(--studio-personal-accent-dark);
+}
+
+.ui-v96 #today-view .village-momentum::after {
+  color: rgba(24, 57, 49, 0.035);
+}
+
+.ui-v96 #today-view .village-momentum > div {
+  border-color: rgba(24, 57, 49, 0.085);
+  color: var(--studio-ink);
+  background: rgba(247, 248, 243, 0.9);
+}
+
+.ui-v96 #today-view .village-momentum strong {
+  color: #173f35;
+}
+
+.ui-v96 #today-view .village-momentum span {
+  color: #718079;
+}
+
+/* A slimmer desktop rail reads as product navigation instead of a floating card. */
+
+@media (min-width: 1400px) {
+  .ui-v96 .bottom-nav,
+  .ui-v96.journey-system-active .bottom-nav {
+    left: calc(50% - 671px);
+    width: 66px;
+    max-width: 66px;
+    padding: 6px;
+    gap: 4px;
+    border-radius: 13px;
+    box-shadow: 0 14px 34px rgba(17, 24, 39, 0.19);
+  }
+
+  .ui-v96 .bottom-nav .nav-button,
+  .ui-v96.journey-system-active .bottom-nav .nav-button {
+    min-height: 52px;
+    padding: 5px 2px;
+    border-radius: 8px;
+    font-size: 0.56rem;
+  }
+
+  .ui-v96 .bottom-nav .nav-button span {
+    width: 29px;
+    height: 29px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .ui-v96 #today-view .adaptive-plan-heading {
+    padding-bottom: 10px;
+  }
+
+  .ui-v96 #today-view .adaptive-plan-heading #jade-mission-reason {
+    display: none;
+  }
+
+  .ui-v96 #today-view .home-course-position {
+    width: 100%;
+    margin-top: 10px;
+    font-size: 0.64rem;
+  }
+
+  .ui-v96 #today-view .adaptive-plan-list {
+    margin-top: 12px;
+  }
+
+  .ui-v96 #today-view .adaptive-mission-card.focus-mission {
+    min-height: 0;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ui-v96 #today-view .focus-mission .adaptive-mission-action {
+    order: -1;
+    width: 100%;
+    margin: 0 0 15px;
+  }
+
+  .ui-v96 #today-view .focus-mission .adaptive-mission-copy h3 {
+    font-size: 1.18rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-v96 #today-view .adaptive-plan-progress span {
+    transition: none;
+  }
+}

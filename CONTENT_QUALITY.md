@@ -34,6 +34,9 @@ cannot satisfy the qualified-review requirement.
 
 - `generated-draft` — produced by a reusable rule or model; useful for internal
   testing but not certified.
+- `corpus-draft` — adapted from an attributed external sentence corpus and
+  automatically checked for structure and target-word coverage, but not yet
+  approved for sense, naturalness, or pedagogy.
 - `editorial` — written or selected during an internal curriculum pass and
   covered by automated checks.
 - `teacher-verified` — reviewed by a qualified Mandarin teacher for meaning,
@@ -69,8 +72,23 @@ These workbooks are evidence for the human gate, not substitutes for it.
 - HSK 1 and HSK 2 now have a contextual example for all 300 words.
 - All 60 words in HSK 3 Units 1–6 have an editorial contextual example,
   collocation, usage note, and unit-linked practice.
-- The remaining 464 generated HSK 3–6 lessons have evidence-based or explicit
-  editorial grammar alignment; no balanced-rotation fallback remains.
+- The runtime curriculum now has examples for all 5,000 words, with 4,931
+  distinct Chinese sentences. Its 2,685 corpus-backed examples remain
+  `corpus-draft`, 1,953 examples remain `generated-draft`, and none is
+  teacher-verified.
+- HSK 3, HSK 4, HSK 5, and HSK 6 each have complete contextual coverage.
+  All 66 former HSK 4 gap scaffolds have been replaced by individually authored
+  direct-use examples for the intended HSK sense. Those examples remain
+  `generated-draft`; deterministic HSK 5–6 gap examples remain coverage
+  scaffolds, not proof of naturalness.
+- The remaining 464 generated HSK 3–6 lessons use high-confidence vocabulary
+  evidence, explicit editorial alignment, or a declared balanced-level
+  rotation. Adjacent generated units do not repeat the same grammar blueprint.
+- Every generated HSK 3–6 Listen stage now uses two distinct unit-linked
+  examples. The 17 HSK 6 lines authored to close thin-context units remain
+  `generated-draft` until qualified review.
+- Quiz choices suppress identical normalized English glosses, and ordinary
+  practice prefers words not seen in the preceding two sessions.
 - Raw dictionary-style meanings found by the strict audit have been rewritten
   in learner-friendly English.
 - Example provenance and review status remain visible to the audit.
@@ -79,16 +97,18 @@ These workbooks are evidence for the human gate, not substitutes for it.
   structure and target-word coverage but does not promote those units into the
   learner curriculum.
 
-The latest automated curriculum run reports **71.9/100 · release gate not
+The latest automated curriculum run reports **87/100 · release gate not
 passed**. Structural checks passing is not the same as teacher verification.
 
 ## Work still required for 100/100
 
 1. Extend the HSK 3 Units 1–6 editorial standard only after the pilot is
    reviewed. Use the local Content Studio to draft and inspect Units 7–10, then
-   continue the same controlled process; write contextual examples for every
-   remaining HSK 3–6 word.
-2. Check each example against the intended sense of polysemous words.
+   continue the same controlled process through HSK 6.
+2. Review every `corpus-draft` and `generated-draft` example against the
+   intended sense of polysemous words, attribution, translation quality, and
+   natural Mandarin usage. Replace term-in-context scaffolds with direct usage
+   examples during that pass.
 3. Review pinyin, tone changes, neutral tones, classifiers, register, and
    collocations.
 4. Check that every listening line, dialogue, build task, and production task
@@ -130,9 +150,11 @@ by a qualified Mandarin teacher.
 ## Source policy
 
 Level counts and exam expectations must be checked against Chinese Test
-Service materials. Dictionary or community datasets may help with pinyin and
-draft definitions only when their source and licence are recorded. Example
-sentences must not be copied from copyrighted courses or test papers.
+Service materials. Dictionary or community datasets may help with pinyin,
+draft definitions, and draft examples only when their source, licence, and
+attribution are recorded. Community examples remain `corpus-draft` until
+qualified review. Example sentences must not be copied from copyrighted
+courses or test papers.
 
 AI may draft or flag content, but it cannot be the final reviewer. AI output
 must retain `generated-draft` status until a qualified teacher verifies it.

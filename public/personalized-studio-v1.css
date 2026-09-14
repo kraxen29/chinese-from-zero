@@ -1,0 +1,459 @@
+/* Version 0.90.0 — personalized studio atmosphere and purposeful motion. */
+
+body.ui-v90 {
+  --studio-personal-accent: #c8463a;
+  --studio-personal-accent-dark: #9f302a;
+  --studio-personal-accent-rgb: 200, 70, 58;
+  --studio-mood-a: #111827;
+  --studio-mood-b: #1c3154;
+  --studio-mood-halo: 49, 94, 251;
+}
+
+body.ui-v90[data-studio-focus="listening"] {
+  --studio-personal-accent: #315efb;
+  --studio-personal-accent-dark: #2446bd;
+  --studio-personal-accent-rgb: 49, 94, 251;
+}
+
+body.ui-v90[data-studio-focus="grammar"] {
+  --studio-personal-accent: #087f69;
+  --studio-personal-accent-dark: #05604f;
+  --studio-personal-accent-rgb: 8, 127, 105;
+}
+
+body.ui-v90[data-studio-focus="speaking"] {
+  --studio-personal-accent: #a65f00;
+  --studio-personal-accent-dark: #754300;
+  --studio-personal-accent-rgb: 166, 95, 0;
+}
+
+body.ui-v90[data-studio-focus="characters"] {
+  --studio-personal-accent: #7255c9;
+  --studio-personal-accent-dark: #563aa8;
+  --studio-personal-accent-rgb: 114, 85, 201;
+}
+
+body.ui-v90[data-studio-daypart="morning"] {
+  --studio-mood-a: #152033;
+  --studio-mood-b: #29465a;
+  --studio-mood-halo: 223, 165, 58;
+}
+
+body.ui-v90[data-studio-daypart="evening"] {
+  --studio-mood-a: #111426;
+  --studio-mood-b: #302747;
+  --studio-mood-halo: 129, 90, 213;
+}
+
+body.ui-v90 {
+  background:
+    radial-gradient(circle at 10% 4%, rgba(var(--studio-mood-halo), 0.15), transparent 27rem),
+    radial-gradient(circle at 92% 84%, rgba(var(--studio-personal-accent-rgb), 0.12), transparent 30rem),
+    #dfe3e8;
+}
+
+body.ui-v90 .app-frame > .topbar::after {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(var(--studio-personal-accent-rgb), 0.78),
+    transparent
+  );
+}
+
+/* The learner's current skill changes the action color without changing the brand. */
+
+.ui-v90 .village-avatar-button,
+.ui-v90 .world-portal.current > span,
+.ui-v90 .jade-route-nodes .current b,
+.ui-v90 .route-preview-node.current > span {
+  background: var(--studio-personal-accent);
+}
+
+.ui-v90 .world-portal.current {
+  border-color: rgba(var(--studio-personal-accent-rgb), 0.58);
+  background:
+    linear-gradient(90deg, rgba(var(--studio-personal-accent-rgb), 0.22), transparent 72%),
+    rgba(255, 255, 255, 0.055);
+}
+
+.ui-v90 .button.primary-button,
+.ui-v90 .adaptive-mission-action.primary-button,
+.ui-v90 .connected-session-action,
+.ui-v90 .world-gateway-enter {
+  border-color: var(--studio-personal-accent-dark);
+  background: var(--studio-personal-accent);
+  box-shadow: 0 8px 20px rgba(var(--studio-personal-accent-rgb), 0.22);
+}
+
+.ui-v90 .button.primary-button:hover:not(:disabled),
+.ui-v90 .connected-session-action:hover:not(:disabled),
+.ui-v90 .world-gateway-enter:hover:not(:disabled) {
+  background: var(--studio-personal-accent-dark);
+}
+
+.ui-v90 .adaptive-plan-progress > span,
+.ui-v90 .route-preview-progress > span,
+.ui-v90 .journey-route-progress > span,
+.ui-v90 .rank-progress-track > span,
+.ui-v90 .progress-track > span {
+  background:
+    linear-gradient(
+      90deg,
+      var(--studio-personal-accent-dark),
+      var(--studio-personal-accent),
+      rgba(255, 255, 255, 0.88),
+      var(--studio-personal-accent)
+    );
+  background-size: 220% 100%;
+  animation: studio-progress-flow 4.8s linear infinite;
+}
+
+/* Daypart lighting and an editorial art layer. */
+
+.ui-v90 .village-welcome {
+  grid-template-rows: auto auto auto auto;
+  background:
+    radial-gradient(circle at 86% 12%, rgba(var(--studio-mood-halo), 0.32), transparent 21rem),
+    radial-gradient(circle at 48% 118%, rgba(var(--studio-personal-accent-rgb), 0.2), transparent 18rem),
+    linear-gradient(135deg, var(--studio-mood-a), var(--studio-mood-b));
+}
+
+.ui-v90 .village-welcome::before {
+  position: absolute;
+  top: -86px;
+  right: 38%;
+  z-index: 0;
+  color: rgba(255, 255, 255, 0.025);
+  content: "学";
+  font-family: Georgia, "Noto Serif SC", serif;
+  font-size: 19rem;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+  transform: rotate(-9deg);
+}
+
+.ui-v90 .world-gateway::before {
+  background:
+    radial-gradient(circle at 14% 22%, rgba(var(--studio-mood-halo), 0.3), transparent 28rem),
+    radial-gradient(circle at 88% 80%, rgba(var(--studio-personal-accent-rgb), 0.3), transparent 30rem),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 72px);
+  background-size: auto, auto, 72px 72px;
+}
+
+.ui-v90 .world-gateway-art {
+  opacity: 0.13;
+  animation: studio-world-drift 18s ease-in-out infinite alternate;
+}
+
+.ui-v90 .world-gateway-content {
+  animation: studio-card-arrive 680ms cubic-bezier(0.2, 0.82, 0.2, 1) both;
+}
+
+.ui-v90 .world-gateway-content::before {
+  background: var(--studio-personal-accent);
+}
+
+.ui-v90 .world-gateway-kicker {
+  color: var(--studio-personal-accent-dark);
+}
+
+/* Lóng becomes a compact, evidence-based personal coach instead of decoration. */
+
+.ui-v90 .village-world-portals {
+  grid-row: 1 / span 3;
+}
+
+.ui-v90 .long-guide-bubble {
+  position: static;
+  z-index: 2;
+  display: grid;
+  width: 100%;
+  min-height: 66px;
+  margin: 2px 0 0;
+  padding: 9px 14px 9px 9px;
+  grid-column: 1 / -1;
+  grid-row: 4;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 11px;
+  align-items: center;
+  border: 1px solid rgba(var(--studio-personal-accent-rgb), 0.36);
+  border-radius: 14px 14px 14px 4px;
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(var(--studio-personal-accent-rgb), 0.18), transparent 68%),
+    rgba(255, 255, 255, 0.045);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.ui-v90 .long-guide-bubble::before,
+.ui-v90 .long-guide-bubble::after {
+  display: none;
+}
+
+.ui-v90 .long-guide-bubble .long-dragon-portrait {
+  width: 48px;
+  height: 48px;
+  border: 2px solid rgba(255, 255, 255, 0.78);
+  border-radius: 12px 12px 12px 3px;
+  object-fit: cover;
+  box-shadow: 0 0 0 4px rgba(var(--studio-personal-accent-rgb), 0.2);
+  filter: saturate(0.86) contrast(1.05);
+  animation: studio-coach-breathe 4.5s ease-in-out infinite;
+}
+
+.ui-v90 .long-guide-bubble > div {
+  min-width: 0;
+}
+
+.ui-v90 .long-guide-bubble span {
+  display: block;
+  margin-bottom: 2px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.54rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+}
+
+.ui-v90 .long-guide-bubble strong {
+  display: block;
+  overflow: hidden;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-v90 .long-guide-bubble p {
+  display: block;
+  overflow: hidden;
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.67rem;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Purposeful motion: entrances, route momentum, and answer feedback. */
+
+.ui-v90 .village-greeting-bar,
+.ui-v90 .adaptive-today-plan,
+.ui-v90 .village-route-preview,
+.ui-v90 .skill-gym-heading,
+.ui-v90 .jade-path-world {
+  animation: studio-section-rise 560ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.ui-v90 .adaptive-today-plan,
+.ui-v90 .skill-gym-heading {
+  animation-delay: 70ms;
+}
+
+.ui-v90 .village-route-preview {
+  animation-delay: 130ms;
+}
+
+.ui-v90 .world-portal,
+.ui-v90 .nav-button,
+.ui-v90 .skill-card,
+.ui-v90 .answer-button {
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.ui-v90 .world-portal.current {
+  animation: studio-focus-breathe 3.8s ease-in-out infinite;
+}
+
+.ui-v90 .jade-route-nodes .current b {
+  animation: studio-route-ring 2.8s ease-in-out infinite;
+}
+
+.ui-v90 .quiz-mode-symbol {
+  animation: studio-symbol-arrive 460ms cubic-bezier(0.17, 0.84, 0.32, 1.2) both;
+}
+
+.ui-v90 .answer-button.correct-answer {
+  animation: studio-answer-correct 420ms ease both;
+}
+
+.ui-v90 .answer-button.incorrect-answer {
+  animation: studio-answer-repair 360ms ease both;
+}
+
+.ui-v90 .lesson-complete-art,
+.ui-v90 .result-hero-art,
+.ui-v90 .conversation-coach-image,
+.ui-v90 .quiz-session-brand img {
+  animation: studio-coach-breathe 5.4s ease-in-out infinite;
+}
+
+@media (hover: hover) {
+  .ui-v90 .button.primary-button,
+  .ui-v90 .world-gateway-enter {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ui-v90 .button.primary-button::after,
+  .ui-v90 .world-gateway-enter::after {
+    position: absolute;
+    inset: -40% auto -40% -34%;
+    width: 22%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    content: "";
+    pointer-events: none;
+    transform: skewX(-18deg);
+    transition: left 520ms ease;
+  }
+
+  .ui-v90 .button.primary-button:hover::after,
+  .ui-v90 .world-gateway-enter:hover::after {
+    left: 116%;
+  }
+
+  .ui-v90 .skill-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(17, 24, 39, 0.1);
+  }
+}
+
+@media (max-width: 900px) {
+  .ui-v90 .village-welcome {
+    grid-template-rows: auto auto auto auto auto;
+  }
+
+  .ui-v90 .village-greeting-bar {
+    grid-row: 1;
+  }
+
+  .ui-v90 .village-status-ribbon {
+    grid-row: 2;
+  }
+
+  .ui-v90 .village-active-plan {
+    grid-row: 3;
+  }
+
+  .ui-v90 .village-world-portals {
+    grid-row: 4;
+  }
+
+  .ui-v90 .long-guide-bubble {
+    grid-column: 1;
+    grid-row: 5;
+  }
+}
+
+@media (max-width: 620px) {
+  .ui-v90 .village-welcome {
+    grid-template-rows: auto auto auto auto;
+  }
+
+  .ui-v90 .village-active-plan {
+    display: none;
+  }
+
+  .ui-v90 .village-world-portals {
+    grid-row: 3;
+  }
+
+  .ui-v90 .long-guide-bubble {
+    min-height: 58px;
+    padding: 7px 10px 7px 7px;
+    grid-row: 4;
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .ui-v90 .long-guide-bubble .long-dragon-portrait {
+    width: 42px;
+    height: 42px;
+  }
+
+  .ui-v90 .long-guide-bubble p {
+    display: none;
+  }
+}
+
+@keyframes studio-card-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes studio-section-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes studio-world-drift {
+  from { transform: scale(1.01) translate3d(-0.3%, 0, 0); }
+  to { transform: scale(1.055) translate3d(0.8%, -0.6%, 0); }
+}
+
+@keyframes studio-coach-breathe {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
+  50% { transform: translate3d(0, -3px, 0) rotate(1deg); }
+}
+
+@keyframes studio-progress-flow {
+  to { background-position: -220% 0; }
+}
+
+@keyframes studio-focus-breathe {
+  0%, 100% { box-shadow: inset 3px 0 0 rgba(var(--studio-personal-accent-rgb), 0.68); }
+  50% { box-shadow: inset 3px 0 0 rgba(var(--studio-personal-accent-rgb), 1), 0 0 0 3px rgba(var(--studio-personal-accent-rgb), 0.08); }
+}
+
+@keyframes studio-route-ring {
+  0%, 100% { box-shadow: 0 0 0 5px rgba(var(--studio-personal-accent-rgb), 0.1); }
+  50% { box-shadow: 0 0 0 9px rgba(var(--studio-personal-accent-rgb), 0.03); }
+}
+
+@keyframes studio-symbol-arrive {
+  from { opacity: 0; transform: scale(0.72) rotate(-5deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes studio-answer-correct {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.018); }
+  100% { transform: scale(1); }
+}
+
+@keyframes studio-answer-repair {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-4px); }
+  65% { transform: translateX(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-v90 *,
+  .ui-v90 *::before,
+  .ui-v90 *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

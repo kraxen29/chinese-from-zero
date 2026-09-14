@@ -15,10 +15,9 @@ const checks = [
       script.includes("originalQuestionCount: questions.length")
   ],
   [
-    "an original practice mistake schedules one delayed repair",
-    script.includes("!isTest && !isRepairRetry && !isCorrect") &&
-      script.includes("repairRetry: true") &&
-      script.includes("repairSourceQuestion: quizState.index + 1")
+    "a missed word is not appended again to the same practice session",
+    !script.includes("quizState.questions.push({") &&
+      script.includes("This word is saved for a later review session")
   ],
   [
     "repair attempts and recoveries are tracked separately",
@@ -46,10 +45,10 @@ const checks = [
       script.includes("renderResultReview(originalResponses, true, isGrammar)")
   ],
   [
-    "the learner sees transparent delayed-repair guidance",
-    script.includes('"Memory repair"') &&
-      script.includes('"Memory recovered"') &&
-      script.includes("The original mistakes remain in your review evidence")
+    "the learner sees the answer and a transparent later-review explanation",
+    script.includes('button.dataset.resultLabel = "Correct answer"') &&
+      script.includes('"Correct answer: "') &&
+      script.includes("Continue to a new word now")
   ]
 ];
 
@@ -65,6 +64,6 @@ if (failures.length) {
   process.exitCode = 1;
 } else {
   console.log(
-    "Learning-loop audit passed: delayed repair, honest scoring, and persistent review evidence are present."
+    "Learning-loop audit passed: clear answers, no immediate word replay, honest scoring, and persistent review evidence are present."
   );
 }

@@ -10,6 +10,30 @@
         "Introduce yourself with 我叫…",
         "Close a first meeting politely"
       ],
+      "contentReview": {
+        "status": "editorial",
+        "reviewedAt": "2026-08-24",
+        "reviewer": "Chinese From Zero editorial pass",
+        "scope": "HSK 1 Unit 1 vocabulary examples, listening phrases, sentence frames, build answers, dialogue, and production model",
+        "teacherVerificationRequired": true,
+        "boundary": "Official HSK membership and order are source-verified. Pinyin, translations, examples, explanations, and naturalness remain pending independent qualified-teacher verification."
+      },
+      "exampleReviews": [
+        { "text": "你好！", "status": "editorial" },
+        { "text": "你叫什么名字？", "status": "editorial" },
+        { "text": "很高兴认识你。", "status": "editorial" },
+        { "text": "你好吗？", "status": "editorial" },
+        { "text": "我是学生。", "status": "editorial" },
+        { "text": "我们是朋友。", "status": "editorial" },
+        { "text": "他是我的老师。", "status": "editorial" },
+        { "text": "她叫李月。", "status": "editorial" },
+        { "text": "我叫王明。", "status": "editorial" },
+        { "text": "他是我的朋友。", "status": "editorial" },
+        { "text": "认识你，我很高兴。", "status": "editorial" },
+        { "text": "你好！你叫什么名字？", "status": "editorial" },
+        { "text": "我叫安娜。很高兴认识你。", "status": "editorial" },
+        { "text": "我叫美玲。很高兴认识你。", "status": "editorial" }
+      ],
       "words": {
         "hsk1-073": {
           "collocation": "你好",
@@ -80,6 +104,29 @@
         "Identify a person’s role with 是",
         "Explain a relationship with 我的…"
       ],
+      "contentReview": {
+        "status": "editorial",
+        "reviewedAt": "2026-08-24",
+        "reviewer": "Chinese From Zero editorial pass",
+        "scope": "HSK 1 Unit 2 vocabulary guidance, listening phrases, relationship-map answers, build answers, dialogue, and production models",
+        "teacherVerificationRequired": true,
+        "boundary": "Official HSK membership and order are source-verified. Pinyin, translations, examples, explanations, social usage notes, and naturalness remain pending independent qualified-teacher verification."
+      },
+      "exampleReviews": [
+        { "text": "这是我妈妈。", "status": "editorial" },
+        { "text": "他是老师。", "status": "editorial" },
+        { "text": "她是我的同学。", "status": "editorial" },
+        { "text": "她是学生。", "status": "editorial" },
+        { "text": "他是学生。", "status": "editorial" },
+        { "text": "她是谁？", "status": "editorial" },
+        { "text": "我叫同学。", "status": "editorial" },
+        { "text": "她很高兴。", "status": "editorial" },
+        { "text": "我们是名字。", "status": "editorial" },
+        { "text": "她是我的同学。她是学生。", "status": "editorial" },
+        { "text": "她是我妈妈。", "status": "editorial" },
+        { "text": "他是我爸爸。", "status": "editorial" },
+        { "text": "他是我的老师。", "status": "editorial" }
+      ],
       "words": {
         "hsk1-003": {
           "collocation": "我爸爸",
@@ -144,11 +191,41 @@
       }
     },
     "unit-03": {
-      "scenario": "You hear number codes while helping at the village lantern house.",
+      "scenario": "You count supplies at the village lantern house, then ask for a small amount at the tea table.",
       "learningObjectives": [
-        "Recognise 零 through 九 by sound and character",
+        "Recognise 一 through 九 by sound and character",
         "Keep number sequences in the correct order",
-        "Say a short code clearly"
+        "Use 一点儿 before an uncounted thing"
+      ],
+      "contentReview": {
+        "status": "editorial",
+        "reviewedAt": "2026-08-24",
+        "reviewer": "Chinese From Zero editorial pass",
+        "scope": "HSK 1 Unit 3 number sequences, quantity-forge answers, small-amount examples, build answers, dialogue, and production models",
+        "teacherVerificationRequired": true,
+        "boundary": "Official HSK membership and order are source-verified. Pinyin, tone-change guidance, translations, examples, explanations, measure-word guidance, and naturalness remain pending independent qualified-teacher verification."
+      },
+      "exampleReviews": [
+        { "text": "一、二、三。", "status": "editorial" },
+        { "text": "四、五、六、七、八、九。", "status": "editorial" },
+        { "text": "我喝一点儿水。", "status": "editorial" },
+        { "text": "我吃一点儿米饭。", "status": "editorial" },
+        { "text": "我会说一点儿汉语。", "status": "editorial" },
+        { "text": "三个苹果", "status": "editorial" },
+        { "text": "喝一点儿水", "status": "editorial" },
+        { "text": "吃一点儿米饭", "status": "editorial" },
+        { "text": "说一点儿汉语", "status": "editorial" },
+        { "text": "一二三四五", "status": "editorial" },
+        { "text": "九八七六五", "status": "editorial" },
+        { "text": "你喝水吗？", "status": "editorial" },
+        { "text": "我一点儿喝水。", "status": "editorial" },
+        { "text": "一点儿我水喝。", "status": "editorial" },
+        { "text": "我喝水一点儿吗。", "status": "editorial" },
+        { "text": "我有三个苹果。我喝一点儿水。", "status": "editorial" },
+        { "text": "我有三个杯子。我喝一点儿茶。", "status": "editorial" },
+        { "text": "我有五个苹果。我吃一点儿水果。", "status": "editorial" },
+        { "text": "我有四个碗。我吃一点儿米饭。", "status": "editorial" },
+        { "text": "我有九本书。我会说一点儿汉语。", "status": "editorial" }
       ],
       "words": {
         "hsk1-131": {
@@ -219,6 +296,38 @@
         "Ask small and open quantities",
         "Read a date from year to day",
         "Say clock time and duration"
+      ],
+      "contentReview": {
+        "status": "editorial",
+        "reviewedAt": "2026-08-26",
+        "reviewer": "Chinese From Zero editorial pass",
+        "scope": "HSK 1 Unit 4 listening groups, clock-pavilion matches, time and date builds, age dialogue, and schedule production models",
+        "teacherVerificationRequired": true,
+        "boundary": "Official HSK membership and order are source-verified. Pinyin, translations, clock and date conventions, age usage, examples, explanations, and naturalness remain pending independent qualified-teacher verification."
+      },
+      "exampleReviews": [
+        { "text": "现在三点。", "status": "editorial" },
+        { "text": "十分钟。", "status": "editorial" },
+        { "text": "二零二六年五月八号。", "status": "editorial" },
+        { "text": "三点", "status": "editorial" },
+        { "text": "六点二十分", "status": "editorial" },
+        { "text": "八点五分", "status": "editorial" },
+        { "text": "九点十五分", "status": "editorial" },
+        { "text": "十分钟", "status": "editorial" },
+        { "text": "五月八号", "status": "editorial" },
+        { "text": "三点十分", "status": "editorial" },
+        { "text": "二零二六年五月八号", "status": "editorial" },
+        { "text": "你几岁？", "status": "editorial" },
+        { "text": "我九岁。", "status": "editorial" },
+        { "text": "我九点。", "status": "editorial" },
+        { "text": "我九月。", "status": "editorial" },
+        { "text": "我九分钟。", "status": "editorial" },
+        { "text": "多少人？", "status": "editorial" },
+        { "text": "二零二六年五月八号，三点十分。", "status": "editorial" },
+        { "text": "二零二六年五月八号，八点五分。", "status": "editorial" },
+        { "text": "二零二六年六月十号，三点十分。", "status": "editorial" },
+        { "text": "二零二六年七月九号，六点二十分。", "status": "editorial" },
+        { "text": "二零二六年八月十五号，九点十五分。", "status": "editorial" }
       ],
       "words": {
         "hsk1-094": {

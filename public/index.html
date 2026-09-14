@@ -7,7 +7,7 @@
     name="description"
     content="Chinese From Zero: learn and practise traditional HSK 1 through HSK 6 vocabulary and grammar."
   />
-  <meta name="theme-color" content="#fff8e8" />
+  <meta name="theme-color" content="#111827" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -15,12 +15,12 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/app-icon.svg" />
   <title>Chinese From Zero | HSK 1–6</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230f7a55'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='white'%3E%E9%9B%B6%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111827'/%3E%3Cpath d='M0 47h64v17H0z' fill='%23c8463a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='34' fill='white'%3E%E9%9B%B6%3C/text%3E%3C/svg%3E" />
   <link rel="preload" as="image" href="assets/remake/jade-village-immersive.jpg" />
   <link rel="preload" as="image" href="assets/remake/long-dragon-coach.jpg" />
   <link rel="preload" as="image" href="assets/remake/jade-village-route.jpg" />
   <link rel="preload" as="image" href="assets/remake/profile-awakening.jpg" />
-  <link rel="stylesheet" href="style.css?v=0.66.0" />
+  <link rel="stylesheet" href="style.css?v=0.87.1" />
   <link rel="stylesheet" href="adaptive-learning.css?v=0.65.0" />
   <link rel="stylesheet" href="visual-polish.css?v=0.65.1" />
   <link rel="stylesheet" href="motion-v2.css?v=0.65.2" />
@@ -29,8 +29,25 @@
   <link rel="stylesheet" href="personalization-v3.css?v=0.67.0" />
   <link rel="stylesheet" href="world-experience-v2.css?v=0.74.1" />
   <link rel="stylesheet" href="adaptive-variety-v1.css?v=0.75.0" />
+  <link rel="stylesheet" href="onboarding-v4.css?v=0.77.0" />
+  <link rel="stylesheet" href="foundation-experience-v3.css?v=0.79.0" />
+  <link rel="stylesheet" href="gold-unit-one-v2.css?v=0.80.0" />
+  <link rel="stylesheet" href="gold-unit-two-v2.css?v=0.81.0" />
+  <link rel="stylesheet" href="gold-unit-three-v2.css?v=0.82.0" />
+  <link rel="stylesheet" href="gold-unit-four-v2.css?v=0.83.0" />
+  <link rel="stylesheet" href="natural-journey-v1.css?v=0.84.0" />
+  <link rel="stylesheet" href="connected-session-v1.css?v=0.85.2" />
+  <link rel="stylesheet" href="release-hardening-v1.css?v=0.87.2" />
+  <link rel="stylesheet" href="signature-theme-v1.css?v=0.89.0" />
+  <link rel="stylesheet" href="personalized-studio-v1.css?v=0.90.0" />
+  <link rel="stylesheet" href="scholar-canvas-v1.css?v=0.91.0" />
+  <link rel="stylesheet" href="clear-learning-flow-v1.css?v=0.92.0" />
+  <link rel="stylesheet" href="activity-ai-coach-v1.css?v=0.93.0" />
+  <link rel="stylesheet" href="professional-interface-v1.css?v=0.94.0" />
+  <link rel="stylesheet" href="premium-home-v1.css?v=0.95.0" />
+  <link rel="stylesheet" href="competitive-home-refinement-v1.css?v=0.96.0" />
 </head>
-<body class="ui-v33 ui-v34 ui-v35 ui-v36 ui-v39 ui-v50 ui-v51 ui-v52 ui-v53 ui-v54 ui-v58 ui-v67 ui-v74 ui-v75">
+<body class="ui-v33 ui-v34 ui-v35 ui-v36 ui-v39 ui-v50 ui-v51 ui-v52 ui-v53 ui-v54 ui-v58 ui-v67 ui-v74 ui-v75 ui-v77 ui-v78 ui-v89 ui-v90 ui-v91 ui-v92 ui-v93 ui-v94 ui-v95 ui-v96" data-studio-focus="balanced" data-studio-daypart="afternoon" data-studio-avatar="dragon">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <section
@@ -52,11 +69,11 @@
     </div>
     <header class="world-gateway-brand">
       <span aria-hidden="true">零</span>
-      <div><small>CHINESE FROM ZERO</small><strong>Jade Village</strong></div>
+      <div><small>CHINESE FROM ZERO</small><strong>Inkstone Studio</strong></div>
     </header>
     <div class="world-gateway-content">
       <p id="world-gateway-daypart" class="world-gateway-kicker">WELCOME BACK, SCHOLAR</p>
-      <h2 id="world-gateway-title">The village remembers your path.</h2>
+      <h2 id="world-gateway-title">Your Mandarin studio is ready.</h2>
       <p id="world-gateway-copy">
         Your next quest has been chosen from your goal, recent practice, and what is due today.
       </p>
@@ -74,7 +91,7 @@
         </div>
       </article>
       <button id="enter-world-btn" class="world-gateway-enter" type="button">
-        <span>Enter Jade Village</span><i aria-hidden="true">→</i>
+        <span>Enter your studio</span><i aria-hidden="true">→</i>
       </button>
       <small class="world-gateway-note">Your plan can be tuned after you enter.</small>
     </div>
@@ -120,7 +137,20 @@
     </div>
 
     <main id="main-content" class="main-content hidden" tabindex="-1">
+      <aside id="connected-session-dock" class="connected-session-dock hidden" aria-live="polite">
+        <span id="connected-session-dock-symbol" aria-hidden="true">路</span>
+        <div>
+          <small id="connected-session-dock-position">GUIDED SESSION</small>
+          <strong id="connected-session-dock-title">Your next step is ready</strong>
+        </div>
+        <button id="connected-session-dock-action" type="button">Continue</button>
+      </aside>
       <section id="goal-setup-view" class="app-view hidden" aria-labelledby="goal-setup-title">
+        <ol class="onboarding-progress" aria-label="Setup progress">
+          <li class="active" aria-current="step"><span>1</span><strong>Purpose</strong></li>
+          <li><span>2</span><strong>Starting point</strong></li>
+          <li><span>3</span><strong>Daily plan</strong></li>
+        </ol>
         <article class="jade-welcome-screen" aria-labelledby="jade-welcome-title">
           <img
             src="assets/remake/jade-village-immersive.jpg"
@@ -131,9 +161,9 @@
           <div class="jade-welcome-shade" aria-hidden="true"></div>
           <div class="jade-welcome-copy">
             <span class="welcome-seal" aria-hidden="true">从零</span>
-            <p>CHINESE FROM ZERO</p>
-            <h2 id="jade-welcome-title">Your adventure begins here.</h2>
-            <span>Practical Chinese, HSK mastery, and a path shaped around you.</span>
+            <p>A PERSONALISED MANDARIN ADVENTURE</p>
+            <h2 id="jade-welcome-title">Open a world built around your Chinese.</h2>
+            <span>Choose what matters. Your guide turns it into one clear mission for today.</span>
           </div>
           <div class="jade-welcome-dragon">
             <img
@@ -144,20 +174,20 @@
             <p><strong>你好, I’m Lóng.</strong> I’ll help you find the right place to begin.</p>
           </div>
           <button id="welcome-start-btn" class="button primary-button welcome-start-button" type="button">
-            Start your Journey
+            Choose my path
           </button>
-          <small>No account needed. Your progress stays on this device.</small>
+          <small>About 30 seconds &middot; no account needed</small>
         </article>
 
         <article class="goal-setup-card">
           <div class="goal-setup-intro">
             <span class="goal-setup-mark" aria-hidden="true">路</span>
             <div>
-              <p class="section-kicker">CHOOSE YOUR PATH</p>
-              <h2 id="goal-setup-title">What do you want Chinese to unlock?</h2>
+              <p class="section-kicker">STEP 1 OF 3 &middot; YOUR PURPOSE</p>
+              <h2 id="goal-setup-title">What brings you to Chinese?</h2>
               <p>
-                Pick a goal and the app will organise your Today screen around
-                it. You can change this later without losing progress.
+                Pick the outcome that matters most now. It changes the first
+                activity you see&mdash;not the content you can access.
               </p>
             </div>
           </div>
@@ -197,11 +227,16 @@
       </section>
 
       <section id="learner-start-view" class="app-view hidden" aria-labelledby="learner-start-title">
+        <ol class="onboarding-progress" aria-label="Setup progress">
+          <li class="complete"><span>&#10003;</span><strong>Purpose</strong></li>
+          <li class="active" aria-current="step"><span>2</span><strong>Starting point</strong></li>
+          <li><span>3</span><strong>Daily plan</strong></li>
+        </ol>
         <article class="goal-setup-card learner-start-card">
           <div class="goal-setup-intro">
             <span class="goal-setup-mark" aria-hidden="true">起</span>
             <div>
-              <p class="section-kicker">CHOOSE YOUR STARTING POINT</p>
+              <p class="section-kicker">STEP 2 OF 3 &middot; YOUR START</p>
               <h2 id="learner-start-title">How much Chinese do you know today?</h2>
               <p>
                 Your starting point changes the course route, explanations, and
@@ -237,6 +272,11 @@
       </section>
 
       <section id="level-setup-view" class="app-view hidden" aria-labelledby="level-setup-title">
+        <ol class="onboarding-progress" aria-label="Setup progress">
+          <li class="complete"><span>&#10003;</span><strong>Purpose</strong></li>
+          <li class="active" aria-current="step"><span>2</span><strong>Starting point</strong></li>
+          <li><span>3</span><strong>Daily plan</strong></li>
+        </ol>
         <article class="goal-setup-card level-setup-card">
           <div class="goal-setup-intro">
             <span class="goal-setup-mark" aria-hidden="true">级</span>
@@ -270,6 +310,80 @@
             <button id="back-to-learner-start-btn" class="text-button" type="button">
               ← Back to starting points
             </button>
+          </div>
+        </article>
+      </section>
+
+      <section id="onboarding-plan-view" class="app-view hidden" aria-labelledby="onboarding-plan-title">
+        <ol class="onboarding-progress" aria-label="Setup progress">
+          <li class="complete"><span>&#10003;</span><strong>Purpose</strong></li>
+          <li class="complete"><span>&#10003;</span><strong>Starting point</strong></li>
+          <li class="active" aria-current="step"><span>3</span><strong>Daily plan</strong></li>
+        </ol>
+
+        <article class="onboarding-plan-shell">
+          <aside class="onboarding-plan-world" aria-label="Your guide is preparing the route">
+            <img src="assets/remake/jade-village-route.jpg" alt="" decoding="async" />
+            <div class="onboarding-plan-world-shade" aria-hidden="true"></div>
+            <span class="onboarding-plan-seal" aria-hidden="true">&#40857;</span>
+            <div class="onboarding-plan-world-copy">
+              <p>YOUR FIRST DAY</p>
+              <h2>One useful win&mdash;not a wall of choices.</h2>
+              <span>Your goal, level, and available time become one focused mission.</span>
+            </div>
+            <div class="onboarding-plan-coach">
+              <img src="assets/remake/long-dragon-coach.jpg" alt="L&oacute;ng, your jade dragon learning coach" decoding="async" />
+              <p><strong>L&oacute;ng's promise</strong><span>You can fine-tune everything later. Today, we begin.</span></p>
+            </div>
+          </aside>
+
+          <div class="onboarding-plan-panel">
+            <header>
+              <p class="section-kicker">STEP 3 OF 3 &middot; MAKE IT FIT</p>
+              <h2 id="onboarding-plan-title">Build a plan you can actually repeat.</h2>
+              <p>Tell us what fits today. Practice evidence will personalise the rest as you learn.</p>
+            </header>
+
+            <label class="onboarding-name-field" for="onboarding-display-name">
+              <span>What should L&oacute;ng call you? <small>(optional)</small></span>
+              <input id="onboarding-display-name" type="text" maxlength="20" autocomplete="nickname" placeholder="Scholar" />
+            </label>
+
+            <fieldset class="onboarding-choice-group">
+              <legend>How much time feels realistic?</legend>
+              <div class="onboarding-choice-row" aria-label="Daily study time">
+                <button type="button" data-onboarding-minutes="5"><strong>5 min</strong><small>Quick spark</small></button>
+                <button type="button" data-onboarding-minutes="10"><strong>10 min</strong><small>Daily rhythm</small></button>
+                <button type="button" data-onboarding-minutes="20"><strong>20 min</strong><small>Deep focus</small></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="onboarding-choice-group">
+              <legend>Where should your Chinese come alive?</legend>
+              <div class="onboarding-interest-row" aria-label="Preferred learning context">
+                <button type="button" data-onboarding-interest="daily-life"><span aria-hidden="true">&#23478;</span>Daily life</button>
+                <button type="button" data-onboarding-interest="travel"><span aria-hidden="true">&#34892;</span>Travel</button>
+                <button type="button" data-onboarding-interest="food"><span aria-hidden="true">&#39135;</span>Food</button>
+                <button type="button" data-onboarding-interest="culture"><span aria-hidden="true">&#25991;</span>Culture</button>
+                <button type="button" data-onboarding-interest="work"><span aria-hidden="true">&#24037;</span>Work</button>
+              </div>
+            </fieldset>
+
+            <article class="onboarding-mission-preview" aria-live="polite">
+              <span>YOUR FIRST MISSION</span>
+              <div>
+                <strong id="onboarding-mission-title">Your first useful Chinese win</strong>
+                <p id="onboarding-mission-copy">A guided activity chosen from your starting point.</p>
+              </div>
+              <b id="onboarding-mission-meta">10 min</b>
+            </article>
+
+            <div class="onboarding-plan-actions">
+              <button id="back-from-onboarding-plan-btn" class="button secondary-button" type="button">&larr; Back</button>
+              <button id="finish-quick-onboarding-btn" class="button primary-button" type="button">Build my first mission</button>
+            </div>
+            <button id="open-full-personalization-btn" class="text-button" type="button">Fine-tune more preferences</button>
+            <small class="onboarding-trust-note">Your choices stay editable in Profile. Progress is stored on this device and anonymously backed up when the server is available.</small>
           </div>
         </article>
       </section>
@@ -524,7 +638,7 @@
           <div class="path-ready-signal" aria-hidden="true"><i></i> PROFILE READY</div>
           <div id="path-ready-avatar" class="path-ready-avatar" aria-hidden="true">龙</div>
           <p class="section-kicker">PERSONAL PATH CREATED · 专属学习路线</p>
-          <h2 id="path-ready-title">Your Jade Path is ready</h2>
+          <h2 id="path-ready-title">Your Mandarin path is ready</h2>
           <p id="path-ready-description" class="path-ready-description">
             Lóng has arranged your first quests around the way you want to learn.
           </p>
@@ -602,7 +716,7 @@
             <header class="village-greeting-bar">
               <div>
                 <span id="jade-daypart">Good morning</span>
-                <h2 id="jade-greeting">Your village is waking up</h2>
+                <h2 id="jade-greeting">Your study plan is ready</h2>
               </div>
               <button id="jade-profile-settings-btn" class="village-avatar-button" type="button" aria-label="Personalize your Journey">
                 <span id="jade-avatar-symbol" aria-hidden="true">龙</span>
@@ -626,32 +740,33 @@
 
             <aside class="long-guide-bubble">
               <img
+                id="long-dragon-portrait"
                 class="long-dragon-portrait"
                 src="assets/remake/long-dragon-coach.jpg"
                 alt="Lóng, your jade dragon coach"
                 decoding="async"
               />
               <div>
-                <span>LÓNG’S GUIDANCE</span>
+                <span id="jade-dragon-label">YOUR PERSONAL COACH</span>
                 <strong id="jade-dragon-title">I found your next best step</strong>
                 <p id="jade-dragon-copy">A focused lesson now will keep your Chinese growing.</p>
               </div>
             </aside>
 
-            <nav class="village-world-portals" aria-label="Jade Village destinations">
+            <nav class="village-world-portals" aria-label="Mandarin Studio destinations">
               <button id="world-quest-portal" class="world-portal current" type="button">
                 <span aria-hidden="true">今</span>
-                <small>TODAY’S QUEST</small>
+                <small>TODAY’S PLAN</small>
                 <strong id="world-quest-portal-title">Continue your path</strong>
               </button>
               <button id="world-speak-portal" class="world-portal" type="button">
                 <span aria-hidden="true">说</span>
-                <small>SPEAKING HOUSE</small>
+                <small>SPEAKING LAB</small>
                 <strong>Listen, record, improve</strong>
               </button>
               <button id="world-scan-portal" class="world-portal" type="button">
                 <span aria-hidden="true">扫</span>
-                <small>STUDY STUDIO</small>
+                <small>SCAN &amp; STUDY</small>
                 <strong>Turn a photo into practice</strong>
               </button>
             </nav>
@@ -662,8 +777,9 @@
               <header class="adaptive-plan-heading">
                 <div>
                   <span id="today-plan-source">YOUR CHOSEN PLAN</span>
-                  <h2 id="today-plan-heading">Your single best action</h2>
-                  <p id="jade-mission-reason">One recommendation chosen from your strongest available learning evidence.</p>
+                  <h2 id="today-plan-heading">Pick up where you left off</h2>
+                  <p id="jade-mission-reason">Continue your course from where you left off.</p>
+                  <p id="home-course-position" class="home-course-position">Finding your exact course position…</p>
                 </div>
                 <div class="adaptive-plan-score">
                   <strong id="today-plan-status">Ready</strong>
@@ -681,6 +797,8 @@
                 aria-valuenow="0"
               ><span id="today-plan-progress-fill"></span></div>
 
+              <details class="personalized-plan-evidence">
+                <summary><span>Why this lesson was chosen</span><small>See the evidence</small></summary>
               <div class="personalization-proof-grid" aria-label="Why this plan fits you">
                 <article>
                   <span>WHY NOW</span>
@@ -698,6 +816,7 @@
                   <p>Your plan recalculates after this session.</p>
                 </article>
               </div>
+              </details>
 
               <section class="session-tuning" aria-labelledby="session-tuning-title">
                 <div>
@@ -731,6 +850,26 @@
                 </div>
               </section>
 
+              <section id="connected-session-panel" class="connected-session-panel" aria-labelledby="connected-session-title">
+                <header class="connected-session-heading">
+                  <div>
+                    <span id="connected-session-mode">YOUR GUIDED SESSION</span>
+                    <h3 id="connected-session-title">One connected route through today’s Chinese</h3>
+                    <p id="connected-session-reason">Each result decides the next useful step, so you never need to hunt through separate features.</p>
+                  </div>
+                  <strong id="connected-session-count" class="connected-session-count">Step 1 of 5</strong>
+                </header>
+                <ol id="connected-session-steps" class="connected-session-steps" aria-label="Today’s connected learning steps"></ol>
+                <div class="connected-session-current">
+                  <div>
+                    <small id="connected-session-current-label">CURRENT STEP</small>
+                    <h4 id="connected-session-current-title">Understand today’s target</h4>
+                    <p id="connected-session-current-copy">Start with the activity chosen from your current learning evidence.</p>
+                  </div>
+                  <button id="connected-session-action" class="connected-session-action" type="button">Start guided session</button>
+                </div>
+              </section>
+
               <div class="adaptive-plan-list">
                 <article id="today-plan-focus-card" class="adaptive-mission-card focus-mission">
                   <div class="adaptive-mission-step">
@@ -754,10 +893,29 @@
                   </button>
                 </article>
 
-                <div class="adaptive-alternatives-heading">
-                  <span>NOT WHAT YOU NEED TODAY?</span>
-                  <p>Choose another route. The curriculum stays connected.</p>
-                </div>
+                <section class="learning-coach-brief" aria-labelledby="learning-coach-title">
+                  <header>
+                    <div>
+                      <span>YOUR LEARNING PICTURE</span>
+                      <h3 id="learning-coach-title">What your practice is telling us</h3>
+                    </div>
+                    <strong id="today-learning-confidence">Building a baseline</strong>
+                  </header>
+                  <div id="today-learning-compass" class="today-learning-compass" aria-label="Current skill evidence"></div>
+                  <div class="learning-week-route" aria-label="Personalized learning route">
+                    <article class="current"><small>TODAY</small><strong id="today-week-now">Complete your recommended lesson</strong><span>Use the strongest current signal.</span></article>
+                    <article><small>NEXT SESSION</small><strong id="today-week-next">Repair what needs attention</strong><span>Your result decides what returns.</span></article>
+                    <article><small>THIS WEEK</small><strong id="today-week-later">Advance your HSK path</strong><span>Keep practical Chinese and HSK progress connected.</span></article>
+                  </div>
+                </section>
+
+                <details class="adaptive-alternatives">
+                  <summary><span>Choose a different activity</span><small>Two connected alternatives</small></summary>
+                  <div class="adaptive-alternatives-content">
+                    <div class="adaptive-alternatives-heading">
+                      <span>NOT WHAT YOU NEED TODAY?</span>
+                      <p>Choose another route. The curriculum stays connected.</p>
+                    </div>
 
                 <article id="today-plan-repair-card" class="adaptive-mission-card repair-mission">
                   <div class="adaptive-mission-step">
@@ -802,6 +960,8 @@
                     Start growth
                   </button>
                 </article>
+                  </div>
+                </details>
               </div>
 
               <p id="today-plan-completion-message" class="adaptive-plan-completion" aria-live="polite">
@@ -834,8 +994,8 @@
               <div class="route-preview-art" aria-hidden="true"></div>
               <header>
                 <span>YOUR LEARNING ROUTE</span>
-                <h2 id="village-route-title">The next village gate</h2>
-                <p id="jade-route-copy">Every completed lesson opens another part of the village.</p>
+                <h2 id="village-route-title">Your next milestone</h2>
+                <p id="jade-route-copy">Every completed lesson moves your course forward.</p>
               </header>
 
               <div class="route-preview-nodes" aria-label="Current learning route">
@@ -848,7 +1008,7 @@
                 id="jade-route-progress"
                 class="route-preview-progress"
                 role="progressbar"
-                aria-label="Progress to the next village gate"
+                aria-label="Progress to the next learning milestone"
                 aria-valuemin="0"
                 aria-valuemax="100"
                 aria-valuenow="0"
@@ -1079,6 +1239,9 @@
             <small id="foundation-focus-stage">Stage 1 of 6</small>
             <strong id="foundation-focus-title">Mandarin Foundations</strong>
           </div>
+          <button class="foundation-focus-action ai-coach-open" type="button" data-ai-coach-open>
+            Ask AI
+          </button>
           <button
             id="toggle-foundation-path-btn"
             class="foundation-focus-action"
@@ -1200,7 +1363,7 @@
           <div class="jade-path-world-shade" aria-hidden="true"></div>
           <header>
             <p>YOUR LEARNING PATH</p>
-            <h2 id="jade-path-world-title">Follow the river through every HSK realm</h2>
+            <h2 id="jade-path-world-title">A clear route through every HSK level</h2>
             <span id="path-world-progress-copy">Your next unlocked quest is waiting.</span>
           </header>
           <ol class="jade-route-nodes" aria-label="Learning route preview">
@@ -1336,7 +1499,7 @@
         <section class="content-section" aria-labelledby="units-title">
           <div class="section-heading-row path-heading-row">
             <div>
-              <p class="section-kicker">JADE REALM PATH</p>
+              <p class="section-kicker">COURSE PATH</p>
               <h2 id="units-title">15 mastery stages</h2>
             </div>
             <div class="path-heading-tools">
@@ -1379,9 +1542,15 @@
       </section>
 
       <section id="unit-view" class="app-view hidden" aria-labelledby="unit-title">
-        <button id="back-to-learn-btn" class="text-button back-button" type="button">
-          ← Learning path
-        </button>
+        <nav class="simple-learning-nav" aria-label="Lesson navigation">
+          <button id="back-to-learn-btn" class="simple-back-button" type="button">
+            ← Back
+          </button>
+          <button class="ai-coach-open" type="button" data-ai-coach-open>Ask AI</button>
+          <button id="unit-home-btn" class="simple-home-button" type="button">
+            Home
+          </button>
+        </nav>
 
         <article class="unit-header-card personalized-lesson-brief">
           <div class="personalized-lesson-art" aria-hidden="true">
@@ -1578,7 +1747,7 @@
             <section id="guided-word-check" class="guided-word-check hidden" aria-labelledby="guided-word-check-title">
               <p class="guided-check-kicker">QUICK MEMORY CHECK</p>
               <h3 id="guided-word-check-title">How did that word feel?</h3>
-              <p>Choose honestly. Your answer decides when this word returns for review.</p>
+              <p>Optional: tell us whether this word should return sooner.</p>
               <div class="guided-check-actions">
                 <button id="guided-again-btn" class="guided-check-button again" type="button">
                   <span aria-hidden="true">↻</span>
@@ -1593,6 +1762,14 @@
               </div>
               <p id="guided-check-feedback" class="guided-check-feedback" aria-live="polite"></p>
             </section>
+            <div class="guided-word-navigation">
+              <button id="previous-guided-word-btn" class="button secondary-button" type="button">
+                ← Previous
+              </button>
+              <button id="next-guided-word-btn" class="button primary-button" type="button" disabled>
+                Next word →
+              </button>
+            </div>
           </article>
           <aside id="guided-quest-reward" class="guided-quest-reward hidden" aria-live="polite">
             <span aria-hidden="true">十</span>
@@ -1601,14 +1778,6 @@
               <p>Ten words explored. The checkpoint gate is open.</p>
             </div>
           </aside>
-          <div class="guided-word-navigation">
-            <button id="previous-guided-word-btn" class="button secondary-button" type="button">
-              ← Previous
-            </button>
-            <button id="next-guided-word-btn" class="button primary-button" type="button" disabled>
-              Next word →
-            </button>
-          </div>
         </section>
 
         <section class="content-section" aria-labelledby="unit-words-title">
@@ -1674,7 +1843,7 @@
           <div class="section-heading-row skill-gym-heading">
             <div>
               <p class="section-kicker">CHOOSE YOUR FOCUS</p>
-              <h2 id="skill-gym-title">Six ways to make Chinese usable</h2>
+              <h2 id="skill-gym-title">Choose one practice mode</h2>
             </div>
             <span class="skill-gym-level">Current level · <strong id="practice-level-label">HSK 1</strong></span>
           </div>
@@ -1698,7 +1867,7 @@
                 <span class="skill-card-icon" aria-hidden="true">字</span>
                 <div>
                   <span class="skill-card-type">VOCABULARY</span>
-                  <h3 id="practice-setup-title">Recall words from every direction</h3>
+                  <h3 id="practice-setup-title">Start your next vocabulary set</h3>
                 </div>
                 <span class="skill-card-meta">10 questions</span>
               </div>
@@ -1775,9 +1944,17 @@
                 <li>4 dialogue turns</li>
                 <li>Natural reply coaching</li>
               </ul>
-              <button id="start-conversation-btn" class="button secondary-button" type="button">
-                Start conversation
-              </button>
+              <div class="conversation-entry-actions">
+                <button id="start-conversation-btn" class="button secondary-button" type="button">
+                  Guided roleplay
+                </button>
+                <button id="start-ai-conversation-btn" class="button ai-conversation-button" type="button">
+                  AI conversation
+                </button>
+              </div>
+              <small id="ai-conversation-status" class="ai-conversation-status">
+                Checking the optional conversation partner…
+              </small>
             </article>
 
             <article class="skill-card test-skill" aria-labelledby="test-mode-title">
@@ -2469,14 +2646,16 @@
         class="app-view hidden"
         aria-labelledby="conversation-session-title"
       >
-        <button id="exit-conversation-btn" class="text-button back-button" type="button">
-          ← Exit conversation
-        </button>
+        <nav class="simple-learning-nav" aria-label="Conversation navigation">
+          <button id="exit-conversation-btn" class="simple-back-button" type="button">← Back</button>
+          <button class="ai-coach-open" type="button" data-ai-coach-open>Ask AI</button>
+          <button id="conversation-home-btn" class="simple-home-button" type="button">Home</button>
+        </nav>
 
         <article class="conversation-session-card">
           <div class="conversation-session-heading">
             <div>
-              <p class="section-kicker">GUIDED ROLEPLAY</p>
+              <p id="conversation-mode-kicker" class="section-kicker">GUIDED ROLEPLAY</p>
               <h2 id="conversation-session-title">Conversation lesson</h2>
               <p id="conversation-scenario"></p>
             </div>
@@ -2534,6 +2713,42 @@
             </button>
           </section>
 
+          <section id="ai-conversation-turn" class="conversation-turn ai-conversation-turn hidden" aria-labelledby="ai-conversation-prompt">
+            <div class="conversation-speaker-row">
+              <span id="ai-conversation-speaker">AI partner</span>
+              <button id="ai-conversation-audio-btn" class="conversation-audio-button" type="button">
+                <span aria-hidden="true">🔊</span> Hear partner
+              </button>
+            </div>
+            <h2 id="ai-conversation-prompt"></h2>
+            <p id="ai-conversation-pinyin" class="conversation-pinyin"></p>
+            <p id="ai-conversation-meaning" class="conversation-meaning"></p>
+
+            <label class="ai-conversation-compose" for="ai-conversation-input">
+              <span id="ai-conversation-instruction">Reply in Chinese</span>
+              <textarea
+                id="ai-conversation-input"
+                maxlength="300"
+                rows="3"
+                placeholder="Type your reply in Chinese…"
+              ></textarea>
+              <small><span id="ai-conversation-character-count">0</span>/300 · Your conversation is not saved.</small>
+            </label>
+
+            <div id="ai-conversation-feedback" class="conversation-feedback hidden" role="status" aria-live="polite">
+              <strong id="ai-conversation-feedback-title"></strong>
+              <p id="ai-conversation-correction"></p>
+              <p id="ai-conversation-explanation"></p>
+              <p id="ai-conversation-strength"></p>
+            </div>
+
+            <p id="ai-conversation-error" class="ai-conversation-error hidden" role="alert"></p>
+            <button id="send-ai-conversation-btn" class="button primary-button" type="button">
+              Send reply →
+            </button>
+            <small id="ai-conversation-privacy" class="ai-conversation-privacy"></small>
+          </section>
+
           <section id="conversation-complete" class="conversation-complete hidden">
             <span class="conversation-complete-mark" aria-hidden="true">会</span>
             <p class="section-kicker">ROLEPLAY COMPLETE</p>
@@ -2550,14 +2765,46 @@
             </div>
           </section>
         </article>
+
+        <details id="conversation-coach-rail" class="conversation-coach-rail">
+          <summary>
+            <span aria-hidden="true">龙</span>
+            <div>
+              <strong>Lóng’s coach rail</strong>
+              <small id="conversation-rail-summary">Guided · Turn 1</small>
+            </div>
+            <b aria-hidden="true">+</b>
+          </summary>
+          <div class="conversation-rail-body">
+            <dl>
+              <div><dt>Mode</dt><dd id="conversation-rail-mode">Guided roleplay</dd></div>
+              <div><dt>Level</dt><dd id="conversation-rail-level">HSK 1</dd></div>
+              <div><dt>Progress</dt><dd id="conversation-rail-progress">Turn 1 of 4</dd></div>
+              <div><dt>Replies</dt><dd id="conversation-rail-score">0 natural</dd></div>
+              <div><dt>Provider</dt><dd id="conversation-rail-provider">Curated lesson</dd></div>
+              <div><dt>Your focus</dt><dd id="conversation-rail-focus">Balanced</dd></div>
+            </dl>
+            <p id="conversation-rail-privacy" class="conversation-rail-privacy">
+              This guided lesson does not contact an AI provider.
+            </p>
+            <div class="conversation-rail-actions">
+              <button id="conversation-rail-guided-btn" type="button">Guided</button>
+              <button id="conversation-rail-ai-btn" type="button">AI live</button>
+            </div>
+          </div>
+        </details>
       </section>
 
       <section id="quiz-view" class="app-view hidden" aria-labelledby="quiz-question">
         <article id="quiz-session-shell" class="quiz-session-shell">
           <header class="quiz-session-topbar">
-            <button id="exit-quiz-btn" class="quiz-exit-button" type="button">
-              <span aria-hidden="true">←</span> Exit practice
-            </button>
+            <div class="quiz-session-nav-actions">
+              <button id="exit-quiz-btn" class="quiz-exit-button" type="button">
+                <span aria-hidden="true">←</span> Back
+              </button>
+              <button id="quiz-home-btn" class="quiz-home-button" type="button">Home</button>
+              <button class="quiz-home-button ai-coach-open" type="button" data-ai-coach-open>Ask AI</button>
+            </div>
             <div class="quiz-session-brand">
               <img src="assets/remake/long-dragon-coach.jpg" alt="" decoding="async" />
               <span><small id="quiz-session-brand-label">JADE TRAINING</small><strong id="quiz-session-brand-title">Active recall mission</strong></span>
@@ -2642,6 +2889,15 @@
       </section>
 
       <section id="result-view" class="app-view hidden" aria-labelledby="result-title">
+        <nav class="simple-learning-nav" aria-label="Result navigation">
+          <button id="result-back-btn" class="simple-back-button" type="button">
+            ← Back
+          </button>
+          <button class="ai-coach-open" type="button" data-ai-coach-open>Ask AI</button>
+          <button id="result-home-btn" class="simple-home-button" type="button">
+            Home
+          </button>
+        </nav>
         <article class="result-card">
           <div class="result-celebration-art" aria-hidden="true">
             <img src="assets/remake/lesson-celebration.jpg" alt="" decoding="async" />
@@ -2739,10 +2995,10 @@
                 Review mistakes now
               </button>
               <button id="repeat-practice-btn" class="button primary-button" type="button">
-                Practise again
+                Practice different words
               </button>
               <button id="result-progress-btn" class="button secondary-button" type="button">
-                View progress
+                Continue course →
               </button>
             </div>
           </div>
@@ -2786,6 +3042,53 @@
     </nav>
   </div>
 
+  <dialog id="activity-ai-coach" class="activity-ai-coach" aria-labelledby="activity-ai-title">
+    <form method="dialog" class="activity-ai-coach-shell">
+      <header class="activity-ai-coach-header">
+        <span class="activity-ai-avatar" aria-hidden="true">龙</span>
+        <div>
+          <small id="activity-ai-status">AI LEARNING COACH</small>
+          <h2 id="activity-ai-title">Ask Lóng about this activity</h2>
+        </div>
+        <button id="activity-ai-close" class="activity-ai-close" value="close" aria-label="Close AI coach">×</button>
+      </header>
+
+      <p id="activity-ai-context" class="activity-ai-context"></p>
+      <div id="activity-ai-actions" class="activity-ai-actions" aria-label="AI coaching options">
+        <button type="button" data-ai-coach-request="hint">Give me a hint</button>
+        <button type="button" data-ai-coach-request="explain">Explain this</button>
+        <button type="button" data-ai-coach-request="example">Show an example</button>
+        <button type="button" data-ai-coach-request="memory">Memory trick</button>
+        <button type="button" data-ai-coach-request="next_step">What should I do next?</button>
+      </div>
+
+      <div id="activity-ai-loading" class="activity-ai-loading hidden" role="status">
+        <span aria-hidden="true"></span> Lóng is preparing focused coaching…
+      </div>
+      <p id="activity-ai-error" class="activity-ai-error hidden" role="alert"></p>
+
+      <section id="activity-ai-response" class="activity-ai-response hidden" aria-live="polite">
+        <h3 id="activity-ai-response-title"></h3>
+        <p id="activity-ai-guidance"></p>
+        <article id="activity-ai-example" class="activity-ai-example hidden">
+          <small>NATURAL EXAMPLE</small>
+          <strong id="activity-ai-example-hanzi"></strong>
+          <span id="activity-ai-example-pinyin"></span>
+          <p id="activity-ai-example-translation"></p>
+        </article>
+        <div class="activity-ai-coaching-grid">
+          <article><small>MEMORY CUE</small><p id="activity-ai-memory"></p></article>
+          <article><small>NEXT ACTION</small><p id="activity-ai-next"></p></article>
+        </div>
+      </section>
+
+      <footer class="activity-ai-privacy">
+        <span id="activity-ai-provider">Offline coaching is always available.</span>
+        <small>AI can make mistakes. Verified curriculum answers always take priority.</small>
+      </footer>
+    </form>
+  </dialog>
+
   <noscript>
     <p class="noscript-message">
       Chinese From Zero requires JavaScript. Please enable JavaScript and reload the page.
@@ -2801,6 +3104,8 @@
     <script src="motion.js?v=0.65.2"></script>
     <script src="progress-migration.js?v=0.73.0"></script>
     <script src="adaptive-variety.js?v=0.75.0"></script>
-    <script src="script.js?v=0.75.0"></script>
+    <script src="session-conductor.js?v=0.85.2"></script>
+    <script src="practice-selection.js?v=0.88.0"></script>
+  <script src="script.js?v=0.96.0"></script>
 </body>
 </html>

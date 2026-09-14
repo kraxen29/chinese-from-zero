@@ -7,9 +7,15 @@ const {
 const EDITORIAL_EXAMPLES = require("./data/editorial-examples.json");
 const HSK1_PILOT = require("./data/hsk1-pilot.json");
 const HSK3_PILOT = require("./data/hsk3-pilot.json");
+const HSK3_COMPLETION_EXAMPLES = require("./data/hsk3-completion-examples.json");
+const HSK4_DIRECT_CONTEXT = require("./data/hsk4-direct-context.json");
+const HSK4_6_GAP_EXAMPLES = require("./data/hsk4-6-gap-examples.json");
+const HSK6_LISTEN_COMPLETION = require("./data/hsk6-listen-completion.json");
 const LESSON_ALIGNMENTS = require("./data/lesson-alignments.json");
+const CORPUS_EXAMPLES = require("./data/corpus-examples.json");
 
 const STAGE_ORDER = ["listen", "words", "pattern", "build", "dialogue", "produce"];
+const MIN_BLUEPRINT_ALIGNMENT_SCORE = 16;
 
 function phrase(hanzi, pinyin, meaning) {
   return { hanzi, pinyin, meaning };
@@ -497,6 +503,74 @@ BLUEPRINTS.hsk4 = createBlueprintLibrary(rotate(INTERMEDIATE_PATTERNS, 3));
 BLUEPRINTS.hsk5 = createBlueprintLibrary(ADVANCED_PATTERNS);
 BLUEPRINTS.hsk6 = createBlueprintLibrary(rotate(ADVANCED_PATTERNS, 5));
 
+function buildContextualListenStage(level, unit, lesson) {
+  if (
+    !String(lesson.generatedBy || "").startsWith("level-blueprint") ||
+    !lesson.listen ||
+    !Array.isArray(lesson.listen.phrases)
+  ) {
+    return lesson.listen;
+  }
+
+  const seenSentences = new Set();
+  const contextualPhrases = [];
+
+  (unit.words || []).forEach(function (word) {
+    const wordExample = word.example;
+
+    if (
+      contextualPhrases.length >= 2 ||
+      !wordExample ||
+      !wordExample.hanzi ||
+      !wordExample.pinyin ||
+      !wordExample.meaning ||
+      (wordExample.reviewStatus === "generated-draft" &&
+        !String(wordExample.provenance || "").includes(
+          "HSK 6 listening completion draft"
+        )) ||
+      seenSentences.has(wordExample.hanzi)
+    ) {
+      return;
+    }
+
+    seenSentences.add(wordExample.hanzi);
+    contextualPhrases.push({
+      id:
+        level +
+        "-" +
+        unit.id +
+        "-context-listen-" +
+        (contextualPhrases.length + 1),
+      hanzi: wordExample.hanzi,
+      pinyin: wordExample.pinyin,
+      meaning: wordExample.meaning,
+      listeningFocus:
+        "Listen for “" + word.hanzi + "” in this unit-specific sentence."
+    });
+  });
+
+  const grammarPhraseIndex = (Number(unit.order) - 1) % lesson.listen.phrases.length;
+  const fallbackPhrases = lesson.listen.phrases
+    .slice(grammarPhraseIndex)
+    .concat(lesson.listen.phrases.slice(0, grammarPhraseIndex))
+    .filter(function (item) {
+      return !seenSentences.has(item.hanzi);
+    });
+  const phrases = contextualPhrases.concat(
+    fallbackPhrases.slice(0, 3 - contextualPhrases.length)
+  );
+
+  return {
+    ...lesson.listen,
+    title: "Hear " + unit.title + " in context",
+    instruction:
+      contextualPhrases.length >= 2
+        ? "Listen for two of this unit’s words, then notice today’s grammar relationship in a complete sentence."
+        : "Listen for this unit’s vocabulary, then notice today’s grammar relationship in complete sentences.",
+    phrases
+  };
+}
+
 function addUnitLearningTargets(level, unit, lesson) {
   if (!lesson) {
     return null;
@@ -513,6 +587,7 @@ function addUnitLearningTargets(level, unit, lesson) {
 
   return {
     ...lesson,
+    listen: buildContextualListenStage(level, unit, lesson),
     words: {
       ...lesson.words,
       challengeCount: 3
@@ -568,27 +643,31 @@ function scoreBlueprintForUnit(blueprint, unit) {
     .concat(blueprint.produce.requiredAny || [])
     .concat(...(blueprint.produce.requiredGroups || []));
   let score = 0;
+  let topicMatches = 0;
 
   (unit.words || []).forEach(function (word) {
     if (exactMarkers.includes(word.hanzi)) {
-      score += 18;
+      score += 24;
     } else if (word.hanzi.length > 1 && blueprintText.includes(word.hanzi)) {
-      score += 5;
+      score += 8;
     }
   });
 
   unitTokens.forEach(function (token) {
     if (blueprintTokens.has(token)) {
-      score += 1;
+      topicMatches += 1;
     }
   });
+
+  score += Math.min(topicMatches, 3);
 
   return score;
 }
 
-function selectBlueprintForUnit(level, unit) {
+function selectBlueprintForUnit(level, unit, options = {}) {
   const blueprints = BLUEPRINTS[level];
   const fallbackIndex = (Number(unit.order) - 1) % blueprints.length;
+  const excludedBlueprints = new Set(options.excludedBlueprints || []);
   const editorialAlignment =
     LESSON_ALIGNMENTS &&
     LESSON_ALIGNMENTS.alignments &&
@@ -599,13 +678,17 @@ function selectBlueprintForUnit(level, unit) {
       })
     : -1;
 
-  if (editorialIndex >= 0) {
+  if (
+    editorialIndex >= 0 &&
+    !excludedBlueprints.has(blueprints[editorialIndex].key)
+  ) {
     return {
       blueprint: blueprints[editorialIndex],
       index: editorialIndex,
       score: 100,
       distance: 0,
       editorial: true,
+      method: "editorial-unit-alignment",
       rationale: editorialAlignment.reason
     };
   }
@@ -624,16 +707,54 @@ function selectBlueprintForUnit(level, unit) {
     return right.score - left.score || left.distance - right.distance;
   });
 
-  return scored[0];
+  const stronglyAligned = scored.find(function (candidate) {
+    return (
+      candidate.score >= MIN_BLUEPRINT_ALIGNMENT_SCORE &&
+      !excludedBlueprints.has(candidate.blueprint.key)
+    );
+  });
+
+  if (stronglyAligned) {
+    return {
+      ...stronglyAligned,
+      editorial: false,
+      method: "unit-vocabulary-and-topic",
+      rationale:
+        "Selected from explicit vocabulary found in the pattern examples or required structure."
+    };
+  }
+
+  let balancedCandidate;
+  for (let offset = 0; offset < blueprints.length; offset += 1) {
+    const candidateIndex = (fallbackIndex + offset) % blueprints.length;
+    const candidate = scored.find(function (item) {
+      return item.index === candidateIndex;
+    });
+
+    if (candidate && !excludedBlueprints.has(candidate.blueprint.key)) {
+      balancedCandidate = candidate;
+      break;
+    }
+  }
+
+  return {
+    ...balancedCandidate,
+    editorial: false,
+    method: "balanced-level-rotation",
+    rationale:
+      editorialIndex >= 0
+        ? "The editorial suggestion matched the previous lesson, so the balanced level rotation prevents immediate repetition."
+        : "No strong unit-specific grammar match was found, so the level pattern rotation preserves variety."
+  };
 }
 
-function createGeneratedLesson(level, unit) {
+function createGeneratedLesson(level, unit, selectionOptions) {
   const blueprints = BLUEPRINTS[level];
   if (!blueprints || !blueprints.length) {
     return unit.lesson || null;
   }
 
-  const selection = selectBlueprintForUnit(level, unit);
+  const selection = selectBlueprintForUnit(level, unit, selectionOptions);
   const blueprint = selection.blueprint;
   const activityPrefix = level + "-" + unit.id + "-" + blueprint.key;
 
@@ -642,12 +763,7 @@ function createGeneratedLesson(level, unit) {
     generatedBy: "level-blueprint-2",
     blueprint: blueprint.key,
     alignment: {
-      method:
-        selection.editorial
-          ? "editorial-unit-alignment"
-          : selection.score >= 5
-          ? "unit-vocabulary-and-topic"
-          : "balanced-level-rotation",
+      method: selection.method,
       evidenceScore: selection.score,
       unitTitle: unit.title,
       rationale: selection.rationale || ""
@@ -913,6 +1029,26 @@ function attachContextualVocabularyExamples(unit, lesson, knownForms) {
         EDITORIAL_EXAMPLES &&
         EDITORIAL_EXAMPLES.examples &&
         EDITORIAL_EXAMPLES.examples[word.id];
+      const corpusExample =
+        CORPUS_EXAMPLES &&
+        CORPUS_EXAMPLES.examples &&
+        CORPUS_EXAMPLES.examples[word.id];
+      const hsk3CompletionExample =
+        HSK3_COMPLETION_EXAMPLES &&
+        HSK3_COMPLETION_EXAMPLES.examples &&
+        HSK3_COMPLETION_EXAMPLES.examples[word.id];
+      const hsk4DirectContext =
+        HSK4_DIRECT_CONTEXT &&
+        HSK4_DIRECT_CONTEXT.examples &&
+        HSK4_DIRECT_CONTEXT.examples[word.id];
+      const hsk46GapExample =
+        HSK4_6_GAP_EXAMPLES &&
+        HSK4_6_GAP_EXAMPLES.examples &&
+        HSK4_6_GAP_EXAMPLES.examples[word.id];
+      const hsk6ListenExample =
+        HSK6_LISTEN_COMPLETION &&
+        HSK6_LISTEN_COMPLETION.examples &&
+        HSK6_LISTEN_COMPLETION.examples[word.id];
 
       if (
         word.example &&
@@ -939,6 +1075,66 @@ function attachContextualVocabularyExamples(unit, lesson, knownForms) {
               EDITORIAL_EXAMPLES.provenance || "CFZ editorial example",
             reviewStatus:
               EDITORIAL_EXAMPLES.reviewStatus || "editorial"
+          }
+        };
+      }
+
+      if (hsk3CompletionExample) {
+        return {
+          ...word,
+          example: {
+            ...hsk3CompletionExample,
+            provenance: HSK3_COMPLETION_EXAMPLES.provenance,
+            reviewStatus: HSK3_COMPLETION_EXAMPLES.reviewStatus
+          }
+        };
+      }
+
+      if (hsk4DirectContext) {
+        return {
+          ...word,
+          example: {
+            ...hsk4DirectContext,
+            provenance: HSK4_DIRECT_CONTEXT.provenance,
+            reviewStatus: HSK4_DIRECT_CONTEXT.reviewStatus
+          }
+        };
+      }
+
+      if (corpusExample) {
+        return {
+          ...word,
+          example: {
+            hanzi: corpusExample.hanzi,
+            pinyin: corpusExample.pinyin,
+            meaning: corpusExample.meaning,
+            attribution: corpusExample.attribution,
+            provenance:
+              CORPUS_EXAMPLES.provenance || "Tatoeba corpus example",
+            reviewStatus:
+              CORPUS_EXAMPLES.reviewStatus || "corpus-draft"
+          }
+        };
+      }
+
+      if (hsk6ListenExample) {
+        return {
+          ...word,
+          example: {
+            ...hsk6ListenExample,
+            provenance: HSK6_LISTEN_COMPLETION.provenance,
+            reviewStatus: HSK6_LISTEN_COMPLETION.reviewStatus
+          }
+        };
+      }
+
+      if (hsk46GapExample) {
+        return {
+          ...word,
+          example: {
+            ...hsk46GapExample,
+            provenance: HSK4_6_GAP_EXAMPLES.provenance,
+            reviewStatus: HSK4_6_GAP_EXAMPLES.reviewStatus
           }
         };
       }
@@ -996,6 +1192,10 @@ function applyEditorialPilot(level, unit) {
     contentVersion: pilotSource.version,
     reviewStatus: pilotSource.reviewStatus,
     provenance: pilotSource.provenance,
+    contentReview: pilot.contentReview || unit.contentReview || null,
+    exampleReviews: Array.isArray(pilot.exampleReviews)
+      ? pilot.exampleReviews
+      : unit.exampleReviews || [],
     words: (unit.words || []).map(function (word) {
       const editorialWord = pilot.words && pilot.words[word.id];
 
@@ -1030,24 +1230,84 @@ function applyEditorialPilot(level, unit) {
   };
 }
 
+function normalizeMeaning(value) {
+  return String(value || "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[^a-z0-9\u3400-\u9fff]/gu, "");
+}
+
+function attachMeaningContrastNotes(units) {
+  const groups = new Map();
+
+  (units || []).forEach(function (unit) {
+    (unit.words || []).forEach(function (word) {
+      const key = normalizeMeaning(word.meaning);
+      if (!groups.has(key)) {
+        groups.set(key, []);
+      }
+      groups.get(key).push(word);
+    });
+  });
+
+  return (units || []).map(function (unit) {
+    return {
+      ...unit,
+      words: (unit.words || []).map(function (word) {
+        const peers = (groups.get(normalizeMeaning(word.meaning)) || []).filter(
+          function (candidate) {
+            return candidate.id !== word.id;
+          }
+        );
+
+        if (!peers.length || word.confusedWith) {
+          return word;
+        }
+
+        return {
+          ...word,
+          confusedWith:
+            "Compare with " +
+            peers
+              .map(function (peer) {
+                return peer.hanzi + " (" + peer.pinyin + ")";
+              })
+              .join(" / ") +
+            ". These words share a broad English gloss but are not interchangeable in every context."
+        };
+      })
+    };
+  });
+}
+
 function enrichCurriculum(level, curriculum) {
   if (!curriculum || !Array.isArray(curriculum.units)) {
     return curriculum;
   }
 
   const knownForms = createKnownVocabularyForms(curriculum.units);
+  const contrastedUnits = attachMeaningContrastNotes(curriculum.units);
+
+  let previousGeneratedBlueprint = "";
 
   return {
     ...curriculum,
-    units: curriculum.units.map(function (unit) {
+    units: contrastedUnits.map(function (unit) {
       const enhancedUnit = createThemedUnitCopy(
         applyEditorialPilot(level, unit)
       );
       const lesson =
         enhancedUnit.lesson ||
         (BLUEPRINTS[level]
-          ? createGeneratedLesson(level, enhancedUnit)
+          ? createGeneratedLesson(level, enhancedUnit, {
+              excludedBlueprints: previousGeneratedBlueprint
+                ? [previousGeneratedBlueprint]
+                : []
+            })
           : null);
+      previousGeneratedBlueprint = lesson && lesson.blueprint
+        ? lesson.blueprint
+        : "";
       const contextualUnit = attachContextualVocabularyExamples(
         enhancedUnit,
         lesson,

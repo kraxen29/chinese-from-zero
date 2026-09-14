@@ -1,0 +1,388 @@
+/* Version 0.81.0 — HSK 1 Unit 2 People and Family reference experience */
+.ui-v78 .gold-lesson.gold-people-unit {
+  --people-red: #b44f3b;
+  --people-red-dark: #783328;
+  --people-gold: #e8bd5c;
+  --people-cream: #fff8e8;
+  background:
+    radial-gradient(circle at 90% 5%, rgba(232, 189, 92, 0.42), transparent 24%),
+    radial-gradient(circle at 7% 74%, rgba(202, 105, 76, 0.16), transparent 28%),
+    linear-gradient(150deg, #fffaf0 0%, #f7efe0 56%, #f3ead7 100%);
+}
+
+.ui-v78 .gold-lesson.gold-people-unit::before {
+  background: linear-gradient(90deg, #8d392f, #d87950 34%, #e8bd5c 67%, #177b59);
+}
+
+.ui-v78 .gold-people-unit .gold-lesson-seal {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.2), transparent 45%),
+    linear-gradient(145deg, #ca644a, #8a392e);
+  box-shadow: 0 7px 0 #6d2d26, 0 15px 30px rgba(120, 51, 40, 0.22);
+}
+
+.ui-v78 .gold-people-unit .gold-lesson-progress span {
+  background: linear-gradient(90deg, #b44f3b, #e2985f 42%, #e8bd5c 72%, #2a9e72);
+}
+
+.ui-v78 .gold-people-intro {
+  display: grid;
+  padding: 4px 3px 18px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: end;
+}
+
+.ui-v78 .gold-people-intro small,
+.ui-v78 .gold-people-map > small,
+.ui-v78 .gold-people-targets > small,
+.ui-v78 .gold-person-choice > small {
+  color: var(--people-red-dark);
+  font-size: 0.67rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.ui-v78 .gold-people-intro h3 {
+  margin: 5px 0 7px;
+  color: var(--gold-ink);
+  font-size: clamp(1.35rem, 2.7vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.ui-v78 .gold-people-intro p {
+  max-width: 680px;
+  margin: 0;
+  color: #6b7067;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.ui-v78 .gold-people-intro > strong {
+  padding: 9px 12px;
+  border: 1px solid rgba(180, 79, 59, 0.18);
+  border-radius: 999px;
+  color: var(--people-red-dark);
+  background: rgba(255, 248, 232, 0.88);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.ui-v78 .gold-people-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 12px;
+}
+
+.ui-v78 .gold-people-map,
+.ui-v78 .gold-people-targets {
+  padding: 16px;
+  border: 1px solid rgba(157, 81, 56, 0.14);
+  border-radius: 22px;
+  background: rgba(255, 251, 240, 0.88);
+  box-shadow: 0 12px 26px rgba(91, 58, 40, 0.07);
+}
+
+.ui-v78 .gold-people-map > div,
+.ui-v78 .gold-people-targets > div {
+  display: grid;
+  margin-top: 11px;
+  gap: 8px;
+}
+
+.ui-v78 .gold-people-map button,
+.ui-v78 .gold-people-targets button {
+  display: grid;
+  width: 100%;
+  min-height: 80px;
+  padding: 11px;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 11px;
+  align-items: center;
+  border: 1px solid rgba(115, 77, 55, 0.13);
+  border-radius: 17px;
+  color: var(--gold-ink);
+  background: rgba(255, 255, 255, 0.83);
+  box-shadow: 0 4px 12px rgba(72, 55, 37, 0.04);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.ui-v78 .gold-people-targets button {
+  grid-template-columns: 48px minmax(0, 1fr);
+}
+
+.ui-v78 .gold-people-map button:hover,
+.ui-v78 .gold-people-targets button:hover {
+  border-color: rgba(180, 79, 59, 0.42);
+  box-shadow: 0 8px 20px rgba(120, 51, 40, 0.1);
+  transform: translateY(-1px);
+}
+
+.ui-v78 .gold-people-map button.selected,
+.ui-v78 .gold-people-targets button.selected {
+  border-color: var(--people-red);
+  background: #fff1e6;
+  box-shadow: 0 0 0 3px rgba(180, 79, 59, 0.11);
+}
+
+.ui-v78 .gold-people-map button.matched,
+.ui-v78 .gold-people-targets button.matched {
+  border-color: rgba(24, 132, 93, 0.36);
+  background: #edf7dd;
+  opacity: 1;
+}
+
+.ui-v78 .gold-people-map button > span,
+.ui-v78 .gold-people-targets button > span,
+.ui-v78 .gold-person-choice button > span {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 3px double rgba(126, 70, 47, 0.22);
+  border-radius: 50%;
+  color: var(--people-red-dark);
+  background: linear-gradient(145deg, #fff2cf, #efcf88);
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.ui-v78 .gold-people-map button small,
+.ui-v78 .gold-people-targets button small {
+  display: block;
+  color: var(--people-red);
+  font-size: 0.59rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.ui-v78 .gold-people-map button strong,
+.ui-v78 .gold-people-targets button strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--gold-ink);
+  font-size: 0.94rem;
+}
+
+.ui-v78 .gold-people-map button p {
+  margin: 4px 0 0;
+  color: #6d776e;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.ui-v78 .gold-people-map button > b {
+  color: var(--people-red);
+  font-size: 1rem;
+}
+
+.ui-v78 .gold-people-targets button em {
+  display: block;
+  margin: 3px 0;
+  color: #688078;
+  font-size: 0.72rem;
+  font-style: normal;
+}
+
+.ui-v78 .gold-people-formula {
+  display: grid;
+  margin-top: 12px;
+  padding: 13px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.7fr) auto minmax(0, 1.35fr);
+  gap: 8px;
+  align-items: center;
+  border: 1px solid rgba(180, 79, 59, 0.13);
+  border-radius: 18px;
+  background: linear-gradient(120deg, #fff1df, #f8f3dc);
+}
+
+.ui-v78 .gold-people-formula > span {
+  display: grid;
+  min-height: 72px;
+  padding: 9px;
+  align-content: center;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.72);
+  text-align: center;
+}
+
+.ui-v78 .gold-people-formula > span small {
+  color: var(--people-red);
+  font-weight: 900;
+}
+
+.ui-v78 .gold-people-formula > span strong {
+  color: var(--gold-ink);
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 1rem;
+}
+
+.ui-v78 .gold-people-formula > span em {
+  color: #748078;
+  font-size: 0.64rem;
+  font-style: normal;
+}
+
+.ui-v78 .gold-people-formula > b {
+  color: #a25e43;
+}
+
+.ui-v78 .gold-people-notes {
+  display: grid;
+  margin-top: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.ui-v78 .gold-people-notes article {
+  padding: 13px 14px;
+  border: 1px solid rgba(25, 118, 84, 0.13);
+  border-radius: 15px;
+  background: #f1f6e5;
+}
+
+.ui-v78 .gold-people-notes strong {
+  color: var(--gold-ink);
+  font-size: 0.82rem;
+}
+
+.ui-v78 .gold-people-notes p {
+  margin: 4px 0;
+  color: #69776f;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.ui-v78 .gold-people-notes small {
+  color: #177b59;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-weight: 900;
+}
+
+.ui-v78 .gold-people-feedback {
+  margin: 11px 0 0;
+  padding: 11px 13px;
+  border-radius: 14px;
+  color: var(--people-red-dark);
+  background: #fff0df;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.ui-v78 .gold-person-choice {
+  margin: 0 0 14px;
+  padding: 15px;
+  border: 1px solid rgba(180, 79, 59, 0.15);
+  border-radius: 19px;
+  background: linear-gradient(130deg, #fff6e8, #f7f3dd);
+}
+
+.ui-v78 .gold-person-choice > div {
+  display: grid;
+  margin-top: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ui-v78 .gold-person-choice button {
+  display: grid;
+  min-height: 70px;
+  padding: 9px;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  border: 1px solid rgba(117, 74, 50, 0.14);
+  border-radius: 15px;
+  color: var(--gold-ink);
+  background: rgba(255, 255, 255, 0.82);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ui-v78 .gold-person-choice button > span {
+  width: 42px;
+  height: 42px;
+  font-size: 1rem;
+}
+
+.ui-v78 .gold-person-choice button strong,
+.ui-v78 .gold-person-choice button small {
+  display: block;
+}
+
+.ui-v78 .gold-person-choice button strong {
+  font-size: 0.8rem;
+}
+
+.ui-v78 .gold-person-choice button small {
+  margin-top: 3px;
+  color: #65746c;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 0.72rem;
+}
+
+.ui-v78 .gold-person-choice > p {
+  margin: 9px 0 0;
+  color: #70786f;
+  font-size: 0.69rem;
+  line-height: 1.45;
+}
+
+.ui-v78 .gold-people-unit .gold-unit-result-score {
+  border-color: #f5d998;
+  background:
+    radial-gradient(circle at 36% 24%, rgba(255, 255, 255, 0.24), transparent 27%),
+    linear-gradient(145deg, #c7664d, #8a392e);
+  box-shadow: 0 10px 0 #6d2d26, 0 18px 34px rgba(120, 51, 40, 0.22);
+}
+
+.ui-v78 .gold-people-unit .gold-unit-evidence article > span,
+.ui-v78 .gold-people-unit .gold-result-next > span {
+  color: var(--people-red-dark);
+  background: #f3d88d;
+}
+
+@media (max-width: 760px) {
+  .ui-v78 .gold-people-workspace,
+  .ui-v78 .gold-people-notes {
+    grid-template-columns: 1fr;
+  }
+
+  .ui-v78 .gold-people-formula {
+    grid-template-columns: 1fr;
+  }
+
+  .ui-v78 .gold-people-formula > b {
+    transform: rotate(90deg);
+    text-align: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .ui-v78 .gold-people-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .ui-v78 .gold-people-intro > strong {
+    justify-self: start;
+  }
+
+  .ui-v78 .gold-person-choice > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-v78 .gold-people-map button,
+  .ui-v78 .gold-people-targets button,
+  .ui-v78 .gold-person-choice button {
+    transition: none !important;
+  }
+}

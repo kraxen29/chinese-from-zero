@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "reviewStatus": "generated-draft",
+  "provenance": "Chinese From Zero HSK 3 contextual completion draft; requires qualified-teacher review",
+  "examples": {
+    "hsk3-369": {
+      "hanzi": "医生说他的身体没问题，我们都放心了。",
+      "pinyin": "Yīshēng shuō tā de shēntǐ méi wèntí, wǒmen dōu fàngxīn le.",
+      "meaning": "The doctor said there was nothing wrong with him, so we were all relieved."
+    },
+    "hsk3-372": {
+      "hanzi": "考试以前，我每天晚上复习两个小时。",
+      "pinyin": "Kǎoshì yǐqián, wǒ měitiān wǎnshang fùxí liǎng ge xiǎoshí.",
+      "meaning": "Before the exam, I review for two hours every evening."
+    },
+    "hsk3-388": {
+      "hanzi": "这本书是关于中国历史的。",
+      "pinyin": "Zhè běn shū shì guānyú Zhōngguó lìshǐ de.",
+      "meaning": "This book is about Chinese history."
+    },
+    "hsk3-403": {
+      "hanzi": "这里的学习环境很安静。",
+      "pinyin": "Zhèlǐ de xuéxí huánjìng hěn ānjìng.",
+      "meaning": "The study environment here is very quiet."
+    },
+    "hsk3-408": {
+      "hanzi": "我们坐地铁或者坐公共汽车去。",
+      "pinyin": "Wǒmen zuò dìtiě huòzhě zuò gōnggòng qìchē qù.",
+      "meaning": "We can go by subway or by bus."
+    },
+    "hsk3-414": {
+      "hanzi": "出门以前，请检查一下门窗。",
+      "pinyin": "Chūmén yǐqián, qǐng jiǎnchá yíxià ménchuāng.",
+      "meaning": "Before going out, please check the doors and windows."
+    },
+    "hsk3-431": {
+      "hanzi": "我每天上班都经过那家银行。",
+      "pinyin": "Wǒ měitiān shàngbān dōu jīngguò nà jiā yínháng.",
+      "meaning": "I pass that bank every day on my way to work."
+    },
+    "hsk3-453": {
+      "hanzi": "门口停着一辆出租车。",
+      "pinyin": "Ménkǒu tíngzhe yí liàng chūzūchē.",
+      "meaning": "A taxi is parked by the entrance."
+    },
+    "hsk3-464": {
+      "hanzi": "这个游泳池长五十米。",
+      "pinyin": "Zhè ge yóuyǒngchí cháng wǔshí mǐ.",
+      "meaning": "This swimming pool is fifty metres long."
+    },
+    "hsk3-466": {
+      "hanzi": "你明白我的意思吗？",
+      "pinyin": "Nǐ míngbai wǒ de yìsi ma?",
+      "meaning": "Do you understand what I mean?"
+    },
+    "hsk3-493": {
+      "hanzi": "新同事对大家很热情。",
+      "pinyin": "Xīn tóngshì duì dàjiā hěn rèqíng.",
+      "meaning": "The new colleague is very friendly toward everyone."
+    },
+    "hsk3-495": {
+      "hanzi": "她每天都认真地练习汉语。",
+      "pinyin": "Tā měitiān dōu rènzhēn de liànxí Hànyǔ.",
+      "meaning": "She practises Chinese diligently every day."
+    },
+    "hsk3-497": {
+      "hanzi": "如果明天下雨，我们就不去公园了。",
+      "pinyin": "Rúguǒ míngtiān xiàyǔ, wǒmen jiù bù qù gōngyuán le.",
+      "meaning": "If it rains tomorrow, we will not go to the park."
+    },
+    "hsk3-511": {
+      "hanzi": "他的汉语水平提高得很快。",
+      "pinyin": "Tā de Hànyǔ shuǐpíng tígāo de hěn kuài.",
+      "meaning": "His Chinese level is improving quickly."
+    },
+    "hsk3-520": {
+      "hanzi": "我和同事一起吃午饭。",
+      "pinyin": "Wǒ hé tóngshì yìqǐ chī wǔfàn.",
+      "meaning": "I eat lunch with my colleague."
+    },
+    "hsk3-536": {
+      "hanzi": "请问，洗手间在哪儿？",
+      "pinyin": "Qǐngwèn, xǐshǒujiān zài nǎr?",
+      "meaning": "Excuse me, where is the restroom?"
+    },
+    "hsk3-539": {
+      "hanzi": "你先休息一下，然后再工作。",
+      "pinyin": "Nǐ xiān xiūxi yíxià, ránhòu zài gōngzuò.",
+      "meaning": "Rest for a while first, and then continue working."
+    },
+    "hsk3-550": {
+      "hanzi": "动物园里有两只大熊猫。",
+      "pinyin": "Dòngwùyuán lǐ yǒu liǎng zhī dà xióngmāo.",
+      "meaning": "There are two giant pandas in the zoo."
+    },
+    "hsk3-573": {
+      "hanzi": "这本书二十五元。",
+      "pinyin": "Zhè běn shū èrshíwǔ yuán.",
+      "meaning": "This book costs twenty-five yuan."
+    },
+    "hsk3-558": {
+      "hanzi": "我们班一共有二十个学生。",
+      "pinyin": "Wǒmen bān yígòng yǒu èrshí ge xuésheng.",
+      "meaning": "There are twenty students in our class altogether."
+    },
+    "hsk3-578": {
+      "hanzi": "请给我两张火车票。",
+      "pinyin": "Qǐng gěi wǒ liǎng zhāng huǒchēpiào.",
+      "meaning": "Please give me two train tickets."
+    },
+    "hsk3-585": {
+      "hanzi": "只有多练习，才会说得更好。",
+      "pinyin": "Zhǐyǒu duō liànxí, cái huì shuō de gèng hǎo.",
+      "meaning": "Only by practising more will you speak better."
+    },
+    "hsk3-572": {
+      "hanzi": "我在火车站遇到了一个老朋友。",
+      "pinyin": "Wǒ zài huǒchēzhàn yùdào le yí ge lǎo péngyou.",
+      "meaning": "I ran into an old friend at the railway station."
+    },
+    "hsk3-586": {
+      "hanzi": "银行在超市和医院中间。",
+      "pinyin": "Yínháng zài chāoshì hé yīyuàn zhōngjiān.",
+      "meaning": "The bank is between the supermarket and the hospital."
+    }
+  }
+}

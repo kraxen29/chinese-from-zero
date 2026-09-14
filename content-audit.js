@@ -24,6 +24,8 @@ let repeatedMeaningGroups = 0;
 let alignedGeneratedLessons = 0;
 let editorialAlignedLessons = 0;
 let rotationFallbackLessons = 0;
+let enrichedExampleCount = 0;
+const enrichedExampleSentences = new Set();
 
 Object.entries(expectedLevels).forEach(function ([levelId, expected]) {
   const curriculum = readJson(path.join(dataRoot, levelId + ".json"));
@@ -94,9 +96,49 @@ Object.entries(expectedLevels).forEach(function ([levelId, expected]) {
   totalUnits += units.length;
 });
 
+const corpusExamples = readJson(path.join(dataRoot, "corpus-examples.json"));
+const corpusExampleEntries = Object.entries(corpusExamples.examples || {});
+const corpusSentences = new Set();
+
+assert(
+  corpusExamples.reviewStatus === "corpus-draft" &&
+    corpusExampleEntries.length >= 2000,
+  "The attributed corpus should provide at least 2,000 draft HSK 3–6 examples"
+);
+
+corpusExampleEntries.forEach(function ([wordId, example]) {
+  const word = globalWordsById.get(wordId);
+  const headword = word
+    ? String(word.hanzi).replace(/[（(][^）)]*[）)]/gu, "")
+    : "";
+
+  assert(word, "Corpus example references an unknown word ID: " + wordId);
+  assert(
+    /^hsk[3-6]-/u.test(wordId),
+    wordId + " should not replace the fully authored HSK 1–2 examples"
+  );
+  assert(
+    isUsefulString(example.hanzi) &&
+      isUsefulString(example.pinyin) &&
+      isUsefulString(example.meaning) &&
+      isUsefulString(example.attribution) &&
+      example.attribution.includes("tatoeba.org") &&
+      example.hanzi.includes(headword),
+    wordId + " has an incomplete, unattributed, or mismatched corpus example"
+  );
+  assert(
+    !corpusSentences.has(example.hanzi),
+    "Corpus sentence is assigned to more than one word: " + example.hanzi
+  );
+  corpusSentences.add(example.hanzi);
+});
+
 const hsk1Curriculum = readJson(path.join(dataRoot, "hsk1.json"));
 const goldLessonUnits = (hsk1Curriculum.units || []).filter(function (unit) {
-  return unit.lesson && unit.lesson.version === "gold-standard-1";
+  return (
+    unit.lesson &&
+    ["gold-standard-1", "gold-standard-2"].includes(unit.lesson.version)
+  );
 });
 const goldStageOrder = ["listen", "words", "pattern", "build", "dialogue", "produce"];
 const goldLessonActivityIds = new Set();
@@ -670,6 +712,38 @@ generatedLessonCurricula.forEach(function ({ levelId, curriculum }) {
       );
     })
   );
+  const reusableLessons = lessons.filter(function (unit) {
+    return isUsefulString(unit.lesson.blueprint);
+  });
+  const blueprintCounts = new Map();
+  let previousBlueprint = "";
+  let contextualListenUnits = 0;
+
+  reusableLessons.forEach(function (unit) {
+    const blueprint = unit.lesson.blueprint;
+    const contextualPhrases = unit.lesson.listen.phrases.filter(function (phrase) {
+      return String(phrase.id || "").includes("context-listen");
+    });
+
+    blueprintCounts.set(blueprint, (blueprintCounts.get(blueprint) || 0) + 1);
+    assert(
+      blueprint !== previousBlueprint,
+      levelLabel + " repeats the " + blueprint + " blueprint in adjacent units"
+    );
+    previousBlueprint = blueprint;
+    contextualListenUnits += Number(contextualPhrases.length > 0);
+  });
+
+  const mostUsedBlueprint = Math.max(0, ...blueprintCounts.values());
+  assert(
+    mostUsedBlueprint <= Math.ceil(reusableLessons.length * 0.25),
+    levelLabel + " overuses one grammar blueprint in more than 25% of lessons"
+  );
+  assert(
+    contextualListenUnits >=
+      Math.floor(reusableLessons.length * (levelId === "hsk6" ? 0.9 : 0.95)),
+    levelLabel + " should give almost every generated lesson a unit-specific listening example"
+  );
 
   assert(
     lessons.length === expectedUnitCount,
@@ -924,9 +998,12 @@ assert(
 );
 
 assert(
-  alignedGeneratedLessons + editorialAlignedLessons === 464 &&
-    rotationFallbackLessons === 0,
-  "Every generated HSK 3-6 lesson should have evidence or an explicit editorial alignment"
+  alignedGeneratedLessons +
+      editorialAlignedLessons +
+      rotationFallbackLessons ===
+      464 &&
+    rotationFallbackLessons > 0,
+  "Every generated HSK 3-6 lesson should use evidence, editorial alignment, or an explicit balanced rotation"
 );
 
 Object.keys(expectedLevels).forEach(function (levelId) {
@@ -954,6 +1031,23 @@ Object.keys(expectedLevels).forEach(function (levelId) {
       " should connect every lesson to its own ten vocabulary targets"
   );
 
+  const enrichedWords = (enrichedCurriculum.units || []).flatMap(function (unit) {
+    return unit.words || [];
+  });
+  const completeExamples = enrichedWords.filter(function (word) {
+    return (
+      word.example &&
+      isUsefulString(word.example.hanzi) &&
+      isUsefulString(word.example.pinyin) &&
+      isUsefulString(word.example.meaning)
+    );
+  });
+
+  enrichedExampleCount += completeExamples.length;
+  completeExamples.forEach(function (word) {
+    enrichedExampleSentences.add(word.example.hanzi);
+  });
+
   if (["hsk1", "hsk2"].includes(levelId)) {
     const wordsWithoutExamples = (enrichedCurriculum.units || [])
       .flatMap(function (unit) {
@@ -976,8 +1070,28 @@ Object.keys(expectedLevels).forEach(function (levelId) {
       levelId.toUpperCase() +
         " should provide a complete editorial example for every word"
     );
+  } else {
+    const minimumCoverage = {
+      hsk3: 1,
+      hsk4: 1,
+      hsk5: 1,
+      hsk6: 1
+    }[levelId];
+
+    assert(
+      completeExamples.length >= Math.floor(enrichedWords.length * minimumCoverage),
+      levelId.toUpperCase() +
+        " contextual example coverage fell below " +
+        Math.round(minimumCoverage * 100) +
+        "%"
+    );
   }
 });
+
+assert(
+  enrichedExampleCount >= 2300 && enrichedExampleSentences.size >= 2200,
+  "The runtime curriculum should provide at least 2,300 examples with 2,200 distinct sentences"
+);
 
 const grammar = readJson(path.join(dataRoot, "grammar.json"));
 const grammarBands = Array.isArray(grammar.bands) ? grammar.bands : [];
@@ -1320,7 +1434,7 @@ if (failures.length) {
   );
   console.log(
     repeatedMeaningGroups +
-      " repeated meaning groups are present; quiz options are normalized and nearby unit words are prioritized as distractors."
+      " repeated meaning groups are present; same-gloss quiz distractors are suppressed and contrast notes are attached."
   );
 }
 

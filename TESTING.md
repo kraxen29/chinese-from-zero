@@ -1,5 +1,387 @@
 # Chinese From Zero — HSK 1–6 and Grammar Testing
 
+## Version 0.96.0 competitive Home checks
+
+| ID | Action | Expected result |
+| --- | --- | --- |
+| V96-01 | Open Home as a returning learner. | The hero greets the learner without repeating the selected HSK level. |
+| V96-02 | Inspect the recommendation. | It names the exact lesson count and explored-word count; the bar represents completed course lessons. |
+| V96-03 | Create a due review or complete practice. | Lóng shows a real review or skill insight without replacing the one next-lesson CTA. |
+| V96-04 | Open Home at 1671 × 900 and 390 × 844. | The lighter momentum cards and slim desktop rail remain readable with no horizontal overflow. |
+
+## Version 0.95.0 premium Home checks
+
+| ID | Action | Expected result |
+| --- | --- | --- |
+| V95-01 | Open Home on a wide desktop. | The hero shows course identity, three live status signals, and one Lóng coach insight without adding extra CTAs. |
+| V95-02 | Inspect the recommendation area. | Continue learning is the only primary action; lesson progress and momentum are read-only evidence. |
+| V95-03 | Complete lessons, explore words, or add reviews. | The existing Home metrics update inside the redesigned dashboard. |
+| V95-04 | Resize Home to 390 x 844. | Hero, coach, status signals, lesson card, and momentum remain readable with no horizontal overflow. |
+
+## Version 0.94.0 professional interface checks
+
+| ID | Action | Expected result |
+| --- | --- | --- |
+| V94-01 | Open Home on desktop. | The greeting and next-lesson recommendation fit comfortably within the first viewport without billboard-sized typography. |
+| V94-02 | Continue an HSK lesson. | Back, Ask AI, and Home appear in a compact utility row that does not cover lesson content. |
+| V94-03 | Inspect every HSK lesson stage. | Headings and instructions use the available width; no text is squeezed into the former seal column. |
+| V94-04 | Resize to 390 x 844. | Navigation remains usable, the mission CTA becomes full width, and there is no horizontal overflow. |
+
+## Version 0.93.0 activity AI checks
+
+| ID | Test | Expected result |
+|---|---|---|
+| V93-01 | Open AI coach in a unit or foundation lesson. | The panel explains the current stage and offers example/memory coaching tied to its vocabulary. |
+| V93-02 | Open AI coach before answering vocabulary, listening, or grammar. | Only `Give me a hint` is available; the request contains no verified answer. |
+| V93-03 | Answer a question and reopen AI coach. | Explain/example/memory actions appear and the verified curriculum answer precedes model guidance. |
+| V93-04 | Begin a scored HSK test. | AI coach does not provide coaching until the result screen. |
+| V93-05 | Open AI coach on results. | It recommends exact mistake repair or course continuation from the recorded result. |
+| V93-06 | Stop Ollama or configure no provider. | Verified offline coaching appears immediately and the activity remains usable. |
+| V93-07 | Use local Ollama or hosted Qwen. | The bounded `/api/tutor/activity` request returns schema-normalized coaching without exposing credentials. |
+| V93-08 | Resize the coach to 390 × 844 and enable reduced motion. | Content scrolls inside the dialog, actions remain reachable, and the spinner does not animate. |
+
+Run:
+
+```powershell
+npm run audit:tutor
+npm run audit:theme
+npm run audit:release
+```
+
+## Version 0.92.0 clear-flow checks
+
+| ID | Test | Expected result |
+|---|---|---|
+| V92-01 | Open Home as a returning HSK learner. | Home opens directly, names the next unfinished lesson, and presents one `Continue learning` action. |
+| V92-02 | Start an HSK 6 vocabulary question and choose a wrong answer. | The right option says `Correct answer`, the selected option says `Your choice`, and the explanation repeats the exact correction. |
+| V92-03 | Choose `Next word`. | The next question uses a different word and the missed word is not appended again to the same session. |
+| V92-04 | Leave an unfinished vocabulary session and start another. | Recently answered words are excluded from the new set when enough alternatives exist. |
+| V92-05 | Open a unit, quiz, and result. | Each view exposes text-labelled Back and Home controls, and no floating session dock covers content. |
+| V92-06 | Reveal a guided word without selecting a self-rating. | `Next word` becomes available; the optional rating does not block progress. |
+| V92-07 | Complete a vocabulary practice session. | Results show exact corrections plus `Practice different words` and `Continue course`. |
+| V92-08 | Repeat V92-02 and V92-07 at 390 × 844. | Controls remain fully visible with no horizontal overflow. |
+
+Run:
+
+```powershell
+npm run audit:learning-loop
+npm run audit:repetition
+npm run audit:theme
+npm run audit:release
+```
+
+## Version 0.91.0 scholar-canvas checks
+
+| ID | Test | Expected result |
+|---|---|---|
+| V91-01 | Scroll Home to “What your practice is telling us” on desktop. | The learning picture fills the main plan width; there is no empty inherited grid column. |
+| V91-02 | Continue scrolling through a long plan above 900 px wide. | The dark milestone route remains visible without covering the header, plan, or navigation. |
+| V91-03 | Open Home at 1,700 px or wider. | The app uses a wider centered canvas and the navigation dock sits outside its right edge. |
+| V91-04 | Inspect the cream field between cards. | Quiet paper texture, ink rings, and editorial marks add depth without reducing text contrast. |
+| V91-05 | Resize Home to tablet and phone widths. | The route panel returns to normal flow and all plan content uses one readable column. |
+| V91-06 | Enable reduced motion. | Route artwork stops drifting and all content remains visible. |
+| V91-07 | Load once, go offline, and reload. | The scholar canvas and versioned application script load from `cfz-shell-v91-0`. |
+
+## Version 0.90.0 personalized studio checks
+
+| ID | Test | Expected result |
+|---|---|---|
+| V90-01 | Open Home with a vocabulary recommendation. | Cinnabar is the current-plan accent and Lóng identifies the vocabulary coaching focus. |
+| V90-02 | Create listening, grammar, speaking, and Hanzi/reading priorities. | The accent changes to blue, jade, amber, and violet respectively without changing text contrast or layout. |
+| V90-03 | Open the app during morning, afternoon, and evening hours. | The dark studio lighting changes subtly while all surfaces and controls remain readable. |
+| V90-04 | Open Home on desktop and phone widths. | The personal-coach strip shows evidence-based guidance without covering the plan, destination cards, or bottom navigation. |
+| V90-05 | Open the gateway, Home, Learn, and an exercise. | Entrance, current-route, coach, and progress motion is restrained and does not delay interaction. |
+| V90-06 | Answer one exercise correctly and one incorrectly. | Correct feedback settles with a small confirmation pulse; an incorrect answer uses a brief repair nudge. |
+| V90-07 | Enable reduced motion. | The personalized colors remain, while ambient and feedback animations finish immediately. |
+| V90-08 | Load once, go offline, and reload. | The signature and personalized style layers plus the versioned script load from `cfz-shell-v90-0`. |
+
+## Version 0.89.0 Inkstone Studio checks
+
+Run:
+
+```powershell
+npm run audit:theme
+npm run audit:release
+npm run audit:session
+```
+
+| ID | Test | Expected result |
+|---|---|---|
+| V89-01 | Open the returning-learner gateway. | A focused porcelain card appears over a deep-ink field, with one cinnabar “Enter your studio” action and a short three-part route. |
+| V89-02 | Open Home at desktop width. | Learner status, today's plan, destination cards, and the next milestone form a compact dashboard without decorative content covering controls. |
+| V89-03 | Switch between Learn, Practice, Scan, and Progress. | Every destination uses the same ink, paper, and cinnabar hierarchy while retaining its functional identity. |
+| V89-04 | Begin a vocabulary or listening exercise. | The mission brief, progress, prompt, answers, feedback, and Back control are distinct and keyboard-focusable. |
+| V89-05 | Resize to 390 × 844. | Content becomes one column, answer controls remain fully visible, and the five-destination dock stays clear of the main action. |
+| V89-06 | Enable reduced motion in the operating system. | Decorative animation and transitions complete immediately without removing feedback or state changes. |
+| V89-07 | Install the app or inspect its manifest. | Browser chrome, launch background, and the app icon use the Inkstone Studio palette. |
+| V89-08 | Load once, go offline, and reload. | The current theme and versioned application script load from `cfz-shell-v89-0`. |
+
+## Version 0.88.0 repetition-control checks
+
+Run:
+
+```powershell
+npm run audit:repetition
+npm run audit:content
+npm run audit:curriculum
+```
+
+| ID | Test | Expected result |
+|---|---|---|
+| R88-01 | Run `npm run audit:repetition`. | All 5,000 official headwords remain unique, blueprint distribution stays below the concentration cap, and no adjacent generated units reuse a pattern. |
+| R88-02 | Open generated lessons at HSK 3–6. | Listen uses up to two distinct unit-linked examples plus the unit grammar line, rather than one repeated generic template. |
+| R88-03 | Inspect an imported example in Words. | Hanzi uses Chinese punctuation and the expanded card shows its Tatoeba attribution and `corpus-draft` status. |
+| R88-04 | Start a Hanzi-answer quiz for a meaning shared by two words. | A word with the same normalized English gloss is not offered as a competing correct-looking choice. |
+| R88-05 | Complete two ordinary practices and start another at the same level. | Vocabulary from the last two sessions is deferred while fresh eligible words remain. |
+| R88-06 | Start review, SRS, test, and trial activities. | Their targeted selection behavior is unchanged by ordinary-practice recency. |
+| R88-07 | Run `npm run audit:curriculum`. | The report identifies corpus drafts and keeps the qualified-teacher release gate blocked. |
+| R88-08 | Inspect HSK 3 coverage in `npm run audit:repetition`. | All 300 HSK 3 words have complete examples, and the 24 completion entries remain `generated-draft`. |
+| R88-09 | Inspect HSK 4–6 coverage in `npm run audit:repetition`. | All 4,400 HSK 4–6 words have examples and at least 4,900 of the full 5,000 sentences are distinct. |
+| R88-10 | Inspect generated HSK 3–6 lessons. | Every lesson has two different unit-linked listening lines; no unit repeats a generated frame within the same family. |
+| R88-11 | Inspect the HSK 4 direct-context data and rerun `npm run audit:repetition`. | All 66 former gaps use unique direct-use sentences containing their targets, no meta-language scaffold survives, and the generic gap set contains only HSK 5–6 entries. |
+
+## Version 0.87.1 floating conversation rail checks
+
+| ID | Test | Expected result |
+|---|---|---|
+| T871-01 | Open Guided roleplay on a wide screen. | The rail opens at the side and shows Guided, level, turn, reply score, Curated lesson, focus, and offline privacy. |
+| T871-02 | Switch to AI live from the rail. | The same scenario restarts in bounded live mode and the rail changes its provider and privacy status. |
+| T871-03 | Advance a conversation turn. | The floating progress and reply total update with the main conversation view. |
+| T871-04 | Open the conversation on a phone-sized screen. | The coach becomes a compact collapsible tab and does not cover the prompt by default. |
+| T871-05 | Disable the AI provider. | The AI switch is disabled while Guided roleplay remains available. |
+
+## Version 0.87.0 AI Conversation Partner checks
+
+| ID | Test | Expected result |
+|---|---|---|
+| T87-01 | Run `node --check ai-tutor.js`, `node --check conversation-tutor-audit.js`, `node --check server.js`, and `node --check public/script.js`. | Provider, audit, API, and live-roleplay UI pass syntax validation. |
+| T87-02 | Run `npm run audit:tutor`. | Sentence coaching and conversation mocks pass for disabled, Ollama, and Qwen modes without contacting a real model. |
+| T87-03 | Keep `AI_TUTOR_PROVIDER=disabled` and open Practice. | Guided HSK roleplay remains available; AI conversation is visibly optional and disabled. |
+| T87-04 | Configure Ollama, restart Express, and open Practice. | AI conversation identifies local processing and becomes available beside guided roleplay. |
+| T87-05 | Start AI conversation and submit a natural reply. | The app shows concise feedback, continues the scenario, and advances exactly one turn. |
+| T87-06 | Submit a reply requiring revision. | The app offers one focused retry; the retry cannot trigger an endless retry loop. |
+| T87-07 | Complete turn five. | Application code ends the session, shows a summary, review focus, and bounded new language. |
+| T87-08 | Stop Ollama during a session. | The learner sees a recoverable message; guided roleplay and the rest of the app remain usable. |
+| T87-09 | Inspect the browser payload, SQLite, and curriculum files. | No API key is exposed, and raw generated dialogue is not stored as progress or official curriculum. |
+
+## Version 0.86.0 Chinese Tutor provider checks
+
+| ID | Test | Expected result |
+|---|---|---|
+| T86-01 | Run `node --check ai-tutor.js`, `node --check tutor-audit.js`, `node --check server.js`, and `node --check public/script.js`. | Tutor, API, audit, and learner UI files pass syntax validation. |
+| T86-02 | Run `npm run audit:tutor`. | Offline fallback, Ollama and Qwen requests, private authorization, learner preferences, normalized feedback, usage metadata, and invalid responses pass without contacting a real model. |
+| T86-03 | Set `AI_TUTOR_PROVIDER=disabled` and open a Produce stage. | Offline sentence checks still work and no sentence is sent to an AI provider. |
+| T86-04 | Configure local Ollama and request feedback. | The panel identifies local Ollama and states that the sentence remains on the configured local path. |
+| T86-05 | Configure hosted Qwen and request feedback. | The browser calls only Express; the status identifies Qwen cloud while no API key is returned to the browser. |
+| T86-06 | Choose a learning goal, focus, interest, and help level, then request feedback. | The new retry can adapt its scenario and help level while the correction remains governed by standard Mandarin. |
+| T86-07 | Expand the focused follow-up. | It contains a new prompt, a short hint, one observable success criterion, and a model answer. |
+| T86-08 | Stop the configured provider or exhaust its limit. | A non-blocking safe error appears and the official lesson and offline checks remain usable. |
+| T86-09 | Inspect SQLite and lesson history after feedback. | The learner sentence and AI response have not been stored as official learning evidence. |
+
+## Version 0.85.2 guided-session mobile QA
+
+| ID | Test | Expected result |
+|---|---|---|
+| S851-01 | Open the session at 390 × 844. | The generated action uses one natural `Start …` phrase. |
+| S851-02 | Launch a quiz and inspect its first answer. | The mobile session guide remains in document flow and does not overlap any answer. |
+| S851-03 | Complete Target and continue to Recall. | Recall changes the prompt direction instead of repeating the same quiz mode. |
+
+## Version 0.85.0 connected guided session
+
+Run:
+
+```powershell
+npm run audit:session
+```
+
+| ID | Test | Expected result |
+|---|---|---|
+| S85-01 | Complete onboarding and open Home. | A five-step connected session shows one current step and one primary action. |
+| S85-02 | Compare a beginner path with an HSK path. | Beginner wording uses Understand/Recognise; HSK wording uses Target/Recall. Both keep Use, Repair, and Review. |
+| S85-03 | Start the first step and navigate away. | The compact session dock shows the same current step; returning or refreshing does not erase it. |
+| S85-04 | Finish the expected Foundation or gold-standard lesson. | The lesson step becomes complete and the next recall step becomes current. |
+| S85-05 | Open an unrelated activity before completing the expected step. | The connected route does not falsely advance. |
+| S85-06 | Finish the recall quiz. | Score, mistakes, and skill evidence are retained and Use becomes the next step. |
+| S85-07 | Finish the guided conversation. | The natural-reply result is retained and Repair becomes the next step. |
+| S85-08 | Finish the targeted repair round. | Review becomes the next step and saved weak items remain in normal progress evidence. |
+| S85-09 | Finish Review. | The route reaches 5 of 5 and Home explains that the next recommendation now uses today’s evidence. |
+| S85-10 | Test at 390 × 844, keyboard-only, and reduced motion. | The route, current action, and dock remain readable and operable without required animation. |
+| S85-11 | Run session, journey, personalization, variety, onboarding, content, migration, and syntax audits. | All checks pass and the connected route preserves existing activity engines. |
+
+## Version 0.84.0 natural personalized journey
+
+Run:
+
+```powershell
+npm run audit:journey-interface
+```
+
+| ID | Test | Expected result |
+|---|---|---|
+| J84-01 | Open Home after onboarding. | One recommended lesson is visually dominant; alternate activities do not compete with it. |
+| J84-02 | Expand Why this lesson was chosen. | Why now, learner fit, evidence, and the next action become visible without leaving Home. |
+| J84-03 | Inspect Your learning picture with no practice. | Skills say Placement signal or No evidence yet; the app does not invent confident percentages. |
+| J84-04 | Complete several practices and return Home. | Real attempt counts and eligible practice scores update the learning compass. |
+| J84-05 | Inspect Today, Next session, and This week. | The route uses the current recommendation, repair activity, and actual Foundation/HSK progression. |
+| J84-06 | Change Quick, My plan, or Challenge. | Today's workload changes while the long-term goal and course remain unchanged. |
+| J84-07 | Expand Choose a different activity. | Two curriculum-connected alternatives appear and still launch their original activity flows. |
+| J84-08 | Open Speaking House, Study Studio, full path, and Profile. | All existing destinations remain connected. |
+| J84-09 | Test at 390 × 844 with keyboard and reduced motion. | The primary lesson, learning compass, route, details controls, and tools remain readable and operable without required animation. |
+| J84-10 | Run interface, personalization, adaptive-variety, onboarding, content, and syntax audits. | All checks pass and existing learner evidence remains compatible. |
+
+## Version 0.83.0 HSK 1 Unit 4 Clock and Calendar Pavilion
+
+Run:
+
+```powershell
+npm run audit:hsk1-unit4
+```
+
+| ID | Test | Expected result |
+|---|---|---|
+| U83-01 | Open HSK 1 Unit 4 and complete Listen. | Three models expose clock, duration, or date phrase groups and a specific listening target. |
+| U83-02 | Explore Words. | The ten official Unit 4 targets remain in their approved source order. |
+| U83-03 | Open Clock Pavilion and match all four clocks. | 3:00, 6:20, 8:05, and 9:15 connect to their correct Chinese forms; Continue stays disabled until all match. |
+| U83-04 | Make one incorrect clock match, then correct it. | The correction unlocks the pair while the first wrong Chinese time remains available for the result. |
+| U83-05 | Read the three usage notes. | The lesson distinguishes clock 点/分, duration 分钟, and the expectations of 几/多少. |
+| U83-06 | Build the time and date expressions with one initial error. | Correct builds unlock progress while preserving the first ordering error. |
+| U83-07 | Take both roles in the age dialogue and choose a wrong reply first. | 我九岁 unlocks production and the first wrong reply remains stored. |
+| U83-08 | Select one of four calendar starting points. | A complete editable year-month-day and time sentence appears with the unit vocabulary and self-check requirements intact. |
+| U83-09 | Finish Unit 4. | The result separates listening, vocabulary, time-and-date, and production evidence without presenting an HSK certificate. |
+| U83-10 | Inspect Exact repair and Review queue. | First clock, build, and dialogue mistakes show their corrections; all ten words enter later review. |
+| U83-11 | Select Retry weak lesson steps. | The earliest weak clock, build, or dialogue stage reopens without deleting original evidence. |
+| U83-12 | Resume progress saved by the prior Unit 4 lesson. | Earlier listen/word evidence remains, but the learner returns to the rebuilt Clock Pavilion instead of skipping it. |
+| U83-13 | Test at 390 × 844, keyboard-only, and reduced motion. | Clock controls, usage notes, schedule choices, result, and retry remain readable and operable without required animation. |
+| U83-14 | Run `npm run audit:hsk1-unit4`, `npm run audit:content`, and `npm run audit:hsk1-migration`. | All checks pass and Unit 4 remains editorial with qualified-teacher verification required. |
+
+## Version 0.82.0 HSK 1 Unit 3 Quantity Forge
+
+Run:
+
+```powershell
+npm run audit:hsk1-unit3
+```
+
+| ID | Test | Expected result |
+|---|---|---|
+| U82-01 | Open HSK 1 Unit 3 and complete Listen. | Three models expose number groups or a useful 一点儿 phrase group with a specific listening target. |
+| U82-02 | Explore Words. | The ten official Unit 3 targets remain in their approved source order and teach 一点儿 plus 一 through 九. |
+| U82-03 | Open Quantity Forge and match 3, 6, and 9. | Each exact value connects to 三, 六, or 九; Continue remains disabled until all are correct. |
+| U82-04 | Make one incorrect exact-value match, then correct it. | The correction unlocks the match, but the original wrong character remains available for the result. |
+| U82-05 | Match the water, rice, and Chinese situations. | Each situation connects to a natural action + 一点儿 + thing phrase. |
+| U82-06 | Choose a wrong small-amount phrase, then correct it. | The interface explains that the phrase describes a different thing and preserves the first mismatch. |
+| U82-07 | Read the two usage notes. | The lesson distinguishes an exact counted item from a small uncounted amount. |
+| U82-08 | Build the rising and falling sequences with one initial error. | Correct sequences unlock progress while preserving the first ordering mistake. |
+| U82-09 | Take both sides of the tea-house roleplay and select a wrong reply first. | The natural 一点儿 reply unlocks production and the first wrong reply remains stored. |
+| U82-10 | Select one of the four production starting points. | Two editable sentences appear: one exact quantity and one small amount. Structural and honest speaking checks are still required. |
+| U82-11 | Finish Unit 3. | The result separates listening, vocabulary, quantity-pattern, and production evidence without presenting an HSK certificate. |
+| U82-12 | Inspect Exact repair and Review queue. | First number, amount, sequence, and dialogue mistakes show corrections; all ten words appear for later review. |
+| U82-13 | Select Retry weak lesson steps. | The earliest weak Quantity Forge, build, or dialogue stage reopens without deleting original evidence. |
+| U82-14 | Resume progress saved by the previous Unit 3 lesson. | Earlier listening and vocabulary evidence remain, but the learner is returned to the new Quantity Forge rather than skipping it. |
+| U82-15 | Test at 390 × 844, keyboard-only, and reduced motion. | Both forge panels, usage notes, choices, result, and retry remain readable and operable without required animation. |
+| U82-16 | Run `npm run audit:hsk1-unit3`, `npm run audit:content`, and `npm run audit:hsk1-migration`. | All checks pass and Unit 3 remains explicitly editorial with qualified-teacher verification required. |
+
+## Version 0.81.0 HSK 1 Unit 2 People and Family
+
+Run:
+
+```powershell
+npm run audit:hsk1-unit2
+```
+
+| ID | Test | Expected result |
+|---|---|---|
+| U81-01 | Open HSK 1 Unit 2 and complete Listen. | Three introductions expose meaningful phrase groups and a person-or-relationship listening target. |
+| U81-02 | Explore Words. | The ten official Unit 2 targets remain in their approved source order. |
+| U81-03 | Open the Jade photo album and choose each person clue. | Four family/school people can be matched to four natural introductions. Continue stays disabled until every match is correct. |
+| U81-04 | Match one person incorrectly, then correct it. | The interface explains that the sentence introduces someone else; the first mismatch remains available for the result. |
+| U81-05 | Read the two usage notes. | The lesson distinguishes role identification after 是 and close-family phrases such as 我妈妈 without 的. |
+| U81-06 | Complete both sentence builds with one initial error. | Corrected sentences unlock progress while preserving the first sentence-order mistake. |
+| U81-07 | Take both sides of the 谁 roleplay and choose one wrong reply first. | The natural response unlocks the next stage and the first wrong reply remains stored. |
+| U81-08 | Choose Mother, Father, Classmate, or Teacher in production. | An editable sentence about someone in the learner's world appears and still requires the structure and honest speaking checks. |
+| U81-09 | Finish Unit 2. | The result separates listening, vocabulary, relationship/grammar, and production evidence without presenting an HSK certificate. |
+| U81-10 | Inspect Exact repair and Review queue. | First relationship, sentence-order, and dialogue mistakes show their natural corrections; all ten words appear for later review. |
+| U81-11 | Select Retry weak lesson steps. | The earliest weak map, build, or dialogue stage reopens without deleting the original evidence. |
+| U81-12 | Test at 390 × 844, keyboard-only, and reduced motion. | Photo-album clues, introduction matches, usage notes, production choices, result, and retry remain usable. |
+| U81-13 | Run `npm run audit:hsk1-unit2` and `npm run audit:content`. | Both audits pass and Unit 2 remains explicitly editorial with qualified-teacher verification required. |
+
+## Version 0.80.0 HSK 1 Unit 1 reference lesson
+
+Run:
+
+```powershell
+npm run audit:hsk1-unit1
+```
+
+| ID | Test | Expected result |
+|---|---|---|
+| U80-01 | Open HSK 1 Unit 1 and complete Listen. | All three models expose useful phrase groups and a specific listening target. |
+| U80-02 | Explore the vocabulary stage. | The original ten Unit 1 words remain in their official source order. |
+| U80-03 | Answer one sentence build incorrectly, then correct it. | Continue becomes available after correction, but the first mistake remains available for the final repair report. |
+| U80-04 | Choose a wrong roleplay reply, then the natural answer. | The first reply remains visible later with the natural response and explanation. |
+| U80-05 | Reach production with a saved learner name. | Use my name fills a personal `我叫…。很高兴认识你。` introduction that can still be edited. |
+| U80-06 | Try to finish without the required words or self-checks. | Continue remains disabled until structural evidence and both honest checks are complete. |
+| U80-07 | Finish the lesson. | An evidence result opens instead of immediately jumping to the quiz. It separates listening, vocabulary, grammar, and production and says it is not an HSK score. |
+| U80-08 | Inspect the result after making a mistake. | The learner's usable Chinese, exact first-attempt repair, ten-word review queue, editorial boundary, and one recommended checkpoint are visible. |
+| U80-09 | Select Retry weak lesson steps. | Only the weak build or roleplay stage reopens; the original mistake evidence is not erased. |
+| U80-10 | Continue from the result. | The existing ten-question adaptive checkpoint opens and the rest of the HSK 1–6 curriculum remains unchanged. |
+| U80-11 | Test at 390 × 844, keyboard-only, and reduced motion. | Phrase groups, role rounds, result evidence, repair cards, review queue, audio, retry, and Continue remain readable and operable. |
+| U80-12 | Run `npm run audit:hsk1-unit1` and `npm run audit:content`. | Both audits pass; the Unit 1 review status remains editorial with qualified-teacher verification required. |
+
+## Version 0.79.0 varied Foundation journeys
+
+| ID | Test | Expected result |
+|---|---|---|
+| F79-01 | Open Foundation Lesson 2. | The route focuses on hearing a name question, taking a dialogue turn, and entering a real name before completion. |
+| F79-02 | Open Foundation Lesson 3. | A Number Echo activity plays 一, 二, and 三; the production stage requires choosing a quantity. |
+| F79-03 | Open Foundation Lesson 4. | The lesson visibly transforms a statement with 吗 and asks the learner to perform both dialogue roles. |
+| F79-04 | Complete each lesson's practice. | Lessons 2-4 each contain three checked activities with natural corrections and explanations. |
+| F79-05 | Try to complete production without a name, quantity, or role. | Continue remains disabled until the personal sentence and both honest self-checks are complete. |
+| F79-06 | Complete Lessons 2-4. | Each lesson opens a differently titled checkpoint showing listening, first attempts, production, review words, and the learner's usable sentence. |
+| F79-07 | Replay a completed lesson. | The same evidence gates remain active and the result says Practice replay rather than granting another reward. |
+| F79-08 | Test at 390 x 844, keyboard-only, and reduced motion. | Personal controls, number buttons, role cards, checkpoint evidence, and retry controls remain usable. |
+| F79-09 | Run `npm run audit:foundation`. | All varied-route, personalized-production, checkpoint, responsive, offline, and encoding checks pass. |
+
+## Version 0.78.0 Foundation first-win checkpoint
+
+Run:
+
+```powershell
+npm run audit:foundation
+```
+
+| ID | Test | Expected result |
+|---|---|---|
+| F78-01 | Open Foundation Lesson 1. | The route reads Listen, Understand, Build, Repeat, Answer, Produce, then Checkpoint. |
+| F78-02 | Try to continue without answering or completing the production checks. | Continue remains disabled, including when replaying an already-completed lesson. |
+| F78-03 | Play the model audio, answer one question incorrectly, correct it, and complete the self-check. | The checkpoint separately reports model listening, first-try answers, production self-checks, and memory repair. |
+| F78-04 | Inspect the checkpoint after a wrong first answer. | The first answer, correct answer, and explanation remain visible; the later correction does not erase the mistake. |
+| F78-05 | Select Retry weak questions. | Only missed questions return and the original evidence remains in the checkpoint. |
+| F78-06 | Inspect What comes back later. | The lesson vocabulary appears in a visible spaced-review queue. |
+| F78-07 | Replay a completed Foundation Lesson 1. | The checkpoint opens again and says Practice replay instead of awarding another +40 XP. |
+| F78-08 | Read the speaking disclosure. | The app explicitly says the self-check does not automatically score tones or pronunciation. |
+| F78-09 | Test at 390 x 844, keyboard-only, and reduced motion. | Stages, answers, result cards, retry, and Continue remain usable without required animation or horizontal overflow. |
+| F78-10 | Run `npm run audit:foundation`. | All learning-loop, evidence, retry, responsive, offline-cache, and encoding checks pass. |
+
+## Version 0.77.0 first-time journey
+
+Run:
+
+```powershell
+npm run audit:onboarding
+```
+
+| ID | Test | Expected result |
+|---|---|---|
+| O77-01 | Open the app in a fresh browser profile. | A focused welcome screen opens with one primary action and a visible three-step setup route. |
+| O77-02 | Select a purpose and choose beginner. | Step 3 opens without forcing a placement test. |
+| O77-03 | Select an existing level. | Step 3 offers the optional diagnostic but still allows a direct personalized route. |
+| O77-04 | Change daily time and learning context. | The first-mission preview updates immediately and survives refresh. |
+| O77-05 | Select Fine-tune more preferences. | The full preference editor opens with quick-plan choices preserved. |
+| O77-06 | Finish the quick setup. | The route-ready screen leads with the first lesson and a time-specific mission button. |
+| O77-07 | Test at 390 x 844, desktop, keyboard-only, and reduced motion. | Setup remains readable, operable, and free of horizontal overflow or required animation. |
+| O77-08 | Run `npm run audit:onboarding`. | All onboarding structure, state, assets, offline-cache, and encoding checks pass. |
+
 ## Version 0.76.0 local Ollama Content Studio
 
 | ID | Test | Expected result |

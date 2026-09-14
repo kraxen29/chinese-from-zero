@@ -19,6 +19,7 @@ const report = {
     completeExamples: 0,
     editorialExamples: 0,
     generatedDraftExamples: 0,
+    corpusDraftExamples: 0,
     verifiedExamples: 0,
     definitionIssues: 0,
     verifiedUnits: 0,
@@ -50,6 +51,7 @@ levels.forEach(function (level) {
     completeExamples: 0,
     editorialExamples: 0,
     generatedDraftExamples: 0,
+    corpusDraftExamples: 0,
     verifiedExamples: 0,
     definitionIssues: 0,
     verifiedUnits: 0,
@@ -159,12 +161,16 @@ levels.forEach(function (level) {
     const editorialExamples = completeExamples.filter(function (word) {
       return word.example.reviewStatus === "editorial";
     });
+    const corpusDraftExamples = completeExamples.filter(function (word) {
+      return word.example.reviewStatus === "corpus-draft";
+    });
     const verifiedExamples = completeExamples.filter(function (word) {
       return word.example.reviewStatus === "teacher-verified";
     });
     levelReport.completeExamples += completeExamples.length;
     levelReport.generatedDraftExamples += generatedDraftExamples.length;
     levelReport.editorialExamples += editorialExamples.length;
+    levelReport.corpusDraftExamples += corpusDraftExamples.length;
     levelReport.verifiedExamples += verifiedExamples.length;
 
     if (missingExamples.length) {
@@ -177,6 +183,12 @@ levels.forEach(function (level) {
       reviewReasons.push(
         generatedDraftExamples.length +
           " contextual examples are generated drafts, not teacher-verified"
+      );
+    }
+    if (corpusDraftExamples.length) {
+      reviewReasons.push(
+        corpusDraftExamples.length +
+          " attributed corpus examples are drafts, not teacher-verified"
       );
     }
 
@@ -234,6 +246,7 @@ levels.forEach(function (level) {
   report.summary.editorialExamples += levelReport.editorialExamples;
   report.summary.generatedDraftExamples +=
     levelReport.generatedDraftExamples;
+  report.summary.corpusDraftExamples += levelReport.corpusDraftExamples;
   report.summary.verifiedExamples += levelReport.verifiedExamples;
   report.summary.definitionIssues += levelReport.definitionIssues;
   report.summary.verifiedUnits += levelReport.verifiedUnits;
@@ -274,9 +287,12 @@ const breakdown = {
   )
 };
 report.quality = {
-  score: Object.values(breakdown).reduce(function (total, value) {
-    return total + value;
-  }, 0),
+  score:
+    Math.round(
+      Object.values(breakdown).reduce(function (total, value) {
+        return total + value;
+      }, 0) * 10
+    ) / 10,
   maximum: 100,
   breakdown,
   releaseGate:
@@ -315,14 +331,18 @@ console.log(
   report.summary.completeExamples +
     " of " +
     report.summary.words +
-    " words have contextual examples Â· " +
+    " words have contextual examples · " +
+    report.summary.generatedDraftExamples +
+    " generated drafts · " +
+    report.summary.corpusDraftExamples +
+    " corpus drafts · " +
     report.summary.verifiedExamples +
     " teacher-verified"
 );
 console.log(
   "Strict content quality: " +
     report.quality.score +
-    "/100 Â· release gate " +
+    "/100 · release gate " +
     report.quality.releaseGate
 );
 

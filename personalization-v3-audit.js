@@ -58,7 +58,7 @@ const checks = [
     serviceWorker.includes('"/personalization-v3.css?v=0.67.0"') &&
       serviceWorker.includes('"/world-experience-v2.css?v=0.74.1"') &&
       serviceWorker.includes('"/progress-migration.js?v=0.73.0"') &&
-      serviceWorker.includes('"/script.js?v=0.75.0"')
+      serviceWorker.includes('"/script.js?v=0.93.0"')
   ]
 ];
 

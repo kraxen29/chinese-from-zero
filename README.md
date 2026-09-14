@@ -9,6 +9,439 @@ complete traditional six-level path contains 5,000 cumulative words.
 The app is intentionally built with plain HTML, CSS, browser JavaScript,
 Node.js, and Express so each layer remains understandable.
 
+## Version 0.96.0 competitive Home refinement
+
+Home now keeps its premium learner-dashboard identity while adopting the calmer
+hierarchy of leading Mandarin products. The hero greets the learner instead of
+repeating the selected HSK level, the recommendation names the exact lesson and
+word position, and Lóng reports a real review or skill signal. Supporting
+momentum uses a lighter paper surface and the wide-screen navigation is slimmer,
+without adding another decision or CTA. The final layer lives in
+`public/competitive-home-refinement-v1.css`.
+
+## Version 0.95.0 premium learner home
+
+Home is now a focused learning dashboard rather than a blank continuation card.
+The hero combines the current HSK path, streak, XP, course position, and a
+personal Lóng insight; the main area pairs one unambiguous lesson CTA with a
+read-only learning-momentum rail. The design deliberately adds evidence and
+identity without adding competing actions. Responsive behavior and the final
+visual system live in `public/premium-home-v1.css`.
+
+## Version 0.94.0 professional interface refinement
+
+The home screen now presents the next lesson as a compact recommendation rather
+than an oversized feature panel. Lesson navigation stays in document flow,
+groups Back separately from the quieter `Ask AI` and Home utilities, and no
+longer covers lesson content while scrolling. The hidden lesson seal no longer
+reserves an empty icon column, so headings and instructions retain a readable
+measure at every stage. These final overrides live in
+`public/professional-interface-v1.css` and are included in the offline shell.
+
+## Version 0.93.0 activity-aware AI coach
+
+One `AI coach` control now follows the learner through foundation lessons,
+HSK 1–6 units, vocabulary, listening, grammar, conversation, and results. The
+coach receives only the current bounded activity context plus learning
+preferences and returns concise guidance, a natural example, a memory cue, and
+one next action.
+
+Before an exercise is answered, the coach is restricted to a hint and receives
+no verified answer. After answering, the curriculum answer is displayed as the
+verified source of truth before the model explanation. Scored HSK tests keep the
+coach locked until results. If the model is unavailable or slow, the same panel
+shows an immediate deterministic coaching response, so the learning activity is
+never blocked.
+
+The coach supports local Ollama and hosted Qwen through
+`POST /api/tutor/activity`. For Mandarin and reliable structured JSON, a Qwen2.5
+Ollama model is recommended instead of the older Llama 2 model. The responsive
+interface lives in `public/activity-ai-coach-v1.css` and the offline shell is
+`cfz-shell-v93-0`.
+
+## Version 0.92.0 clear learning flow
+
+Home now leads with one `Continue learning` decision and opens the first
+unfinished course lesson directly. Returning learners no longer pass through an
+extra entrance dialog, and the floating guided-session dock no longer covers
+lesson or quiz controls.
+
+Vocabulary lessons, quizzes, and results expose persistent Back and Home
+controls. Answers explicitly label `Correct answer` and `Your choice`, the
+primary action says `Next word`, and missed words are saved for later review
+instead of being appended to the same session. Starting another vocabulary
+round excludes recently answered words, while guided lessons save the learner's
+current word position.
+
+The final flow layer lives in `public/clear-learning-flow-v1.css` and is cached
+by `cfz-shell-v92-0`.
+
+## Version 0.91.0 scholar canvas
+
+The Home workspace now uses the full width of large displays and replaces the
+plain cream field with a layered rice-paper canvas, quiet grid lines, ink-ring
+watermarks, and focus-colored editorial details. The learning-picture layout no
+longer inherits the obsolete empty second column.
+
+On desktop, the milestone card becomes a sticky dark route observatory so useful
+progress context remains visible while the learner moves through a longer plan.
+The evidence cards and weekly route share one balanced composition, while tablet
+and phone layouts return to a simple single-column reading order.
+
+The final canvas layer lives in `public/scholar-canvas-v1.css` and is available
+offline through `cfz-shell-v91-0`.
+
+## Version 0.90.0 personalized studio atmosphere
+
+Inkstone Studio now responds visually to the learner instead of presenting one
+fixed theme. Vocabulary, listening, grammar, speaking, and character-focused
+plans receive distinct accent colors, while morning, afternoon, and evening
+sessions receive restrained changes in ambient lighting.
+
+Lóng now appears as a compact personal-coach strip with guidance generated from
+the current learning evidence. Gateway, dashboard, path, progress, and exercise
+states use purposeful entrance, progress, coach, and answer-feedback motion.
+Reduced-motion preferences still disable the animated layer.
+
+The personalized layer lives in `public/personalized-studio-v1.css`; the
+application applies its `data-studio-focus`, `data-studio-daypart`, and
+`data-studio-avatar` state in `public/script.js`.
+
+Run:
+
+```powershell
+npm run audit:theme
+npm run audit:release
+```
+
+## Version 0.89.0 Inkstone Studio theme
+
+The interface now uses one original visual system across the returning-learner
+gateway, Home, the HSK path, lessons, Practice, quizzes, Scan, and Progress.
+Inkstone Studio replaces the crowded fantasy presentation with deep-ink
+navigation, porcelain work surfaces, cinnabar actions, clearer type hierarchy,
+compact progress signals, and restrained Chinese editorial details.
+
+The redesign keeps the learning flow intact while making the next action easier
+to recognize. Desktop navigation now sits to the left of the study canvas, phone
+navigation becomes a compact bottom dock, and the full system honors reduced
+motion. The installed-app icon, browser chrome, and offline cache use the same
+palette.
+
+Run the focused visual-system checks:
+
+```powershell
+npm run audit:theme
+npm run audit:release
+```
+
+## Version 0.88.0 repetition control and contextual practice
+
+HSK 3–6 generated lessons now rotate across the full grammar blueprint set,
+avoid repeating the previous unit's pattern, and use high-confidence vocabulary
+evidence only when it is genuinely relevant. Every one of the 5,000 official
+words now has an example, and 4,931 Chinese sentences are distinct. All
+generated HSK 3–6 units receive two different unit-linked listening lines.
+
+The completion is deliberately transparent: 2,685 runtime examples are
+attributed `corpus-draft` material and 1,953 are `generated-draft` examples.
+All 66 former HSK 4 gap scaffolds now use individually authored, direct-use
+sentences; the remaining 1,846 generic scaffolds belong only to HSK 5–6. All
+drafts must pass qualified-teacher review before release, so complete automated
+coverage is not presented as complete editorial verification.
+
+Practice also excludes answer choices with the same normalized English gloss
+and ordinary sessions prefer vocabulary not used in the previous two sessions.
+Review, spaced-repetition, test, and trial sessions keep their intentional
+selection rules.
+
+Run the focused regression check:
+
+```powershell
+npm run audit:repetition
+```
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for corpus attribution and
+[CONTENT_QUALITY.md](CONTENT_QUALITY.md) for the remaining editorial gate.
+
+## Version 0.87.2 release-readiness hardening
+
+The offline shell now precaches the Jade Village artwork used by onboarding,
+lessons, progress, and the main journey. Narrow lesson screens keep all six
+stages visible, wide-screen navigation sits beside rather than over the
+learning canvas, and layered screen entrances complete faster.
+
+Run the focused release check:
+
+```powershell
+npm run audit:release
+```
+
+## Version 0.87 optional AI conversation partner
+
+Practice now offers two distinct conversation modes:
+
+- **Guided roleplay** uses curated HSK 1–6 prompts and choices and always works
+  without AI.
+- **AI conversation** accepts a learner-written Chinese reply and uses the
+  configured Ollama or Qwen provider for contextual feedback and continuation.
+
+The live mode is intentionally limited to five turns and one retry per
+mistake. Express validates a short scenario, no more than ten recent messages,
+and a 300-character learner reply before calling the provider. Application
+code controls completion, and generated dialogue cannot become official HSK
+content or correctness evidence.
+
+For local use, configure `.env` with `AI_TUTOR_PROVIDER=ollama`, an exact model
+from `ollama list`, and the local Ollama URL. Restart Express after changing
+the file. The browser never receives a provider credential, and raw live
+dialogue is not saved to SQLite.
+
+Run the deterministic provider checks:
+
+```powershell
+npm run audit:tutor
+```
+
+## Version 0.85 connected guided session
+
+Home now conducts a complete learning loop instead of sending the learner into
+separate features without a return path:
+
+```text
+Learn or target one need
+-> retrieve it without support
+-> use it in a guided response
+-> repair mistakes from the session
+-> save evidence and update the next recommendation
+```
+
+True beginners see Understand, Recognise, Use, Repair, and Review. Learners who
+already selected an HSK route see Target, Recall, Use, Repair, and Review. The
+underlying activities remain the existing Foundation/HSK lessons, quizzes,
+conversation roleplay, and mistake review; the new conductor connects them and
+only advances after the expected activity reports completion.
+
+The current session is stored on this device. Existing activity evidence still
+uses the app’s normal progress systems, but the connected session itself does
+not yet synchronize across devices without an account.
+
+Run the focused workflow check:
+
+```powershell
+npm run audit:session
+```
+
+## Version 0.84 natural personalized journey
+
+The main Journey now answers four learner questions in order:
+
+```text
+What should I do now?
+-> Why was it selected?
+-> What does my real practice show?
+-> Where does this lead next?
+```
+
+Home presents one primary recommendation. Detailed evidence can be expanded,
+session length can still be tuned, and two connected alternatives remain
+available without competing for attention. The six-skill learning compass only
+shows a percentage when enough practice evidence produces a display score;
+otherwise it says Building, Placement signal, or No evidence yet.
+
+The three-part route uses the recommended activity for Today, the repair route
+for Next session, and the learner's actual Foundation or HSK progression for
+This week. Existing lessons, reviews, Scan, speaking, learner data, and Express
+APIs remain unchanged.
+
+Run the focused interface check:
+
+```powershell
+npm run audit:journey-interface
+```
+
+## Version 0.83 HSK 1 Unit 4 Clock and Calendar Pavilion
+
+HSK 1 Unit 4 is now a practical time-and-date route rather than another
+generic card lesson:
+
+```text
+Hear time groups -> explore 10 time words -> match four analogue clocks
+-> compare clock time, duration, and quantity questions -> build time and date
+-> ask and answer age -> make one personal schedule sentence
+-> review exact evidence -> take an adaptive checkpoint
+```
+
+Clock Pavilion connects 3:00, 6:20, 8:05, and 9:15 to their Chinese forms.
+The lesson separately explains 点/分 for a clock, 分钟 for duration, and the
+different expectations created by 几 and 多少. Four editable calendar models
+help learners produce a complete year-month-day and time sentence.
+
+The result retains a learner's first clock mismatch after correction, reports
+time-and-date evidence separately, and reopens the earliest weak clock, build,
+or dialogue stage. All 22 authored examples and deliberate distractors have
+editorial records. Pinyin, translation, date conventions, age usage, and
+naturalness still require independent qualified-teacher verification.
+
+Run the focused contract check:
+
+```powershell
+npm run audit:hsk1-unit4
+```
+
+## Version 0.82 HSK 1 Unit 3 Quantity Forge
+
+HSK 1 Unit 3 now treats numbers and 一点儿 as two related but different
+communication tools:
+
+```text
+Hear number groups -> explore 10 quantity words -> match exact values
+-> match three small-amount phrases -> build rising and falling sequences
+-> take both tea-house roles -> produce two personal sentences
+-> review exact evidence -> take an adaptive checkpoint
+```
+
+The Quantity Forge makes the contrast visible: a known count uses a number and
+normally a measure word before a noun, while 一点儿 follows the action and comes
+before an uncounted thing. Learners match 3, 6, and 9 to 三, 六, and 九, then
+connect water, rice, and Chinese to natural small-amount phrases.
+
+The result preserves first mistakes from exact values, small amounts, sequence
+building, and dialogue. It displays the learner's two usable sentences and
+reopens only weak stages when Retry is selected. Twenty authored examples and
+deliberate distractors have editorial records; pinyin, tone-change guidance,
+measure-word guidance, translations, and naturalness still require independent
+qualified-teacher verification.
+
+Run the focused contract check:
+
+```powershell
+npm run audit:hsk1-unit3
+```
+
+## Version 0.81 HSK 1 Unit 2 People and Family
+
+HSK 1 Unit 2 now uses a different learning route from Unit 1:
+
+```text
+Hear introductions -> explore 10 people words -> map four relationships
+-> build 是 sentences -> ask and answer 谁 -> introduce someone personally
+-> review exact evidence -> take an adaptive checkpoint
+```
+
+The relationship map teaches roles such as 老师 and 学生, personal
+relationships such as 我的同学, and the natural omission of 的 in close-family
+phrases such as 我妈妈. Learners can choose a mother, father, classmate, or
+teacher sentence as an editable production starting point.
+
+The result preserves first mistakes from the map, sentence builder, and
+roleplay; explains the natural repair; shows the personal introduction; and
+places all ten Unit 2 words into review. Thirteen authored examples and
+deliberate distractors have editorial review records. Pinyin, translation,
+social nuance, and naturalness still require independent qualified-teacher
+verification.
+
+Run the focused contract check:
+
+```powershell
+npm run audit:hsk1-unit2
+```
+
+## Version 0.80 HSK 1 Unit 1 reference lesson
+
+HSK 1 Unit 1 now sets the standard for later curriculum work. Its official
+ten-word sequence and existing six lesson stages remain intact, but the learner
+experience is more evidence-based:
+
+```text
+Listen in phrase groups -> explore all 10 words -> notice a pattern
+-> build sentences -> switch dialogue roles -> make a personal introduction
+-> review evidence -> take an adaptive checkpoint
+```
+
+The lesson preserves first mistakes after the learner corrects them. Its result
+separately reports listening, vocabulary, sentence order, and production
+evidence; displays the learner's usable Chinese; explains exact repairs; and
+places all ten words into the visible review queue. It never labels this
+activity evidence as an HSK certificate or automatic pronunciation score.
+
+Fourteen authored Chinese examples now have a visible editorial review record.
+This is deliberately not presented as teacher approval: independent
+qualified-teacher verification of pinyin, translations, explanations, and
+naturalness remains pending.
+
+Run the focused contract check:
+
+```powershell
+npm run audit:hsk1-unit1
+```
+
+## Version 0.79 varied Foundation journeys
+
+Foundation Lessons 2-4 now continue the evidence-based quality of Lesson 1
+without repeating its activity sequence:
+
+- Lesson 2 hears a name exchange, maps its sentence parts, takes a dialogue
+  turn, and creates an introduction using the learner's own name.
+- Lesson 3 adds a number echo sprint, makes 个 visible as the measure-word
+  bridge, and lets the learner choose a quantity for their own sentence.
+- Lesson 4 transforms a statement into a 吗 question, switches both dialogue
+  roles, and builds a personal identity question and answer.
+
+Each lesson now requires three checkpoint answers, model-listening evidence,
+a completed personal production choice, and an honest self-check. Its result
+preserves first mistakes, shows the learner's usable sentence, saves lesson
+words for review, and leads to the next Foundation mission. Completed lessons
+reopen the same checkpoint during replay without awarding completion XP twice.
+
+Run the focused contract check:
+
+```powershell
+npm run audit:foundation
+```
+
+## Version 0.78 Foundation first-win checkpoint
+
+Foundation Lesson 1 now teaches one greeting through a visible six-part loop:
+
+```text
+Listen -> Understand -> Build -> Repeat -> Answer -> Produce -> Checkpoint
+```
+
+The checkpoint reports activity evidence instead of inventing an HSK or
+pronunciation score. It preserves each learner's first answers, explains exact
+mistakes, shows which lesson words entered spaced review, and recommends the
+next mission. Learners can retry only weak questions without erasing the
+original mistake evidence. Replaying the lesson also reopens the checkpoint
+without awarding the first-completion reward again.
+
+Run the Foundation experience contract check:
+
+```powershell
+npm run audit:foundation
+```
+
+## Version 0.77 first-time journey
+
+New learners now enter through a focused three-step setup:
+
+```text
+Purpose -> Starting point -> Daily plan -> First mission
+```
+
+The setup asks only for the decisions needed to make the first lesson useful:
+learning purpose, starting level, realistic daily time, and preferred context.
+The mission preview updates immediately, advanced preferences stay optional,
+and all choices remain editable later from Profile. Existing HSK 1-6 lessons,
+assessment scoring, SQLite progress, speaking, Scan, and Express APIs remain in
+place.
+
+Run the onboarding contract check:
+
+```powershell
+npm run audit:onboarding
+```
+
 ## Version 0.76 local AI Content Studio
 
 The local-only HSK Content Studio can use Ollama with `qwen2.5:3b` to draft
@@ -404,14 +837,20 @@ This pass:
 - labels examples as editorial or generated rather than pretending they have
   been teacher-verified;
 - replaces raw dictionary-style definitions detected in HSK 4–6;
-- keeps 464 generated HSK 3–6 lessons on evidence-based or explicit editorial
-  grammar alignment and replaces the first six with an editorial pilot; and
-- removes all 50 balanced-rotation lesson fallbacks.
+- keeps 464 generated HSK 3–6 lessons on high-confidence vocabulary evidence,
+  explicit editorial alignment, or a declared balanced rotation with an
+  adjacent-pattern cooldown;
+- expands contextual examples from 403 to all 5,000 words, comprising 4,931
+  distinct Chinese sentences;
+- replaces all 66 HSK 4 gap scaffolds with individually authored direct-use
+  examples while retaining their honest `generated-draft` review status;
+- gives every generated HSK 3–6 lesson two unit-linked listening lines; and
+- prevents same-gloss answer ambiguity and recent-session vocabulary churn.
 
-The strict audit currently reports 71.9/100, not 10/10, because most HSK 3–6
-words still need contextual examples and no unit has a qualified-teacher
-verification record. Those requirements cannot be truthfully completed by
-renaming generated content.
+The strict audit currently reports 87/100, not 10/10. Coverage is complete,
+but 1,953 generated drafts and 2,685 corpus drafts still need review, and no
+unit has a qualified-teacher verification record. Those requirements cannot be
+truthfully completed by renaming generated content.
 
 Run:
 
@@ -423,21 +862,21 @@ npm run audit:curriculum
 See [CONTENT_QUALITY.md](CONTENT_QUALITY.md) for the exact 100-point standard,
 review statuses, release gate, and remaining work.
 
-## Optional local AI sentence tutor
+## Optional Chinese sentence tutor
 
-Version 0.62 adds a controlled AI second opinion to the Produce stage. The
+The Produce stage has a controlled AI second opinion. The
 existing offline structure checker still runs first and remains the source of
-lesson completion rules. When local Ollama is configured, the learner can also
+lesson completion rules. When local Ollama or hosted Qwen is configured, the learner can also
 request:
 
 - a naturalness verdict;
 - a corrected sentence and natural alternative;
 - a short translation and explanation;
 - specific grammar or word-order repairs; and
-- one focused follow-up exercise.
+- one focused follow-up exercise with a hint and success criterion.
 
 The browser never connects directly to the model. It sends the sentence to
-`POST /api/tutor/correct`; Express validates it, calls Ollama, validates the
+`POST /api/tutor/correct`; Express validates it, calls the configured provider, validates the
 structured response, and returns safe JSON. The sentence and AI response are
 not added to SQLite or lesson history. AI feedback is advisory and never
 becomes an official HSK score.
@@ -449,6 +888,22 @@ The app works normally with AI disabled. To try the local tutor:
 3. Set `AI_TUTOR_PROVIDER=ollama`.
 4. Set `OLLAMA_MODEL` to the exact name displayed by `ollama list`.
 5. Keep Ollama running, then restart this Express server with `npm start`.
+
+For a public deployment, use hosted Qwen instead of trying to expose the
+learner's local Ollama port:
+
+1. Create a Qwen API key and compatible-mode endpoint for the selected Alibaba
+   Cloud region and workspace.
+2. In the hosting provider's server environment, set
+   `AI_TUTOR_PROVIDER=qwen`.
+3. Set `QWEN_BASE_URL` to the full HTTPS compatible-mode base URL.
+4. Set `QWEN_API_KEY` and optionally change `QWEN_MODEL` from `qwen-plus`.
+5. Restart or redeploy Express, then check `GET /api/tutor/status`.
+
+The Qwen key and endpoint belong in the server environment. Never place either
+credential in `public/script.js`, commit a populated `.env`, or send the key to
+the browser. API keys are region-specific, so the key and base URL must come
+from the same Alibaba Cloud region.
 
 Check the configuration without exposing a secret:
 
@@ -463,9 +918,9 @@ npm run audit:tutor
 ```
 
 Local Ollama does not require an API key, but it uses the computer's processor
-and memory. A future public deployment should use a protected hosted model or a
-separately secured Ollama service; never expose a local Ollama port directly to
-the public internet.
+and memory. Hosted Qwen is intended for the public deployment path and can
+incur provider usage charges. Never expose a local Ollama port directly to the
+public internet.
 
 ## Delayed retrieval repair
 

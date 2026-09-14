@@ -1,0 +1,387 @@
+/* Version 0.83.0 — HSK 1 Unit 4 Clock and Calendar Pavilion */
+.ui-v78 .gold-lesson.gold-time-unit {
+  --time-cinnabar: #b64d3b;
+  --time-cinnabar-dark: #743126;
+  --time-gold: #d7a83d;
+  --time-jade: #16765f;
+  --time-blue: #2e6171;
+  --time-ink: #173b35;
+  border-color: rgba(55, 94, 90, 0.21);
+  background:
+    radial-gradient(circle at 91% 8%, rgba(219, 174, 61, 0.29), transparent 22%),
+    radial-gradient(circle at 7% 80%, rgba(40, 109, 112, 0.14), transparent 27%),
+    linear-gradient(148deg, #fffaf0 0%, #f4eedb 52%, #e9f0e5 100%);
+}
+
+.ui-v78 .gold-lesson.gold-time-unit::before {
+  background: linear-gradient(90deg, #2e6171, #168066 34%, #d7a83d 66%, #b64d3b);
+}
+
+.ui-v78 .gold-time-unit .gold-lesson-seal {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.18), transparent 46%),
+    linear-gradient(145deg, #3e7d88, #244d5c);
+  box-shadow: 0 7px 0 #193a46, 0 15px 30px rgba(25, 58, 70, 0.22);
+}
+
+.ui-v78 .gold-time-unit .gold-lesson-progress span {
+  background: linear-gradient(90deg, #2e6171, #168066 48%, #d7a83d 77%, #b64d3b);
+}
+
+.ui-v78 .gold-time-unit .gold-time-match-intro {
+  display: grid;
+  margin-bottom: 16px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: end;
+}
+
+.ui-v78 .gold-time-unit .gold-time-match-intro small,
+.ui-v78 .gold-time-unit .gold-time-match-board > section > small,
+.ui-v78 .gold-time-unit .gold-schedule-choice > small {
+  color: var(--time-cinnabar-dark);
+  font-size: 0.66rem;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+}
+
+.ui-v78 .gold-time-unit .gold-time-match-intro h3 {
+  max-width: 670px;
+  margin: 5px 0 6px;
+  color: var(--time-ink);
+  font-size: clamp(1.25rem, 2.7vw, 1.86rem);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+
+.ui-v78 .gold-time-unit .gold-time-match-intro p {
+  max-width: 690px;
+  margin: 0;
+  color: #62736e;
+  font-size: 0.81rem;
+  line-height: 1.55;
+}
+
+.ui-v78 .gold-time-unit .gold-time-match-intro > strong {
+  padding: 9px 13px;
+  border: 1px solid rgba(46, 97, 113, 0.19);
+  border-radius: 999px;
+  color: #234f5c;
+  background: rgba(227, 239, 225, 0.88);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.ui-v78 .gold-time-unit .gold-time-match-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ui-v78 .gold-time-unit .gold-time-match-board > section {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(48, 92, 92, 0.16);
+  border-radius: 23px;
+  background: rgba(255, 252, 242, 0.91);
+  box-shadow: 0 14px 30px rgba(46, 71, 60, 0.07);
+}
+
+.ui-v78 .gold-time-unit .gold-time-match-board > section::after {
+  position: absolute;
+  z-index: 0;
+  right: -33px;
+  top: -33px;
+  width: 104px;
+  height: 104px;
+  border: 11px double rgba(46, 97, 113, 0.055);
+  border-radius: 50%;
+  content: "";
+}
+
+.ui-v78 .gold-time-unit .gold-clock-grid,
+.ui-v78 .gold-time-unit .gold-time-hanzi-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  margin-top: 11px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ui-v78 .gold-time-unit .gold-clock-grid button,
+.ui-v78 .gold-time-unit .gold-time-hanzi-grid button {
+  display: grid;
+  min-width: 0;
+  min-height: 100px;
+  padding: 10px 8px;
+  place-items: center;
+  gap: 4px;
+  border: 1px solid rgba(48, 92, 92, 0.14);
+  border-radius: 17px;
+  color: var(--time-ink);
+  background: rgba(255, 255, 252, 0.88);
+  box-shadow: 0 5px 0 rgba(47, 79, 71, 0.08);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ui-v78 .gold-time-unit .gold-time-hanzi-grid button {
+  min-height: 83px;
+  background:
+    linear-gradient(90deg, rgba(211, 171, 69, 0.09) 1px, transparent 1px),
+    linear-gradient(rgba(211, 171, 69, 0.09) 1px, transparent 1px),
+    #fffdf7;
+  background-size: 22px 22px;
+}
+
+.ui-v78 .gold-time-unit .gold-clock-grid button:hover,
+.ui-v78 .gold-time-unit .gold-time-hanzi-grid button:hover {
+  border-color: rgba(182, 77, 59, 0.4);
+  box-shadow: 0 6px 0 rgba(46, 97, 113, 0.11), 0 12px 22px rgba(46, 71, 60, 0.08);
+  transform: translateY(-2px);
+}
+
+.ui-v78 .gold-time-unit .gold-clock-face {
+  position: relative;
+  display: block;
+  width: 60px;
+  height: 60px;
+  border: 5px solid #e8c66f;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--time-cinnabar) 0 3px, transparent 3.5px),
+    repeating-conic-gradient(from -1deg, rgba(31, 92, 84, 0.38) 0deg 2deg, transparent 2deg 30deg),
+    #fffdf5;
+  box-shadow: inset 0 0 0 2px rgba(46, 97, 113, 0.11), 0 4px 9px rgba(62, 65, 46, 0.08);
+}
+
+.ui-v78 .gold-time-unit .gold-clock-face .hour-hand,
+.ui-v78 .gold-time-unit .gold-clock-face .minute-hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--time-blue);
+  transform-origin: 50% 100%;
+}
+
+.ui-v78 .gold-time-unit .gold-clock-face .hour-hand {
+  height: 15px;
+  transform: translateX(-50%) rotate(var(--hour-angle));
+}
+
+.ui-v78 .gold-time-unit .gold-clock-face .minute-hand {
+  width: 2px;
+  height: 22px;
+  background: var(--time-cinnabar);
+  transform: translateX(-50%) rotate(var(--minute-angle));
+}
+
+.ui-v78 .gold-time-unit .gold-clock-grid button > strong {
+  font-size: 0.78rem;
+}
+
+.ui-v78 .gold-time-unit .gold-clock-grid button > small {
+  color: #718079;
+  font-size: 0.54rem;
+  font-weight: 850;
+}
+
+.ui-v78 .gold-time-unit .gold-time-hanzi-grid button > strong {
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: clamp(1rem, 2.2vw, 1.22rem);
+}
+
+.ui-v78 .gold-time-unit .gold-clock-grid button.selected {
+  border-color: var(--time-cinnabar);
+  color: var(--time-cinnabar-dark);
+  background: #fff0df;
+  box-shadow: 0 5px 0 #b75c42, 0 11px 20px rgba(118, 51, 38, 0.12);
+}
+
+.ui-v78 .gold-time-unit .gold-clock-grid button.matched,
+.ui-v78 .gold-time-unit .gold-time-hanzi-grid button.matched {
+  border-color: var(--time-jade);
+  color: #fff;
+  background: linear-gradient(145deg, #24896c, #11634f);
+  box-shadow: 0 5px 0 #0d4b3d;
+  opacity: 1;
+}
+
+.ui-v78 .gold-time-unit .gold-clock-grid button.matched .gold-clock-face {
+  border-color: #e9d68e;
+}
+
+.ui-v78 .gold-time-unit .gold-clock-grid button:disabled,
+.ui-v78 .gold-time-unit .gold-time-hanzi-grid button:disabled {
+  cursor: default;
+  transform: none;
+}
+
+.ui-v78 .gold-time-unit .gold-time-usage-notes {
+  display: grid;
+  margin-top: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.ui-v78 .gold-time-unit .gold-time-usage-notes article {
+  padding: 12px 13px;
+  border: 1px solid rgba(70, 100, 82, 0.12);
+  border-top: 4px solid var(--time-gold);
+  border-radius: 15px;
+  background: rgba(252, 246, 218, 0.83);
+}
+
+.ui-v78 .gold-time-unit .gold-time-usage-notes strong {
+  color: var(--time-cinnabar-dark);
+  font-size: 0.72rem;
+}
+
+.ui-v78 .gold-time-unit .gold-time-usage-notes p {
+  margin: 5px 0;
+  color: #63716b;
+  font-size: 0.65rem;
+  line-height: 1.45;
+}
+
+.ui-v78 .gold-time-unit .gold-time-usage-notes small {
+  color: var(--time-jade);
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 0.67rem;
+  font-weight: 850;
+}
+
+.ui-v78 .gold-time-unit .gold-time-match-feedback {
+  margin: 13px 0 0;
+  padding: 11px 13px;
+  border: 1px solid rgba(46, 97, 113, 0.12);
+  border-radius: 14px;
+  color: #294e55;
+  background: #e7f0e6;
+  font-size: 0.74rem;
+  font-weight: 760;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.ui-v78 .gold-time-unit .gold-schedule-choice {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid rgba(48, 92, 92, 0.15);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fffaf0, #eef3e7);
+}
+
+.ui-v78 .gold-time-unit .gold-schedule-choice > div {
+  display: grid;
+  margin-top: 9px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ui-v78 .gold-time-unit .gold-schedule-choice button {
+  display: grid;
+  min-width: 0;
+  padding: 10px;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  border: 1px solid rgba(48, 92, 92, 0.14);
+  border-radius: 15px;
+  color: var(--time-ink);
+  background: rgba(255, 255, 252, 0.9);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ui-v78 .gold-time-unit .gold-schedule-choice button:hover {
+  border-color: rgba(182, 77, 59, 0.38);
+  box-shadow: 0 8px 18px rgba(55, 76, 65, 0.08);
+  transform: translateY(-1px);
+}
+
+.ui-v78 .gold-time-unit .gold-schedule-choice button > span {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  color: #fff8e7;
+  background: linear-gradient(145deg, #3b7a82, #265766);
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-weight: 900;
+}
+
+.ui-v78 .gold-time-unit .gold-schedule-choice button strong,
+.ui-v78 .gold-time-unit .gold-schedule-choice button small {
+  display: block;
+}
+
+.ui-v78 .gold-time-unit .gold-schedule-choice button strong {
+  font-size: 0.73rem;
+}
+
+.ui-v78 .gold-time-unit .gold-schedule-choice button small {
+  margin-top: 3px;
+  color: #67766f;
+  font-size: 0.62rem;
+  line-height: 1.4;
+}
+
+.ui-v78 .gold-time-unit .gold-schedule-choice > p {
+  margin: 9px 1px 0;
+  color: #6b7771;
+  font-size: 0.65rem;
+  line-height: 1.45;
+}
+
+.ui-v78 .gold-time-unit .gold-unit-result-score {
+  background: linear-gradient(145deg, #397887, #1f514f);
+}
+
+@media (max-width: 760px) {
+  .ui-v78 .gold-time-unit .gold-time-match-board {
+    grid-template-columns: 1fr;
+  }
+
+  .ui-v78 .gold-time-unit .gold-time-usage-notes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .ui-v78 .gold-time-unit .gold-time-match-intro {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .ui-v78 .gold-time-unit .gold-time-match-intro > strong {
+    width: max-content;
+  }
+
+  .ui-v78 .gold-time-unit .gold-time-match-board > section,
+  .ui-v78 .gold-time-unit .gold-schedule-choice {
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .ui-v78 .gold-time-unit .gold-schedule-choice > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-v78 .gold-time-unit .gold-clock-grid button,
+  .ui-v78 .gold-time-unit .gold-time-hanzi-grid button,
+  .ui-v78 .gold-time-unit .gold-schedule-choice button {
+    transition: none;
+  }
+}

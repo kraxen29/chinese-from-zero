@@ -37,7 +37,7 @@ const checks = [
   ["Speech readiness covers model, microphone, and coaching", files.audio.includes("model: modelReady") && files.audio.includes("record: recordingSupported") && files.audio.includes("coach: assessmentReady")],
   ["Speech coach has a compact mobile treatment", files.speechCss.includes("@media (max-width: 520px)")],
   ["New experience stylesheet is offline-cached", files.serviceWorker.includes("/world-experience-v2.css?v=0.74.1")],
-  ["Service-worker cache was versioned", files.serviceWorker.includes("cfz-shell-v75-0")],
+  ["Service-worker cache was versioned", files.serviceWorker.includes("cfz-shell-v93-0")],
 ];
 
 let failures = 0;

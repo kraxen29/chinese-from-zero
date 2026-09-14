@@ -159,8 +159,8 @@ const checks = [
     "Adaptive assets are available offline",
     serviceWorker.includes('"/adaptive-variety-v1.css?v=0.75.0"') &&
       serviceWorker.includes('"/adaptive-variety.js?v=0.75.0"') &&
-      serviceWorker.includes('"/script.js?v=0.75.0"') &&
-      serviceWorker.includes("cfz-shell-v75-0")
+      serviceWorker.includes('"/script.js?v=0.93.0"') &&
+      serviceWorker.includes("cfz-shell-v93-0")
   ]
 ];
 

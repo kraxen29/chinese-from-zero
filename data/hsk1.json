@@ -19,7 +19,7 @@
       "title": "Meet and Greet",
       "description": "Introduce yourself and meet someone new.",
       "lesson": {
-        "version": "gold-standard-1",
+        "version": "gold-standard-2",
         "stageOrder": [
           "listen",
           "words",
@@ -33,22 +33,38 @@
           "instruction": "Listen for the whole phrase first. Meaning becomes easier when the sound has somewhere to live.",
           "phrases": [
             {
-              "id": "greeting",
-              "hanzi": "你好！",
-              "pinyin": "Nǐ hǎo!",
-              "meaning": "Hello!"
+            "id": "greeting",
+            "hanzi": "你好！",
+            "pinyin": "Nǐ hǎo!",
+            "meaning": "Hello!",
+            "chunks": [
+              "你",
+              "好"
+            ],
+            "listeningFocus": "Hear 你好 as one greeting, not two translated words."
             },
             {
-              "id": "ask-name",
-              "hanzi": "你叫什么名字？",
-              "pinyin": "Nǐ jiào shénme míngzi?",
-              "meaning": "What is your name?"
+            "id": "ask-name",
+            "hanzi": "你叫什么名字？",
+            "pinyin": "Nǐ jiào shénme míngzi?",
+            "meaning": "What is your name?",
+            "chunks": [
+              "你",
+              "叫",
+              "什么名字"
+            ],
+            "listeningFocus": "Listen for 什么名字 as the missing information."
             },
             {
-              "id": "nice-to-meet",
-              "hanzi": "很高兴认识你。",
-              "pinyin": "Hěn gāoxìng rènshi nǐ.",
-              "meaning": "Nice to meet you."
+            "id": "nice-to-meet",
+            "hanzi": "很高兴认识你。",
+            "pinyin": "Hěn gāoxìng rènshi nǐ.",
+            "meaning": "Nice to meet you.",
+            "chunks": [
+              "很高兴",
+              "认识你"
+            ],
+            "listeningFocus": "Copy the two useful groups instead of reading character by character."
             }
           ]
         },
@@ -130,6 +146,16 @@
           "settingLabel": "VILLAGE GATE ROLEPLAY",
           "settingSeal": "门",
           "scenario": "A new classmate greets you and asks your name.",
+          "roleRounds": [
+            {
+              "label": "Answering round",
+              "instruction": "Pause after the classmate's question and introduce yourself before revealing the model reply."
+            },
+            {
+              "label": "Questioning round",
+              "instruction": "Read the classmate's line yourself, then shadow the complete answer."
+            }
+          ],
           "lines": [
             {
               "speaker": "New classmate",
@@ -167,6 +193,7 @@
           ],
           "minimumLength": 4,
           "readinessHint": "Use 我叫, add your name, and complete both speaking checks.",
+          "readyMessage": "Your introduction is ready. Review your learning evidence before the adaptive checkpoint.",
           "checklist": [
             "I used 我叫 before my name.",
             "I said or read the complete introduction aloud."
@@ -326,7 +353,7 @@
       "title": "People and Family",
       "description": "Talk about family, teachers, and classmates.",
       "lesson": {
-        "version": "gold-standard-1",
+        "version": "gold-standard-2",
         "stageOrder": [
           "listen",
           "words",
@@ -343,19 +370,34 @@
               "id": "introduce-mother",
               "hanzi": "这是我妈妈。",
               "pinyin": "Zhè shì wǒ māma.",
-              "meaning": "This is my mother."
+              "meaning": "This is my mother.",
+              "chunks": [
+                "这是",
+                "我妈妈"
+              ],
+              "listeningFocus": "Hear 这是 as the introduction frame, then 我妈妈 as one close-family group."
             },
             {
               "id": "teacher-role",
               "hanzi": "他是老师。",
               "pinyin": "Tā shì lǎoshī.",
-              "meaning": "He is a teacher."
+              "meaning": "He is a teacher.",
+              "chunks": [
+                "他",
+                "是老师"
+              ],
+              "listeningFocus": "Listen for the person 他 first and the role 老师 after 是."
             },
             {
               "id": "classmate-relationship",
               "hanzi": "她是我的同学。",
               "pinyin": "Tā shì wǒ de tóngxué.",
-              "meaning": "She is my classmate."
+              "meaning": "She is my classmate.",
+              "chunks": [
+                "她是",
+                "我的同学"
+              ],
+              "listeningFocus": "Treat 我的同学 as the relationship group that answers who she is to you."
             }
           ]
         },
@@ -366,6 +408,7 @@
         "pattern": {
           "title": "Identify a person or their role",
           "instruction": "Compare how 是 links a person to a role and how 我的 shows your relationship to someone.",
+          "activityType": "people-map",
           "formula": "Person + 是 + role / Person + 是 + 我的 + relationship",
           "explanation": "是 links a person to an identity or role. Add 我的 before a relationship word when you mean 'my'.",
           "confirmation": "I understand how 是 identifies people and 我的 shows a relationship",
@@ -384,6 +427,66 @@
               "hanzi": "她是我的同学。",
               "pinyin": "Tā shì wǒ de tóngxué.",
               "meaning": "She is my classmate."
+            }
+          ],
+          "pairs": [
+            {
+              "personId": "mother-photo",
+              "seal": "妈",
+              "kind": "FAMILY",
+              "clueTitle": "Your mother",
+              "clueText": "You point to your mother in a family photo.",
+              "target": "这是我妈妈。",
+              "targetPinyin": "Zhè shì wǒ māma.",
+              "meaning": "This is my mother."
+            },
+            {
+              "personId": "male-teacher",
+              "seal": "师",
+              "kind": "SCHOOL ROLE",
+              "clueTitle": "A male teacher",
+              "clueText": "A man teaches the class.",
+              "target": "他是老师。",
+              "targetPinyin": "Tā shì lǎoshī.",
+              "meaning": "He is a teacher."
+            },
+            {
+              "personId": "female-classmate",
+              "seal": "同",
+              "kind": "YOUR RELATIONSHIP",
+              "clueTitle": "Your female classmate",
+              "clueText": "A girl studies in your class.",
+              "target": "她是我的同学。",
+              "targetPinyin": "Tā shì wǒ de tóngxué.",
+              "meaning": "She is my classmate."
+            },
+            {
+              "personId": "male-student",
+              "seal": "生",
+              "kind": "SCHOOL ROLE",
+              "clueTitle": "A male student",
+              "clueText": "A boy studies at the school.",
+              "target": "他是学生。",
+              "targetPinyin": "Tā shì xuésheng.",
+              "meaning": "He is a student."
+            }
+          ],
+          "targetOptions": [
+            "她是我的同学。",
+            "他是学生。",
+            "这是我妈妈。",
+            "他是老师。"
+          ],
+          "usageNotes": [
+            {
+              "title": "Roles use 是 directly",
+              "body": "Put the role after 是 when you identify what someone is.",
+              "example": "他是老师。"
+            },
+            {
+              "title": "Close family often drops 的",
+              "body": "With close family, 我妈妈 and 我爸爸 usually sound more natural than 我的妈妈 and 我的爸爸.",
+              "example": "这是我妈妈。"
             }
           ]
         },
@@ -460,7 +563,17 @@
           ],
           "answer": "她是我的同学。",
           "explanation": "她 is the person, 是 links her to the identity, and 我的同学 explains your relationship.",
-          "retryHint": "Choose the sentence that begins with 她是 and ends with a real relationship."
+          "retryHint": "Choose the sentence that begins with 她是 and ends with a real relationship.",
+          "roleRounds": [
+            {
+              "label": "Identify the person",
+              "instruction": "Hear 她是谁？ and answer 她是我的同学。"
+            },
+            {
+              "label": "Ask about someone",
+              "instruction": "Point to another person, ask 他/她是谁？, and listen for their relationship."
+            }
+          ]
         },
         "produce": {
           "title": "Introduce a person you know",
@@ -482,11 +595,34 @@
             "人"
           ],
           "minimumLength": 4,
+          "personChoices": [
+            {
+              "seal": "妈",
+              "label": "My mother",
+              "sentence": "她是我妈妈。"
+            },
+            {
+              "seal": "爸",
+              "label": "My father",
+              "sentence": "他是我爸爸。"
+            },
+            {
+              "seal": "同",
+              "label": "My classmate",
+              "sentence": "她是我的同学。"
+            },
+            {
+              "seal": "师",
+              "label": "My teacher",
+              "sentence": "他是我的老师。"
+            }
+          ],
           "readinessHint": "Use at least one Unit 2 people word and complete both speaking checks.",
           "checklist": [
             "I used 是 to identify the person or their role.",
             "I said or read the complete sentence aloud."
-          ]
+          ],
+          "readyMessage": "Your people introduction is ready. Review the evidence before the adaptive checkpoint."
         }
       },
       "words": [
@@ -592,7 +728,7 @@
       "title": "Numbers and Small Amounts",
       "description": "Use the numbers one through nine and describe a small amount with 一点儿.",
       "lesson": {
-        "version": "gold-standard-1",
+        "version": "gold-standard-2",
         "stageOrder": [
           "listen",
           "words",
@@ -609,19 +745,33 @@
               "id": "number-sequence-one-three",
               "hanzi": "一、二、三。",
               "pinyin": "Yī, èr, sān.",
-              "meaning": "One, two, three."
+              "meaning": "One, two, three.",
+              "chunks": [
+                "一、二、三"
+              ],
+              "listeningFocus": "Hear three separate values in rising order and echo the rhythm without translating."
             },
             {
               "id": "number-sequence-four-nine",
               "hanzi": "四、五、六、七、八、九。",
               "pinyin": "Sì, wǔ, liù, qī, bā, jiǔ.",
-              "meaning": "Four, five, six, seven, eight, nine."
+              "meaning": "Four, five, six, seven, eight, nine.",
+              "chunks": [
+                "四、五、六",
+                "七、八、九"
+              ],
+              "listeningFocus": "Listen in two three-number groups so 六、七、八、九 do not blur together."
             },
             {
               "id": "small-amount-water",
               "hanzi": "我喝一点儿水。",
               "pinyin": "Wǒ hē yìdiǎnr shuǐ.",
-              "meaning": "I drink a little water."
+              "meaning": "I drink a little water.",
+              "chunks": [
+                "我喝",
+                "一点儿水"
+              ],
+              "listeningFocus": "Hear 一点儿水 as the small-amount group after the action 喝."
             }
           ]
         },
@@ -630,12 +780,12 @@
           "instruction": "Connect the nine number characters to their sounds, then use 一点儿 before an uncounted amount."
         },
         "pattern": {
-          "title": "Use 一点儿 for a small amount",
-          "instruction": "Place 一点儿 before the thing when you mean a little or a small amount.",
-          "activityType": "small-amount-pattern",
-          "formula": "action + 一点儿 + thing",
-          "explanation": "一点儿 means “a little.” It commonly follows a verb and comes before the thing being requested, eaten, drunk, or understood.",
-          "confirmation": "I can use 一点儿 to describe a small amount",
+          "title": "Forge exact numbers and small amounts",
+          "instruction": "Match three exact values, then place 一点儿 naturally before three uncounted things.",
+          "activityType": "quantity-forge",
+          "formula": "exact number + measure + thing / action + 一点儿 + thing",
+          "explanation": "Use 一 through 九 for exact values. Use 一点儿 after an action and before an uncounted thing when you mean a small amount.",
+          "confirmation": "I can distinguish an exact number from a small amount",
           "examples": [
             {
               "hanzi": "我喝一点儿水。",
@@ -651,6 +801,80 @@
               "hanzi": "我会说一点儿汉语。",
               "pinyin": "Wǒ huì shuō yìdiǎnr Hànyǔ.",
               "meaning": "I can speak a little Chinese."
+            }
+          ],
+          "pairs": [
+            {
+              "digit": "3",
+              "hanzi": "三",
+              "pinyin": "sān",
+              "seal": "灯",
+              "challenge": "Light three lanterns"
+            },
+            {
+              "digit": "6",
+              "hanzi": "六",
+              "pinyin": "liù",
+              "seal": "杯",
+              "challenge": "Prepare six cups"
+            },
+            {
+              "digit": "9",
+              "hanzi": "九",
+              "pinyin": "jiǔ",
+              "seal": "玉",
+              "challenge": "Count nine jade tokens"
+            }
+          ],
+          "hanziOptions": [
+            "九",
+            "三",
+            "六"
+          ],
+          "amountPairs": [
+            {
+              "amountId": "water",
+              "seal": "水",
+              "clueTitle": "Drink a small amount",
+              "clueText": "You want only a little water.",
+              "target": "喝一点儿水",
+              "targetPinyin": "hē yìdiǎnr shuǐ",
+              "meaning": "drink a little water"
+            },
+            {
+              "amountId": "rice",
+              "seal": "饭",
+              "clueTitle": "Eat a small amount",
+              "clueText": "You want only a little rice.",
+              "target": "吃一点儿米饭",
+              "targetPinyin": "chī yìdiǎnr mǐfàn",
+              "meaning": "eat a little rice"
+            },
+            {
+              "amountId": "chinese",
+              "seal": "语",
+              "clueTitle": "Speak a small amount",
+              "clueText": "You can speak a little Chinese.",
+              "target": "说一点儿汉语",
+              "targetPinyin": "shuō yìdiǎnr Hànyǔ",
+              "meaning": "speak a little Chinese"
+            }
+          ],
+          "amountOptions": [
+            "说一点儿汉语",
+            "喝一点儿水",
+            "吃一点儿米饭"
+          ],
+          "usageNotes": [
+            {
+              "title": "Exact count needs a number",
+              "body": "Use a number when the value is known, normally followed by a measure word before a noun.",
+              "example": "三个苹果"
+            },
+            {
+              "title": "A small amount uses 一点儿",
+              "body": "After an action, put 一点儿 before an uncounted thing such as water or rice.",
+              "example": "喝一点儿水"
             }
           ]
         },
@@ -737,7 +961,17 @@
           ],
           "answer": "我喝一点儿水。",
           "explanation": "一点儿 follows 喝 and comes before 水, so it describes a small amount of water.",
-          "retryHint": "Use person → action → 一点儿 → thing."
+          "retryHint": "Use person → action → 一点儿 → thing.",
+          "roleRounds": [
+            {
+              "label": "Request a small amount",
+              "instruction": "Hear 你喝水吗？ and answer 我喝一点儿水。"
+            },
+            {
+              "label": "Offer something",
+              "instruction": "Ask 你喝水吗？ and listen for whether the other person wants a little."
+            }
+          ]
         },
         "produce": {
           "title": "Use a number and a small amount",
@@ -761,14 +995,37 @@
               "八",
               "九"
             ],
-            [
-              "水",
-              "茶",
-              "米饭",
-              "水果"
-            ]
+          [
+            "水",
+            "茶",
+            "米饭",
+            "水果",
+            "汉语"
+          ]
           ],
           "minimumLength": 10,
+          "quantityChoices": [
+            {
+              "seal": "茶",
+              "label": "Tea break",
+              "sentence": "我有三个杯子。我喝一点儿茶。"
+            },
+            {
+              "seal": "果",
+              "label": "Fruit snack",
+              "sentence": "我有五个苹果。我吃一点儿水果。"
+            },
+            {
+              "seal": "饭",
+              "label": "Rice meal",
+              "sentence": "我有四个碗。我吃一点儿米饭。"
+            },
+            {
+              "seal": "语",
+              "label": "Chinese study",
+              "sentence": "我有九本书。我会说一点儿汉语。"
+            }
+          ],
           "readinessHint": "Use one Chinese number, use 一点儿 before a thing, and complete both speaking checks.",
           "readyMessage": "Your two sentences are ready. The checkpoint will test number recognition and small amounts.",
           "checklist": [
@@ -880,7 +1137,7 @@
       "title": "Counting and Time",
       "description": "Ask quantities and express basic dates and times.",
       "lesson": {
-        "version": "gold-standard-1",
+        "version": "gold-standard-2",
         "stageOrder": [
           "listen",
           "words",
@@ -897,19 +1154,34 @@
               "id": "clock-three",
               "hanzi": "现在三点。",
               "pinyin": "Xiànzài sān diǎn.",
-              "meaning": "It is three o'clock now."
+              "meaning": "It is three o'clock now.",
+              "chunks": [
+                "现在",
+                "三点"
+              ],
+              "listeningFocus": "Hear 现在 as the time setting, then keep 三点 together as the exact clock time."
             },
             {
               "id": "duration-ten-minutes",
               "hanzi": "十分钟。",
               "pinyin": "Shí fēnzhōng.",
-              "meaning": "Ten minutes."
+              "meaning": "Ten minutes.",
+              "chunks": [
+                "十分钟"
+              ],
+              "listeningFocus": "Listen for 分钟 as a duration marker: this means ten minutes of time, not 10:00 on a clock."
             },
             {
               "id": "date-may-eight",
               "hanzi": "二零二六年五月八号。",
               "pinyin": "Èr líng èr liù nián wǔ yuè bā hào.",
-              "meaning": "May 8, 2026."
+              "meaning": "May 8, 2026.",
+              "chunks": [
+                "二零二六年",
+                "五月",
+                "八号"
+              ],
+              "listeningFocus": "Hear the date from largest to smallest: year with 年, month with 月, then spoken day with 号."
             }
           ]
         },
@@ -933,11 +1205,11 @@
               "pinyin": "sān diǎn"
             },
             {
-              "clock": "6:30",
+              "clock": "6:20",
               "hour": 6,
-              "minute": 30,
-              "hanzi": "六点三十分",
-              "pinyin": "liù diǎn sānshí fēn"
+              "minute": 20,
+              "hanzi": "六点二十分",
+              "pinyin": "liù diǎn èrshí fēn"
             },
             {
               "clock": "8:05",
@@ -958,18 +1230,23 @@
             "八点五分",
             "三点",
             "九点十五分",
-            "六点三十分"
+            "六点二十分"
           ],
           "usageNotes": [
             {
-              "title": "几 · a small expected number",
-              "body": "Use 几 when the answer is expected to be a small, countable number.",
-              "example": "你几岁？ · How old are you?"
+              "title": "Clock time · 点 and 分",
+              "body": "Put 点 after the hour. Add the minute value and 分 when the clock is not on the exact hour.",
+              "example": "三点 · 3:00 / 三点十分 · 3:10"
             },
             {
-              "title": "多少 · an open quantity",
-              "body": "Use 多少 when the possible quantity is more open or unknown.",
-              "example": "多少人？ · How many people?"
+              "title": "Duration · 分钟",
+              "body": "Use 分钟 when you mean how long something lasts rather than a position on the clock.",
+              "example": "十分钟 · ten minutes"
+            },
+            {
+              "title": "几 and 多少",
+              "body": "几 usually expects a small count; 多少 leaves the possible quantity more open.",
+              "example": "你几岁？ / 多少人？"
             }
           ],
           "examples": [
@@ -1063,7 +1340,17 @@
           ],
           "answer": "我九岁。",
           "explanation": "A person's age uses a number followed by 岁, so 九岁 means nine years old.",
-          "retryHint": "Look for the reply where the number is followed by 岁."
+          "retryHint": "Look for the reply where the number is followed by 岁.",
+          "roleRounds": [
+            {
+              "label": "Answer an age question",
+              "instruction": "Hear 你几岁？ and answer with a number followed by 岁."
+            },
+            {
+              "label": "Ask about age",
+              "instruction": "Ask 你几岁？ and listen for the age—not a clock time, month, or duration."
+            }
+          ]
         },
         "produce": {
           "title": "Write a date and time",
@@ -1080,6 +1367,28 @@
             "分"
           ],
           "minimumLength": 10,
+          "scheduleChoices": [
+            {
+              "seal": "课",
+              "label": "Morning class",
+              "sentence": "二零二六年五月八号，八点五分。"
+            },
+            {
+              "seal": "茶",
+              "label": "Tea meeting",
+              "sentence": "二零二六年六月十号，三点十分。"
+            },
+            {
+              "seal": "行",
+              "label": "Travel day",
+              "sentence": "二零二六年七月九号，六点二十分。"
+            },
+            {
+              "seal": "习",
+              "label": "Study session",
+              "sentence": "二零二六年八月十五号，九点十五分。"
+            }
+          ],
           "readinessHint": "Include 年, 月, 号, 点, and 分, then complete both speaking checks.",
           "readyMessage": "Your date and time are ready. The adaptive checkpoint will test quantities, calendar order, and clock reading.",
           "checklist": [

@@ -308,6 +308,18 @@
           ],
           "answer": "你叫什么名字？",
           "explanation": "Use 你 + 叫 + 什么名字. Do not add 吗 to a 什么 question."
+        },
+        {
+          "id": "foundation-02-check-03",
+          "prompt": "Which complete exchange sounds natural when two people first meet?",
+          "support": "Look for a greeting, a name question, and a direct answer.",
+          "options": [
+            "你好！你叫什么名字？— 我叫安娜。",
+            "你名字吗？— 我什么安娜。",
+            "叫什么你好？— 名字我。"
+          ],
+          "answer": "你好！你叫什么名字？— 我叫安娜。",
+          "explanation": "The natural exchange greets first, asks with 你叫什么名字, and answers with 我叫 + name."
         }
       ],
       "production": {
@@ -491,6 +503,18 @@
           ],
           "answer": "你有几个朋友？",
           "explanation": "Use 你 + 有 + 几个 + 朋友."
+        },
+        {
+          "id": "foundation-03-check-03",
+          "prompt": "Which phrase is the usual spoken form for ‘two people’?",
+          "support": "Before a measure word, ordinary speech usually uses 两 rather than 二.",
+          "options": [
+            "两个人",
+            "二个人",
+            "个两人"
+          ],
+          "answer": "两个人",
+          "explanation": "Before 个, use 两 for an ordinary quantity: 两个人."
         }
       ],
       "production": {
@@ -674,6 +698,18 @@
           ],
           "answer": "她不是老师。",
           "explanation": "不是 is the standard negative form of 是."
+        },
+        {
+          "id": "foundation-04-check-03",
+          "prompt": "Someone asks 你是学生吗？ You are a teacher. Which answer is clear?",
+          "support": "Answer no, then give the correct role.",
+          "options": [
+            "不是，我是老师。",
+            "不，我老师吗。",
+            "吗，我不是学生老师。"
+          ],
+          "answer": "不是，我是老师。",
+          "explanation": "不是 answers the yes-no question, and 我是老师 gives the corrected identity."
         }
       ],
       "production": {

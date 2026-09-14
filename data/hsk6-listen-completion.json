@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "reviewStatus": "generated-draft",
+  "provenance": "Chinese From Zero HSK 6 listening completion draft; individually authored for thin-context units and requires qualified-teacher review",
+  "examples": {
+    "hsk6-2594": {
+      "hanzi": "比方说，我们可以先从最简单的问题开始。",
+      "pinyin": "Bǐfang shuō, wǒmen kěyǐ xiān cóng zuì jiǎndān de wèntí kāishǐ.",
+      "meaning": "For example, we can begin with the simplest question."
+    },
+    "hsk6-2824": {
+      "hanzi": "傍晚，村子的屋顶上升起了炊烟。",
+      "pinyin": "Bàngwǎn, cūnzi de wūdǐng shàng shēngqǐ le chuīyān.",
+      "meaning": "At dusk, cooking smoke rose above the village rooftops."
+    },
+    "hsk6-3215": {
+      "hanzi": "请在星期五以前把借来的书归还给图书馆。",
+      "pinyin": "Qǐng zài xīngqīwǔ yǐqián bǎ jièlái de shū guīhuán gěi túshūguǎn.",
+      "meaning": "Please return the borrowed book to the library before Friday."
+    },
+    "hsk6-3249": {
+      "hanzi": "他用豪迈的声音唱起了这首歌。",
+      "pinyin": "Tā yòng háomài de shēngyīn chàngqǐ le zhè shǒu gē.",
+      "meaning": "He began singing the song in a bold, heroic voice."
+    },
+    "hsk6-3707": {
+      "hanzi": "计划已经确定，下一步是落实每项任务。",
+      "pinyin": "Jìhuà yǐjīng quèdìng, xià yí bù shì luòshí měi xiàng rènwu.",
+      "meaning": "The plan is settled; the next step is to implement every task."
+    },
+    "hsk6-3791": {
+      "hanzi": "我正纳闷儿他为什么还没有到。",
+      "pinyin": "Wǒ zhèng nàmènr tā wèishénme hái méiyǒu dào.",
+      "meaning": "I was wondering why he still had not arrived."
+    },
+    "hsk6-3808": {
+      "hanzi": "她站在窗前，静静地凝视着远方。",
+      "pinyin": "Tā zhàn zài chuāng qián, jìngjìng de níngshìzhe yuǎnfāng.",
+      "meaning": "She stood by the window, quietly gazing into the distance."
+    },
+    "hsk6-3835": {
+      "hanzi": "这项工程需要一笔庞大的资金。",
+      "pinyin": "Zhè xiàng gōngchéng xūyào yì bǐ pángdà de zījīn.",
+      "meaning": "This project requires an enormous amount of funding."
+    },
+    "hsk6-3929": {
+      "hanzi": "运动员训练结束后把器材收好了。",
+      "pinyin": "Yùndòngyuán xùnliàn jiéshù hòu bǎ qìcái shōuhǎo le.",
+      "meaning": "The athlete put the equipment away after training."
+    },
+    "hsk6-4083": {
+      "hanzi": "我们设想了几种可能出现的情况。",
+      "pinyin": "Wǒmen shèxiǎng le jǐ zhǒng kěnéng chūxiàn de qíngkuàng.",
+      "meaning": "We envisioned several situations that might arise."
+    },
+    "hsk6-4395": {
+      "hanzi": "这部小说经过多年修改后终于问世了。",
+      "pinyin": "Zhè bù xiǎoshuō jīngguò duōnián xiūgǎi hòu zhōngyú wènshì le.",
+      "meaning": "After years of revision, the novel was finally published."
+    },
+    "hsk6-4397": {
+      "hanzi": "她有一头乌黑的长发。",
+      "pinyin": "Tā yǒu yì tóu wūhēi de chángfà.",
+      "meaning": "She has long, jet-black hair."
+    },
+    "hsk6-4464": {
+      "hanzi": "公司因为资金不足陷入了困境。",
+      "pinyin": "Gōngsī yīnwèi zījīn bùzú xiànrù le kùnjìng.",
+      "meaning": "The company fell into difficulty because it lacked funds."
+    },
+    "hsk6-4510": {
+      "hanzi": "看到学生们的进步，老师感到很欣慰。",
+      "pinyin": "Kàndào xuéshengmen de jìnbù, lǎoshī gǎndào hěn xīnwèi.",
+      "meaning": "Seeing the students' progress, the teacher felt deeply gratified."
+    },
+    "hsk6-4682": {
+      "hanzi": "这项改革得到了大多数人的拥护。",
+      "pinyin": "Zhè xiàng gǎigé dédào le dàduōshù rén de yōnghù.",
+      "meaning": "This reform received the support of most people."
+    },
+    "hsk6-4767": {
+      "hanzi": "请先阅读报告前面的摘要。",
+      "pinyin": "Qǐng xiān yuèdú bàogào qiánmiàn de zhāiyào.",
+      "meaning": "Please read the summary at the beginning of the report first."
+    },
+    "hsk6-4870": {
+      "hanzi": "警察及时制止了这场冲突。",
+      "pinyin": "Jǐngchá jíshí zhìzhǐ le zhè chǎng chōngtū.",
+      "meaning": "The police stopped the conflict in time."
+    }
+  }
+}

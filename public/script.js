@@ -156,6 +156,7 @@ const MAX_BRAIN_PHOTO_EDGE = 2000;
 const SUPPORTED_BRAIN_PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const PATH_CHAPTER_SIZE = 5;
 const SESSION_HISTORY_LIMIT = 30;
+const RECENT_VOCABULARY_SESSION_LIMIT = 2;
 const LEARNING_SKILLS = [
   "vocabulary",
   "listening",
@@ -316,6 +317,144 @@ const FOUNDATION_STAGE_LABELS = {
   produce: "Produce"
 };
 
+const FOUNDATION_LESSON_EXPERIENCES = {
+  "foundation-01": {
+    className: "foundation-sound-lesson",
+    labels: {
+      understand: "Listen",
+      words: "Understand",
+      pattern: "Build",
+      dialogue: "Repeat",
+      practice: "Answer",
+      produce: "Produce"
+    },
+    kickers: {
+      understand: "1 · LISTEN FOR THE SHAPE",
+      words: "2 · UNDERSTAND THE GREETING",
+      pattern: "3 · BUILD THE SOUND CHUNK",
+      dialogue: "4 · REPEAT IN CONTEXT",
+      practice: "5 · ANSWER WITHOUT THE MODEL",
+      produce: "6 · PRODUCE IT YOURSELF"
+    },
+    listenMinimum: 2,
+    listenTarget: "Hear at least two models, then copy the complete pitch movement.",
+    checkpointTitle: "Your first Mandarin win",
+    checkpointGoal:
+      "See what you understood, what needed repair, and what comes back for review.",
+    resultTitle: "You can recognize and use your first greeting",
+    resultSeal: "成"
+  },
+  "foundation-02": {
+    className: "foundation-identity-lesson",
+    labels: {
+      understand: "Hear the question",
+      words: "Name the parts",
+      pattern: "Assemble",
+      dialogue: "Take your turn",
+      practice: "Choose a reply",
+      produce: "Introduce yourself"
+    },
+    kickers: {
+      understand: "1 · HEAR WHO IS SPEAKING",
+      words: "2 · FIND THE NAME WORDS",
+      pattern: "3 · ASSEMBLE YOUR INTRODUCTION",
+      dialogue: "4 · TAKE YOUR TURN",
+      practice: "5 · CHOOSE THE NATURAL REPLY",
+      produce: "6 · USE YOUR REAL NAME"
+    },
+    listenMinimum: 3,
+    listenTarget:
+      "Hear the name question and answer at least three times, then answer before the model.",
+    checkpointTitle: "Your identity phrase is ready",
+    checkpointGoal:
+      "Review the name exchange you built, the answers you repaired, and the words entering review.",
+    resultTitle: "You can greet someone and introduce yourself",
+    resultSeal: "名",
+    productionControl: {
+      type: "text",
+      label: "Put your name into the sentence",
+      placeholder: "Your name, for example 安娜",
+      prefix: "你好！我叫",
+      suffix: "。你叫什么名字？"
+    }
+  },
+  "foundation-03": {
+    className: "foundation-number-lesson",
+    labels: {
+      understand: "Hear quantities",
+      words: "Map the numbers",
+      pattern: "Measure",
+      dialogue: "Echo the amount",
+      practice: "Count quickly",
+      produce: "Choose a quantity"
+    },
+    kickers: {
+      understand: "1 · HEAR THE QUANTITY",
+      words: "2 · MAP SOUND TO NUMBER",
+      pattern: "3 · PUT 个 IN THE MIDDLE",
+      dialogue: "4 · ECHO THE WHOLE AMOUNT",
+      practice: "5 · COMPLETE THE COUNTING SPRINT",
+      produce: "6 · CHOOSE AND SAY YOUR QUANTITY"
+    },
+    listenMinimum: 4,
+    listenTarget:
+      "Play four number or quantity models, then identify the amount without English.",
+    checkpointTitle: "Your quantity builder is working",
+    checkpointGoal:
+      "Check whether you heard the amounts, placed 个 correctly, and can ask with 几.",
+    resultTitle: "You can build and ask about simple quantities",
+    resultSeal: "数",
+    productionControl: {
+      type: "choices",
+      label: "Choose an amount to make your own sentence",
+      options: [
+        { value: "一", label: "1 · 一" },
+        { value: "两", label: "2 · 两" },
+        { value: "三", label: "3 · 三" }
+      ],
+      prefix: "我有",
+      suffix: "个朋友。你有几个朋友？"
+    }
+  },
+  "foundation-04": {
+    className: "foundation-role-lesson",
+    labels: {
+      understand: "Follow the exchange",
+      words: "Compare roles",
+      pattern: "Ask yes or no",
+      dialogue: "Switch roles",
+      practice: "Respond",
+      produce: "Ask and answer"
+    },
+    kickers: {
+      understand: "1 · FOLLOW THE YES-NO EXCHANGE",
+      words: "2 · COMPARE PEOPLE AND ROLES",
+      pattern: "3 · TURN A STATEMENT INTO A QUESTION",
+      dialogue: "4 · PERFORM BOTH SIDES",
+      practice: "5 · RESPOND WITHOUT TRANSLATING",
+      produce: "6 · ASK AND ANSWER IN ONE TURN"
+    },
+    listenMinimum: 4,
+    listenTarget:
+      "Hear both the question and response twice, then switch roles and shadow each side.",
+    checkpointTitle: "Your first two-way exchange is ready",
+    checkpointGoal:
+      "See whether you can ask with 吗, answer with 是 or 不是, and keep the word order intact.",
+    resultTitle: "You can ask and answer a simple identity question",
+    resultSeal: "问",
+    productionControl: {
+      type: "choices",
+      label: "Choose the role you want to answer with",
+      options: [
+        { value: "学生", label: "学生 · student" },
+        { value: "老师", label: "老师 · teacher" }
+      ],
+      prefix: "我是",
+      suffix: "。你是学生吗？"
+    }
+  }
+};
+
 const GOLD_LESSON_STAGE_META = {
   listen: { label: "Understand", seal: "听" },
   words: { label: "Recall", seal: "词" },
@@ -340,6 +479,8 @@ const defaultProgress = {
   unitBestScores: {},
   lessonProgress: {},
   sessionHistory: [],
+  recentPracticeWordIds: [],
+  guidedUnitProgress: {},
   bonusXp: 0,
   dailyActivity: {
     date: "",
@@ -367,6 +508,37 @@ const elements = {
   bottomNav: document.getElementById("bottom-nav"),
   navButtons: Array.from(document.querySelectorAll(".nav-button")),
   views: Array.from(document.querySelectorAll(".app-view")),
+  activityAiOpenButtons: Array.from(
+    document.querySelectorAll("[data-ai-coach-open]")
+  ),
+  activityAiCoach: document.getElementById("activity-ai-coach"),
+  activityAiStatus: document.getElementById("activity-ai-status"),
+  activityAiTitle: document.getElementById("activity-ai-title"),
+  activityAiContext: document.getElementById("activity-ai-context"),
+  activityAiActions: document.getElementById("activity-ai-actions"),
+  activityAiRequestButtons: Array.from(
+    document.querySelectorAll("[data-ai-coach-request]")
+  ),
+  activityAiLoading: document.getElementById("activity-ai-loading"),
+  activityAiError: document.getElementById("activity-ai-error"),
+  activityAiResponse: document.getElementById("activity-ai-response"),
+  activityAiResponseTitle: document.getElementById(
+    "activity-ai-response-title"
+  ),
+  activityAiGuidance: document.getElementById("activity-ai-guidance"),
+  activityAiExample: document.getElementById("activity-ai-example"),
+  activityAiExampleHanzi: document.getElementById(
+    "activity-ai-example-hanzi"
+  ),
+  activityAiExamplePinyin: document.getElementById(
+    "activity-ai-example-pinyin"
+  ),
+  activityAiExampleTranslation: document.getElementById(
+    "activity-ai-example-translation"
+  ),
+  activityAiMemory: document.getElementById("activity-ai-memory"),
+  activityAiNext: document.getElementById("activity-ai-next"),
+  activityAiProvider: document.getElementById("activity-ai-provider"),
 
   worldGateway: document.getElementById("world-gateway"),
   worldGatewayDaypart: document.getElementById("world-gateway-daypart"),
@@ -387,6 +559,25 @@ const elements = {
   startingLevelSelect: document.getElementById("starting-level-select"),
   confirmStartingLevelButton: document.getElementById("confirm-starting-level-btn"),
   backToLearnerStartButton: document.getElementById("back-to-learner-start-btn"),
+  onboardingDisplayName: document.getElementById("onboarding-display-name"),
+  onboardingMinuteOptions: Array.from(
+    document.querySelectorAll("[data-onboarding-minutes]")
+  ),
+  onboardingInterestOptions: Array.from(
+    document.querySelectorAll("[data-onboarding-interest]")
+  ),
+  onboardingMissionTitle: document.getElementById("onboarding-mission-title"),
+  onboardingMissionCopy: document.getElementById("onboarding-mission-copy"),
+  onboardingMissionMeta: document.getElementById("onboarding-mission-meta"),
+  backFromOnboardingPlanButton: document.getElementById(
+    "back-from-onboarding-plan-btn"
+  ),
+  finishQuickOnboardingButton: document.getElementById(
+    "finish-quick-onboarding-btn"
+  ),
+  openFullPersonalizationButton: document.getElementById(
+    "open-full-personalization-btn"
+  ),
   assessmentView: document.getElementById("assessment-view"),
   exitAssessmentButton: document.getElementById("exit-assessment-btn"),
   assessmentStepLabel: document.getElementById("assessment-step-label"),
@@ -511,9 +702,12 @@ const elements = {
   jadeStreak: document.getElementById("jade-streak"),
   jadeRank: document.getElementById("jade-rank"),
   jadeLevel: document.getElementById("jade-level"),
+  jadeDragonLabel: document.getElementById("jade-dragon-label"),
   jadeDragonTitle: document.getElementById("jade-dragon-title"),
   jadeDragonCopy: document.getElementById("jade-dragon-copy"),
+  longDragonPortrait: document.getElementById("long-dragon-portrait"),
   todayPlanSource: document.getElementById("today-plan-source"),
+  todayPlanHeading: document.getElementById("today-plan-heading"),
   todayPlanStatus: document.getElementById("today-plan-status"),
   todayPlanXp: document.getElementById("today-plan-xp"),
   todayPlanProgress: document.getElementById("today-plan-progress"),
@@ -526,6 +720,42 @@ const elements = {
   todayProofFit: document.getElementById("today-proof-fit"),
   todayProofGoal: document.getElementById("today-proof-goal"),
   todayProofNext: document.getElementById("today-proof-next"),
+  todayLearningConfidence: document.getElementById(
+    "today-learning-confidence"
+  ),
+  todayLearningCompass: document.getElementById("today-learning-compass"),
+  todayWeekNow: document.getElementById("today-week-now"),
+  todayWeekNext: document.getElementById("today-week-next"),
+  todayWeekLater: document.getElementById("today-week-later"),
+  connectedSessionPanel: document.getElementById("connected-session-panel"),
+  connectedSessionMode: document.getElementById("connected-session-mode"),
+  connectedSessionTitle: document.getElementById("connected-session-title"),
+  connectedSessionReason: document.getElementById("connected-session-reason"),
+  connectedSessionCount: document.getElementById("connected-session-count"),
+  connectedSessionSteps: document.getElementById("connected-session-steps"),
+  connectedSessionCurrentLabel: document.getElementById(
+    "connected-session-current-label"
+  ),
+  connectedSessionCurrentTitle: document.getElementById(
+    "connected-session-current-title"
+  ),
+  connectedSessionCurrentCopy: document.getElementById(
+    "connected-session-current-copy"
+  ),
+  connectedSessionAction: document.getElementById("connected-session-action"),
+  connectedSessionDock: document.getElementById("connected-session-dock"),
+  connectedSessionDockSymbol: document.getElementById(
+    "connected-session-dock-symbol"
+  ),
+  connectedSessionDockPosition: document.getElementById(
+    "connected-session-dock-position"
+  ),
+  connectedSessionDockTitle: document.getElementById(
+    "connected-session-dock-title"
+  ),
+  connectedSessionDockAction: document.getElementById(
+    "connected-session-dock-action"
+  ),
   todayPlanFocusCard: document.getElementById("today-plan-focus-card"),
   todayPlanFocusStatus: document.getElementById("today-plan-focus-status"),
   todayPlanRepairCard: document.getElementById("today-plan-repair-card"),
@@ -541,6 +771,7 @@ const elements = {
   jadeMissionTime: document.getElementById("jade-mission-time"),
   jadeMissionDescription: document.getElementById("jade-mission-description"),
   jadeMissionReason: document.getElementById("jade-mission-reason"),
+  homeCoursePosition: document.getElementById("home-course-position"),
   jadeMissionSkill: document.getElementById("jade-mission-skill"),
   jadeMissionReward: document.getElementById("jade-mission-reward"),
   jadeMissionNextUnlock: document.getElementById("jade-mission-next-unlock"),
@@ -788,6 +1019,7 @@ const elements = {
   searchResults: document.getElementById("search-results"),
 
   backToLearnButton: document.getElementById("back-to-learn-btn"),
+  unitHomeButton: document.getElementById("unit-home-btn"),
   unitNumber: document.getElementById("unit-number"),
   unitTitle: document.getElementById("unit-title"),
   unitDescription: document.getElementById("unit-description"),
@@ -885,6 +1117,10 @@ const elements = {
     "conversation-card-description"
   ),
   startConversationButton: document.getElementById("start-conversation-btn"),
+  startAiConversationButton: document.getElementById(
+    "start-ai-conversation-btn"
+  ),
+  aiConversationStatus: document.getElementById("ai-conversation-status"),
   practiceIntroCopy: document.getElementById("practice-intro-copy"),
   practiceRecommendationSource: document.getElementById(
     "practice-recommendation-source"
@@ -918,8 +1154,10 @@ const elements = {
   dailyMissionStartButton: document.getElementById("daily-mission-start-btn"),
 
   exitConversationButton: document.getElementById("exit-conversation-btn"),
+  conversationModeKicker: document.getElementById("conversation-mode-kicker"),
   conversationSessionTitle: document.getElementById("conversation-session-title"),
   conversationScenario: document.getElementById("conversation-scenario"),
+  conversationHomeButton: document.getElementById("conversation-home-btn"),
   conversationPartner: document.getElementById("conversation-partner"),
   conversationCount: document.getElementById("conversation-count"),
   conversationScore: document.getElementById("conversation-score"),
@@ -955,6 +1193,41 @@ const elements = {
     "conversation-reply-audio-btn"
   ),
   nextConversationButton: document.getElementById("next-conversation-btn"),
+  aiConversationTurn: document.getElementById("ai-conversation-turn"),
+  aiConversationSpeaker: document.getElementById("ai-conversation-speaker"),
+  aiConversationAudioButton: document.getElementById(
+    "ai-conversation-audio-btn"
+  ),
+  aiConversationPrompt: document.getElementById("ai-conversation-prompt"),
+  aiConversationPinyin: document.getElementById("ai-conversation-pinyin"),
+  aiConversationMeaning: document.getElementById("ai-conversation-meaning"),
+  aiConversationInstruction: document.getElementById(
+    "ai-conversation-instruction"
+  ),
+  aiConversationInput: document.getElementById("ai-conversation-input"),
+  aiConversationCharacterCount: document.getElementById(
+    "ai-conversation-character-count"
+  ),
+  aiConversationFeedback: document.getElementById(
+    "ai-conversation-feedback"
+  ),
+  aiConversationFeedbackTitle: document.getElementById(
+    "ai-conversation-feedback-title"
+  ),
+  aiConversationCorrection: document.getElementById(
+    "ai-conversation-correction"
+  ),
+  aiConversationExplanation: document.getElementById(
+    "ai-conversation-explanation"
+  ),
+  aiConversationStrength: document.getElementById(
+    "ai-conversation-strength"
+  ),
+  aiConversationError: document.getElementById("ai-conversation-error"),
+  sendAiConversationButton: document.getElementById(
+    "send-ai-conversation-btn"
+  ),
+  aiConversationPrivacy: document.getElementById("ai-conversation-privacy"),
   conversationComplete: document.getElementById("conversation-complete"),
   conversationFinalScore: document.getElementById("conversation-final-score"),
   conversationFinalMessage: document.getElementById(
@@ -964,6 +1237,29 @@ const elements = {
     "repeat-conversation-btn"
   ),
   returnToPracticeButton: document.getElementById("return-to-practice-btn"),
+  conversationCoachRail: document.getElementById("conversation-coach-rail"),
+  conversationRailSummary: document.getElementById(
+    "conversation-rail-summary"
+  ),
+  conversationRailMode: document.getElementById("conversation-rail-mode"),
+  conversationRailLevel: document.getElementById("conversation-rail-level"),
+  conversationRailProgress: document.getElementById(
+    "conversation-rail-progress"
+  ),
+  conversationRailScore: document.getElementById("conversation-rail-score"),
+  conversationRailProvider: document.getElementById(
+    "conversation-rail-provider"
+  ),
+  conversationRailFocus: document.getElementById("conversation-rail-focus"),
+  conversationRailPrivacy: document.getElementById(
+    "conversation-rail-privacy"
+  ),
+  conversationRailGuidedButton: document.getElementById(
+    "conversation-rail-guided-btn"
+  ),
+  conversationRailAiButton: document.getElementById(
+    "conversation-rail-ai-btn"
+  ),
 
   statUnits: document.getElementById("stat-units"),
   statWords: document.getElementById("stat-words"),
@@ -1051,6 +1347,7 @@ const elements = {
   profileImportInput: document.getElementById("profile-import-input"),
 
   exitQuizButton: document.getElementById("exit-quiz-btn"),
+  quizHomeButton: document.getElementById("quiz-home-btn"),
   quizSessionBrandLabel: document.getElementById("quiz-session-brand-label"),
   quizSessionBrandTitle: document.getElementById("quiz-session-brand-title"),
   quizFocusLabel: document.getElementById("quiz-focus-label"),
@@ -1084,6 +1381,9 @@ const elements = {
   quizFeedbackDetail: document.getElementById("quiz-feedback-detail"),
   quizFeedbackCoach: document.getElementById("quiz-feedback-coach"),
   nextQuestionButton: document.getElementById("next-question-btn"),
+
+  resultBackButton: document.getElementById("result-back-btn"),
+  resultHomeButton: document.getElementById("result-home-btn"),
 
   resultTitle: document.getElementById("result-title"),
   resultModeLabel: document.getElementById("result-mode-label"),
@@ -1172,13 +1472,19 @@ let resultNextUnitId = null;
 let lastPracticePlan = null;
 let lastResultAdaptivePlan = null;
 let lastResultMistakes = [];
+let activityAiContext = null;
+let activityAiRequestId = 0;
+let activityAiController = null;
+const activityAiCache = new Map();
 let backendLearningSummary = null;
 let tutorCapability = {
   enabled: false,
   provider: "disabled",
   model: null,
   mode: "offline-only",
-  message: "Offline structure checks are available."
+  dataPath: "offline",
+  message: "Offline structure checks are available.",
+  privacyMessage: "No learner sentence is sent to an AI provider."
 };
 let activeDailyPathMissionId = "";
 let lastPracticeConfig = {
@@ -1202,7 +1508,7 @@ elements.levelSelect.addEventListener("change", changeLevel);
 elements.retryButton.addEventListener("click", bootstrap);
 elements.enterWorldButton.addEventListener("click", closeWorldGateway);
 elements.worldQuestPortal.addEventListener("click", function () {
-  startAdaptiveTodayMission("focus");
+  startOrContinueConnectedSession();
 });
 elements.worldSpeakPortal.addEventListener("click", function () {
   if (conversationLesson) {
@@ -1271,6 +1577,9 @@ elements.nextChapterButton.addEventListener("click", function () {
 elements.currentChapterButton.addEventListener("click", showCurrentChapter);
 elements.backToLearnButton.addEventListener("click", function () {
   showView("learn-view");
+});
+elements.unitHomeButton.addEventListener("click", function () {
+  showView("today-view");
 });
 elements.wordSearch.addEventListener("input", function () {
   renderSearchResults(elements.wordSearch.value);
@@ -1432,9 +1741,31 @@ elements.startGrammarReviewButton.addEventListener("click", function () {
   });
 });
 elements.startConversationButton.addEventListener("click", startConversation);
+elements.startAiConversationButton.addEventListener(
+  "click",
+  startAiConversation
+);
 elements.exitConversationButton.addEventListener("click", function () {
   conversationState = null;
   showView("practice-view");
+});
+elements.conversationHomeButton.addEventListener("click", function () {
+  conversationState = null;
+  showView("today-view");
+});
+elements.activityAiOpenButtons.forEach(function (button) {
+  button.addEventListener("click", openActivityAiCoach);
+});
+elements.activityAiRequestButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    requestActivityAiCoaching(button.dataset.aiCoachRequest);
+  });
+});
+elements.activityAiCoach.addEventListener("close", function () {
+  if (activityAiController) {
+    activityAiController.abort();
+    activityAiController = null;
+  }
 });
 elements.conversationPromptAudioButton.addEventListener("click", function () {
   const turn = getActiveConversationTurn();
@@ -1443,6 +1774,26 @@ elements.conversationPromptAudioButton.addEventListener("click", function () {
     speakWord(turn.partner.hanzi);
   }
 });
+elements.aiConversationAudioButton.addEventListener("click", function () {
+  if (conversationState && conversationState.mode === "ai") {
+    speakWord(conversationState.currentPartner.hanzi);
+  }
+});
+elements.aiConversationInput.addEventListener("input", function () {
+  elements.aiConversationCharacterCount.textContent = String(
+    elements.aiConversationInput.value.length
+  );
+});
+elements.aiConversationInput.addEventListener("keydown", function (event) {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    submitAiConversationReply();
+  }
+});
+elements.sendAiConversationButton.addEventListener(
+  "click",
+  submitAiConversationReply
+);
 elements.conversationReplyAudioButton.addEventListener("click", function () {
   const turn = getActiveConversationTurn();
   const bestReply = turn ? getCorrectConversationChoice(turn) : null;
@@ -1459,9 +1810,27 @@ elements.conversationChoices.addEventListener("click", function (event) {
   }
 });
 elements.nextConversationButton.addEventListener("click", nextConversationTurn);
-elements.repeatConversationButton.addEventListener("click", startConversation);
+elements.repeatConversationButton.addEventListener("click", function () {
+  if (conversationState && conversationState.mode === "ai") {
+    startAiConversation();
+    return;
+  }
+  startConversation();
+});
+elements.conversationRailGuidedButton.addEventListener(
+  "click",
+  startConversation
+);
+elements.conversationRailAiButton.addEventListener(
+  "click",
+  startAiConversation
+);
 elements.returnToPracticeButton.addEventListener("click", function () {
   conversationState = null;
+  if (connectedSessionHasNextStep()) {
+    startOrContinueConnectedSession();
+    return;
+  }
   showView("practice-view");
 });
 elements.startReviewButton.addEventListener("click", function () {
@@ -1506,20 +1875,34 @@ elements.profileImportButton.addEventListener("click", function () {
   elements.profileImportInput.click();
 });
 elements.profileImportInput.addEventListener("change", importDeviceBackup);
+function getPracticeReturnView(config) {
+  return config && config.origin === "today"
+    ? "today-view"
+    : config && config.origin === "journey"
+      ? "learn-view"
+      : config && config.origin === "brain"
+        ? "brain-view"
+        : "practice-view";
+}
+
 elements.exitQuizButton.addEventListener("click", function () {
-  const destination =
-    quizState && quizState.config.origin === "today"
-      ? "today-view"
-      : quizState && quizState.config.origin === "journey"
-        ? "learn-view"
-        : quizState && quizState.config.origin === "brain"
-          ? "brain-view"
-          : "practice-view";
+  const destination = getPracticeReturnView(quizState && quizState.config);
   quizState = null;
   renderAll();
   showView(destination);
 });
+elements.quizHomeButton.addEventListener("click", function () {
+  quizState = null;
+  renderAll();
+  showView("today-view");
+});
 elements.nextQuestionButton.addEventListener("click", nextQuestion);
+elements.resultBackButton.addEventListener("click", function () {
+  showView(getPracticeReturnView(lastPracticeConfig));
+});
+elements.resultHomeButton.addEventListener("click", function () {
+  showView("today-view");
+});
 elements.resultRepairButton.addEventListener("click", startResultRepair);
 elements.repeatPracticeButton.addEventListener("click", function () {
   startPractice(lastPracticeConfig);
@@ -1532,20 +1915,7 @@ elements.resultProgressButton.addEventListener("click", function () {
     return;
   }
 
-  if (lastResultAdaptivePlan) {
-    startRecommendedMission();
-    return;
-  }
-
-  const destination =
-    lastPracticeConfig.origin === "today"
-      ? "today-view"
-      : lastPracticeConfig.origin === "journey"
-        ? "learn-view"
-        : lastPracticeConfig.origin === "brain"
-          ? "brain-view"
-          : "progress-view";
-  showView(destination);
+  showView("learn-view");
 });
 elements.resetProgressButton.addEventListener("click", resetProgress);
 elements.retakeAssessmentButton.addEventListener(
@@ -1576,6 +1946,11 @@ elements.learnerOptions.forEach(function (button) {
   });
 });
 elements.cancelLearnerStartButton.addEventListener("click", function () {
+  if (!onboardingState.completed) {
+    updateOnboardingState("goal");
+    openGoalSetup();
+    return;
+  }
   if (learnerPath) {
     showView("today-view");
   }
@@ -1585,8 +1960,49 @@ elements.confirmStartingLevelButton.addEventListener(
   confirmExistingLearnerLevel
 );
 elements.backToLearnerStartButton.addEventListener("click", openLearnerStartSetup);
+elements.onboardingMinuteOptions.forEach(function (button) {
+  button.addEventListener("click", function () {
+    updateQuickOnboardingPlan({
+      dailyMinutes: Number(button.dataset.onboardingMinutes)
+    });
+  });
+});
+elements.onboardingInterestOptions.forEach(function (button) {
+  button.addEventListener("click", function () {
+    updateQuickOnboardingPlan({
+      interest: button.dataset.onboardingInterest
+    });
+  });
+});
+elements.onboardingDisplayName.addEventListener("input", function () {
+  updateQuickOnboardingPlan({
+    displayName: elements.onboardingDisplayName.value
+  });
+});
+elements.backFromOnboardingPlanButton.addEventListener("click", function () {
+  updateOnboardingState("learner");
+  openLearnerStartSetup();
+});
+elements.finishQuickOnboardingButton.addEventListener(
+  "click",
+  finishQuickOnboarding
+);
+elements.openFullPersonalizationButton.addEventListener("click", function () {
+  updateOnboardingState("personalization", {
+    quickPlan: {
+      displayName: personalizationDraft.displayName,
+      dailyMinutes: personalizationDraft.dailyMinutes,
+      interest: personalizationDraft.interest
+    }
+  });
+  startPersonalizationOnboarding();
+});
 elements.exitAssessmentButton.addEventListener("click", function () {
   assessmentSession = null;
+  if (!onboardingState.completed) {
+    openOnboardingPlan();
+    return;
+  }
   showPersonalizationSetup();
 });
 elements.assessmentAudioButton.addEventListener("click", function () {
@@ -1615,7 +2031,7 @@ elements.changeProfileButton.addEventListener("click", function () {
 elements.customizePathButton.addEventListener("click", openPersonalizationSetup);
 elements.cancelPersonalizationButton.addEventListener("click", function () {
   if (personalizationEntryMode === "onboarding") {
-    openLearnerStartSetup();
+    openOnboardingPlan();
     return;
   }
 
@@ -1683,9 +2099,20 @@ elements.jadeActivePlanButton.addEventListener(
 elements.jadePrimaryMissionButton.addEventListener(
   "click",
   function () {
-    startAdaptiveTodayMission("focus");
+    startTodayCourseAction();
   }
 );
+elements.connectedSessionAction.addEventListener(
+  "click",
+  startOrContinueConnectedSession
+);
+elements.connectedSessionDockAction.addEventListener(
+  "click",
+  startOrContinueConnectedSession
+);
+window.addEventListener("cfz:connected-session-change", function () {
+  renderConnectedSessionUI();
+});
 elements.jadeAttentionButton.addEventListener("click", function () {
   showView("progress-view");
 });
@@ -1711,16 +2138,33 @@ elements.foundationsView.addEventListener("click", function (event) {
   const lessonButton = event.target.closest("[data-foundation-lesson-id]");
   const speakButton = event.target.closest("[data-foundation-speak]");
   const answerButton = event.target.closest("[data-foundation-answer]");
+  const productionChoice = event.target.closest(
+    "[data-foundation-production-value]"
+  );
+  const resultAction = event.target.closest("[data-foundation-result-action]");
 
   if (lessonButton) {
     openFoundationLesson(lessonButton.dataset.foundationLessonId);
   } else if (speakButton) {
+    recordFoundationAudioPlay(speakButton.dataset.foundationSpeak);
     speakWord(speakButton.dataset.foundationSpeak);
   } else if (answerButton) {
     answerFoundationPractice(
       answerButton.dataset.foundationQuestionId,
       Number(answerButton.dataset.foundationAnswer)
     );
+  } else if (productionChoice) {
+    updateFoundationProductionValue(
+      productionChoice.dataset.foundationProductionValue,
+      true
+    );
+  } else if (resultAction) {
+    handleFoundationResultAction(resultAction.dataset.foundationResultAction);
+  }
+});
+elements.foundationsView.addEventListener("input", function (event) {
+  if (event.target.matches("[data-foundation-production-input]")) {
+    updateFoundationProductionValue(event.target.value, false);
   }
 });
 elements.foundationsView.addEventListener("change", function (event) {
@@ -1980,7 +2424,20 @@ function loadOnboardingState() {
         startedAt: saved.startedAt || null,
         completedAt: saved.completedAt || null,
         activationStarted: Boolean(saved.activationStarted),
-        activationCompleted: Boolean(saved.activationCompleted)
+        activationCompleted: Boolean(saved.activationCompleted),
+        quickPlan:
+          saved.quickPlan && typeof saved.quickPlan === "object"
+            ? {
+                displayName: sanitizeDisplayName(saved.quickPlan.displayName),
+                dailyMinutes: [5, 10, 20].includes(Number(saved.quickPlan.dailyMinutes))
+                  ? Number(saved.quickPlan.dailyMinutes)
+                  : 10,
+                interest: Object.prototype.hasOwnProperty.call(
+                  PERSONALIZATION_LABELS.interest,
+                  saved.quickPlan.interest
+                ) ? saved.quickPlan.interest : "daily-life"
+              }
+            : null
       };
     }
   } catch (error) {
@@ -1995,7 +2452,8 @@ function loadOnboardingState() {
     startedAt: null,
     completedAt: legacyLearner ? new Date().toISOString() : null,
     activationStarted: legacyLearner,
-    activationCompleted: legacyLearner
+    activationCompleted: legacyLearner,
+    quickPlan: null
   };
 }
 
@@ -2165,7 +2623,17 @@ function getOnboardingInitialView() {
     return "learner-start-view";
   }
 
-  if (["personalization", "assessment"].includes(onboardingState.stage)) {
+  if (
+    onboardingState.stage === "plan" ||
+    onboardingState.stage === "assessment"
+  ) {
+    personalizationEntryMode = "onboarding";
+    learnerSetupEntryMode = "onboarding";
+    prepareQuickOnboardingPlan();
+    return "onboarding-plan-view";
+  }
+
+  if (onboardingState.stage === "personalization") {
     personalizationEntryMode = "onboarding";
     learnerSetupEntryMode = "onboarding";
     return "personalization-view";
@@ -2197,9 +2665,152 @@ function startPersonalizationOnboarding() {
   showPersonalizationSetup();
 }
 
-function showPersonalizationSetup() {
+function prepareQuickOnboardingPlan() {
+  const savedPlan =
+    onboardingState.quickPlan && typeof onboardingState.quickPlan === "object"
+      ? onboardingState.quickPlan
+      : {};
+  const dailyMinutes = [5, 10, 20].includes(Number(savedPlan.dailyMinutes))
+    ? Number(savedPlan.dailyMinutes)
+    : personalization.dailyMinutes;
+  const interest = Object.prototype.hasOwnProperty.call(
+    PERSONALIZATION_LABELS.interest,
+    savedPlan.interest
+  )
+    ? savedPlan.interest
+    : personalization.interest;
+
   personalizationDraft = {
     ...personalization,
+    displayName: sanitizeDisplayName(
+      savedPlan.displayName || personalization.displayName
+    ),
+    learningGoal: learningGoal || PERSONALIZATION_DEFAULTS.learningGoal,
+    targetLevel:
+      (learningGoal || personalization.learningGoal) === "everyday"
+        ? ""
+        : selectedLevel,
+    dailyMinutes: dailyMinutes,
+    interest: interest,
+    focusSkill: "balanced",
+    activityPreference: "varied",
+    supportMode: learnerPath === "beginner" ? "guided" : "adaptive"
+  };
+  renderQuickOnboardingPlan();
+}
+
+function openOnboardingPlan() {
+  personalizationEntryMode = "onboarding";
+  learnerSetupEntryMode = "onboarding";
+  updateOnboardingState("plan", {
+    quickPlan:
+      onboardingState.quickPlan || {
+        displayName: personalization.displayName,
+        dailyMinutes: personalization.dailyMinutes,
+        interest: personalization.interest
+      }
+  });
+  prepareQuickOnboardingPlan();
+  showView("onboarding-plan-view");
+}
+
+function renderQuickOnboardingPlan() {
+  const name = sanitizeDisplayName(personalizationDraft.displayName);
+  const minutes = personalizationDraft.dailyMinutes;
+  const interestLabel =
+    PERSONALIZATION_LABELS.interest[personalizationDraft.interest] ||
+    PERSONALIZATION_LABELS.interest["daily-life"];
+  const levelLabel =
+    learnerPath === "beginner" ? "Mandarin Foundations" : LEVELS[selectedLevel].label;
+  const goal = LEARNING_GOALS[learningGoal] || LEARNING_GOALS.both;
+  const missionTitles = {
+    everyday: "Use Chinese in one real " + interestLabel.toLowerCase() + " moment",
+    hsk: "Begin " + levelLabel + " with one focused checkpoint",
+    both: "Learn one " + levelLabel + " skill you can actually use"
+  };
+
+  elements.onboardingDisplayName.value =
+    personalizationDraft.displayName === "Scholar"
+      ? ""
+      : personalizationDraft.displayName;
+  elements.onboardingMinuteOptions.forEach(function (button) {
+    const selected =
+      Number(button.dataset.onboardingMinutes) === Number(minutes);
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  elements.onboardingInterestOptions.forEach(function (button) {
+    const selected =
+      button.dataset.onboardingInterest === personalizationDraft.interest;
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  elements.onboardingMissionTitle.textContent =
+    learnerPath === "beginner"
+      ? "Meet Mandarin through sound, tone, and your first greeting"
+      : missionTitles[learningGoal] || missionTitles.both;
+  elements.onboardingMissionCopy.textContent =
+    name +
+    ", this " +
+    minutes +
+    "-minute mission starts at " +
+    levelLabel +
+    " and uses " +
+    interestLabel.toLowerCase() +
+    " context. " +
+    formatGoalLabel(goal.label) +
+    " remains your destination.";
+  elements.onboardingMissionMeta.textContent = minutes + " min";
+  elements.finishQuickOnboardingButton.textContent =
+    learnerPath === "beginner"
+      ? "Build my first mission"
+      : "Check my level & build mission";
+}
+
+function updateQuickOnboardingPlan(changes) {
+  const nextPlan = {
+    displayName: sanitizeDisplayName(
+      Object.prototype.hasOwnProperty.call(changes, "displayName")
+        ? changes.displayName
+        : personalizationDraft.displayName
+    ),
+    dailyMinutes: Object.prototype.hasOwnProperty.call(changes, "dailyMinutes")
+      ? Number(changes.dailyMinutes)
+      : personalizationDraft.dailyMinutes,
+    interest: Object.prototype.hasOwnProperty.call(changes, "interest")
+      ? changes.interest
+      : personalizationDraft.interest
+  };
+
+  personalizationDraft.displayName = nextPlan.displayName;
+  personalizationDraft.dailyMinutes = nextPlan.dailyMinutes;
+  personalizationDraft.interest = nextPlan.interest;
+  updateOnboardingState("plan", { quickPlan: nextPlan });
+  renderQuickOnboardingPlan();
+}
+
+function finishQuickOnboarding() {
+  personalizationDraft.learningGoal =
+    learningGoal || PERSONALIZATION_DEFAULTS.learningGoal;
+  personalizationDraft.targetLevel =
+    learningGoal === "everyday" ? "" : selectedLevel;
+  personalizationDraft.focusSkill = "balanced";
+  personalizationDraft.activityPreference = "varied";
+  personalizationDraft.supportMode =
+    learnerPath === "beginner" ? "guided" : "adaptive";
+  savePersonalization(learnerPath === "beginner");
+}
+
+function showPersonalizationSetup() {
+  const onboardingQuickPlan =
+    personalizationEntryMode === "onboarding" &&
+    onboardingState.quickPlan &&
+    typeof onboardingState.quickPlan === "object"
+      ? onboardingState.quickPlan
+      : null;
+  personalizationDraft = {
+    ...personalization,
+    ...(onboardingQuickPlan || {}),
     learningGoal: learningGoal || PERSONALIZATION_DEFAULTS.learningGoal,
     targetLevel:
       (learningGoal || personalization.learningGoal) === "everyday"
@@ -2507,6 +3118,7 @@ function savePersonalization(skipAssessment) {
   }
 
   renderToday();
+  renderPracticeRecommendation();
 
   recordJourneyEvent("personalization_completed", {
     goal: learningGoal,
@@ -2871,10 +3483,14 @@ function renderPathReady() {
   elements.pathReadyTitle.textContent =
     personalization.displayName + ", your Jade Path is ready";
   elements.pathReadyDescription.textContent =
-    adaptivePlan.reason +
-    " Lessons will use " +
-    adaptivePlan.interestLabel.toLowerCase() +
-    " situations whenever the curriculum supports them.";
+    formatGoalLabel(goal.label) +
+    " \u00b7 " +
+    personalization.dailyMinutes +
+    "-minute daily missions \u00b7 " +
+    adaptivePlan.interestLabel +
+    " contexts.";
+  elements.enterJourneyButton.textContent =
+    "Start today's " + personalization.dailyMinutes + "-minute mission";
   elements.pathReadyLevel.textContent = levelLabel;
   elements.pathReadyGoal.textContent = formatGoalLabel(goal.label);
   elements.pathReadyTime.textContent = personalization.dailyMinutes + " minutes";
@@ -3414,8 +4030,10 @@ function chooseLearningGoal(goal) {
     recordJourneyEvent("goal_selected", { goal: goal });
   }
 
-  if (!learnerPath) {
+  if (!onboardingState.completed) {
     learnerSetupEntryMode = "onboarding";
+    showView("learner-start-view");
+    return;
   }
 
   showView(learnerPath ? "today-view" : "learner-start-view");
@@ -3446,7 +4064,12 @@ function renderLearnerStartSetup() {
     button.classList.toggle("selected", selected);
     button.setAttribute("aria-pressed", String(selected));
   });
-  elements.cancelLearnerStartButton.classList.toggle("hidden", !learnerPath);
+  elements.cancelLearnerStartButton.classList.toggle(
+    "hidden",
+    onboardingState.completed && !learnerPath
+  );
+  elements.cancelLearnerStartButton.textContent =
+    onboardingState.completed ? "Keep my current starting point" : "\u2190 Back to purpose";
   elements.startingLevelSelect.value = selectedLevel;
 }
 
@@ -3467,7 +4090,7 @@ function chooseLearnerPath(path) {
       personalization.targetLevel = "hsk1";
       personalizationDraft.targetLevel = "hsk1";
     }
-    updateOnboardingState("personalization");
+    updateOnboardingState("plan");
     recordJourneyEvent("starting_point_selected", { path: "beginner" });
   }
   saveLearnerSetup("hsk1");
@@ -3476,7 +4099,7 @@ function chooseLearnerPath(path) {
   if (selectedLevel !== "hsk1") {
     selectedLevel = "hsk1";
     elements.levelSelect.value = selectedLevel;
-    pendingViewAfterBootstrap = "personalization-view";
+    pendingViewAfterBootstrap = "onboarding-plan-view";
     bootstrap();
     return;
   }
@@ -3486,7 +4109,7 @@ function chooseLearnerPath(path) {
   elements.levelSelect.disabled = true;
 
   if (personalizationEntryMode === "onboarding") {
-    startPersonalizationOnboarding();
+    openOnboardingPlan();
   } else {
     showPersonalizationSetup();
   }
@@ -3505,7 +4128,7 @@ function confirmExistingLearnerLevel() {
       personalization.targetLevel = nextLevel;
       personalizationDraft.targetLevel = nextLevel;
     }
-    updateOnboardingState("personalization");
+    updateOnboardingState("plan");
     recordJourneyEvent("starting_point_selected", {
       path: "existing",
       level: nextLevel
@@ -3517,7 +4140,7 @@ function confirmExistingLearnerLevel() {
   if (selectedLevel !== nextLevel) {
     selectedLevel = nextLevel;
     elements.levelSelect.value = selectedLevel;
-    pendingViewAfterBootstrap = "personalization-view";
+    pendingViewAfterBootstrap = "onboarding-plan-view";
     bootstrap();
     return;
   }
@@ -3527,7 +4150,7 @@ function confirmExistingLearnerLevel() {
   elements.levelSelect.disabled = false;
 
   if (personalizationEntryMode === "onboarding") {
-    startPersonalizationOnboarding();
+    openOnboardingPlan();
   } else {
     showPersonalizationSetup();
   }
@@ -3679,6 +4302,34 @@ function hasSeenWorldGateway() {
   }
 }
 
+function syncStudioPersonalization(adaptivePlan) {
+  const hour = new Date().getHours();
+  const daypart = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
+  const focusAliases = {
+    vocabulary: "vocabulary",
+    listening: "listening",
+    reading: "characters",
+    grammar: "grammar",
+    hanzi: "characters",
+    production: "speaking"
+  };
+  const visualFocus = focusAliases[adaptivePlan.prioritySkill] || "balanced";
+  const avatar = Object.prototype.hasOwnProperty.call(
+    PERSONALIZATION_LABELS.avatar,
+    personalization.avatar
+  )
+    ? personalization.avatar
+    : "dragon";
+
+  document.body.dataset.studioDaypart = daypart;
+  document.body.dataset.studioFocus = visualFocus;
+  document.body.dataset.studioAvatar = avatar;
+  elements.jadeDragonLabel.textContent =
+    adaptivePlan.focusLabel.toUpperCase() + " COACH";
+  elements.longDragonPortrait.alt =
+    "Lóng, your " + adaptivePlan.focusLabel.toLowerCase() + " coach";
+}
+
 function renderWorldGateway() {
   if (!curriculum) {
     return;
@@ -3688,6 +4339,7 @@ function renderWorldGateway() {
   const greeting =
     hour < 12 ? "GOOD MORNING" : hour < 18 ? "GOOD AFTERNOON" : "GOOD EVENING";
   const adaptivePlan = getAdaptiveStudyPlan();
+  syncStudioPersonalization(adaptivePlan);
   const routeLabel =
     learnerPath === "beginner" && !areFoundationsComplete()
       ? "Foundations"
@@ -3702,8 +4354,8 @@ function renderWorldGateway() {
     greeting + ", " + name.toUpperCase();
   elements.worldGatewayTitle.textContent =
     name === "Scholar"
-      ? "The village remembers your path."
-      : "Welcome back to your world, " + name + ".";
+      ? "Your Mandarin studio is ready."
+      : "Welcome back to your studio, " + name + ".";
   elements.worldGatewayCopy.textContent =
     adaptivePlan.source === "preference"
       ? "Your first route follows the goals you chose. Practice evidence will make each return more personal."
@@ -3717,6 +4369,13 @@ function renderWorldGateway() {
 }
 
 function maybeShowWorldGateway() {
+  // Returning learners now land directly on the single-action Home screen.
+  // The gateway remains in the document for the visual system, but it no
+  // longer inserts an extra decision before continuing a course.
+  if (document.body.classList.contains("ui-v92")) {
+    return;
+  }
+
   if (
     !onboardingState.completed ||
     hasSeenWorldGateway() ||
@@ -3770,6 +4429,7 @@ function renderToday() {
   const nextUnit = getNextUnit();
   const dueWords = getDueWords();
   const adaptivePlan = getAdaptiveStudyPlan();
+  syncStudioPersonalization(adaptivePlan);
   const courseComplete =
     progress.completedUnits.length === curriculum.units.length;
   const coursePercentage = Math.round(
@@ -3959,8 +4619,8 @@ function renderJadeVillageHome(context) {
   elements.jadeDaypart.textContent = daypart;
   elements.jadeGreeting.textContent =
     name === "Scholar"
-      ? "Your village is ready"
-      : name + ", your village is ready";
+      ? "Your study plan is ready"
+      : name + ", your study plan is ready";
   elements.jadeAvatarSymbol.textContent = avatar.symbol;
   elements.jadeStreak.textContent =
     Math.max(consistency.activeDays, 1) +
@@ -4035,7 +4695,7 @@ function renderJadeVillageHome(context) {
     elements.jadeDragonTitle.textContent = "The HSK 1 gate is open";
     elements.jadeDragonCopy.textContent =
       "Your four beginner foundations are complete.";
-    elements.jadeMissionTitle.textContent = "Enter the HSK 1 village";
+    elements.jadeMissionTitle.textContent = "Start the HSK 1 course";
     elements.jadeMissionDescription.textContent =
       "Turn your sound, greeting and sentence foundations into a complete HSK path.";
     elements.jadeMissionReason.textContent =
@@ -4088,7 +4748,7 @@ function renderJadeVillageHome(context) {
     : "I found the next lesson on your path";
   elements.jadeDragonCopy.textContent = context.courseComplete
     ? "Review the realm once more or open the next HSK level."
-    : "One lesson today keeps the village route opening.";
+    : "One lesson today keeps your course moving forward.";
   elements.jadeMissionTitle.textContent = context.courseComplete
     ? LEVELS[selectedLevel].label + " mastery review"
     : getUnitDisplayTitle(context.nextUnit);
@@ -4303,6 +4963,354 @@ function buildVarietyMission(
   };
 }
 
+function getConnectedMissionActivityKind(mission, context) {
+  if (!mission) {
+    return "practice";
+  }
+
+  if (
+    mission.action === "conversation" ||
+    (mission.family === "produce" && conversationLesson)
+  ) {
+    return "conversation";
+  }
+
+  if (mission.action === "path") {
+    if (learnerPath === "beginner" && !areFoundationsComplete()) {
+      return "lesson";
+    }
+
+    if (context.nextUnit && isGoldStandardLessonUnit(context.nextUnit)) {
+      return "lesson";
+    }
+  }
+
+  return "practice";
+}
+
+function buildConnectedSessionInput(todayPlan, context) {
+  const focusMission = todayPlan.missions[0];
+  const repairMission = todayPlan.missions[1];
+  const beginnerMode = learnerPath === "beginner";
+  const focusActivity = getConnectedMissionActivityKind(
+    focusMission,
+    context
+  );
+  const productionActivity = conversationLesson
+    ? "conversation"
+    : "practice";
+  const productionTitle = conversationLesson
+    ? conversationLesson.title
+    : "Build one complete Chinese response";
+
+  return {
+    level: selectedLevel,
+    learnerPath: beginnerMode ? "beginner" : "hsk",
+    goal: todayPlan.adaptivePlan.goalLabel,
+    focusSkill: todayPlan.adaptivePlan.prioritySkill,
+    sourceLabel: todayPlan.adaptivePlan.sourceLabel,
+    reason: todayPlan.adaptivePlan.reason,
+    minutes: todayPlan.adaptivePlan.minutes,
+    steps: [
+      {
+        id: "learn",
+        label: beginnerMode ? "Understand" : "Target",
+        title: focusMission.title,
+        description: beginnerMode
+          ? "Meet one useful idea with enough support to understand it."
+          : "Work on the skill your current evidence says matters most.",
+        actionLabel:
+          "Start " +
+          focusMission.actionLabel.replace(/^start\s+/i, "").toLowerCase(),
+        expectedActivity: focusActivity
+      },
+      {
+        id: "retrieve",
+        label: beginnerMode ? "Recognise" : "Recall",
+        title: beginnerMode
+          ? "Recognise it without the lesson in front of you"
+          : "Test the target from another direction",
+        description:
+          "A short check changes the prompt direction and proves what is available without hints.",
+        actionLabel: "Start recall check",
+        expectedActivity: "practice"
+      },
+      {
+        id: "produce",
+        label: "Use",
+        title: productionTitle,
+        description: conversationLesson
+          ? "Use the language in a guided exchange and notice the natural reply."
+          : "Move beyond recognition by choosing and saying a complete response.",
+        actionLabel: conversationLesson
+          ? "Start guided roleplay"
+          : "Start production",
+        expectedActivity: productionActivity
+      },
+      {
+        id: "repair",
+        label: "Repair",
+        title: repairMission.title,
+        description:
+          "The mistakes and weak signals from this session return in a focused repair round.",
+        actionLabel: "Repair weak points",
+        expectedActivity: "practice"
+      },
+      {
+        id: "schedule",
+        label: "Review",
+        title: "Schedule what should return",
+        description:
+          "Save today’s evidence and show the next recommended learning action.",
+        actionLabel: "Finish and update my plan",
+        expectedActivity: "schedule"
+      }
+    ]
+  };
+}
+
+function ensureConnectedSession(todayPlan, context) {
+  if (!window.CFZSessionConductor) {
+    return null;
+  }
+
+  const activeTodayPlan = todayPlan || getAdaptiveTodayPlan(context);
+  return window.CFZSessionConductor.createOrResume(
+    buildConnectedSessionInput(activeTodayPlan, context)
+  );
+}
+
+function getConnectedSessionCurrentStep() {
+  return window.CFZSessionConductor
+    ? window.CFZSessionConductor.getCurrentStep()
+    : null;
+}
+
+function renderConnectedSessionUI(todayPlan, context) {
+  if (
+    !window.CFZSessionConductor ||
+    !curriculum ||
+    !learnerPath ||
+    !onboardingState.completed ||
+    !elements.connectedSessionPanel
+  ) {
+    return;
+  }
+
+  const todayContext = context || getCurrentTodayContext();
+  const plan = todayPlan || getAdaptiveTodayPlan(todayContext);
+  const session = ensureConnectedSession(plan, todayContext);
+
+  if (!session) {
+    return;
+  }
+
+  const current = window.CFZSessionConductor.getCurrentStep(session);
+  const completedCount = session.steps.filter(function (step) {
+    return step.status === "complete";
+  }).length;
+  const currentPosition = Math.min(session.currentIndex + 1, 5);
+  const showDock = false;
+
+  elements.connectedSessionMode.textContent =
+    session.mode === "beginner"
+      ? "BEGINNER ROUTE · SUPPORT FADES STEP BY STEP"
+      : "LEVELLED ROUTE · EVIDENCE DECIDES EACH STEP";
+  elements.connectedSessionTitle.textContent =
+    session.status === "complete"
+      ? "Today’s learning loop is complete"
+      : "One connected route through today’s Chinese";
+  elements.connectedSessionReason.textContent =
+    session.status === "complete"
+      ? "Your lesson, recall, production, and repair evidence now shape the next recommendation."
+      : session.reason;
+  elements.connectedSessionCount.textContent =
+    session.status === "complete"
+      ? "5 of 5 complete"
+      : "Step " + currentPosition + " of 5";
+  elements.connectedSessionSteps.innerHTML = session.steps
+    .map(function (step) {
+      return (
+        '<li class="' +
+        escapeAttribute(step.status) +
+        '"' +
+        (step.status === "current" ? ' aria-current="step"' : "") +
+        ">" +
+        escapeHtml(step.label) +
+        "</li>"
+      );
+    })
+    .join("");
+
+  if (session.status === "complete") {
+    elements.connectedSessionCurrentLabel.textContent = "SESSION COMPLETE";
+    elements.connectedSessionCurrentTitle.textContent =
+      "Your next plan now uses today’s evidence";
+    elements.connectedSessionCurrentCopy.textContent =
+      "Open Progress for the full evidence, or start another optional activity from Home.";
+    elements.connectedSessionAction.textContent = "Start another guided session";
+  } else {
+    elements.connectedSessionCurrentLabel.textContent =
+      "STEP " + currentPosition + " · " + current.label.toUpperCase();
+    elements.connectedSessionCurrentTitle.textContent = current.title;
+    elements.connectedSessionCurrentCopy.textContent = current.description;
+    elements.connectedSessionAction.textContent =
+      current.launchedAt ? "Continue " + current.label.toLowerCase() : current.actionLabel;
+  }
+
+  elements.connectedSessionDock.classList.toggle("hidden", !showDock);
+
+  if (current) {
+    elements.connectedSessionDockSymbol.textContent =
+      ["明", "记", "说", "修", "续"][session.currentIndex] || "路";
+    elements.connectedSessionDockPosition.textContent =
+      "GUIDED SESSION · STEP " + currentPosition + " OF 5";
+    elements.connectedSessionDockTitle.textContent = current.title;
+    elements.connectedSessionDockAction.textContent = current.launchedAt
+      ? "Resume"
+      : "Continue";
+  }
+
+  elements.connectedSessionPanel.dataset.completed = String(completedCount);
+}
+
+function getConnectedRecallMode(skill) {
+  return {
+    listening: "meaning",
+    grammar: "grammar",
+    hanzi: "meaning",
+    reading: "pinyin",
+    production: "mixed",
+    vocabulary: "mixed"
+  }[skill] || "mixed";
+}
+
+function startOrContinueConnectedSession() {
+  if (!window.CFZSessionConductor || !curriculum) {
+    startAdaptiveTodayMission("focus");
+    return;
+  }
+
+  const context = getCurrentTodayContext();
+  const todayPlan = getAdaptiveTodayPlan(context);
+  let session = ensureConnectedSession(todayPlan, context);
+
+  if (session && session.status === "complete") {
+    session = window.CFZSessionConductor.restart(
+      buildConnectedSessionInput(todayPlan, context)
+    );
+  }
+
+  const current = window.CFZSessionConductor.getCurrentStep(session);
+
+  if (!current) {
+    showView("today-view");
+    return;
+  }
+
+  window.CFZSessionConductor.recordLaunch(
+    current.id,
+    current.expectedActivity
+  );
+  recordJourneyEvent("connected_session_step_started", {
+    step: current.id,
+    level: selectedLevel,
+    learnerPath: learnerPath || "hsk"
+  });
+
+  if (current.id === "learn") {
+    startAdaptiveTodayMission("focus");
+    return;
+  }
+
+  if (current.id === "retrieve") {
+    const recallMode = getConnectedRecallMode(
+      todayPlan.adaptivePlan.prioritySkill
+    );
+    startPractice({
+      scope:
+        recallMode === "grammar" && grammarBand
+          ? grammarBand.id
+          : activeUnit
+            ? activeUnit.id
+            : "all",
+      mode: recallMode,
+      review: false,
+      kind: recallMode === "grammar" ? "grammar" : "practice",
+      count: Math.min(10, todayPlan.adaptivePlan.practiceCount),
+      personalized: true,
+      origin: "today"
+    });
+    return;
+  }
+
+  if (current.id === "produce") {
+    if (conversationLesson) {
+      startConversation();
+    } else {
+      startPractice({
+        scope: activeUnit ? activeUnit.id : "all",
+        mode: "mixed",
+        review: false,
+        kind: "practice",
+        count: Math.min(10, todayPlan.adaptivePlan.practiceCount),
+        personalized: true,
+        origin: "today"
+      });
+    }
+    return;
+  }
+
+  if (current.id === "repair") {
+    startAdaptiveRepairMission("repair");
+    return;
+  }
+
+  if (current.id === "schedule") {
+    completeConnectedSessionActivity("schedule", {
+      dueItems: getDueWords().length,
+      savedWordMistakes: getMistakeWords().length,
+      savedGrammarMistakes: getGrammarMistakeExercises().length,
+      nextFocus: getAdaptiveStudyPlan().focusLabel
+    });
+    renderAll();
+    showView("today-view");
+  }
+}
+
+function completeConnectedSessionActivity(activityKind, evidence) {
+  if (!window.CFZSessionConductor) {
+    return false;
+  }
+
+  const result = window.CFZSessionConductor.completeActivity(
+    activityKind,
+    evidence
+  );
+
+  if (!result.matched) {
+    return false;
+  }
+
+  recordJourneyEvent("connected_session_step_completed", {
+    activity: activityKind,
+    completedSteps: result.state.steps.filter(function (step) {
+      return step.status === "complete";
+    }).length,
+    level: selectedLevel
+  });
+  renderConnectedSessionUI();
+  return true;
+}
+
+function connectedSessionHasNextStep() {
+  const session = window.CFZSessionConductor
+    ? window.CFZSessionConductor.get()
+    : null;
+
+  return Boolean(session && session.startedAt && session.status === "active");
+}
+
 function getAdaptiveTodayPlan(context) {
   ensureDailyActivity();
 
@@ -4378,7 +5386,7 @@ function getAdaptiveTodayPlan(context) {
     focusMission = {
       ...focusMission,
       title: foundationsComplete
-        ? "Enter the HSK 1 village"
+        ? "Start the HSK 1 course"
         : nextFoundation.title,
       description: foundationsComplete
         ? "Carry your completed foundations into the full HSK 1 learning path."
@@ -4539,6 +5547,98 @@ function getAdaptiveTodayPlan(context) {
   };
 }
 
+function renderTodayLearningBrief(todayPlan, context) {
+  if (
+    !elements.todayLearningCompass ||
+    !elements.todayLearningConfidence ||
+    !elements.todayWeekNow ||
+    !elements.todayWeekNext ||
+    !elements.todayWeekLater
+  ) {
+    return;
+  }
+
+  const analytics = getCombinedSkillAnalytics();
+  const prioritySkill = todayPlan.adaptivePlan.prioritySkill;
+  const orderedSkills = [prioritySkill]
+    .concat(LEARNING_SKILLS)
+    .filter(function (skill, index, skills) {
+      return skill && skills.indexOf(skill) === index;
+    });
+  const totalAttempts = analytics.reduce(function (sum, item) {
+    return sum + (Number(item.attempts) || 0);
+  }, 0);
+  const reliableCount = analytics.filter(function (item) {
+    return item.reliable;
+  }).length;
+
+  elements.todayLearningConfidence.textContent = reliableCount >= 3
+    ? reliableCount + " reliable skill signals"
+    : totalAttempts >= 10
+      ? "Adapting from " + totalAttempts + " practice attempts"
+      : totalAttempts
+        ? "Baseline from " + totalAttempts + " practice attempts"
+        : scholarProfile
+          ? "Placement baseline · practice will refine it"
+          : "Building your first baseline";
+
+  elements.todayLearningCompass.innerHTML = orderedSkills
+    .map(function (skill) {
+      const item = analytics.find(function (candidate) {
+        return candidate.skill === skill;
+      }) || {
+        skill,
+        label: formatScholarSkill(skill),
+        attempts: 0,
+        assessmentItems: 0,
+        reliable: false
+      };
+      const attempts = Number(item.attempts) || 0;
+      const assessmentItems = Number(item.assessmentItems) || 0;
+      const score =
+        item.displayScore !== null &&
+        item.displayScore !== undefined &&
+        Number.isFinite(Number(item.displayScore))
+        ? Math.max(0, Math.min(100, Math.round(Number(item.displayScore))))
+        : null;
+      const stage = attempts
+        ? item.evidenceStage || item.confidenceLabel || (item.reliable ? "Reliable" : "Building")
+        : assessmentItems
+          ? "Placement signal"
+          : "No evidence yet";
+      const evidence = attempts
+        ? attempts + (attempts === 1 ? " practice attempt" : " practice attempts")
+        : assessmentItems
+          ? assessmentItems + (assessmentItems === 1 ? " assessment answer" : " assessment answers")
+          : "Complete an activity to begin";
+
+      return (
+        '<article class="learning-compass-skill' +
+        (skill === prioritySkill ? " priority" : "") +
+        '"><div><span>' +
+        escapeHtml(item.label || formatScholarSkill(skill)) +
+        "</span><strong>" +
+        escapeHtml(score === null ? stage : score + "%") +
+        '</strong></div><div class="learning-compass-track"><i style="width:' +
+        (score === null ? (attempts || assessmentItems ? 12 : 0) : score) +
+        '%"></i></div><small>' +
+        escapeHtml(evidence) +
+        (skill === prioritySkill ? " · recommended focus" : "") +
+        "</small></article>"
+      );
+    })
+    .join("");
+
+  elements.todayWeekNow.textContent = todayPlan.missions[0].title;
+  elements.todayWeekNext.textContent = todayPlan.missions[1].title;
+  elements.todayWeekLater.textContent =
+    learnerPath === "beginner" && !areFoundationsComplete()
+      ? "Reach the HSK 1 starting gate"
+      : context.courseComplete
+        ? "Consolidate " + LEVELS[selectedLevel].label
+        : "Continue with " + getUnitDisplayTitle(context.nextUnit);
+}
+
 function renderAdaptiveTodayPlan(context) {
   const todayPlan = getAdaptiveTodayPlan(context);
   const focusMission = todayPlan.missions[0];
@@ -4604,13 +5704,14 @@ function renderAdaptiveTodayPlan(context) {
     !context.courseComplete
       ? getUnitDisplayTitle(context.nextUnit)
       : todayPlan.missions[1].title;
+  renderTodayLearningBrief(todayPlan, context);
 
   if (focusMission.action === "repair") {
     elements.jadeDragonTitle.textContent = "Protect what you already know";
     elements.jadeDragonCopy.textContent =
       "Clear the most urgent memory signal now, then return to your learning route.";
   } else if (focusMission.action === "path") {
-    elements.jadeDragonTitle.textContent = "Your next village gate is ready";
+    elements.jadeDragonTitle.textContent = "Your next course milestone is ready";
     elements.jadeDragonCopy.textContent =
       "This lesson matches your current route, goal, and available study time.";
   } else {
@@ -4656,6 +5757,96 @@ function renderAdaptiveTodayPlan(context) {
       : completedCount
         ? "Good work. Choose the next route that fits your energy."
         : "Start with the recommended route, or choose a different kind of Chinese practice.";
+  renderConnectedSessionUI(todayPlan, context);
+
+  const nextCourseTitle = context.courseComplete
+    ? LEVELS[selectedLevel].label + " vocabulary review"
+    : getUnitDisplayTitle(context.nextUnit);
+  const levelConfig = LEVELS[selectedLevel];
+  const totalUnits = curriculum.units.length || levelConfig.unitCount;
+  const completedUnits = Math.min(progress.completedUnits.length, totalUnits);
+  const currentUnitNumber = context.courseComplete
+    ? totalUnits
+    : Math.min(
+        totalUnits,
+        Number(context.nextUnit && context.nextUnit.order) || completedUnits + 1
+      );
+  const exploredWords = Math.min(progress.seenWords.length, levelConfig.wordCount);
+  const learnerName = String(personalization.displayName || "").trim();
+
+  elements.jadeGreeting.textContent =
+    learnerName && learnerName !== "Scholar"
+      ? "Welcome back, " + learnerName
+      : "Ready for your next session?";
+  elements.todayPlanSource.textContent = "YOUR NEXT LESSON";
+  elements.todayPlanHeading.textContent = context.courseComplete
+    ? "Keep your Chinese active"
+    : "Pick up where you left off";
+  elements.todayPlanStatus.textContent = context.courseComplete
+    ? "Complete"
+    : "Ready";
+  elements.todayPlanXp.textContent = context.coursePercentage + "% complete";
+  elements.todayPlanProgress.setAttribute(
+    "aria-label",
+    "Course lessons completed"
+  );
+  elements.todayPlanProgress.setAttribute("aria-valuenow", String(completedUnits));
+  elements.todayPlanProgress.setAttribute("aria-valuemax", String(totalUnits));
+  elements.todayPlanProgressFill.style.width = context.coursePercentage + "%";
+  elements.homeCoursePosition.textContent = context.courseComplete
+    ? totalUnits.toLocaleString() +
+      " lessons complete · " +
+      exploredWords.toLocaleString() +
+      " of " +
+      levelConfig.wordCount.toLocaleString() +
+      " words explored"
+    : "Lesson " +
+      currentUnitNumber.toLocaleString() +
+      " of " +
+      totalUnits.toLocaleString() +
+      " · " +
+      exploredWords.toLocaleString() +
+      " of " +
+      levelConfig.wordCount.toLocaleString() +
+      " words explored";
+  elements.jadeLevel.textContent = context.courseComplete
+    ? "Complete"
+    : "Lesson " + currentUnitNumber.toLocaleString();
+  elements.todayPlanFocusCard.dataset.missionAction = "path";
+  elements.todayPlanStepLabel.textContent = "NEXT";
+  elements.todayPlanFocusStatus.textContent = "READY";
+  elements.jadeMissionSkill.textContent = "VOCABULARY";
+  elements.jadeMissionTitle.textContent = nextCourseTitle;
+  elements.jadeMissionDescription.textContent = context.courseComplete
+    ? "Review a fresh set of words from this level."
+    : "Continue with the next vocabulary group in your course.";
+  elements.jadeMissionReason.textContent = context.courseComplete
+    ? "Your course is complete, so the next step is a varied vocabulary review."
+    : "This is the first unfinished lesson in your course.";
+  if (context.courseComplete) {
+    elements.jadeDragonTitle.textContent = "Your course is ready for mastery";
+    elements.jadeDragonCopy.textContent =
+      "I’ll vary the review so familiar words return in fresh contexts.";
+  } else if (context.dueWords.length) {
+    const dueCount = context.dueWords.length;
+    elements.jadeDragonTitle.textContent =
+      dueCount.toLocaleString() +
+      (dueCount === 1 ? " review is waiting" : " reviews are waiting");
+    elements.jadeDragonCopy.textContent =
+      "Your next lesson stays first. Afterward, I’ll bring back the words most likely to fade.";
+  } else if (progress.attempts) {
+    elements.jadeDragonTitle.textContent =
+      todayPlan.adaptivePlan.focusLabel + " is your current focus";
+    elements.jadeDragonCopy.textContent =
+      "This comes from your recent practice. Finish the next lesson and I’ll recalculate.";
+  } else {
+    elements.jadeDragonTitle.textContent = "I’m building your learning baseline";
+    elements.jadeDragonCopy.textContent =
+      "Your first results will help me choose what should return and what can move faster.";
+  }
+  elements.jadePrimaryMissionButton.textContent = context.courseComplete
+    ? "Review vocabulary"
+    : "Continue learning";
 }
 
 function renderAdaptiveVarietySummary(plan, missions) {
@@ -5707,8 +6898,43 @@ function createFoundationState(lessonId) {
     lessonId: lessonId,
     stageIndex: 0,
     answers: {},
-    productionChecks: {}
+    firstAnswers: {},
+    answerAttempts: {},
+    mistakeAnswers: {},
+    productionChecks: {},
+    productionValue: "",
+    audioPlays: {},
+    showResult: false,
+    retryingMistakes: false,
+    resultRetryCompleted: false,
+    result: null
   };
+}
+
+function getFoundationLessonExperience(lesson) {
+  if (!lesson) {
+    return null;
+  }
+
+  return FOUNDATION_LESSON_EXPERIENCES[lesson.id] || null;
+}
+
+function getFoundationStageLabel(lesson, stageId) {
+  const experience = getFoundationLessonExperience(lesson);
+
+  if (experience && experience.labels[stageId]) {
+    return experience.labels[stageId];
+  }
+
+  return FOUNDATION_STAGE_LABELS[stageId];
+}
+
+function getFoundationStageKicker(lesson, stageId, fallback) {
+  const experience = getFoundationLessonExperience(lesson);
+
+  return experience && experience.kickers[stageId]
+    ? experience.kickers[stageId]
+    : fallback;
 }
 
 function getCompletedFoundationLessons() {
@@ -5878,36 +7104,82 @@ function renderFoundations() {
   const stageId =
     foundationCurriculum.stageOrder[foundationState.stageIndex] ||
     foundationCurriculum.stageOrder[0];
-  elements.foundationFocusStage.textContent =
-    "Stage " +
-    (foundationState.stageIndex + 1) +
-    " of " +
-    foundationCurriculum.stageOrder.length;
+  const showingResult = foundationState.showResult === true;
+  const foundationExperience = getFoundationLessonExperience(lesson);
+  elements.foundationLesson.classList.toggle(
+    "foundation-evidence-lesson",
+    Boolean(foundationExperience)
+  );
+  elements.foundationLesson.classList.toggle(
+    "foundation-first-lesson",
+    lesson.id === "foundation-01"
+  );
+  Object.values(FOUNDATION_LESSON_EXPERIENCES).forEach(function (experience) {
+    elements.foundationLesson.classList.toggle(
+      experience.className,
+      Boolean(
+        foundationExperience &&
+          foundationExperience.className === experience.className
+      )
+    );
+  });
+  elements.foundationLesson.classList.toggle(
+    "foundation-checkpoint-mode",
+    showingResult
+  );
+  elements.foundationFocusStage.textContent = showingResult
+    ? "Checkpoint complete"
+    : "Stage " +
+      (foundationState.stageIndex + 1) +
+      " of " +
+      foundationCurriculum.stageOrder.length;
   elements.foundationFocusTitle.textContent =
     "Foundation " + lesson.order + " · " + lesson.shortTitle;
-  elements.foundationLessonKicker.textContent =
-    "FOUNDATION " + lesson.order + " · " + FOUNDATION_STAGE_LABELS[stageId];
-  elements.foundationLessonTitle.textContent = lesson.title;
-  elements.foundationLessonGoal.textContent = lesson.goal;
-  elements.foundationLessonMeta.textContent =
-    lesson.durationMinutes + " min · " + lesson.skills.join(" + ");
+  elements.foundationLessonKicker.textContent = showingResult
+    ? "FOUNDATION " + lesson.order + " · CHECKPOINT"
+    : "FOUNDATION " +
+      lesson.order +
+      " · " +
+      getFoundationStageLabel(lesson, stageId);
+  elements.foundationLessonTitle.textContent = showingResult
+    ? foundationExperience
+      ? foundationExperience.checkpointTitle
+      : "Lesson checkpoint"
+    : lesson.title;
+  elements.foundationLessonGoal.textContent = showingResult
+    ? foundationExperience
+      ? foundationExperience.checkpointGoal
+      : "See what you understood, what needed repair, and what comes back for review."
+    : lesson.goal;
+  elements.foundationLessonMeta.textContent = showingResult
+    ? foundationState.result && foundationState.result.replay
+      ? "Practice replay · Review refreshed"
+      : "+40 XP · Review ready"
+    : lesson.durationMinutes + " min · " + lesson.skills.join(" + ");
   elements.foundationStageProgress.innerHTML = foundationCurriculum.stageOrder
     .map(function (candidate, index) {
       return (
         '<span class="foundation-stage-step' +
-        (index < foundationState.stageIndex ? " complete" : "") +
-        (index === foundationState.stageIndex ? " current" : "") +
+        (showingResult || index < foundationState.stageIndex ? " complete" : "") +
+        (!showingResult && index === foundationState.stageIndex ? " current" : "") +
         '">' +
         '<span aria-hidden="true">' +
-        (index < foundationState.stageIndex ? "✓" : index + 1) +
+        (showingResult || index < foundationState.stageIndex ? "✓" : index + 1) +
         "</span><strong>" +
-        escapeHtml(FOUNDATION_STAGE_LABELS[candidate]) +
+        escapeHtml(getFoundationStageLabel(lesson, candidate)) +
         "</strong></span>"
       );
     })
-    .join("");
+    .join("") +
+    (showingResult
+      ? '<span class="foundation-stage-step current checkpoint"><span aria-hidden="true">试</span><strong>Checkpoint</strong></span>'
+      : "");
 
-  renderFoundationStage(lesson, stageId);
+  if (showingResult) {
+    renderFoundationResult(lesson);
+  } else {
+    renderFoundationStage(lesson, stageId);
+  }
   renderFoundationStageActions(lesson);
   elements.openHsk1PathButton.textContent = allComplete
     ? "Enter the HSK 1 path"
@@ -5932,10 +7204,20 @@ function renderFoundationStage(lesson, stageId) {
 
 function renderFoundationUnderstand(lesson) {
   const content = lesson.understand;
+  const experience = getFoundationLessonExperience(lesson);
+  const audioPlayCount = getFoundationAudioPlayCount();
 
   elements.foundationStageContent.innerHTML =
     '<div class="foundation-stage-intro"><span class="foundation-stage-icon" aria-hidden="true">听</span>' +
-    '<div><p class="section-kicker">FIRST, NOTICE THE IDEA</p><h3>' +
+    '<div><p class="section-kicker">' +
+    escapeHtml(
+      getFoundationStageKicker(
+        lesson,
+        "understand",
+        "FIRST, NOTICE THE IDEA"
+      )
+    ) +
+    '</p><h3>' +
     escapeHtml(content.title) +
     "</h3><p>" +
     escapeHtml(content.body) +
@@ -5947,6 +7229,17 @@ function renderFoundationUnderstand(lesson) {
       })
       .join("") +
     "</div>" +
+    renderFoundationSignatureActivity(lesson, "understand") +
+    (experience
+      ? '<aside class="foundation-listen-goal"><span aria-hidden="true">耳</span><div><strong>Listening target</strong><p id="foundation-listen-count">' +
+        audioPlayCount +
+        (audioPlayCount === 1
+          ? " model example heard"
+          : " model examples heard") +
+        ". " +
+        escapeHtml(experience.listenTarget) +
+        "</p></div></aside>"
+      : "") +
     '<aside class="foundation-coach-note"><strong>Lóng’s listening tip</strong><p>' +
     escapeHtml(content.tip) +
     "</p></aside>";
@@ -5955,7 +7248,11 @@ function renderFoundationUnderstand(lesson) {
 function renderFoundationWords(lesson) {
   elements.foundationStageContent.innerHTML =
     '<div class="foundation-stage-intro"><span class="foundation-stage-icon" aria-hidden="true">字</span>' +
-    '<div><p class="section-kicker">WORDS IN CONTEXT</p><h3>Meet only the words this lesson needs</h3>' +
+    '<div><p class="section-kicker">' +
+    escapeHtml(
+      getFoundationStageKicker(lesson, "words", "WORDS IN CONTEXT")
+    ) +
+    '</p><h3>Meet only the words this lesson needs</h3>' +
     "<p>Listen, connect the meaning, then hear each word inside a complete sentence.</p></div></div>" +
     '<div class="foundation-word-grid">' +
     lesson.words
@@ -5985,7 +7282,8 @@ function renderFoundationWords(lesson) {
         );
       })
       .join("") +
-    "</div>";
+    "</div>" +
+    renderFoundationSignatureActivity(lesson, "words");
 }
 
 function renderFoundationPattern(lesson) {
@@ -5994,7 +7292,7 @@ function renderFoundationPattern(lesson) {
   elements.foundationStageContent.innerHTML =
     '<div class="foundation-stage-intro"><span class="foundation-stage-icon" aria-hidden="true">法</span>' +
     '<div><p class="section-kicker">' +
-    escapeHtml(pattern.label) +
+    escapeHtml(getFoundationStageKicker(lesson, "pattern", pattern.label)) +
     "</p><h3>" +
     escapeHtml(pattern.title) +
     "</h3><p>" +
@@ -6012,13 +7310,18 @@ function renderFoundationPattern(lesson) {
     "</div>" +
     '<aside class="foundation-coach-note pattern-note"><strong>Remember</strong><p>' +
     escapeHtml(pattern.note) +
-    "</p></aside>";
+    "</p></aside>" +
+    renderFoundationSignatureActivity(lesson, "pattern");
 }
 
 function renderFoundationDialogue(lesson) {
   elements.foundationStageContent.innerHTML =
     '<div class="foundation-stage-intro"><span class="foundation-stage-icon" aria-hidden="true">说</span>' +
-    '<div><p class="section-kicker">HEAR IT IN REAL LIFE</p><h3>' +
+    '<div><p class="section-kicker">' +
+    escapeHtml(
+      getFoundationStageKicker(lesson, "dialogue", "HEAR IT IN REAL LIFE")
+    ) +
+    '</p><h3>' +
     escapeHtml(lesson.dialogue.scenario) +
     "</h3><p>Listen once for meaning, then replay each line and shadow the speaker.</p></div></div>" +
     '<div class="foundation-dialogue">' +
@@ -6041,13 +7344,22 @@ function renderFoundationDialogue(lesson) {
         );
       })
       .join("") +
-    "</div>";
+    "</div>" +
+    renderFoundationSignatureActivity(lesson, "dialogue");
 }
 
 function renderFoundationPractice(lesson) {
   elements.foundationStageContent.innerHTML =
     '<div class="foundation-stage-intro"><span class="foundation-stage-icon" aria-hidden="true">练</span>' +
-    '<div><p class="section-kicker">CHECK YOUR UNDERSTANDING</p><h3>Make the meaning and structure choices yourself</h3>' +
+    '<div><p class="section-kicker">' +
+    escapeHtml(
+      getFoundationStageKicker(
+        lesson,
+        "practice",
+        "CHECK YOUR UNDERSTANDING"
+      )
+    ) +
+    '</p><h3>Make the meaning and structure choices yourself</h3>' +
     "<p>Correct both activities before moving to the speaking mission.</p></div></div>" +
     '<div class="foundation-check-list">' +
     lesson.practice
@@ -6102,16 +7414,23 @@ function renderFoundationPractice(lesson) {
         );
       })
       .join("") +
-    "</div>";
+    "</div>" +
+    renderFoundationSignatureActivity(lesson, "practice");
 }
 
 function renderFoundationProduction(lesson) {
   const production = lesson.production;
   const lessonComplete = getCompletedFoundationLessons().includes(lesson.id);
+  const experience = getFoundationLessonExperience(lesson);
+  const productionLine = getFoundationProductionLine(lesson);
 
   elements.foundationStageContent.innerHTML =
     '<div class="foundation-stage-intro"><span class="foundation-stage-icon" aria-hidden="true">我</span>' +
-    '<div><p class="section-kicker">NOW USE YOUR CHINESE</p><h3>' +
+    '<div><p class="section-kicker">' +
+    escapeHtml(
+      getFoundationStageKicker(lesson, "produce", "NOW USE YOUR CHINESE")
+    ) +
+    '</p><h3>' +
     escapeHtml(production.prompt) +
     "</h3><p>Listen to the model, look away, and produce your own version aloud.</p></div></div>" +
     '<article class="foundation-production-card"><span>YOUR SPEAKING FRAME</span><strong>' +
@@ -6121,6 +7440,7 @@ function renderFoundationProduction(lesson) {
     '<div class="foundation-sample"><small>Model answer</small><p>' +
     escapeHtml(production.sample) +
     "</p></div></article>" +
+    renderFoundationProductionControl(lesson, productionLine) +
     '<fieldset class="foundation-self-check"><legend>Before completing the quest</legend>' +
     production.checklist
       .map(function (item, index) {
@@ -6136,6 +7456,9 @@ function renderFoundationProduction(lesson) {
       })
       .join("") +
     "</fieldset>" +
+    (experience
+      ? '<p class="foundation-speaking-disclosure"><strong>Honest speaking feedback:</strong> this checkpoint records your self-check and model listening. It does not claim to score tones or pronunciation.</p>'
+      : "") +
     '<aside class="foundation-culture-note"><span aria-hidden="true">文</span><div><strong>' +
     escapeHtml(lesson.culture.title) +
     "</strong><p>" +
@@ -6144,6 +7467,286 @@ function renderFoundationProduction(lesson) {
     (lessonComplete
       ? '<div class="foundation-complete-banner"><span aria-hidden="true">✓</span><div><strong>Quest complete</strong><p>These words are now part of your spaced-review queue.</p></div></div>'
       : "");
+}
+
+function renderFoundationSignatureActivity(lesson, stageId) {
+  if (lesson.id === "foundation-02" && stageId === "words") {
+    return (
+      '<aside class="foundation-signature-card identity"><span aria-hidden="true">名</span><div><small>IDENTITY MAP</small><strong>我 → 叫 → your name</strong><p>Point to each part as you say it. The order tells the listener who has which name.</p></div></aside>'
+    );
+  }
+
+  if (lesson.id === "foundation-02" && stageId === "dialogue") {
+    return (
+      '<aside class="foundation-turn-mission"><small>YOUR TURN</small><strong>Pause after 你叫什么名字？</strong><p>Answer with 我叫 + your name before playing the learner line. Then compare your rhythm with the model.</p></aside>'
+    );
+  }
+
+  if (lesson.id === "foundation-03" && stageId === "understand") {
+    return (
+      '<section class="foundation-number-sprint"><div><small>NUMBER ECHO</small><strong>Hear → point → repeat</strong><p>Play these out of order. Say the number before the audio finishes.</p></div><div class="foundation-number-pulses">' +
+      ["一", "二", "三"]
+        .map(function (number) {
+          return foundationAudioButton(number, "Hear number " + number);
+        })
+        .join("") +
+      "</div></section>"
+    );
+  }
+
+  if (lesson.id === "foundation-03" && stageId === "pattern") {
+    return (
+      '<aside class="foundation-signature-card number"><span aria-hidden="true">个</span><div><small>MEASURE-WORD BRIDGE</small><strong>number → 个 → person or object</strong><p>Do not jump directly from the number to the noun. 个 is the bridge between them.</p></div></aside>'
+    );
+  }
+
+  if (lesson.id === "foundation-04" && stageId === "pattern") {
+    return (
+      '<aside class="foundation-question-transform"><div><small>STATEMENT</small><strong>你是学生。</strong></div><span aria-hidden="true">＋ 吗 →</span><div><small>YES-NO QUESTION</small><strong>你是学生吗？</strong></div></aside>'
+    );
+  }
+
+  if (lesson.id === "foundation-04" && stageId === "dialogue") {
+    return (
+      '<section class="foundation-role-switch"><header><small>ROLE SWITCH</small><strong>Perform the exchange twice</strong></header><div><article><span>1</span><p><b>Answering role</b><br>Hear the teacher, then answer as 你.</p></article><article><span>2</span><p><b>Questioning role</b><br>Read 王老师 and wait for the model response.</p></article></div></section>'
+    );
+  }
+
+  return "";
+}
+
+function getFoundationProductionLine(lesson) {
+  const experience = getFoundationLessonExperience(lesson);
+  const control = experience ? experience.productionControl : null;
+  const value = foundationState ? foundationState.productionValue.trim() : "";
+
+  if (!control || !value) {
+    return lesson.production.sample;
+  }
+
+  return control.prefix + value + control.suffix;
+}
+
+function renderFoundationProductionControl(lesson, productionLine) {
+  const experience = getFoundationLessonExperience(lesson);
+  const control = experience ? experience.productionControl : null;
+
+  if (!control) {
+    return "";
+  }
+
+  const controlMarkup =
+    control.type === "text"
+      ? '<label class="foundation-production-input"><span>' +
+        escapeHtml(control.label) +
+        '</span><input type="text" data-foundation-production-input maxlength="24" autocomplete="name" placeholder="' +
+        escapeAttribute(control.placeholder) +
+        '" value="' +
+        escapeAttribute(foundationState.productionValue) +
+        '"></label>'
+      : '<div class="foundation-production-choices" aria-label="' +
+        escapeAttribute(control.label) +
+        '"><span>' +
+        escapeHtml(control.label) +
+        "</span><div>" +
+        control.options
+          .map(function (option) {
+            return (
+              '<button type="button" class="foundation-production-choice' +
+              (foundationState.productionValue === option.value
+                ? " selected"
+                : "") +
+              '" data-foundation-production-value="' +
+              escapeAttribute(option.value) +
+              '" aria-pressed="' +
+              String(foundationState.productionValue === option.value) +
+              '">' +
+              escapeHtml(option.label) +
+              "</button>"
+            );
+          })
+          .join("") +
+        "</div></div>";
+
+  return (
+    '<section class="foundation-personal-line">' +
+    controlMarkup +
+    '<div><small>YOUR VERSION</small><strong id="foundation-live-production-line">' +
+    escapeHtml(productionLine) +
+    "</strong>" +
+    foundationAudioButton(productionLine, "Hear your current sentence model") +
+    "</div></section>"
+  );
+}
+
+function getFoundationResultMetrics(lesson) {
+  const experience = getFoundationLessonExperience(lesson);
+  const firstTryCorrect = lesson.practice.filter(function (activity) {
+    return foundationState.firstAnswers[activity.id] === activity.answer;
+  }).length;
+  const mistakes = lesson.practice.filter(function (activity) {
+    return Object.prototype.hasOwnProperty.call(
+      foundationState.mistakeAnswers,
+      activity.id
+    );
+  });
+  const productionChecked = lesson.production.checklist.filter(function (
+    item,
+    index
+  ) {
+    return foundationState.productionChecks[index] === true;
+  }).length;
+  const audioPlays = getFoundationAudioPlayCount();
+  const practiceRatio = lesson.practice.length
+    ? firstTryCorrect / lesson.practice.length
+    : 1;
+  const productionRatio = lesson.production.checklist.length
+    ? productionChecked / lesson.production.checklist.length
+    : 1;
+  const evidenceScore = Math.round(
+    Math.min(audioPlays / (experience ? experience.listenMinimum : 2), 1) * 25 +
+      practiceRatio * 50 +
+      productionRatio * 25
+  );
+
+  return {
+    audioPlays: audioPlays,
+    evidenceScore: evidenceScore,
+    firstTryCorrect: firstTryCorrect,
+    mistakes: mistakes,
+    productionChecked: productionChecked
+  };
+}
+
+function renderFoundationResult(lesson) {
+  const metrics = getFoundationResultMetrics(lesson);
+  const experience = getFoundationLessonExperience(lesson);
+  const nextLesson = foundationCurriculum.lessons[lesson.order];
+  const productionLine = getFoundationProductionLine(lesson);
+  const mistakeMarkup = metrics.mistakes.length
+    ? metrics.mistakes
+        .map(function (activity) {
+          return (
+            '<article class="foundation-result-mistake"><span aria-hidden="true">修</span><div><strong>' +
+            escapeHtml(activity.prompt) +
+            "</strong><p><b>Your first answer:</b> " +
+            escapeHtml(foundationState.mistakeAnswers[activity.id]) +
+            "</p><p><b>Correction:</b> " +
+            escapeHtml(activity.answer) +
+            "</p><small>" +
+            escapeHtml(activity.explanation) +
+            "</small></div></article>"
+          );
+        })
+        .join("")
+    : '<div class="foundation-result-clear"><span aria-hidden="true">✓</span><p><strong>No answer repairs needed.</strong><br>You answered every checkpoint question correctly on the first try.</p></div>';
+  const reviewWordMarkup = lesson.words
+    .map(function (word) {
+      return (
+        '<li><strong>' +
+        escapeHtml(word.hanzi) +
+        "</strong><span>" +
+        escapeHtml(word.pinyin) +
+        "</span><small>" +
+        escapeHtml(word.meaning) +
+        "</small></li>"
+      );
+    })
+    .join("");
+  const recommendationTitle = metrics.mistakes.length
+    ? "Repair the answers that needed help"
+    : metrics.audioPlays < (experience ? experience.listenMinimum : 2)
+      ? "Replay the listening models once more"
+      : nextLesson
+        ? "Continue to " + nextLesson.shortTitle
+        : "Enter the HSK 1 path";
+  const recommendationCopy = metrics.mistakes.length
+    ? "Your corrected answers are saved honestly as first-attempt mistakes. Retry only those prompts to strengthen retrieval."
+    : metrics.audioPlays < (experience ? experience.listenMinimum : 2)
+      ? "Your answers were strong. One more listening pass will make the complete sentence pattern easier to recall."
+      : "Your listening, answers, and self-check are ready for the next communication skill.";
+
+  elements.foundationStageContent.innerHTML =
+    '<section class="foundation-checkpoint-result" aria-labelledby="foundation-result-title">' +
+    '<header class="foundation-result-hero"><div class="foundation-result-seal" aria-hidden="true">' +
+    escapeHtml(experience ? experience.resultSeal : "成") +
+    '</div><div><p>CHECKPOINT EVIDENCE · NOT AN HSK SCORE</p><h3 id="foundation-result-title">' +
+    escapeHtml(
+      experience
+        ? experience.resultTitle
+        : "You completed " + lesson.title
+    ) +
+    "</h3><span>First-attempt evidence stays visible, even after you correct a mistake.</span></div>" +
+    '<div class="foundation-result-score" role="img" aria-label="' +
+    metrics.evidenceScore +
+    ' percent activity evidence"><strong>' +
+    metrics.evidenceScore +
+    '%</strong><span>activity<br>evidence</span></div></header>' +
+    '<div class="foundation-result-evidence" aria-label="Lesson evidence summary">' +
+    '<article><span aria-hidden="true">听</span><small>LISTENING</small><strong>' +
+    metrics.audioPlays +
+    (metrics.audioPlays === 1 ? " model play" : " model plays") +
+    "</strong><p>Model listening recorded; pronunciation was not automatically scored.</p></article>" +
+    '<article><span aria-hidden="true">答</span><small>ANSWERS</small><strong>' +
+    metrics.firstTryCorrect +
+    "/" +
+    lesson.practice.length +
+    " first try</strong><p>Original mistakes remain part of your learning evidence.</p></article>" +
+    '<article><span aria-hidden="true">说</span><small>PRODUCTION</small><strong>' +
+    metrics.productionChecked +
+    "/" +
+    lesson.production.checklist.length +
+    " self-checked</strong><p>Your spoken attempt is acknowledged without inventing a tone score.</p></article>" +
+    '<article><span aria-hidden="true">忆</span><small>MEMORY</small><strong>' +
+    lesson.words.length +
+    (lesson.words.length === 1 ? " review word" : " review words") +
+    "</strong><p>These lesson words are now available in spaced review.</p></article></div>" +
+    '<section class="foundation-result-phrase"><div><small>YOUR USABLE CHINESE</small><strong>' +
+    escapeHtml(productionLine) +
+    "</strong><p>This is the phrase you built and self-checked in this lesson.</p></div>" +
+    foundationAudioButton(productionLine, "Hear the completed lesson phrase") +
+    "</section>" +
+    '<section class="foundation-result-section"><div class="foundation-result-heading"><p>EXACT REPAIR</p><h4>What needed correction</h4></div><div class="foundation-result-mistakes">' +
+    mistakeMarkup +
+    "</div></section>" +
+    '<section class="foundation-result-section foundation-result-memory"><div class="foundation-result-heading"><p>REVIEW QUEUE</p><h4>What comes back later</h4></div><ul>' +
+    reviewWordMarkup +
+    "</ul></section>" +
+    '<aside class="foundation-result-next"><span aria-hidden="true">今</span><div><small>RECOMMENDED NEXT</small><strong>' +
+    escapeHtml(recommendationTitle) +
+    "</strong><p>" +
+    escapeHtml(recommendationCopy) +
+    "</p></div>" +
+    (metrics.mistakes.length && !foundationState.resultRetryCompleted
+      ? '<button class="button secondary-button" type="button" data-foundation-result-action="retry-mistakes">Retry weak questions</button>'
+      : foundationState.resultRetryCompleted
+        ? '<span class="foundation-result-recovered">✓ Weak questions retried</span>'
+        : "") +
+    "</aside></section>";
+}
+
+function handleFoundationResultAction(action) {
+  if (action !== "retry-mistakes") {
+    return;
+  }
+
+  const lesson = getActiveFoundationLesson();
+
+  if (!lesson) {
+    return;
+  }
+
+  Object.keys(foundationState.mistakeAnswers).forEach(function (questionId) {
+    delete foundationState.answers[questionId];
+  });
+  foundationState.stageIndex = foundationCurriculum.stageOrder.indexOf("practice");
+  foundationState.showResult = false;
+  foundationState.retryingMistakes = true;
+  renderFoundations();
+  elements.foundationStageContent.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
 function foundationLanguageCard(example, audioText) {
@@ -6170,6 +7773,40 @@ function foundationAudioButton(text, label) {
   );
 }
 
+function getFoundationAudioPlayCount() {
+  if (!foundationState || !foundationState.audioPlays) {
+    return 0;
+  }
+
+  return Object.values(foundationState.audioPlays).reduce(function (total, count) {
+    return total + Number(count || 0);
+  }, 0);
+}
+
+function recordFoundationAudioPlay(text) {
+  if (!foundationState || !text) {
+    return;
+  }
+
+  foundationState.audioPlays[text] =
+    Number(foundationState.audioPlays[text] || 0) + 1;
+
+  const counter = document.getElementById("foundation-listen-count");
+
+  if (counter) {
+    const total = getFoundationAudioPlayCount();
+    const lesson = getActiveFoundationLesson();
+    const experience = getFoundationLessonExperience(lesson);
+    counter.textContent =
+      total +
+      (total === 1 ? " model example heard" : " model examples heard") +
+      ". " +
+      (experience
+        ? experience.listenTarget
+        : "Replay the complete model before continuing.");
+  }
+}
+
 function answerFoundationPractice(questionId, optionIndex) {
   const lesson = getActiveFoundationLesson();
 
@@ -6185,7 +7822,24 @@ function answerFoundationPractice(questionId, optionIndex) {
     return;
   }
 
-  foundationState.answers[questionId] = activity.options[optionIndex];
+  const selectedAnswer = activity.options[optionIndex];
+  foundationState.answerAttempts[questionId] =
+    Number(foundationState.answerAttempts[questionId] || 0) + 1;
+
+  if (
+    !Object.prototype.hasOwnProperty.call(
+      foundationState.firstAnswers,
+      questionId
+    )
+  ) {
+    foundationState.firstAnswers[questionId] = selectedAnswer;
+  }
+
+  if (selectedAnswer !== activity.answer) {
+    foundationState.mistakeAnswers[questionId] = selectedAnswer;
+  }
+
+  foundationState.answers[questionId] = selectedAnswer;
   renderFoundations();
 }
 
@@ -6198,6 +7852,29 @@ function updateFoundationProductionCheck(index, checked) {
   renderFoundations();
 }
 
+function updateFoundationProductionValue(value, shouldRender) {
+  const lesson = getActiveFoundationLesson();
+
+  if (!foundationState || !lesson) {
+    return;
+  }
+
+  foundationState.productionValue = String(value || "").slice(0, 24);
+
+  if (shouldRender) {
+    renderFoundations();
+    return;
+  }
+
+  const liveLine = document.getElementById("foundation-live-production-line");
+
+  if (liveLine) {
+    liveLine.textContent = getFoundationProductionLine(lesson);
+  }
+
+  renderFoundationStageActions(lesson);
+}
+
 function canAdvanceFoundationStage(lesson) {
   const stageId = foundationCurriculum.stageOrder[foundationState.stageIndex];
 
@@ -6208,9 +7885,18 @@ function canAdvanceFoundationStage(lesson) {
   }
 
   if (stageId === "produce") {
-    return lesson.production.checklist.every(function (item, index) {
-      return foundationState.productionChecks[index] === true;
-    });
+    const experience = getFoundationLessonExperience(lesson);
+    const controlReady =
+      !experience ||
+      !experience.productionControl ||
+      foundationState.productionValue.trim().length > 0;
+
+    return (
+      controlReady &&
+      lesson.production.checklist.every(function (item, index) {
+        return foundationState.productionChecks[index] === true;
+      })
+    );
   }
 
   return true;
@@ -6220,16 +7906,35 @@ function renderFoundationStageActions(lesson) {
   const lastStageIndex = foundationCurriculum.stageOrder.length - 1;
   const atLastStage = foundationState.stageIndex === lastStageIndex;
   const lessonComplete = getCompletedFoundationLessons().includes(lesson.id);
+  const showingResult = foundationState.showResult === true;
 
+  elements.foundationBackStageButton.classList.toggle("hidden", showingResult);
   elements.foundationBackStageButton.disabled = foundationState.stageIndex === 0;
   elements.foundationNextStageButton.disabled =
-    !lessonComplete && !canAdvanceFoundationStage(lesson);
+    !showingResult &&
+    (getFoundationLessonExperience(lesson) ||
+      !lessonComplete ||
+      foundationState.retryingMistakes) &&
+    !canAdvanceFoundationStage(lesson);
 
-  if (!atLastStage) {
+  if (showingResult) {
+    if (connectedSessionHasNextStep()) {
+      const sessionStep = getConnectedSessionCurrentStep();
+      elements.foundationNextStageButton.textContent = sessionStep
+        ? "Continue guided session · " + sessionStep.label
+        : "Continue guided session";
+    } else {
+      const nextLesson = foundationCurriculum.lessons[lesson.order];
+      elements.foundationNextStageButton.textContent = nextLesson
+        ? "Continue to " + nextLesson.shortTitle
+        : "Enter the HSK 1 path";
+    }
+  } else if (!atLastStage) {
     elements.foundationNextStageButton.textContent = "Continue to " +
-      FOUNDATION_STAGE_LABELS[
+      getFoundationStageLabel(
+        lesson,
         foundationCurriculum.stageOrder[foundationState.stageIndex + 1]
-      ];
+      );
   } else if (!lessonComplete) {
     elements.foundationNextStageButton.textContent = "Complete quest";
   } else {
@@ -6258,6 +7963,33 @@ function advanceFoundationStage() {
 
   const lastStageIndex = foundationCurriculum.stageOrder.length - 1;
 
+  if (foundationState.showResult) {
+    if (connectedSessionHasNextStep()) {
+      startOrContinueConnectedSession();
+      return;
+    }
+
+    const nextLesson = foundationCurriculum.lessons[lesson.order];
+
+    if (nextLesson) {
+      openFoundationLesson(nextLesson.id);
+    } else {
+      showView("learn-view");
+    }
+    return;
+  }
+
+  if (
+    foundationState.retryingMistakes &&
+    foundationCurriculum.stageOrder[foundationState.stageIndex] === "practice"
+  ) {
+    foundationState.retryingMistakes = false;
+    foundationState.resultRetryCompleted = true;
+    foundationState.showResult = true;
+    renderFoundations();
+    return;
+  }
+
   if (foundationState.stageIndex < lastStageIndex) {
     foundationState.stageIndex += 1;
     renderFoundations();
@@ -6266,7 +7998,19 @@ function advanceFoundationStage() {
 
   if (!getCompletedFoundationLessons().includes(lesson.id)) {
     completeFoundationLesson(lesson);
+    foundationState.showResult = true;
     renderAll();
+    return;
+  }
+
+  if (getFoundationLessonExperience(lesson)) {
+    foundationState.result = {
+      completedAt: new Date().toISOString(),
+      newWordCount: 0,
+      replay: true
+    };
+    foundationState.showResult = true;
+    renderFoundations();
     return;
   }
 
@@ -6308,8 +8052,17 @@ function completeFoundationLesson(lesson) {
     activeDailyPathMissionId = "";
   }
   progress.bonusXp += 40;
+  foundationState.result = {
+    completedAt: new Date().toISOString(),
+    newWordCount: newWordCount
+  };
   saveProgress();
   markFirstLessonCompleted("foundations");
+  completeConnectedSessionActivity("lesson", {
+    lessonId: lesson.id,
+    newWordCount: newWordCount,
+    level: selectedLevel
+  });
   if (window.CFZMotion) {
     window.CFZMotion.react("complete", elements.foundationFocusStage);
   }
@@ -7316,6 +9069,9 @@ async function bootstrap() {
     const initialView =
       pendingViewAfterBootstrap || getOnboardingInitialView();
     pendingViewAfterBootstrap = null;
+    if (initialView === "onboarding-plan-view") {
+      prepareQuickOnboardingPlan();
+    }
     if (initialView === "path-ready-view") {
       renderPathReady();
     }
@@ -8436,12 +10192,30 @@ function createGoldLessonState(unit = activeUnit) {
     listenedIds: [],
     learnedWordIds: [],
     patternConfirmed: false,
+    peopleSelectedId: null,
+    matchedPeopleIds: [],
+    peopleMapFeedback: "",
+    peopleMapAttempts: {},
+    peopleMapMistakeIds: [],
+    peopleMapWrongTargets: {},
     numberMatchSelectedDigit: null,
     matchedNumberDigits: [],
     numberMatchFeedback: "",
+    numberMatchAttempts: {},
+    numberMatchMistakeDigits: [],
+    numberMatchWrongHanzi: {},
+    quantitySelectedId: null,
+    matchedQuantityIds: [],
+    quantityFeedback: "",
+    quantityAttempts: {},
+    quantityMistakeIds: [],
+    quantityWrongTargets: {},
     timeMatchSelectedClock: null,
     matchedTimeClocks: [],
     timeMatchFeedback: "",
+    timeMatchAttempts: {},
+    timeMatchMistakeClocks: [],
+    timeMatchWrongHanzi: {},
     weatherSelectedDay: null,
     matchedWeatherDays: [],
     weatherMatchFeedback: "",
@@ -8454,8 +10228,12 @@ function createGoldLessonState(unit = activeUnit) {
     buildExerciseIndex: 0,
     buildSelection: [],
     completedBuildIds: [],
+    buildAttempts: {},
+    buildMistakeIds: [],
     buildFeedback: "",
     dialogueAnswer: null,
+    dialogueFirstAnswer: null,
+    dialogueMistakeAnswer: null,
     checkpointAnswer: null,
     productionText: "",
     productionChecks: checklist.map(function () {
@@ -8469,6 +10247,10 @@ function createGoldLessonState(unit = activeUnit) {
     pronunciationHeard: "",
     pronunciationSimilarity: 0,
     completed: false,
+    showResult: false,
+    result: null,
+    resultRetrying: false,
+    resultRetryCompleted: false,
     updatedAt: ""
   };
 }
@@ -8487,9 +10269,16 @@ function loadGoldLessonState(unit) {
     return freshState;
   }
 
+  const requiresPatternMigration =
+    ["unit-03", "unit-04"].includes(unit.id) &&
+    unit.lesson.version === "gold-standard-2" &&
+    saved.lessonVersion === "gold-standard-1";
   const canMigrate =
-    unit.lesson.generatedBy === "editorial-pilot" &&
-    saved.lessonVersion === "gold-standard-2";
+    (unit.lesson.generatedBy === "editorial-pilot" &&
+      saved.lessonVersion === "gold-standard-2") ||
+    (["unit-01", "unit-02", "unit-03", "unit-04"].includes(unit.id) &&
+      unit.lesson.version === "gold-standard-2" &&
+      saved.lessonVersion === "gold-standard-1");
 
   if (saved.lessonVersion !== unit.lesson.version && !canMigrate) {
     return freshState;
@@ -8510,12 +10299,30 @@ function loadGoldLessonState(unit) {
       return exercise.id;
     })
   );
+  const peopleMapIds = new Set(
+    unit.lesson.pattern && Array.isArray(unit.lesson.pattern.pairs)
+      ? unit.lesson.pattern.pairs
+          .map(function (pair) {
+            return pair.personId;
+          })
+          .filter(Boolean)
+      : []
+  );
   const numberMatchDigits = new Set(
     unit.lesson.pattern &&
     Array.isArray(unit.lesson.pattern.pairs)
       ? unit.lesson.pattern.pairs.map(function (pair) {
           return pair.digit;
         })
+      : []
+  );
+  const quantityAmountIds = new Set(
+    unit.lesson.pattern && Array.isArray(unit.lesson.pattern.amountPairs)
+      ? unit.lesson.pattern.amountPairs
+          .map(function (pair) {
+            return pair.amountId;
+          })
+          .filter(Boolean)
       : []
   );
   const timeMatchClocks = new Set(
@@ -8558,9 +10365,12 @@ function loadGoldLessonState(unit) {
         }).filter(Boolean)
       : []
   );
-  const stageIndex = Number.isInteger(saved.stageIndex)
+  const savedStageIndex = Number.isInteger(saved.stageIndex)
     ? Math.max(0, Math.min(saved.stageIndex, unit.lesson.stageOrder.length - 1))
     : 0;
+  const stageIndex = requiresPatternMigration
+    ? Math.min(savedStageIndex, unit.lesson.stageOrder.indexOf("pattern"))
+    : savedStageIndex;
   const buildExerciseIndex = Number.isInteger(saved.buildExerciseIndex)
     ? Math.max(
         0,
@@ -8587,6 +10397,49 @@ function loadGoldLessonState(unit) {
         })
       : [],
     patternConfirmed: saved.patternConfirmed === true,
+    peopleSelectedId:
+      peopleMapIds.has(saved.peopleSelectedId) &&
+      !(
+        Array.isArray(saved.matchedPeopleIds) &&
+        saved.matchedPeopleIds.includes(saved.peopleSelectedId)
+      )
+        ? saved.peopleSelectedId
+        : null,
+    matchedPeopleIds: Array.isArray(saved.matchedPeopleIds)
+      ? saved.matchedPeopleIds.filter(function (personId, index, personIds) {
+          return peopleMapIds.has(personId) && personIds.indexOf(personId) === index;
+        })
+      : [],
+    peopleMapFeedback:
+      typeof saved.peopleMapFeedback === "string"
+        ? saved.peopleMapFeedback
+        : "",
+    peopleMapAttempts:
+      saved.peopleMapAttempts && typeof saved.peopleMapAttempts === "object"
+        ? Object.fromEntries(
+            Object.entries(saved.peopleMapAttempts)
+              .filter(function (entry) {
+                return peopleMapIds.has(entry[0]) && Number.isInteger(entry[1]);
+              })
+              .map(function (entry) {
+                return [entry[0], Math.max(0, entry[1])];
+              })
+          )
+        : {},
+    peopleMapMistakeIds: Array.isArray(saved.peopleMapMistakeIds)
+      ? saved.peopleMapMistakeIds.filter(function (personId, index, personIds) {
+          return peopleMapIds.has(personId) && personIds.indexOf(personId) === index;
+        })
+      : [],
+    peopleMapWrongTargets:
+      saved.peopleMapWrongTargets &&
+      typeof saved.peopleMapWrongTargets === "object"
+        ? Object.fromEntries(
+            Object.entries(saved.peopleMapWrongTargets).filter(function (entry) {
+              return peopleMapIds.has(entry[0]) && typeof entry[1] === "string";
+            })
+          )
+        : {},
     numberMatchSelectedDigit:
       numberMatchDigits.has(saved.numberMatchSelectedDigit) &&
       !(
@@ -8604,6 +10457,72 @@ function loadGoldLessonState(unit) {
       typeof saved.numberMatchFeedback === "string"
         ? saved.numberMatchFeedback
         : "",
+    numberMatchAttempts:
+      saved.numberMatchAttempts && typeof saved.numberMatchAttempts === "object"
+        ? Object.fromEntries(
+            Object.entries(saved.numberMatchAttempts)
+              .filter(function (entry) {
+                return numberMatchDigits.has(entry[0]) && Number.isInteger(entry[1]);
+              })
+              .map(function (entry) {
+                return [entry[0], Math.max(0, entry[1])];
+              })
+          )
+        : {},
+    numberMatchMistakeDigits: Array.isArray(saved.numberMatchMistakeDigits)
+      ? saved.numberMatchMistakeDigits.filter(function (digit, index, digits) {
+          return numberMatchDigits.has(digit) && digits.indexOf(digit) === index;
+        })
+      : [],
+    numberMatchWrongHanzi:
+      saved.numberMatchWrongHanzi &&
+      typeof saved.numberMatchWrongHanzi === "object"
+        ? Object.fromEntries(
+            Object.entries(saved.numberMatchWrongHanzi).filter(function (entry) {
+              return numberMatchDigits.has(entry[0]) && typeof entry[1] === "string";
+            })
+          )
+        : {},
+    quantitySelectedId:
+      quantityAmountIds.has(saved.quantitySelectedId) &&
+      !(
+        Array.isArray(saved.matchedQuantityIds) &&
+        saved.matchedQuantityIds.includes(saved.quantitySelectedId)
+      )
+        ? saved.quantitySelectedId
+        : null,
+    matchedQuantityIds: Array.isArray(saved.matchedQuantityIds)
+      ? saved.matchedQuantityIds.filter(function (amountId, index, amountIds) {
+          return quantityAmountIds.has(amountId) && amountIds.indexOf(amountId) === index;
+        })
+      : [],
+    quantityFeedback:
+      typeof saved.quantityFeedback === "string" ? saved.quantityFeedback : "",
+    quantityAttempts:
+      saved.quantityAttempts && typeof saved.quantityAttempts === "object"
+        ? Object.fromEntries(
+            Object.entries(saved.quantityAttempts)
+              .filter(function (entry) {
+                return quantityAmountIds.has(entry[0]) && Number.isInteger(entry[1]);
+              })
+              .map(function (entry) {
+                return [entry[0], Math.max(0, entry[1])];
+              })
+          )
+        : {},
+    quantityMistakeIds: Array.isArray(saved.quantityMistakeIds)
+      ? saved.quantityMistakeIds.filter(function (amountId, index, amountIds) {
+          return quantityAmountIds.has(amountId) && amountIds.indexOf(amountId) === index;
+        })
+      : [],
+    quantityWrongTargets:
+      saved.quantityWrongTargets && typeof saved.quantityWrongTargets === "object"
+        ? Object.fromEntries(
+            Object.entries(saved.quantityWrongTargets).filter(function (entry) {
+              return quantityAmountIds.has(entry[0]) && typeof entry[1] === "string";
+            })
+          )
+        : {},
     timeMatchSelectedClock:
       timeMatchClocks.has(saved.timeMatchSelectedClock) &&
       !(
@@ -8621,6 +10540,31 @@ function loadGoldLessonState(unit) {
       typeof saved.timeMatchFeedback === "string"
         ? saved.timeMatchFeedback
         : "",
+    timeMatchAttempts:
+      saved.timeMatchAttempts && typeof saved.timeMatchAttempts === "object"
+        ? Object.fromEntries(
+            Object.entries(saved.timeMatchAttempts)
+              .filter(function (entry) {
+                return timeMatchClocks.has(entry[0]) && Number.isInteger(entry[1]);
+              })
+              .map(function (entry) {
+                return [entry[0], Math.max(0, entry[1])];
+              })
+          )
+        : {},
+    timeMatchMistakeClocks: Array.isArray(saved.timeMatchMistakeClocks)
+      ? saved.timeMatchMistakeClocks.filter(function (clock, index, clocks) {
+          return timeMatchClocks.has(clock) && clocks.indexOf(clock) === index;
+        })
+      : [],
+    timeMatchWrongHanzi:
+      saved.timeMatchWrongHanzi && typeof saved.timeMatchWrongHanzi === "object"
+        ? Object.fromEntries(
+            Object.entries(saved.timeMatchWrongHanzi).filter(function (entry) {
+              return timeMatchClocks.has(entry[0]) && typeof entry[1] === "string";
+            })
+          )
+        : {},
     weatherSelectedDay:
       weatherMatchDays.has(saved.weatherSelectedDay) &&
       !(
@@ -8683,10 +10627,37 @@ function loadGoldLessonState(unit) {
           return buildIds.has(id);
         })
       : [],
+    buildAttempts:
+      saved.buildAttempts && typeof saved.buildAttempts === "object"
+        ? Object.fromEntries(
+            Object.entries(saved.buildAttempts)
+              .filter(function (entry) {
+                return buildIds.has(entry[0]) && Number.isInteger(entry[1]);
+              })
+              .map(function (entry) {
+                return [entry[0], Math.max(0, entry[1])];
+              })
+          )
+        : {},
+    buildMistakeIds: Array.isArray(saved.buildMistakeIds)
+      ? saved.buildMistakeIds.filter(function (id, index, ids) {
+          return buildIds.has(id) && ids.indexOf(id) === index;
+        })
+      : [],
     buildFeedback:
       typeof saved.buildFeedback === "string" ? saved.buildFeedback : "",
     dialogueAnswer: unit.lesson.dialogue.options.includes(saved.dialogueAnswer)
       ? saved.dialogueAnswer
+      : null,
+    dialogueFirstAnswer: unit.lesson.dialogue.options.includes(
+      saved.dialogueFirstAnswer
+    )
+      ? saved.dialogueFirstAnswer
+      : null,
+    dialogueMistakeAnswer: unit.lesson.dialogue.options.includes(
+      saved.dialogueMistakeAnswer
+    )
+      ? saved.dialogueMistakeAnswer
       : null,
     checkpointAnswer:
       unit.lesson.checkpoint &&
@@ -8715,7 +10686,21 @@ function loadGoldLessonState(unit) {
     pronunciationSimilarity: Number.isFinite(saved.pronunciationSimilarity)
       ? Math.max(0, Math.min(100, saved.pronunciationSimilarity))
       : 0,
-    completed: saved.completed === true,
+    completed: !requiresPatternMigration && saved.completed === true,
+    showResult: !requiresPatternMigration && saved.showResult === true,
+    result:
+      !requiresPatternMigration && saved.result && typeof saved.result === "object"
+        ? {
+            completedAt:
+              typeof saved.result.completedAt === "string"
+                ? saved.result.completedAt
+                : "",
+            replay: saved.result.replay === true
+          }
+        : null,
+    resultRetrying: !requiresPatternMigration && saved.resultRetrying === true,
+    resultRetryCompleted:
+      !requiresPatternMigration && saved.resultRetryCompleted === true,
     updatedAt: typeof saved.updatedAt === "string" ? saved.updatedAt : ""
   };
 }
@@ -8757,6 +10742,30 @@ function renderGoldLesson() {
   const stageNumber = goldLessonState.stageIndex + 1;
   const stageTotal = lesson.stageOrder.length;
   const percentage = Math.round((stageNumber / stageTotal) * 100);
+
+  elements.goldLesson.classList.toggle(
+    "gold-reference-unit",
+    selectedLevel === "hsk1" &&
+      ["unit-01", "unit-02", "unit-03", "unit-04"].includes(activeUnit.id)
+  );
+  elements.goldLesson.classList.toggle(
+    "gold-people-unit",
+    selectedLevel === "hsk1" && activeUnit.id === "unit-02"
+  );
+  elements.goldLesson.classList.toggle(
+    "gold-quantity-unit",
+    selectedLevel === "hsk1" && activeUnit.id === "unit-03"
+  );
+  elements.goldLesson.classList.toggle(
+    "gold-time-unit",
+    selectedLevel === "hsk1" && activeUnit.id === "unit-04"
+  );
+
+  if (goldLessonState.showResult) {
+    renderGoldUnitResult();
+    renderGoldLessonActions();
+    return;
+  }
 
   elements.goldLessonSeal.textContent = meta.seal;
   elements.goldLessonKicker.textContent =
@@ -8812,6 +10821,360 @@ function renderGoldLesson() {
   renderGoldLessonActions();
 }
 
+function getGoldUnitResultMetrics() {
+  const lesson = activeUnit.lesson;
+  const peopleMapPairs =
+    lesson.pattern.activityType === "people-map" ? lesson.pattern.pairs : [];
+  const peopleMapMistakes = peopleMapPairs.filter(function (pair) {
+    return goldLessonState.peopleMapMistakeIds.includes(pair.personId);
+  });
+  const numberMatchPairs = ["number-match", "quantity-forge"].includes(
+    lesson.pattern.activityType
+  )
+    ? lesson.pattern.pairs
+    : [];
+  const numberMatchMistakes = numberMatchPairs.filter(function (pair) {
+    return goldLessonState.numberMatchMistakeDigits.includes(pair.digit);
+  });
+  const quantityPairs =
+    lesson.pattern.activityType === "quantity-forge" &&
+    Array.isArray(lesson.pattern.amountPairs)
+      ? lesson.pattern.amountPairs
+      : [];
+  const quantityMistakes = quantityPairs.filter(function (pair) {
+    return goldLessonState.quantityMistakeIds.includes(pair.amountId);
+  });
+  const timeMatchPairs =
+    lesson.pattern.activityType === "time-match" ? lesson.pattern.pairs : [];
+  const timeMatchMistakes = timeMatchPairs.filter(function (pair) {
+    return goldLessonState.timeMatchMistakeClocks.includes(pair.clock);
+  });
+  const buildMistakes = lesson.build.exercises.filter(function (exercise) {
+    return goldLessonState.buildMistakeIds.includes(exercise.id);
+  });
+  const productionAnalysis = getGoldProductionAnalysis(lesson.produce);
+  const productionPassed = productionAnalysis.checks.filter(function (check) {
+    return check.passed;
+  }).length;
+  const dialogueFirstTry =
+    goldLessonState.dialogueFirstAnswer === lesson.dialogue.answer;
+  const buildFirstTry = Math.max(
+    0,
+    lesson.build.exercises.length - buildMistakes.length
+  );
+  const peopleMapFirstTry = Math.max(
+    0,
+    peopleMapPairs.length - peopleMapMistakes.length
+  );
+  const numberMatchFirstTry = Math.max(
+    0,
+    numberMatchPairs.length - numberMatchMistakes.length
+  );
+  const quantityFirstTry = Math.max(
+    0,
+    quantityPairs.length - quantityMistakes.length
+  );
+  const timeMatchFirstTry = Math.max(
+    0,
+    timeMatchPairs.length - timeMatchMistakes.length
+  );
+  const grammarFirstTry =
+    buildFirstTry +
+    peopleMapFirstTry +
+    numberMatchFirstTry +
+    quantityFirstTry +
+    timeMatchFirstTry;
+  const grammarTaskCount =
+    lesson.build.exercises.length +
+    peopleMapPairs.length +
+    numberMatchPairs.length +
+    quantityPairs.length +
+    timeMatchPairs.length;
+  const evidenceScore = Math.round(
+    (goldLessonState.listenedIds.length / lesson.listen.phrases.length) * 20 +
+      (goldLessonState.learnedWordIds.length / activeUnit.words.length) * 20 +
+      (grammarFirstTry / Math.max(grammarTaskCount, 1)) * 20 +
+      (dialogueFirstTry ? 15 : 0) +
+      (productionPassed / Math.max(productionAnalysis.checks.length, 1)) * 15 +
+      (goldLessonState.productionChecks.filter(Boolean).length /
+        lesson.produce.checklist.length) *
+        10
+  );
+
+  return {
+    buildFirstTry,
+    buildMistakes,
+    dialogueFirstTry,
+    evidenceScore,
+    grammarFirstTry,
+    grammarTaskCount,
+    numberMatchFirstTry,
+    numberMatchMistakes,
+    peopleMapFirstTry,
+    peopleMapMistakes,
+    productionAnalysis,
+    productionPassed,
+    quantityFirstTry,
+    quantityMistakes,
+    timeMatchFirstTry,
+    timeMatchMistakes
+  };
+}
+
+function renderGoldUnitResult() {
+  const lesson = activeUnit.lesson;
+  const metrics = getGoldUnitResultMetrics();
+  const dialogueMistake = goldLessonState.dialogueMistakeAnswer;
+  const isQuantityLesson = lesson.pattern.activityType === "quantity-forge";
+  const isTimeLesson = lesson.pattern.activityType === "time-match";
+  const hasMistakes =
+    metrics.peopleMapMistakes.length > 0 ||
+    metrics.numberMatchMistakes.length > 0 ||
+    metrics.quantityMistakes.length > 0 ||
+    metrics.timeMatchMistakes.length > 0 ||
+    metrics.buildMistakes.length > 0 ||
+    Boolean(dialogueMistake);
+  const grammarEvidenceCopy = isTimeLesson
+    ? "Clock matching plus time-and-date ordering use the original attempts, not later corrections."
+    : isQuantityLesson
+      ? "Exact-value matching, small-amount placement, and sequence building use the original attempts, not later corrections."
+      : metrics.peopleMapMistakes.length ||
+        activeUnit.lesson.pattern.activityType === "people-map"
+      ? "Relationship mapping and sentence order use the original attempts, not later corrections."
+      : "Sentence order is based on the original build attempts, not later corrections.";
+  const noRepairCopy =
+    isTimeLesson
+      ? "You matched all four clocks, built both time and date expressions, and chose the age reply correctly on your first attempt."
+      : isQuantityLesson
+      ? "You matched all exact values and small amounts, built both sequences, and chose the tea-house reply correctly on your first attempt."
+      : activeUnit.lesson.pattern.activityType === "people-map"
+      ? "You mapped all four people, built both sentences, and chose the roleplay reply correctly on your first attempt."
+      : "You built both sentences and chose the roleplay reply correctly on your first attempt.";
+  const peopleRepairMarkup = metrics.peopleMapMistakes
+    .map(function (pair) {
+      return (
+        '<article class="gold-result-repair"><span aria-hidden="true">人</span><div><small>RELATIONSHIP MAP</small><strong>' +
+        escapeHtml(pair.clueTitle) +
+        "</strong><p><b>Your first match:</b> " +
+        escapeHtml(goldLessonState.peopleMapWrongTargets[pair.personId] || "") +
+        "</p><p><b>Natural introduction:</b> " +
+        escapeHtml(pair.target) +
+        " — " +
+        escapeHtml(pair.meaning) +
+        "</p></div></article>"
+      );
+    })
+    .join("");
+  const numberRepairMarkup = metrics.numberMatchMistakes
+    .map(function (pair) {
+      return (
+        '<article class="gold-result-repair"><span aria-hidden="true">数</span><div><small>EXACT VALUE</small><strong>Value ' +
+        escapeHtml(pair.digit) +
+        "</strong><p><b>Your first match:</b> " +
+        escapeHtml(goldLessonState.numberMatchWrongHanzi[pair.digit] || "") +
+        "</p><p><b>Correct character:</b> " +
+        escapeHtml(pair.hanzi) +
+        " — " +
+        escapeHtml(pair.pinyin) +
+        "</p></div></article>"
+      );
+    })
+    .join("");
+  const quantityRepairMarkup = metrics.quantityMistakes
+    .map(function (pair) {
+      return (
+        '<article class="gold-result-repair"><span aria-hidden="true">点</span><div><small>SMALL AMOUNT</small><strong>' +
+        escapeHtml(pair.clueTitle) +
+        "</strong><p><b>Your first match:</b> " +
+        escapeHtml(goldLessonState.quantityWrongTargets[pair.amountId] || "") +
+        "</p><p><b>Natural phrase:</b> " +
+        escapeHtml(pair.target) +
+        " — " +
+        escapeHtml(pair.meaning) +
+        "</p></div></article>"
+      );
+    })
+    .join("");
+  const timeRepairMarkup = metrics.timeMatchMistakes
+    .map(function (pair) {
+      return (
+        '<article class="gold-result-repair"><span aria-hidden="true">时</span><div><small>CLOCK MATCH</small><strong>' +
+        escapeHtml(pair.clock) +
+        "</strong><p><b>Your first match:</b> " +
+        escapeHtml(goldLessonState.timeMatchWrongHanzi[pair.clock] || "") +
+        "</p><p><b>Correct time:</b> " +
+        escapeHtml(pair.hanzi) +
+        " — " +
+        escapeHtml(pair.pinyin) +
+        "</p></div></article>"
+      );
+    })
+    .join("");
+  const repairMarkup = hasMistakes
+    ? peopleRepairMarkup +
+      numberRepairMarkup +
+      quantityRepairMarkup +
+      timeRepairMarkup +
+      metrics.buildMistakes
+        .map(function (exercise) {
+          return (
+            '<article class="gold-result-repair"><span aria-hidden="true">排</span><div><small>SENTENCE ORDER</small><strong>' +
+            escapeHtml(exercise.meaning) +
+            "</strong><p><b>Correct sentence:</b> " +
+            escapeHtml(exercise.sentence) +
+            "</p><p>" +
+            escapeHtml(exercise.hint) +
+            "</p></div></article>"
+          );
+        })
+        .join("") +
+      (dialogueMistake
+        ? '<article class="gold-result-repair"><span aria-hidden="true">说</span><div><small>ROLEPLAY REPLY</small><strong>' +
+          escapeHtml(lesson.dialogue.question) +
+          "</strong><p><b>Your first answer:</b> " +
+          escapeHtml(dialogueMistake) +
+          "</p><p><b>Natural reply:</b> " +
+          escapeHtml(lesson.dialogue.answer) +
+          "</p><p>" +
+          escapeHtml(lesson.dialogue.explanation) +
+          "</p></div></article>"
+        : "")
+    : '<div class="gold-result-clear"><span aria-hidden="true">✓</span><p><strong>No repairs needed.</strong><br>' +
+      noRepairCopy +
+      "</p></div>";
+  const reviewMarkup = activeUnit.words
+    .map(function (word) {
+      return (
+        '<li><strong>' +
+        escapeHtml(word.hanzi) +
+        "</strong><span>" +
+        escapeHtml(word.pinyin) +
+        "</span><small>" +
+        escapeHtml(word.meaning) +
+        "</small></li>"
+      );
+    })
+    .join("");
+  const productionText = goldLessonState.productionText.trim();
+  const resultTitle =
+    activeUnit.id === "unit-01"
+      ? "You can meet someone and introduce yourself"
+      : activeUnit.id === "unit-02"
+        ? "You can introduce people in your world"
+        : activeUnit.id === "unit-03"
+          ? "You can count and ask for a small amount"
+          : activeUnit.id === "unit-04"
+            ? "You can read a clock and say a complete date"
+            : "You completed " + activeUnit.title;
+  const productionLabel =
+    activeUnit.id === "unit-02"
+      ? "YOUR PEOPLE INTRODUCTION"
+      : activeUnit.id === "unit-03"
+        ? "YOUR QUANTITY PHRASES"
+        : activeUnit.id === "unit-04"
+          ? "YOUR DATE AND TIME"
+          : "YOUR USABLE CHINESE";
+  const productionSavedCopy =
+    activeUnit.id === "unit-04"
+      ? "This date-and-time sentence is saved in your lesson progress."
+      : activeUnit.id === "unit-03"
+      ? "These number-and-amount sentences are saved in your lesson progress."
+      : "This introduction is saved in your lesson progress.";
+  const productionHearLabel =
+    activeUnit.id === "unit-04"
+      ? "🔊 Hear your schedule"
+      : activeUnit.id === "unit-03"
+        ? "🔊 Hear your two sentences"
+        : "🔊 Hear your introduction";
+  const patternEvidenceLabel = isTimeLesson
+    ? "TIME & DATE"
+    : isQuantityLesson
+      ? "QUANTITY PATTERN"
+      : "GRAMMAR";
+  const patternEvidenceSeal = isTimeLesson ? "时" : isQuantityLesson ? "数" : "排";
+
+  elements.goldLessonSeal.textContent = "成";
+  elements.goldLessonKicker.textContent = "LESSON EVIDENCE · NOT AN HSK SCORE";
+  elements.goldLessonTitle.textContent = resultTitle;
+  elements.goldLessonInstruction.textContent =
+    "Review what worked, what needed repair, and what will return in memory practice.";
+  elements.goldLessonStageCount.textContent = "Lesson result · Saved";
+  elements.goldLessonProgress.setAttribute("aria-valuenow", "100");
+  elements.goldLessonProgress.setAttribute("aria-valuemax", "100");
+  elements.goldLessonProgressFill.style.width = "100%";
+  elements.goldLessonSteps.innerHTML =
+    lesson.stageOrder
+      .map(function (candidate) {
+        return (
+          '<li class="complete"><span>✓</span><strong>' +
+          escapeHtml(GOLD_LESSON_STAGE_META[candidate].label) +
+          "</strong></li>"
+        );
+      })
+      .join("") +
+    '<li class="current" aria-current="step"><span>成</span><strong>Result</strong></li>';
+  elements.goldLessonContent.innerHTML =
+    '<section class="gold-unit-result" aria-labelledby="gold-unit-result-title"><header><div><small>ACTIVITY EVIDENCE · NOT A CERTIFICATE</small><h3 id="gold-unit-result-title">' +
+    escapeHtml(resultTitle) +
+    "</h3><p>First-attempt mistakes stay visible after correction so the next practice can respond to real evidence.</p></div>" +
+    '<div class="gold-unit-result-score" role="img" aria-label="' +
+    metrics.evidenceScore +
+    ' percent activity evidence"><strong>' +
+    metrics.evidenceScore +
+    "%</strong><span>activity evidence</span></div></header>" +
+    '<div class="gold-unit-evidence"><article><span aria-hidden="true">听</span><small>LISTENING</small><strong>' +
+    goldLessonState.listenedIds.length +
+    "/" +
+    lesson.listen.phrases.length +
+    " phrases</strong><p>Model plays completed; pronunciation is scored only when a supported speech check is used.</p></article>" +
+    '<article><span aria-hidden="true">词</span><small>VOCABULARY</small><strong>' +
+    goldLessonState.learnedWordIds.length +
+    "/" +
+    activeUnit.words.length +
+    " explored</strong><p>Every unit word was heard in context and added to the learner model.</p></article>" +
+    '<article><span aria-hidden="true">' +
+    patternEvidenceSeal +
+    "</span><small>" +
+    patternEvidenceLabel +
+    "</small><strong>" +
+    metrics.grammarFirstTry +
+    "/" +
+    metrics.grammarTaskCount +
+    " first try</strong><p>" +
+    grammarEvidenceCopy +
+    "</p></article>" +
+    '<article><span aria-hidden="true">说</span><small>PRODUCTION</small><strong>' +
+    metrics.productionPassed +
+    "/" +
+    metrics.productionAnalysis.checks.length +
+    " checks</strong><p>The structure check verifies required words and length; naturalness still needs a person or optional AI review.</p></article></div>" +
+    '<section class="gold-result-sentence"><div><small>' +
+    productionLabel +
+    '</small><strong>' +
+    escapeHtml(productionText) +
+    "</strong><p>" +
+    escapeHtml(productionSavedCopy) +
+    '</p></div><button type="button" data-gold-speak="' +
+    escapeAttribute(productionText) +
+    '">' +
+    productionHearLabel +
+    "</button></section>" +
+    '<section class="gold-result-section"><div><small>EXACT REPAIR</small><h4>What needed correction</h4></div><div class="gold-result-repairs">' +
+    repairMarkup +
+    "</div></section>" +
+    '<section class="gold-result-section gold-result-review"><div><small>REVIEW QUEUE</small><h4>What comes back later</h4></div><ul>' +
+    reviewMarkup +
+    "</ul></section>" +
+    '<aside class="gold-result-review-boundary"><span aria-hidden="true">审</span><div><small>CONTENT REVIEW STATUS</small><strong>Editorially reviewed · qualified-teacher verification pending</strong><p>Official HSK membership and order are verified. Examples, explanations, and naturalness remain clearly inside the teacher-review queue.</p></div></aside>' +
+    '<aside class="gold-result-next"><span aria-hidden="true">今</span><div><small>RECOMMENDED NEXT</small><strong>Take the 10-question adaptive checkpoint</strong><p>It will mix meaning, listening, and sentence evidence, then move weak words into spaced review.</p></div>' +
+    (hasMistakes && !goldLessonState.resultRetryCompleted
+      ? '<button type="button" data-gold-result-action="retry">Retry weak lesson steps</button>'
+      : goldLessonState.resultRetryCompleted
+        ? '<span class="gold-result-retried">✓ Weak steps retried</span>'
+        : "") +
+    "</aside></section>";
+}
+
 function renderGoldListenStage(stage) {
   elements.goldLessonContent.innerHTML =
     '<div class="gold-stage-intro"><span aria-hidden="true">耳</span><div><small>LISTEN FOR THE WHOLE IDEA</small><p>' +
@@ -8837,7 +11200,22 @@ function renderGoldListenStage(stage) {
           escapeHtml(phrase.pinyin) +
           "</em><small>" +
           escapeHtml(phrase.meaning) +
-          '</small></span><b aria-hidden="true">' +
+          "</small>" +
+          (Array.isArray(phrase.chunks)
+            ? '<span class="gold-phrase-chunks" aria-label="Meaningful phrase groups">' +
+              phrase.chunks
+                .map(function (chunk) {
+                  return "<i>" + escapeHtml(chunk) + "</i>";
+                })
+                .join("") +
+              "</span>"
+            : "") +
+          (phrase.listeningFocus
+            ? '<span class="gold-listening-focus">' +
+              escapeHtml(phrase.listeningFocus) +
+              "</span>"
+            : "") +
+          '</span><b aria-hidden="true">' +
           (listened ? "✓" : "🔊") +
           "</b></button>"
         );
@@ -8875,7 +11253,13 @@ function renderGoldWordsStage(stage) {
                 escapeHtml(example.pinyin) +
                 "</small><em>" +
                 escapeHtml(example.meaning) +
-                "</em></span>"
+                "</em>" +
+                (example.attribution
+                  ? '<span class="gold-word-source">Source · ' +
+                    escapeHtml(example.attribution) +
+                    "</span>"
+                  : "") +
+                "</span>"
               : "") +
             (word.collocation
               ? '<span class="gold-word-usage"><b>USE IT</b><strong>' +
@@ -8924,8 +11308,18 @@ function renderGoldWordsStage(stage) {
 }
 
 function renderGoldPatternStage(stage) {
+  if (stage.activityType === "people-map") {
+    renderGoldPeopleMapStage(stage);
+    return;
+  }
+
   if (stage.activityType === "number-match") {
     renderGoldNumberMatchStage(stage);
+    return;
+  }
+
+  if (stage.activityType === "quantity-forge") {
+    renderGoldQuantityForgeStage(stage);
     return;
   }
 
@@ -8979,6 +11373,98 @@ function renderGoldPatternStage(stage) {
       ? "Pattern understood ✓"
       : stage.confirmation || "I understand this sentence pattern") +
     "</button>";
+}
+
+function renderGoldPeopleMapStage(stage) {
+  const selectedPersonId = goldLessonState.peopleSelectedId;
+  const matchedPeopleIds = goldLessonState.matchedPeopleIds;
+
+  elements.goldLessonContent.innerHTML =
+    '<div class="gold-people-intro"><div><small>JADE PHOTO ALBUM</small><h3>' +
+    escapeHtml(stage.formula) +
+    "</h3><p>" +
+    escapeHtml(stage.explanation) +
+    '</p></div><strong>' +
+    matchedPeopleIds.length +
+    " / " +
+    stage.pairs.length +
+    ' people introduced</strong></div><div class="gold-people-workspace"><section class="gold-people-map" aria-label="People and relationship clues"><small>1 · CHOOSE A PERSON</small><div>' +
+    stage.pairs
+      .map(function (pair) {
+        const matched = matchedPeopleIds.includes(pair.personId);
+        const selected = selectedPersonId === pair.personId;
+
+        return (
+          '<button class="' +
+          (matched ? "matched" : selected ? "selected" : "") +
+          '" type="button" data-gold-person-clue="' +
+          escapeAttribute(pair.personId) +
+          '"' +
+          (matched ? " disabled" : "") +
+          '><span>' +
+          escapeHtml(pair.seal) +
+          "</span><div><small>" +
+          escapeHtml(pair.kind) +
+          "</small><strong>" +
+          escapeHtml(pair.clueTitle) +
+          "</strong><p>" +
+          escapeHtml(pair.clueText) +
+          "</p></div><b>" +
+          (matched ? "✓" : selected ? "●" : "→") +
+          "</b></button>"
+        );
+      })
+      .join("") +
+    '</div></section><section class="gold-people-targets"><small>2 · CHOOSE THE NATURAL INTRODUCTION</small><div>' +
+    stage.targetOptions
+      .map(function (target) {
+        const pair = stage.pairs.find(function (candidate) {
+          return candidate.target === target;
+        });
+        const matched = pair && matchedPeopleIds.includes(pair.personId);
+
+        return (
+          '<button class="' +
+          (matched ? "matched" : "") +
+          '" type="button" data-gold-person-target="' +
+          escapeAttribute(target) +
+          '"' +
+          (matched ? " disabled" : "") +
+          '><span>' +
+          escapeHtml(pair ? pair.seal : "人") +
+          "</span><div><strong>" +
+          escapeHtml(target) +
+          "</strong><em>" +
+          escapeHtml(pair ? pair.targetPinyin : "") +
+          "</em><small>" +
+          (matched ? "Relationship mapped ✓" : escapeHtml(pair ? pair.meaning : "")) +
+          "</small></div></button>"
+        );
+      })
+      .join("") +
+    '</div></section></div><div class="gold-people-formula" aria-label="Chinese introduction sentence order"><span><small>1</small><strong>他 / 她 / 这</strong><em>person</em></span><b>→</b><span><small>2</small><strong>是</strong><em>identity link</em></span><b>→</b><span><small>3</small><strong>我的 + relationship</strong><em>who they are to you</em></span></div>' +
+    (Array.isArray(stage.usageNotes)
+      ? '<div class="gold-people-notes">' +
+        stage.usageNotes
+          .map(function (note) {
+            return (
+              "<article><strong>" +
+              escapeHtml(note.title) +
+              "</strong><p>" +
+              escapeHtml(note.body) +
+              "</p><small>" +
+              escapeHtml(note.example) +
+              "</small></article>"
+            );
+          })
+          .join("") +
+        "</div>"
+      : "") +
+    (goldLessonState.peopleMapFeedback
+      ? '<p class="gold-people-feedback">' +
+        escapeHtml(goldLessonState.peopleMapFeedback) +
+        "</p>"
+      : '<p class="gold-stage-status">Choose a person, then find the introduction that fits the relationship.</p>');
 }
 
 function renderGoldNumberMatchStage(stage) {
@@ -9042,6 +11528,155 @@ function renderGoldNumberMatchStage(stage) {
         escapeHtml(goldLessonState.numberMatchFeedback) +
         "</p>"
       : '<p class="gold-stage-status">Choose a digit, then find its Chinese character.</p>');
+}
+
+function renderGoldQuantityForgeStage(stage) {
+  const selectedDigit = goldLessonState.numberMatchSelectedDigit;
+  const matchedDigits = goldLessonState.matchedNumberDigits;
+  const selectedAmountId = goldLessonState.quantitySelectedId;
+  const matchedAmountIds = goldLessonState.matchedQuantityIds;
+
+  elements.goldLessonContent.innerHTML =
+    '<div class="gold-quantity-intro"><div><small>JADE QUANTITY FORGE</small><h3>' +
+    escapeHtml(stage.formula) +
+    "</h3><p>" +
+    escapeHtml(stage.explanation) +
+    '</p></div><div class="gold-quantity-progress"><span><b>' +
+    matchedDigits.length +
+    "/" +
+    stage.pairs.length +
+    '</b> exact values</span><span><b>' +
+    matchedAmountIds.length +
+    "/" +
+    stage.amountPairs.length +
+    '</b> small amounts</span></div></div><div class="gold-quantity-workspace"><section class="gold-quantity-exact"><header><span>一</span><div><small>FORGE 1 · EXACT VALUES</small><strong>Match the value to its character</strong></div></header><div class="gold-quantity-clues">' +
+    stage.pairs
+      .map(function (pair) {
+        const matched = matchedDigits.includes(pair.digit);
+        const selected = selectedDigit === pair.digit;
+
+        return (
+          '<button class="' +
+          (matched ? "matched" : selected ? "selected" : "") +
+          '" type="button" data-gold-number-digit="' +
+          escapeAttribute(pair.digit) +
+          '"' +
+          (matched ? " disabled" : "") +
+          '><span>' +
+          escapeHtml(pair.seal) +
+          "</span><div><small>VALUE " +
+          escapeHtml(pair.digit) +
+          "</small><strong>" +
+          escapeHtml(pair.challenge) +
+          "</strong></div><b>" +
+          (matched ? "✓" : selected ? "●" : "→") +
+          "</b></button>"
+        );
+      })
+      .join("") +
+    '</div><div class="gold-quantity-options" aria-label="Chinese number characters">' +
+    stage.hanziOptions
+      .map(function (hanzi) {
+        const pair = stage.pairs.find(function (candidate) {
+          return candidate.hanzi === hanzi;
+        });
+        const matched = pair && matchedDigits.includes(pair.digit);
+
+        return (
+          '<button class="' +
+          (matched ? "matched" : "") +
+          '" type="button" data-gold-number-hanzi="' +
+          escapeAttribute(hanzi) +
+          '"' +
+          (matched ? " disabled" : "") +
+          '><strong>' +
+          escapeHtml(hanzi) +
+          "</strong><small>" +
+          escapeHtml(pair ? pair.pinyin : "") +
+          "</small></button>"
+        );
+      })
+      .join("") +
+    '</div><p class="gold-quantity-feedback" aria-live="polite">' +
+    escapeHtml(
+      goldLessonState.numberMatchFeedback ||
+        "Choose an exact value, then match its Chinese character."
+    ) +
+    '</p></section><section class="gold-quantity-amount"><header><span>点</span><div><small>FORGE 2 · SMALL AMOUNTS</small><strong>Place 一点儿 before the thing</strong></div></header><div class="gold-amount-clues">' +
+    stage.amountPairs
+      .map(function (pair) {
+        const matched = matchedAmountIds.includes(pair.amountId);
+        const selected = selectedAmountId === pair.amountId;
+
+        return (
+          '<button class="' +
+          (matched ? "matched" : selected ? "selected" : "") +
+          '" type="button" data-gold-quantity-clue="' +
+          escapeAttribute(pair.amountId) +
+          '"' +
+          (matched ? " disabled" : "") +
+          '><span>' +
+          escapeHtml(pair.seal) +
+          "</span><div><small>" +
+          escapeHtml(pair.clueTitle) +
+          "</small><strong>" +
+          escapeHtml(pair.clueText) +
+          "</strong></div><b>" +
+          (matched ? "✓" : selected ? "●" : "→") +
+          "</b></button>"
+        );
+      })
+      .join("") +
+    '</div><div class="gold-amount-options">' +
+    stage.amountOptions
+      .map(function (target) {
+        const pair = stage.amountPairs.find(function (candidate) {
+          return candidate.target === target;
+        });
+        const matched = pair && matchedAmountIds.includes(pair.amountId);
+
+        return (
+          '<button class="' +
+          (matched ? "matched" : "") +
+          '" type="button" data-gold-quantity-target="' +
+          escapeAttribute(target) +
+          '"' +
+          (matched ? " disabled" : "") +
+          '><strong>' +
+          escapeHtml(target) +
+          "</strong><small>" +
+          escapeHtml(pair ? pair.targetPinyin : "") +
+          "</small><em>" +
+          escapeHtml(pair ? pair.meaning : "") +
+          "</em></button>"
+        );
+      })
+      .join("") +
+    '</div><p class="gold-quantity-feedback" aria-live="polite">' +
+    escapeHtml(
+      goldLessonState.quantityFeedback ||
+        "Choose a situation, then match the natural small-amount phrase."
+    ) +
+    "</p></section></div>" +
+    (Array.isArray(stage.usageNotes)
+      ? '<div class="gold-quantity-notes">' +
+        stage.usageNotes
+          .map(function (note, index) {
+            return (
+              '<article><span>' +
+              (index + 1) +
+              "</span><div><strong>" +
+              escapeHtml(note.title) +
+              "</strong><p>" +
+              escapeHtml(note.body) +
+              "</p><small>" +
+              escapeHtml(note.example) +
+              "</small></div></article>"
+            );
+          })
+          .join("") +
+        "</div>"
+      : "");
 }
 
 function renderGoldTimeMatchStage(stage) {
@@ -9451,6 +12086,23 @@ function renderGoldBuildStage(stage) {
 function renderGoldDialogueStage(stage) {
   const correct = goldLessonState.dialogueAnswer === stage.answer;
   const lines = correct ? stage.lines : stage.lines.slice(0, 1);
+  const roleRounds = Array.isArray(stage.roleRounds)
+    ? '<section class="gold-role-rounds"><small>ROLE-SWITCH ROUTE</small><div>' +
+      stage.roleRounds
+        .map(function (round, index) {
+          return (
+            '<article><span>' +
+            (index + 1) +
+            "</span><p><strong>" +
+            escapeHtml(round.label) +
+            "</strong>" +
+            escapeHtml(round.instruction) +
+            "</p></article>"
+          );
+        })
+        .join("") +
+      "</div></section>"
+    : "";
 
   elements.goldLessonContent.innerHTML =
     '<div class="gold-dialogue-scene"><div class="gold-dialogue-setting"><span aria-hidden="true">' +
@@ -9479,7 +12131,9 @@ function renderGoldDialogueStage(stage) {
         );
       })
       .join("") +
-    '</div><div class="gold-dialogue-question"><h3>' +
+    "</div>" +
+    roleRounds +
+    '<div class="gold-dialogue-question"><h3>' +
     escapeHtml(stage.question) +
     '</h3><div class="gold-dialogue-options">' +
     stage.options
@@ -9559,6 +12213,75 @@ function renderGoldProduceStage(stage) {
   const productionReady = isGoldProductionReady();
   const unitVocabularyProgress = getGoldUnitVocabularyProgress(stage);
   const productionAnalysis = getGoldProductionAnalysis(stage);
+  const profileName = sanitizeDisplayName(personalization.displayName || "");
+  const profileNameAction =
+    activeUnit.id === "unit-01" && profileName !== "Scholar"
+      ? '<button class="gold-use-profile-name" type="button" data-gold-use-profile-name="' +
+        escapeAttribute(profileName) +
+        '">Use my profile name: ' +
+        escapeHtml(profileName) +
+        "</button>"
+      : "";
+  const personChoiceAction =
+    activeUnit.id === "unit-02" && Array.isArray(stage.personChoices)
+      ? '<section class="gold-person-choice"><small>CHOOSE SOMEONE FROM YOUR WORLD</small><div>' +
+        stage.personChoices
+          .map(function (choice) {
+            return (
+              '<button type="button" data-gold-use-person-sentence="' +
+              escapeAttribute(choice.sentence) +
+              '"><span>' +
+              escapeHtml(choice.seal) +
+              "</span><div><strong>" +
+              escapeHtml(choice.label) +
+              "</strong><small>" +
+              escapeHtml(choice.sentence) +
+              "</small></div></button>"
+            );
+          })
+          .join("") +
+        "</div><p>Choose a useful starting point, then edit the sentence if the person in your life is different.</p></section>"
+      : "";
+  const quantityChoiceAction =
+    activeUnit.id === "unit-03" && Array.isArray(stage.quantityChoices)
+      ? '<section class="gold-quantity-choice"><small>CHOOSE A REAL-LIFE STARTING POINT</small><div>' +
+        stage.quantityChoices
+          .map(function (choice) {
+            return (
+              '<button type="button" data-gold-use-quantity-sentence="' +
+              escapeAttribute(choice.sentence) +
+              '"><span>' +
+              escapeHtml(choice.seal) +
+              "</span><div><strong>" +
+              escapeHtml(choice.label) +
+              "</strong><small>" +
+              escapeHtml(choice.sentence) +
+              "</small></div></button>"
+            );
+          })
+          .join("") +
+        "</div><p>Choose one model, then change the number or thing so the two sentences become yours.</p></section>"
+      : "";
+  const scheduleChoiceAction =
+    activeUnit.id === "unit-04" && Array.isArray(stage.scheduleChoices)
+      ? '<section class="gold-schedule-choice"><small>CHOOSE A MOMENT FOR YOUR CALENDAR</small><div>' +
+        stage.scheduleChoices
+          .map(function (choice) {
+            return (
+              '<button type="button" data-gold-use-schedule-sentence="' +
+              escapeAttribute(choice.sentence) +
+              '"><span>' +
+              escapeHtml(choice.seal) +
+              "</span><div><strong>" +
+              escapeHtml(choice.label) +
+              "</strong><small>" +
+              escapeHtml(choice.sentence) +
+              "</small></div></button>"
+            );
+          })
+          .join("") +
+        "</div><p>Choose one date and time, then edit the numbers so it becomes a schedule you can actually say.</p></section>"
+      : "";
   const unitContext =
     stage.unitContext && typeof stage.unitContext === "object"
       ? '<section class="gold-unit-context"><small>APPLY IT TO THIS UNIT</small><strong>' +
@@ -9635,6 +12358,10 @@ function renderGoldProduceStage(stage) {
     '">' +
     escapeHtml(goldLessonState.productionText) +
     "</textarea>" +
+    profileNameAction +
+    personChoiceAction +
+    quantityChoiceAction +
+    scheduleChoiceAction +
     unitVocabularyMarkup +
     renderGoldProductionFeedback(productionAnalysis) +
     renderGoldTutorPanel(stage) +
@@ -9726,7 +12453,11 @@ function renderGoldTutorPanel(stage) {
   const status = goldLessonState ? goldLessonState.tutorStatus : "";
   const canRequest = tutorCapability.enabled && productionText.length >= 2;
   const providerLabel =
-    tutorCapability.provider === "ollama" ? "LOCAL OLLAMA" : "OPTIONAL AI";
+    tutorCapability.provider === "ollama"
+      ? "LOCAL OLLAMA"
+      : tutorCapability.provider === "qwen"
+        ? "QWEN CLOUD"
+        : "OPTIONAL AI";
 
   let body = "";
 
@@ -9737,7 +12468,7 @@ function renderGoldTutorPanel(stage) {
       '</p><button type="button" disabled>AI tutor not configured</button><small>The offline structure check above remains fully available and does not need an AI model.</small></div>';
   } else if (status === "loading") {
     body =
-      '<div class="gold-ai-tutor-empty loading"><p>LÃ³ng is checking grammar, word choice, and naturalness.</p><button type="button" disabled><span class="gold-ai-spinner" aria-hidden="true"></span>Checking your Chineseâ€¦</button><small>Keep this lesson open while the local model responds.</small></div>';
+      '<div class="gold-ai-tutor-empty loading"><p>Lóng is checking grammar, word choice, naturalness, and the best next retry for your learning preferences.</p><button type="button" disabled><span class="gold-ai-spinner" aria-hidden="true"></span>Checking your Chinese…</button><small>Keep this lesson open while the configured tutor responds.</small></div>';
   } else if (status === "complete" && feedback) {
     body = renderGoldTutorResult(feedback);
   } else {
@@ -9755,7 +12486,9 @@ function renderGoldTutorPanel(stage) {
       (canRequest ? "" : " disabled") +
       ">" +
       (status === "error" ? "Try AI feedback again" : "Check with AI tutor") +
-      '</button><small>Your sentence travels from this page to Express, then only to the configured local Ollama model. It is not saved to lesson history.</small></div>';
+      '</button><small>' +
+      escapeHtml(tutorCapability.privacyMessage) +
+      " It is not saved to lesson history.</small></div>";
   }
 
   return (
@@ -9841,6 +12574,16 @@ function renderGoldTutorResult(feedback) {
       ? '<details class="gold-ai-practice"><summary>Try one focused follow-up</summary><p>' +
         escapeHtml(practice.prompt) +
         "</p>" +
+        (practice.hint
+          ? '<p class="gold-ai-practice-hint"><small>HINT</small>' +
+            escapeHtml(practice.hint) +
+            "</p>"
+          : "") +
+        (practice.successCriteria
+          ? '<p class="gold-ai-practice-goal"><small>SUCCESS LOOKS LIKE</small>' +
+            escapeHtml(practice.successCriteria) +
+            "</p>"
+          : "") +
         (practice.answer
           ? '<div><small>MODEL ANSWER</small><strong lang="zh-Hans">' +
             escapeHtml(practice.answer) +
@@ -9970,10 +12713,27 @@ function canAdvanceGoldLessonStage() {
   }
 
   if (stageId === "pattern") {
+    if (stage.activityType === "people-map") {
+      return stage.pairs.every(function (pair) {
+        return goldLessonState.matchedPeopleIds.includes(pair.personId);
+      });
+    }
+
     if (stage.activityType === "number-match") {
       return stage.pairs.every(function (pair) {
         return goldLessonState.matchedNumberDigits.includes(pair.digit);
       });
+    }
+
+    if (stage.activityType === "quantity-forge") {
+      return (
+        stage.pairs.every(function (pair) {
+          return goldLessonState.matchedNumberDigits.includes(pair.digit);
+        }) &&
+        stage.amountPairs.every(function (pair) {
+          return goldLessonState.matchedQuantityIds.includes(pair.amountId);
+        })
+      );
     }
 
     if (stage.activityType === "time-match") {
@@ -10028,13 +12788,25 @@ function renderGoldLessonActions() {
   const lastIndex = activeUnit.lesson.stageOrder.length - 1;
   const lastStage = goldLessonState.stageIndex === lastIndex;
 
+  elements.goldLessonBackButton.classList.toggle(
+    "hidden",
+    goldLessonState.showResult
+  );
+
+  if (goldLessonState.showResult) {
+    elements.goldLessonNextButton.disabled = false;
+    const sessionStep = getConnectedSessionCurrentStep();
+    elements.goldLessonNextButton.textContent = "Start vocabulary quiz →";
+    return;
+  }
+
   elements.goldLessonBackButton.disabled = goldLessonState.stageIndex === 0;
   elements.goldLessonNextButton.disabled = !canAdvanceGoldLessonStage();
   elements.goldLessonNextButton.textContent = lastStage
     ? activeUnit.lesson.stageOrder[lastIndex] === "checkpoint"
-      ? "Finish with adaptive practice →"
-      : "Enter adaptive checkpoint →"
-    : "Continue to " +
+      ? "Finish lesson →"
+      : "Start vocabulary quiz →"
+    : "Next: " +
       GOLD_LESSON_STAGE_META[
         activeUnit.lesson.stageOrder[goldLessonState.stageIndex + 1]
       ].label;
@@ -10058,8 +12830,23 @@ function handleGoldLessonClick(event) {
   const checkpointButton = event.target.closest(
     "[data-gold-checkpoint-answer]"
   );
+  const resultAction = event.target.closest("[data-gold-result-action]");
+  const profileNameButton = event.target.closest("[data-gold-use-profile-name]");
+  const personSentenceButton = event.target.closest(
+    "[data-gold-use-person-sentence]"
+  );
+  const quantitySentenceButton = event.target.closest(
+    "[data-gold-use-quantity-sentence]"
+  );
+  const scheduleSentenceButton = event.target.closest(
+    "[data-gold-use-schedule-sentence]"
+  );
+  const personClueButton = event.target.closest("[data-gold-person-clue]");
+  const personTargetButton = event.target.closest("[data-gold-person-target]");
   const numberDigitButton = event.target.closest("[data-gold-number-digit]");
   const numberHanziButton = event.target.closest("[data-gold-number-hanzi]");
+  const quantityClueButton = event.target.closest("[data-gold-quantity-clue]");
+  const quantityTargetButton = event.target.closest("[data-gold-quantity-target]");
   const timeClockButton = event.target.closest("[data-gold-time-clock]");
   const timeHanziButton = event.target.closest("[data-gold-time-hanzi]");
   const weatherDayButton = event.target.closest("[data-gold-weather-day]");
@@ -10073,6 +12860,131 @@ function handleGoldLessonClick(event) {
 
   if (tutorButton) {
     requestGoldTutorFeedback();
+    return;
+  }
+
+  if (resultAction) {
+    retryGoldLessonWeakSteps();
+    return;
+  }
+
+  if (profileNameButton) {
+    goldLessonState.productionText =
+      "我叫" + profileNameButton.dataset.goldUseProfileName + "。很高兴认识你。";
+    goldLessonState.tutorStatus = "";
+    goldLessonState.tutorFeedback = null;
+    goldLessonState.tutorError = "";
+    goldLessonState.tutorSourceText = "";
+    saveGoldLessonState();
+    renderGoldLesson();
+    return;
+  }
+
+  if (personSentenceButton) {
+    goldLessonState.productionText =
+      personSentenceButton.dataset.goldUsePersonSentence;
+    goldLessonState.tutorStatus = "";
+    goldLessonState.tutorFeedback = null;
+    goldLessonState.tutorError = "";
+    goldLessonState.tutorSourceText = "";
+    saveGoldLessonState();
+    renderGoldLesson();
+    return;
+  }
+
+  if (quantitySentenceButton) {
+    goldLessonState.productionText =
+      quantitySentenceButton.dataset.goldUseQuantitySentence;
+    goldLessonState.tutorStatus = "";
+    goldLessonState.tutorFeedback = null;
+    goldLessonState.tutorError = "";
+    goldLessonState.tutorSourceText = "";
+    saveGoldLessonState();
+    renderGoldLesson();
+    return;
+  }
+
+  if (scheduleSentenceButton) {
+    goldLessonState.productionText =
+      scheduleSentenceButton.dataset.goldUseScheduleSentence;
+    goldLessonState.tutorStatus = "";
+    goldLessonState.tutorFeedback = null;
+    goldLessonState.tutorError = "";
+    goldLessonState.tutorSourceText = "";
+    saveGoldLessonState();
+    renderGoldLesson();
+    return;
+  }
+
+  if (personClueButton) {
+    const stage = activeUnit.lesson.pattern;
+    const selectedPersonId = personClueButton.dataset.goldPersonClue;
+    const pair = stage.pairs.find(function (candidate) {
+      return candidate.personId === selectedPersonId;
+    });
+
+    goldLessonState.peopleSelectedId = selectedPersonId;
+    goldLessonState.peopleMapFeedback = pair
+      ? "Now choose the natural introduction for “" + pair.clueTitle + ".”"
+      : "Now choose the introduction that fits this person.";
+    saveGoldLessonState();
+    renderGoldLesson();
+    return;
+  }
+
+  if (personTargetButton) {
+    const stage = activeUnit.lesson.pattern;
+    const selectedPersonId = goldLessonState.peopleSelectedId;
+    const selectedTarget = personTargetButton.dataset.goldPersonTarget;
+
+    speakWord(selectedTarget);
+
+    if (!selectedPersonId) {
+      goldLessonState.peopleMapFeedback =
+        "Choose a person first, then select their natural introduction.";
+      saveGoldLessonState();
+      renderGoldLesson();
+      return;
+    }
+
+    const pair = stage.pairs.find(function (candidate) {
+      return candidate.personId === selectedPersonId;
+    });
+    const correct = pair && pair.target === selectedTarget;
+
+    goldLessonState.peopleMapAttempts[selectedPersonId] =
+      Number(goldLessonState.peopleMapAttempts[selectedPersonId] || 0) + 1;
+
+    if (!correct) {
+      addUnique(goldLessonState.peopleMapMistakeIds, selectedPersonId);
+      if (!goldLessonState.peopleMapWrongTargets[selectedPersonId]) {
+        goldLessonState.peopleMapWrongTargets[selectedPersonId] = selectedTarget;
+      }
+    }
+
+    if (correct) {
+      addUnique(goldLessonState.matchedPeopleIds, selectedPersonId);
+      goldLessonState.peopleSelectedId = null;
+      goldLessonState.peopleMapFeedback =
+        pair.target + " introduces " + pair.clueTitle.toLowerCase() + " naturally.";
+    } else {
+      goldLessonState.peopleMapFeedback =
+        "That sentence introduces someone else. Keep “" +
+        (pair ? pair.clueTitle : "the selected person") +
+        "” selected and try again.";
+    }
+
+    if (window.CFZLearningModel) {
+      window.CFZLearningModel.recordEvent({
+        skill: "grammar",
+        level: selectedLevel,
+        source: "gold-lesson",
+        itemId: activeUnit.id + "-people-" + selectedPersonId,
+        correct: Boolean(correct)
+      });
+    }
+    saveGoldLessonState();
+    renderGoldLesson();
     return;
   }
 
@@ -10152,6 +13064,16 @@ function handleGoldLessonClick(event) {
     });
     const correct = pair && pair.hanzi === selectedHanzi;
 
+    goldLessonState.numberMatchAttempts[selectedDigit] =
+      Number(goldLessonState.numberMatchAttempts[selectedDigit] || 0) + 1;
+
+    if (!correct) {
+      addUnique(goldLessonState.numberMatchMistakeDigits, selectedDigit);
+      if (!goldLessonState.numberMatchWrongHanzi[selectedDigit]) {
+        goldLessonState.numberMatchWrongHanzi[selectedDigit] = selectedHanzi;
+      }
+    }
+
     if (correct) {
       addUnique(goldLessonState.matchedNumberDigits, selectedDigit);
       goldLessonState.numberMatchSelectedDigit = null;
@@ -10215,6 +13137,16 @@ function handleGoldLessonClick(event) {
       return candidate.clock === selectedClock;
     });
     const correct = pair && pair.hanzi === selectedHanzi;
+
+    goldLessonState.timeMatchAttempts[selectedClock] =
+      Number(goldLessonState.timeMatchAttempts[selectedClock] || 0) + 1;
+
+    if (!correct) {
+      addUnique(goldLessonState.timeMatchMistakeClocks, selectedClock);
+      if (!goldLessonState.timeMatchWrongHanzi[selectedClock]) {
+        goldLessonState.timeMatchWrongHanzi[selectedClock] = selectedHanzi;
+      }
+    }
 
     if (correct) {
       addUnique(goldLessonState.matchedTimeClocks, selectedClock);
@@ -10525,6 +13457,15 @@ function handleGoldLessonClick(event) {
     const stage = activeUnit.lesson.dialogue;
     const answer = dialogueButton.dataset.goldDialogueAnswer;
     const correct = answer === stage.answer;
+
+    if (!goldLessonState.dialogueFirstAnswer) {
+      goldLessonState.dialogueFirstAnswer = answer;
+    }
+
+    if (!correct && !goldLessonState.dialogueMistakeAnswer) {
+      goldLessonState.dialogueMistakeAnswer = answer;
+    }
+
     goldLessonState.dialogueAnswer = answer;
     if (window.CFZLearningModel) {
       window.CFZLearningModel.recordEvent({
@@ -10556,6 +13497,78 @@ function handleGoldLessonClick(event) {
       });
     }
 
+    saveGoldLessonState();
+    renderGoldLesson();
+    return;
+  }
+
+  if (quantityClueButton) {
+    const stage = activeUnit.lesson.pattern;
+    const selectedAmountId = quantityClueButton.dataset.goldQuantityClue;
+    const pair = stage.amountPairs.find(function (candidate) {
+      return candidate.amountId === selectedAmountId;
+    });
+
+    goldLessonState.quantitySelectedId = selectedAmountId;
+    goldLessonState.quantityFeedback = pair
+      ? "Now choose the phrase that means “" + pair.clueTitle.toLowerCase() + ".”"
+      : "Now choose the phrase that fits this small amount.";
+    saveGoldLessonState();
+    renderGoldLesson();
+    return;
+  }
+
+  if (quantityTargetButton) {
+    const stage = activeUnit.lesson.pattern;
+    const selectedAmountId = goldLessonState.quantitySelectedId;
+    const selectedTarget = quantityTargetButton.dataset.goldQuantityTarget;
+
+    speakWord(selectedTarget);
+
+    if (!selectedAmountId) {
+      goldLessonState.quantityFeedback =
+        "Choose a situation first, then match its small-amount phrase.";
+      saveGoldLessonState();
+      renderGoldLesson();
+      return;
+    }
+
+    const pair = stage.amountPairs.find(function (candidate) {
+      return candidate.amountId === selectedAmountId;
+    });
+    const correct = pair && pair.target === selectedTarget;
+
+    goldLessonState.quantityAttempts[selectedAmountId] =
+      Number(goldLessonState.quantityAttempts[selectedAmountId] || 0) + 1;
+
+    if (!correct) {
+      addUnique(goldLessonState.quantityMistakeIds, selectedAmountId);
+      if (!goldLessonState.quantityWrongTargets[selectedAmountId]) {
+        goldLessonState.quantityWrongTargets[selectedAmountId] = selectedTarget;
+      }
+    }
+
+    if (correct) {
+      addUnique(goldLessonState.matchedQuantityIds, selectedAmountId);
+      goldLessonState.quantitySelectedId = null;
+      goldLessonState.quantityFeedback =
+        pair.target + " places 一点儿 before " + pair.seal + ".";
+    } else {
+      goldLessonState.quantityFeedback =
+        "That phrase describes a different thing. Keep “" +
+        (pair ? pair.clueTitle : "this situation") +
+        "” selected and try again.";
+    }
+
+    if (window.CFZLearningModel) {
+      window.CFZLearningModel.recordEvent({
+        skill: "grammar",
+        level: selectedLevel,
+        source: "gold-lesson",
+        itemId: activeUnit.id + "-amount-" + selectedAmountId,
+        correct: Boolean(correct)
+      });
+    }
     saveGoldLessonState();
     renderGoldLesson();
     return;
@@ -10599,7 +13612,7 @@ async function requestGoldTutorFeedback() {
         : ""
     ]
       .filter(Boolean)
-      .join(" Â· ")
+      .join(" · ")
       .slice(0, 160);
     const targetVocabulary = Array.isArray(stage.unitVocabulary)
       ? stage.unitVocabulary
@@ -10618,7 +13631,13 @@ async function requestGoldTutorFeedback() {
         text,
         level: selectedLevel,
         targetVocabulary,
-        grammarFocus
+        grammarFocus,
+        learnerPreferences: {
+          goal: personalization.learningGoal,
+          focusSkill: personalization.focusSkill,
+          interest: personalization.interest,
+          supportMode: personalization.supportMode
+        }
       })
     });
     const payload = await response.json().catch(function () {
@@ -10721,6 +13740,13 @@ function checkGoldBuildExercise() {
   const correct =
     JSON.stringify(builtTokens) === JSON.stringify(exercise.answer);
 
+  goldLessonState.buildAttempts[exercise.id] =
+    Number(goldLessonState.buildAttempts[exercise.id] || 0) + 1;
+
+  if (!correct) {
+    addUnique(goldLessonState.buildMistakeIds, exercise.id);
+  }
+
   goldLessonState.buildFeedback = correct
     ? exercise.success ||
       exercise.sentence + " — the sentence follows natural Chinese order."
@@ -10743,6 +13769,79 @@ function checkGoldBuildExercise() {
   renderGoldLesson();
 }
 
+function retryGoldLessonWeakSteps() {
+  if (!goldLessonState || !activeUnit?.lesson) {
+    return;
+  }
+
+  const lesson = activeUnit.lesson;
+  const patternStageIndex = lesson.stageOrder.indexOf("pattern");
+  const buildStageIndex = lesson.stageOrder.indexOf("build");
+  const dialogueStageIndex = lesson.stageOrder.indexOf("dialogue");
+  const firstBuildMistakeIndex = lesson.build.exercises.findIndex(function (
+    exercise
+  ) {
+    return goldLessonState.buildMistakeIds.includes(exercise.id);
+  });
+
+  goldLessonState.showResult = false;
+  goldLessonState.resultRetrying = true;
+
+  if (goldLessonState.peopleMapMistakeIds.length > 0) {
+    goldLessonState.stageIndex = patternStageIndex;
+    goldLessonState.peopleSelectedId = null;
+    goldLessonState.peopleMapFeedback = "";
+    goldLessonState.matchedPeopleIds =
+      goldLessonState.matchedPeopleIds.filter(function (personId) {
+        return !goldLessonState.peopleMapMistakeIds.includes(personId);
+      });
+  } else if (
+    goldLessonState.numberMatchMistakeDigits.length > 0 ||
+    goldLessonState.quantityMistakeIds.length > 0
+  ) {
+    goldLessonState.stageIndex = patternStageIndex;
+    goldLessonState.numberMatchSelectedDigit = null;
+    goldLessonState.numberMatchFeedback = "";
+    goldLessonState.matchedNumberDigits =
+      goldLessonState.matchedNumberDigits.filter(function (digit) {
+        return !goldLessonState.numberMatchMistakeDigits.includes(digit);
+      });
+    goldLessonState.quantitySelectedId = null;
+    goldLessonState.quantityFeedback = "";
+    goldLessonState.matchedQuantityIds =
+      goldLessonState.matchedQuantityIds.filter(function (amountId) {
+        return !goldLessonState.quantityMistakeIds.includes(amountId);
+      });
+  } else if (goldLessonState.timeMatchMistakeClocks.length > 0) {
+    goldLessonState.stageIndex = patternStageIndex;
+    goldLessonState.timeMatchSelectedClock = null;
+    goldLessonState.timeMatchFeedback = "";
+    goldLessonState.matchedTimeClocks =
+      goldLessonState.matchedTimeClocks.filter(function (clock) {
+        return !goldLessonState.timeMatchMistakeClocks.includes(clock);
+      });
+  } else if (firstBuildMistakeIndex >= 0) {
+    goldLessonState.stageIndex = buildStageIndex;
+    goldLessonState.buildExerciseIndex = firstBuildMistakeIndex;
+    goldLessonState.buildSelection = [];
+    goldLessonState.buildFeedback = "";
+    goldLessonState.completedBuildIds =
+      goldLessonState.completedBuildIds.filter(function (id) {
+        return !goldLessonState.buildMistakeIds.includes(id);
+      });
+  } else if (goldLessonState.dialogueMistakeAnswer) {
+    goldLessonState.stageIndex = dialogueStageIndex;
+  }
+
+  if (goldLessonState.dialogueMistakeAnswer) {
+    goldLessonState.dialogueAnswer = null;
+  }
+
+  saveGoldLessonState();
+  renderGoldLesson();
+  elements.goldLesson.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function retreatGoldLessonStage() {
   if (!goldLessonState || goldLessonState.stageIndex === 0) {
     return;
@@ -10761,6 +13860,23 @@ function advanceGoldLessonStage() {
 
   const lastIndex = activeUnit.lesson.stageOrder.length - 1;
 
+  if (goldLessonState.showResult) {
+    if (connectedSessionHasNextStep()) {
+      startOrContinueConnectedSession();
+      return;
+    }
+
+    startPractice({
+      scope: activeUnit.id,
+      mode: "mixed",
+      review: false,
+      kind: "practice",
+      count: 10,
+      origin: "journey"
+    });
+    return;
+  }
+
   if (goldLessonState.stageIndex < lastIndex) {
     goldLessonState.stageIndex += 1;
     saveGoldLessonState();
@@ -10772,6 +13888,8 @@ function advanceGoldLessonStage() {
     return;
   }
 
+  const wasCompleted = goldLessonState.completed;
+
   if (window.CFZLearningModel) {
     window.CFZLearningModel.recordEvent({
       skill: "production",
@@ -10781,15 +13899,25 @@ function advanceGoldLessonStage() {
       correct: true
     });
   }
+  goldLessonState.completed = true;
+  goldLessonState.showResult = true;
+  goldLessonState.resultRetryCompleted =
+    goldLessonState.resultRetrying || goldLessonState.resultRetryCompleted;
+  goldLessonState.resultRetrying = false;
+  goldLessonState.result = {
+    completedAt: new Date().toISOString(),
+    replay: wasCompleted
+  };
   saveGoldLessonState();
-  startPractice({
-    scope: activeUnit.id,
-    mode: "mixed",
-    review: false,
-    kind: "practice",
-    count: 10,
-    origin: "journey"
-  });
+  if (!wasCompleted) {
+    completeConnectedSessionActivity("lesson", {
+      unitId: activeUnit.id,
+      level: selectedLevel,
+      productionCompleted: true
+    });
+  }
+  renderGoldLesson();
+  elements.goldLesson.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function openUnit(unitId) {
@@ -10897,15 +14025,15 @@ function configureUnitLearningExperience(guidedWordQuest) {
   const firstUnseenIndex = guidedWordSequence.findIndex(function (word) {
     return !progress.seenWords.includes(word.id);
   });
-  const hasPriorityWords = guidedWordSequence.some(function (word) {
-    return getWordPriorityScore(word) > 0;
+  const savedWordId = progress.guidedUnitProgress[activeUnit.id] || "";
+  const savedWordIndex = guidedWordSequence.findIndex(function (word) {
+    return word.id === savedWordId;
   });
 
-  guidedWordIndex = hasPriorityWords
-    ? 0
-    : firstUnseenIndex === -1
-      ? 0
-      : firstUnseenIndex;
+  guidedWordIndex =
+    savedWordIndex >= 0
+      ? savedWordIndex
+      : Math.max(firstUnseenIndex, 0);
   guidedWordRatings = {};
   guidedWordRevealed = progress.seenWords.includes(
     guidedWordSequence[guidedWordIndex].id
@@ -11016,14 +14144,14 @@ function renderGuidedWordQuest() {
         ? "Chinese first: listen and retrieve before requesting a hint."
         : "Listen first. Try to recognise the word before revealing it."
     : rating
-      ? "Say the word and its example once more before moving on."
-      : "Read the example, say the word aloud, then check your memory honestly.";
+      ? "Ready. Choose Next word below."
+      : "The answer is open. Choose Next word below, or optionally rate your memory.";
   renderGuidedLearningSteps(guidedWordRevealed, Boolean(rating));
   elements.previousGuidedWordButton.disabled = guidedWordIndex === 0;
-  elements.nextGuidedWordButton.disabled = !guidedWordRevealed || !rating;
+  elements.nextGuidedWordButton.disabled = !guidedWordRevealed;
   elements.nextGuidedWordButton.textContent =
     guidedWordIndex === totalWords - 1
-      ? "Enter the checkpoint gate →"
+      ? "Start vocabulary quiz →"
       : "Next word →";
   elements.guidedQuestReward.classList.toggle(
     "hidden",
@@ -11065,6 +14193,7 @@ function revealGuidedWord() {
 
   trackDailyActivity("words", progress.seenWords.length - previousSeenCount);
   progress.lastUnitId = activeUnit.id;
+  progress.guidedUnitProgress[activeUnit.id] = word.id;
   guidedWordRevealed = true;
   saveProgress();
   renderAll();
@@ -11114,7 +14243,11 @@ function moveGuidedWord(direction) {
   guidedWordRevealed = progress.seenWords.includes(
     guidedWordSequence[guidedWordIndex].id
   );
+  progress.guidedUnitProgress[activeUnit.id] =
+    guidedWordSequence[guidedWordIndex].id;
+  saveProgress();
   renderGuidedWordQuest();
+  elements.guidedWordQuest.scrollIntoView({ behavior: "auto", block: "start" });
 }
 
 function toggleUnitWordList() {
@@ -11247,9 +14380,98 @@ function renderGrammarReviewCard() {
 
 function renderConversationCard() {
   elements.startConversationButton.disabled = !conversationLesson;
+  elements.startAiConversationButton.disabled =
+    !conversationLesson || !tutorCapability.enabled;
   elements.conversationCardDescription.textContent = conversationLesson
     ? conversationLesson.title + ": " + conversationLesson.scenario
     : "The conversation lesson for this level could not be loaded.";
+  elements.aiConversationStatus.textContent = tutorCapability.enabled
+    ? (tutorCapability.provider === "ollama" ? "Local Ollama" : "Qwen cloud") +
+      " can adapt this roleplay to your replies. Five-turn limit; nothing is saved."
+    : "AI roleplay is optional. The guided conversation above remains available without a model.";
+}
+
+function prepareConversationCoachRail() {
+  elements.conversationCoachRail.open = window.matchMedia(
+    "(min-width: 1180px)"
+  ).matches;
+}
+
+function renderConversationCoachRail() {
+  if (!conversationState || !conversationLesson) {
+    return;
+  }
+
+  const isAiConversation = conversationState.mode === "ai";
+  const totalTurns = isAiConversation
+    ? conversationState.maxTurns
+    : conversationLesson.turns.length;
+  const visibleTurn = isAiConversation
+    ? Math.min(conversationState.turnNumber, totalTurns)
+    : Math.min(conversationState.index + 1, totalTurns);
+  const score = isAiConversation
+    ? conversationState.successfulTurns
+    : conversationState.score;
+  const providerLabel = isAiConversation
+    ? tutorCapability.provider === "ollama"
+      ? "Local Ollama"
+      : tutorCapability.provider === "qwen"
+        ? "Qwen cloud"
+        : "Unavailable"
+    : "Curated lesson";
+  const focusLabel =
+    PERSONALIZATION_LABELS.focusSkill[personalization.focusSkill] ||
+    personalization.focusSkill ||
+    "Balanced";
+
+  elements.conversationCoachRail.dataset.mode = isAiConversation
+    ? "ai"
+    : "guided";
+  elements.conversationRailSummary.textContent =
+    (isAiConversation ? "AI live" : "Guided") +
+    " · Turn " +
+    visibleTurn +
+    "/" +
+    totalTurns;
+  elements.conversationRailMode.textContent = isAiConversation
+    ? "AI conversation"
+    : "Guided roleplay";
+  elements.conversationRailLevel.textContent = selectedLevel.toUpperCase();
+  elements.conversationRailProgress.textContent =
+    "Turn " + visibleTurn + " of " + totalTurns;
+  elements.conversationRailScore.textContent =
+    score + (isAiConversation ? " successful" : " natural");
+  elements.conversationRailProvider.textContent = providerLabel;
+  elements.conversationRailFocus.textContent = focusLabel;
+  elements.conversationRailPrivacy.textContent = isAiConversation
+    ? tutorCapability.privacyMessage + " Raw dialogue is not saved."
+    : "This guided lesson does not contact an AI provider.";
+  elements.conversationRailGuidedButton.disabled = !isAiConversation;
+  elements.conversationRailAiButton.disabled =
+    isAiConversation || !tutorCapability.enabled;
+  elements.conversationRailGuidedButton.classList.toggle(
+    "active",
+    !isAiConversation
+  );
+  elements.conversationRailAiButton.classList.toggle(
+    "active",
+    isAiConversation
+  );
+  elements.conversationRailAiButton.classList.toggle(
+    "unavailable",
+    !tutorCapability.enabled
+  );
+  elements.conversationRailGuidedButton.setAttribute(
+    "aria-pressed",
+    String(!isAiConversation)
+  );
+  elements.conversationRailAiButton.setAttribute(
+    "aria-pressed",
+    String(isAiConversation)
+  );
+  elements.conversationRailAiButton.title = tutorCapability.enabled
+    ? "Start the optional live AI conversation"
+    : "Configure Ollama or Qwen to enable AI live conversation";
 }
 
 function startConversation(dailyMissionId) {
@@ -11258,6 +14480,7 @@ function startConversation(dailyMissionId) {
   }
 
   conversationState = {
+    mode: "scripted",
     index: 0,
     score: 0,
     answered: false,
@@ -11270,10 +14493,316 @@ function startConversation(dailyMissionId) {
 
   elements.conversationSessionTitle.textContent = conversationLesson.title;
   elements.conversationScenario.textContent = conversationLesson.scenario;
+  elements.conversationModeKicker.textContent = "GUIDED ROLEPLAY";
   elements.conversationPartner.textContent =
     conversationLesson.partnerName + " · " + conversationLesson.partnerRole;
+  elements.aiConversationTurn.classList.add("hidden");
+  prepareConversationCoachRail();
   showView("conversation-view");
   renderConversationTurn();
+}
+
+function startAiConversation() {
+  if (!conversationLesson || !tutorCapability.enabled) {
+    return;
+  }
+
+  const openingTurn = conversationLesson.turns[0];
+
+  conversationState = {
+    mode: "ai",
+    turnNumber: 1,
+    maxTurns: 5,
+    successfulTurns: 0,
+    currentPartner: { ...openingTurn.partner },
+    history: [],
+    evaluations: [],
+    newWords: [],
+    retrying: false,
+    loading: false,
+    feedback: null,
+    error: "",
+    summary: "",
+    reviewFocus: "",
+    closingPartner: null,
+    requestId: 0,
+    completionRecorded: false,
+    dailyMissionId: ""
+  };
+
+  elements.conversationSessionTitle.textContent =
+    conversationLesson.title + " · Live practice";
+  elements.conversationScenario.textContent = conversationLesson.scenario;
+  elements.conversationModeKicker.textContent = "AI CONVERSATION PARTNER";
+  elements.conversationPartner.textContent =
+    conversationLesson.partnerName + " · " + conversationLesson.partnerRole;
+  elements.conversationTurn.classList.add("hidden");
+  elements.conversationComplete.classList.add("hidden");
+  elements.aiConversationTurn.classList.remove("hidden");
+  elements.aiConversationInput.value = "";
+  elements.aiConversationCharacterCount.textContent = "0";
+  prepareConversationCoachRail();
+  showView("conversation-view");
+  renderAiConversationTurn();
+}
+
+function renderAiConversationTurn() {
+  if (!conversationState || conversationState.mode !== "ai") {
+    return;
+  }
+
+  const state = conversationState;
+  const visibleTurn = Math.min(state.turnNumber, state.maxTurns);
+  const progressPercentage = Math.round(
+    (visibleTurn / state.maxTurns) * 100
+  );
+  const feedback = state.feedback;
+  const evaluation = feedback ? feedback.evaluation : null;
+
+  renderConversationCoachRail();
+  renderConversationTranscript();
+  elements.conversationTurn.classList.add("hidden");
+  elements.conversationComplete.classList.add("hidden");
+  elements.aiConversationTurn.classList.remove("hidden");
+  elements.conversationCount.textContent =
+    "Turn " + visibleTurn + " of " + state.maxTurns;
+  elements.conversationScore.textContent =
+    state.successfulTurns +
+    (state.successfulTurns === 1 ? " successful reply" : " successful replies");
+  elements.conversationProgress.setAttribute("aria-valuenow", String(visibleTurn));
+  elements.conversationProgress.setAttribute("aria-valuemax", String(state.maxTurns));
+  elements.conversationProgressFill.style.width = progressPercentage + "%";
+  elements.aiConversationSpeaker.textContent =
+    conversationLesson.partnerName + " · " + conversationLesson.partnerRole;
+  elements.aiConversationPrompt.textContent = state.currentPartner.hanzi;
+  elements.aiConversationPinyin.textContent = state.currentPartner.pinyin || "";
+  elements.aiConversationMeaning.textContent = state.currentPartner.meaning || "";
+  elements.aiConversationInstruction.textContent = state.retrying
+    ? "Try this turn once more"
+    : "Reply naturally in Chinese";
+  elements.aiConversationInput.placeholder = state.retrying
+    ? evaluation && evaluation.retryHint
+      ? evaluation.retryHint
+      : "Try your corrected reply…"
+    : "Type your reply in Chinese…";
+  elements.aiConversationInput.disabled = state.loading;
+  elements.sendAiConversationButton.disabled = state.loading;
+  elements.sendAiConversationButton.textContent = state.loading
+    ? "Lóng is responding…"
+    : state.retrying
+      ? "Send retry →"
+      : "Send reply →";
+  elements.aiConversationPrivacy.textContent = tutorCapability.privacyMessage;
+
+  elements.aiConversationFeedback.classList.toggle("hidden", !evaluation);
+  elements.aiConversationFeedback.classList.toggle(
+    "incorrect",
+    Boolean(evaluation && evaluation.verdict === "needs_revision")
+  );
+  if (evaluation) {
+    const verdictLabels = {
+      natural: "Natural reply",
+      understandable: "Clear and understandable",
+      needs_revision: state.retrying ? "One focused retry" : "Coach correction"
+    };
+    elements.aiConversationFeedbackTitle.textContent =
+      verdictLabels[evaluation.verdict] || "Conversation feedback";
+    elements.aiConversationCorrection.textContent =
+      evaluation.corrected && evaluation.corrected !== evaluation.original
+        ? "Try: " + evaluation.corrected
+        : "Your meaning came through.";
+    elements.aiConversationExplanation.textContent = evaluation.explanation;
+    elements.aiConversationStrength.textContent = evaluation.strength
+      ? "What worked: " + evaluation.strength
+      : "";
+  }
+
+  elements.aiConversationError.textContent = state.error;
+  elements.aiConversationError.classList.toggle("hidden", !state.error);
+
+  if (!state.loading) {
+    window.setTimeout(function () {
+      if (conversationState === state) {
+        elements.aiConversationInput.focus();
+      }
+    }, 0);
+  }
+}
+
+async function submitAiConversationReply() {
+  if (
+    !conversationState ||
+    conversationState.mode !== "ai" ||
+    conversationState.loading
+  ) {
+    return;
+  }
+
+  const state = conversationState;
+  const text = elements.aiConversationInput.value.trim();
+
+  if (!text) {
+    state.error = "Write a short Chinese reply before sending.";
+    renderAiConversationTurn();
+    return;
+  }
+
+  const requestId = state.requestId + 1;
+  state.requestId = requestId;
+  state.loading = true;
+  state.error = "";
+  renderAiConversationTurn();
+
+  const messages = state.history.flatMap(function (exchange) {
+    return [
+      { role: "partner", text: exchange.partner.hanzi },
+      { role: "learner", text: exchange.reply.hanzi }
+    ];
+  });
+  messages.push({ role: "partner", text: state.currentPartner.hanzi });
+
+  try {
+    const response = await fetch("/api/tutor/conversation", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        text,
+        level: selectedLevel,
+        attempt: state.retrying ? "retry" : "first",
+        turnNumber: state.turnNumber,
+        maxTurns: state.maxTurns,
+        scenario: {
+          title: conversationLesson.title,
+          description: conversationLesson.scenario,
+          partnerName: conversationLesson.partnerName,
+          partnerRole: conversationLesson.partnerRole
+        },
+        messages: messages.slice(-10),
+        targetVocabulary: [],
+        learnerPreferences: {
+          goal: personalization.learningGoal,
+          focusSkill: personalization.focusSkill,
+          interest: personalization.interest,
+          supportMode: personalization.supportMode
+        }
+      })
+    });
+    const payload = await response.json().catch(function () {
+      return {};
+    });
+
+    if (!response.ok || !payload.turn || !payload.turn.evaluation) {
+      throw new Error(
+        payload.error || "The conversation partner could not reply. Try again."
+      );
+    }
+
+    if (
+      conversationState !== state ||
+      state.requestId !== requestId ||
+      state.mode !== "ai"
+    ) {
+      return;
+    }
+
+    const turn = payload.turn;
+    const evaluation = turn.evaluation;
+    state.loading = false;
+    state.feedback = turn;
+
+    if (window.CFZLearningModel) {
+      window.CFZLearningModel.recordEvent({
+        skill: "production",
+        level: selectedLevel,
+        source: "ai-conversation",
+        itemId:
+          selectedLevel + "-ai-conversation-" + String(state.turnNumber),
+        correct: evaluation.verdict !== "needs_revision"
+      });
+    }
+
+    if (evaluation.retryRequired && !state.retrying) {
+      state.retrying = true;
+      elements.aiConversationInput.value = "";
+      elements.aiConversationCharacterCount.textContent = "0";
+      if (window.CFZMotion) {
+        window.CFZMotion.react("incorrect");
+      }
+      renderAiConversationTurn();
+      return;
+    }
+
+    const accepted = evaluation.verdict !== "needs_revision";
+    const displayedReply = accepted ? text : evaluation.corrected || text;
+    state.history.push({
+      partner: { ...state.currentPartner },
+      reply: {
+        hanzi: displayedReply,
+        pinyin: "",
+        meaning: accepted ? "Your reply" : "Coach-corrected reply"
+      },
+      answeredNaturally: accepted,
+      ai: true
+    });
+    state.evaluations.push(evaluation);
+    if (accepted) {
+      state.successfulTurns += 1;
+    }
+    if (Array.isArray(turn.newWords)) {
+      turn.newWords.forEach(function (word) {
+        if (
+          word.hanzi &&
+          !state.newWords.some(function (savedWord) {
+            return savedWord.hanzi === word.hanzi;
+          })
+        ) {
+          state.newWords.push(word);
+        }
+      });
+      state.newWords = state.newWords.slice(0, 8);
+    }
+
+    state.currentPartner = {
+      hanzi: turn.partnerReply.hanzi || "我们继续吧。",
+      pinyin: turn.partnerReply.pinyin || "Wǒmen jìxù ba.",
+      meaning: turn.partnerReply.translation || "Let us continue."
+    };
+    state.summary = turn.session.summary || state.summary;
+    state.reviewFocus = turn.session.reviewFocus || state.reviewFocus;
+    state.retrying = false;
+    state.feedback = null;
+    elements.aiConversationInput.value = "";
+    elements.aiConversationCharacterCount.textContent = "0";
+
+    if (turn.session.complete || state.turnNumber >= state.maxTurns) {
+      state.closingPartner = { ...state.currentPartner };
+      if (window.CFZMotion) {
+        window.CFZMotion.react("complete");
+      }
+      renderConversationTranscript();
+      renderConversationComplete();
+      return;
+    }
+
+    state.turnNumber += 1;
+    if (window.CFZMotion) {
+      window.CFZMotion.react(accepted ? "correct" : "complete");
+    }
+    renderAiConversationTurn();
+  } catch (error) {
+    if (conversationState !== state || state.requestId !== requestId) {
+      return;
+    }
+
+    state.loading = false;
+    state.error =
+      error && error.message
+        ? error.message
+        : "The optional AI partner is unavailable. Try the guided roleplay instead.";
+    renderAiConversationTurn();
+  }
 }
 
 function getActiveConversationTurn() {
@@ -11312,6 +14841,7 @@ function renderConversationTurn() {
     ? turn.choices[conversationState.selectedIndex]
     : null;
 
+  renderConversationCoachRail();
   elements.conversationTurn.classList.remove("hidden");
   elements.conversationComplete.classList.add("hidden");
   elements.conversationCount.textContent =
@@ -11476,6 +15006,19 @@ function renderConversationTranscript() {
 
     elements.conversationTranscript.append(partnerBubble, learnerBubble);
   });
+
+  if (
+    conversationState.mode === "ai" &&
+    conversationState.closingPartner
+  ) {
+    elements.conversationTranscript.appendChild(
+      createConversationBubble(
+        conversationLesson.partnerName,
+        conversationState.closingPartner,
+        "partner"
+      )
+    );
+  }
 }
 
 function createConversationBubble(speaker, line, className) {
@@ -11493,8 +15036,15 @@ function createConversationBubble(speaker, line, className) {
 }
 
 function renderConversationComplete() {
-  const totalTurns = conversationLesson.turns.length;
-  const score = conversationState.score;
+  const isAiConversation = conversationState.mode === "ai";
+  const totalTurns = isAiConversation
+    ? conversationState.maxTurns
+    : conversationLesson.turns.length;
+  const score = isAiConversation
+    ? conversationState.successfulTurns
+    : conversationState.score;
+
+  renderConversationCoachRail();
 
   if (
     conversationState.dailyMissionId &&
@@ -11507,19 +15057,56 @@ function renderConversationComplete() {
     saveProgress();
   }
   markFirstLessonCompleted("conversation");
+  completeConnectedSessionActivity("conversation", {
+    score: score,
+    total: totalTurns,
+    naturalReplyRate: totalTurns
+      ? Math.round((score / totalTurns) * 100)
+      : 0,
+    level: selectedLevel
+  });
   elements.conversationTurn.classList.add("hidden");
+  elements.aiConversationTurn.classList.add("hidden");
   elements.conversationComplete.classList.remove("hidden");
-  elements.conversationCount.textContent = "Conversation complete";
-  elements.conversationScore.textContent = score + " natural replies";
+  elements.conversationCount.textContent = isAiConversation
+    ? "Live conversation complete"
+    : "Conversation complete";
+  elements.conversationScore.textContent =
+    score + (isAiConversation ? " successful replies" : " natural replies");
   elements.conversationProgress.setAttribute("aria-valuenow", String(totalTurns));
   elements.conversationProgressFill.style.width = "100%";
   elements.conversationFinalScore.textContent = score + "/" + totalTurns;
-  elements.conversationFinalMessage.textContent =
-    score === totalTurns
-      ? "Excellent. Every reply kept the conversation natural."
-      : score >= Math.ceil(totalTurns / 2)
-        ? "Good conversation. Replay it once to strengthen the corrected replies."
-        : "Replay the roleplay and listen closely to each best reply.";
+  if (isAiConversation) {
+    const vocabulary = conversationState.newWords
+      .map(function (word) {
+        return word.hanzi + " (“" + word.meaning + "”)";
+      })
+      .join(", ");
+    elements.conversationFinalMessage.textContent = [
+      conversationState.summary ||
+        "You completed a five-turn conversation at your current HSK level.",
+      conversationState.reviewFocus
+        ? "Review focus: " + conversationState.reviewFocus
+        : "",
+      vocabulary ? "New language: " + vocabulary + "." : ""
+    ]
+      .filter(Boolean)
+      .join(" ");
+    elements.repeatConversationButton.textContent =
+      "Try a new live conversation";
+  } else {
+    elements.conversationFinalMessage.textContent =
+      score === totalTurns
+        ? "Excellent. Every reply kept the conversation natural."
+        : score >= Math.ceil(totalTurns / 2)
+          ? "Good conversation. Replay it once to strengthen the corrected replies."
+          : "Replay the roleplay and listen closely to each best reply.";
+    elements.repeatConversationButton.textContent =
+      "Try this conversation again";
+  }
+  elements.returnToPracticeButton.textContent = connectedSessionHasNextStep()
+    ? "Continue guided session →"
+    : "Return to Practice";
 }
 
 function startPractice(config) {
@@ -11567,7 +15154,11 @@ function startPractice(config) {
       ? shuffle(sourceWords).slice(0, normalizedConfig.count)
       : normalizedConfig.scope === "srs-due"
         ? shuffle(sourceWords).slice(0, normalizedConfig.count)
-      : buildSessionWords(sourceWords, normalizedConfig.count);
+      : buildSessionWords(
+          sourceWords,
+          normalizedConfig.count,
+          normalizedConfig
+        );
   const mixedModes = shuffle(["meaning", "hanzi", "pinyin"]);
 
   if (requestedDailyMissionId === activeDailyPathMissionId) {
@@ -11602,14 +15193,7 @@ function startPractice(config) {
 
   lastPracticePlan = quizState.practicePlan;
   lastPracticeConfig = normalizedConfig;
-  elements.exitQuizButton.textContent =
-    normalizedConfig.kind === "test"
-      ? "← Exit test"
-      : normalizedConfig.kind === "grammar"
-        ? "← Exit grammar"
-        : normalizedConfig.kind === "trial"
-          ? "← Exit realm trial"
-          : "← Exit practice";
+  elements.exitQuizButton.textContent = "← Back";
   showView("quiz-view");
   renderQuestion();
 }
@@ -11832,7 +15416,35 @@ function getGrammarMistakeExercises() {
     .filter(Boolean);
 }
 
-function buildSessionWords(sourceWords, count) {
+function buildSessionWords(sourceWords, count, config = {}) {
+  if (window.CFZPracticeSelection) {
+    const recentWordIds =
+      !config.review && config.kind === "practice"
+        ? window.CFZPracticeSelection.getRecentWordIds(
+            progress.sessionHistory,
+            selectedLevel,
+            RECENT_VOCABULARY_SESSION_LIMIT
+          )
+        : new Set();
+
+    if (!config.review && config.kind === "practice") {
+      progress.recentPracticeWordIds.forEach(function (wordId) {
+        recentWordIds.add(wordId);
+      });
+    }
+
+    return window.CFZPracticeSelection.selectSessionWords(
+      sourceWords,
+      allWords,
+      count,
+      {
+        recentWordIds,
+        randomize: shuffle,
+        getPriorityScore: getWordPriorityScore
+      }
+    );
+  }
+
   const selected = shuffle(sourceWords)
     .sort(function (a, b) {
       return getWordPriorityScore(b) - getWordPriorityScore(a);
@@ -11864,6 +15476,12 @@ function normalizeQuizOption(value) {
     .replace(/[^a-z0-9\u3400-\u9fff]/g, "");
 }
 
+function normalizeQuizMeaning(value) {
+  return window.CfzLanguageTools && window.CfzLanguageTools.normalizeMeaning
+    ? window.CfzLanguageTools.normalizeMeaning(value)
+    : normalizeQuizOption(value);
+}
+
 function getDistractorPriority(candidate, word, mode) {
   const candidateValue = getAnswerValue(candidate, mode);
   const correctValue = getAnswerValue(word, mode);
@@ -11893,11 +15511,21 @@ function getDistractorPriority(candidate, word, mode) {
 
 function buildQuestionDistractors(word, mode, correctAnswer) {
   const seenAnswers = new Set([normalizeQuizOption(correctAnswer)]);
+  const correctMeaning = normalizeQuizMeaning(word.meaning);
   const distractors = [];
+  const eligibleCandidates = window.CFZPracticeSelection
+    ? window.CFZPracticeSelection.filterEquivalentMeaningCandidates(
+        allWords,
+        word
+      )
+    : allWords.filter(function (candidate) {
+        return (
+          candidate.id !== word.id &&
+          normalizeQuizMeaning(candidate.meaning) !== correctMeaning
+        );
+      });
   const candidates = shuffle(
-    allWords.filter(function (candidate) {
-      return candidate.id !== word.id;
-    })
+    eligibleCandidates
   ).sort(function (left, right) {
     return (
       getDistractorPriority(right, word, mode) -
@@ -12095,7 +15723,7 @@ function renderQuestion() {
 
   quizState.locked = false;
   quizState.questionStartedAt = Date.now();
-  elements.quizMissionBrief.open = visibleNumber === 1;
+  elements.quizMissionBrief.open = false;
   renderQuizMissionContext();
   updateQuizMissionStage();
   elements.quizSessionShell.dataset.mode = question.mode;
@@ -12162,8 +15790,10 @@ function renderQuestion() {
   elements.nextQuestionButton.classList.add("hidden");
   elements.nextQuestionButton.textContent =
     visibleNumber === quizState.questions.length
-      ? "See result"
-      : "Next question";
+      ? "See results →"
+      : question.mode === "grammar"
+        ? "Next question →"
+        : "Next word →";
 
   elements.quizAnswers.innerHTML = question.options
     .map(function (option, optionIndex) {
@@ -12256,6 +15886,7 @@ function checkAnswer(selectedAnswer) {
 
     if (!isTest && button.dataset.answer === question.correctAnswer) {
       button.classList.add("correct-answer");
+      button.dataset.resultLabel = "Correct answer";
     }
 
     if (
@@ -12264,6 +15895,7 @@ function checkAnswer(selectedAnswer) {
       !isTest
     ) {
       button.classList.add("incorrect-answer");
+      button.dataset.resultLabel = "Your choice";
     }
 
     if (isTest && button.dataset.answer === selectedAnswer) {
@@ -12282,14 +15914,6 @@ function checkAnswer(selectedAnswer) {
     mistakeType: mistake ? mistake.id : null,
     mistakeLabel: mistake ? mistake.label : null
   });
-
-  if (!isTest && !isRepairRetry && !isCorrect) {
-    quizState.questions.push({
-      ...question,
-      repairRetry: true,
-      repairSourceQuestion: quizState.index + 1
-    });
-  }
 
   if (isRepairRetry) {
     quizState.repairAttempts += 1;
@@ -12338,10 +15962,8 @@ function checkAnswer(selectedAnswer) {
       elements.quizFeedback.className = "quiz-feedback correct";
       elements.quizFeedbackSymbol.textContent = "✓";
       elements.quizFeedbackTitle.textContent = isRepairRetry
-        ? "Memory recovered"
-        : questionIsGrammar
-          ? "Well spotted"
-          : "Memory strengthened";
+        ? "Correct — memory recovered"
+        : "Correct answer";
     }
   } else {
     if (!isRepairRetry) {
@@ -12357,16 +15979,20 @@ function checkAnswer(selectedAnswer) {
       elements.quizFeedback.className = "quiz-feedback incorrect";
       elements.quizFeedbackSymbol.textContent = "修";
       elements.quizFeedbackTitle.textContent = isRepairRetry
-        ? "Keep this in review"
-        : questionIsGrammar
-          ? "Let’s repair this pattern"
-          : "Let’s connect this one";
+        ? "Not yet — keep this in review"
+        : "Not quite";
     }
   }
 
   if (!isRepairRetry && !questionIsGrammar && question.word) {
     addUnique(progress.seenWords, question.word.id);
     updateWordMastery(question.word.id, isCorrect);
+    progress.recentPracticeWordIds = progress.recentPracticeWordIds
+      .filter(function (wordId) {
+        return wordId !== question.word.id;
+      })
+      .concat(question.word.id)
+      .slice(-30);
   }
   if (!isTest) {
     elements.quizFeedbackDetail.textContent = questionIsGrammar
@@ -12376,7 +16002,10 @@ function checkAnswer(selectedAnswer) {
         question.correction +
         "\nRule: " +
         question.explanation
-      : (isCorrect ? "" : "Your answer: " + selectedAnswer + "\n") +
+      : "Correct answer: " +
+        question.correctAnswer +
+        "\n" +
+        (isCorrect ? "" : "Your choice: " + selectedAnswer + "\n") +
         question.explanation;
     elements.quizFeedbackCoach.textContent = isRepairRetry
       ? isCorrect
@@ -12390,12 +16019,15 @@ function checkAnswer(selectedAnswer) {
           ? quizState.streak >= 3
             ? "Momentum: " + quizState.streak + " correct answers in a row. Keep retrieving before looking."
             : "Memory move: say the Chinese, pinyin, and meaning together once."
-          : "Repair move: cover the explanation, recall the answer, then say the example aloud. This word will return later.";
+          : "This word is saved for a later review session. Continue to a new word now.";
     elements.quizFeedbackCoach.classList.remove("hidden");
     elements.quizScore.textContent = quizState.score + " correct";
   }
   elements.nextQuestionButton.classList.remove("hidden");
   saveProgress();
+  window.requestAnimationFrame(function () {
+    elements.quizFeedback.scrollIntoView({ behavior: "auto", block: "nearest" });
+  });
 }
 
 function reduceMistakeSignal(wordId) {
@@ -12429,9 +16061,21 @@ function nextQuestion() {
 
   quizState.index += 1;
   renderQuestion();
+  window.requestAnimationFrame(function () {
+    elements.quizQuestion.scrollIntoView({ behavior: "auto", block: "center" });
+  });
 }
 
 function buildSessionEvidence(responses, config, percentage) {
+  const wordIds = Array.from(
+    new Set(
+      responses
+        .map(function (response) {
+          return response.question.word && response.question.word.id;
+        })
+        .filter(Boolean)
+    )
+  );
   const breakdown = LEARNING_SKILLS.map(function (skill) {
     const skillResponses = responses.filter(function (response) {
       return mapPracticeModeToSkill(response.question.mode) === skill;
@@ -12498,6 +16142,9 @@ function buildSessionEvidence(responses, config, percentage) {
     level: selectedLevel,
     mode: config.mode,
     kind: config.kind,
+    scope: config.scope,
+    review: Boolean(config.review),
+    wordIds,
     primarySkill,
     percentage,
     previousPercentage: previousSession
@@ -12513,6 +16160,9 @@ function recordSessionEvidence(evidence) {
     level: evidence.level,
     mode: evidence.mode,
     kind: evidence.kind,
+    scope: evidence.scope,
+    review: evidence.review,
+    wordIds: evidence.wordIds,
     primarySkill: evidence.primarySkill,
     percentage: evidence.percentage,
     breakdown: evidence.breakdown.map(function (item) {
@@ -12745,9 +16395,7 @@ function startExactMistakeRepair() {
   };
   lastPracticePlan = quizState.practicePlan;
   lastPracticeConfig = repairConfig;
-  elements.exitQuizButton.textContent = grammarOnly
-    ? "← Exit grammar repair"
-    : "← Exit exact repair";
+  elements.exitQuizButton.textContent = "← Back";
   showView("quiz-view");
   renderQuestion();
   return true;
@@ -13081,11 +16729,11 @@ function finishPractice() {
       ? "Try grammar again"
       : isTrial
         ? "Retry realm trial"
-        : "Practise again";
+        : "Practice different words";
   elements.resultProgressButton.textContent =
     unlockedUnit
       ? "Start Unit " + unlockedUnit.order + " →"
-      : "Start " + lastResultAdaptivePlan.focusLabel.toLowerCase() + " next →";
+      : "Continue course →";
 
   if (stageCompleted) {
     elements.resultTitle.textContent = "Stage mastered";
@@ -13113,19 +16761,19 @@ function finishPractice() {
   } else if (percentage === 100) {
     elements.resultTitle.textContent = "Excellent recall";
     elements.resultMessage.textContent =
-      "Every answer was correct. Try another direction to strengthen the same words.";
+      "Every answer was correct. Continue the course, or choose different words for another round.";
   } else if (percentage >= 80) {
     elements.resultTitle.textContent = "Strong session";
     elements.resultMessage.textContent =
-      "You are recalling most of these words. Your mistakes are ready for focused review.";
+      "Your missed answers are saved. Retry only those mistakes, or continue with different words.";
   } else if (percentage >= 60) {
     elements.resultTitle.textContent = "Good foundation";
     elements.resultMessage.textContent =
-      "Review the missed words, then repeat this session to make them easier to retrieve.";
+      "Retry the missed questions now, or move on to a different set of words.";
   } else {
     elements.resultTitle.textContent = "Keep building";
     elements.resultMessage.textContent =
-      "Open the unit vocabulary again, listen to each word, and return when you feel ready.";
+      "Review the missed questions now, or return to the course lesson for more support.";
   }
 
   elements.resultPersonalNote.textContent =
@@ -13159,6 +16807,15 @@ function finishPractice() {
   renderResultReview(originalResponses, true, isGrammar);
   quizState = null;
   markFirstLessonCompleted(config.kind || "practice");
+  completeConnectedSessionActivity("practice", {
+    score: score,
+    total: total,
+    percentage: percentage,
+    mistakes: total - score,
+    skill: mapPracticeModeToSkill(config.mode),
+    review: Boolean(config.review),
+    level: selectedLevel
+  });
   renderAll();
   showView("result-view");
 }
@@ -13495,6 +17152,490 @@ function renderScholarSkillEvidenceRow(item) {
   );
 }
 
+function getVisibleActivityViewId() {
+  const view = elements.views.find(function (candidate) {
+    return !candidate.classList.contains("hidden");
+  });
+  return view ? view.id : "";
+}
+
+function getActivityAiPreferences() {
+  return {
+    goal: personalization.learningGoal,
+    focusSkill: personalization.focusSkill,
+    interest: personalization.interest,
+    supportMode: personalization.supportMode
+  };
+}
+
+function getActivityAiContext() {
+  const viewId = getVisibleActivityViewId();
+
+  if (viewId === "quiz-view" && quizState) {
+    if (quizState.config.kind === "test") {
+      return null;
+    }
+
+    const question = quizState.questions[quizState.index];
+    const resolved = Boolean(quizState.locked);
+    const response = resolved
+      ? quizState.responses[quizState.responses.length - 1]
+      : null;
+    const activity =
+      question.mode === "grammar"
+        ? "grammar"
+        : question.mode === "listening"
+          ? "listening"
+          : "vocabulary";
+
+    return {
+      viewId,
+      activity,
+      phase: resolved ? "after_answer" : "before_answer",
+      defaultRequest: resolved ? "explain" : "hint",
+      title:
+        activity === "grammar"
+          ? "Grammar question"
+          : activity === "listening"
+            ? "Listening question"
+            : "Vocabulary question",
+      prompt: question.prompt,
+      instruction:
+        question.direction +
+        (resolved ? "" : " Choices: " + question.options.join(" | ")),
+      targetVocabulary:
+        resolved && question.word ? [question.word.hanzi] : [],
+      learnerAnswer: response ? response.selectedAnswer : "",
+      correctAnswer: resolved ? question.correctAnswer : "",
+      explanation: resolved ? question.explanation : "",
+      correct: quizState.score,
+      total: quizState.originalQuestionCount,
+      mistakes: quizState.responses.filter(function (item) {
+        return !item.correct && !item.repairRetry;
+      }).length,
+      question
+    };
+  }
+
+  if (viewId === "unit-view" && activeUnit) {
+    const guidedWord = getActiveGuidedWord();
+    const goldStageId =
+      goldLessonState && activeUnit.lesson
+        ? activeUnit.lesson.stageOrder[goldLessonState.stageIndex]
+        : "";
+    const targetWords = guidedWord
+      ? [guidedWord.hanzi]
+      : activeUnit.words.slice(0, 8).map(function (word) {
+          return word.hanzi;
+        });
+
+    return {
+      viewId,
+      activity: "lesson",
+      phase: "study",
+      defaultRequest: "explain",
+      title: getUnitDisplayTitle(activeUnit),
+      prompt: guidedWord
+        ? guidedWord.hanzi +
+          (guidedWordRevealed
+            ? " · " + guidedWord.pinyin + " · " + guidedWord.meaning
+            : "")
+        : elements.goldLessonTitle.textContent,
+      instruction: guidedWord
+        ? elements.guidedWordInstruction.textContent
+        : goldStageId
+          ? "Current lesson stage: " +
+            (GOLD_LESSON_STAGE_META[goldStageId]?.label || goldStageId) +
+            ". " +
+            elements.goldLessonInstruction.textContent
+          : activeUnit.description,
+      targetVocabulary: targetWords,
+      correct: 0,
+      total: activeUnit.words.length,
+      mistakes: 0,
+      word: guidedWord || activeUnit.words[0] || null
+    };
+  }
+
+  if (viewId === "foundations-view" && foundationState) {
+    const lesson = foundationCurriculum.lessons.find(function (candidate) {
+      return candidate.id === foundationState.lessonId;
+    });
+    const stageId = foundationCurriculum.stageOrder[foundationState.stageIndex];
+
+    return {
+      viewId,
+      activity: "lesson",
+      phase: foundationState.showResult ? "complete" : "study",
+      defaultRequest: foundationState.showResult ? "next_step" : "explain",
+      title: lesson ? lesson.title : "Mandarin foundation lesson",
+      prompt: lesson ? lesson.goal : elements.foundationFocusTitle.textContent,
+      instruction: "Current stage: " + getFoundationStageLabel(lesson, stageId),
+      targetVocabulary: lesson
+        ? lesson.words.slice(0, 8).map(function (word) {
+            return word.hanzi;
+          })
+        : [],
+      correct: 0,
+      total: lesson ? lesson.words.length : 0,
+      mistakes: 0,
+      word: lesson && lesson.words.length ? lesson.words[0] : null
+    };
+  }
+
+  if (viewId === "conversation-view" && conversationLesson) {
+    const latestHistory =
+      conversationState && Array.isArray(conversationState.history)
+        ? conversationState.history[conversationState.history.length - 1]
+        : null;
+    const prompt =
+      conversationState && conversationState.mode === "ai"
+        ? conversationState.currentPartner?.hanzi || ""
+        : getActiveConversationTurn()?.partner?.hanzi ||
+          elements.conversationPrompt.textContent;
+
+    return {
+      viewId,
+      activity: "conversation",
+      phase: latestHistory ? "after_answer" : "study",
+      defaultRequest: latestHistory ? "explain" : "example",
+      title: conversationLesson.title,
+      prompt,
+      instruction: conversationLesson.scenario,
+      targetVocabulary: [],
+      learnerAnswer: latestHistory ? latestHistory.reply?.hanzi || "" : "",
+      correctAnswer: "",
+      explanation: latestHistory
+        ? latestHistory.evaluation?.explanation || ""
+        : "",
+      correct: 0,
+      total: 0,
+      mistakes: 0
+    };
+  }
+
+  if (viewId === "result-view") {
+    const scoreMatch = elements.resultScore.textContent.match(/(\d+)\/(\d+)/);
+    const correct = scoreMatch ? Number(scoreMatch[1]) : 0;
+    const total = scoreMatch ? Number(scoreMatch[2]) : 0;
+    const firstMistake = lastResultMistakes[0];
+
+    return {
+      viewId,
+      activity: "result",
+      phase: "complete",
+      defaultRequest: "next_step",
+      title: elements.resultTitle.textContent,
+      prompt: elements.resultMessage.textContent,
+      instruction: lastResultMistakes.length
+        ? "Missed items: " +
+          lastResultMistakes
+            .slice(0, 6)
+            .map(function (item) {
+              return item.question.word
+                ? item.question.word.hanzi
+                : item.question.support;
+            })
+            .join(" · ")
+        : "No mistakes in this session.",
+      targetVocabulary: lastResultMistakes
+        .map(function (item) {
+          return item.question.word?.hanzi || "";
+        })
+        .filter(Boolean)
+        .slice(0, 8),
+      learnerAnswer: firstMistake ? firstMistake.selectedAnswer : "",
+      correctAnswer: firstMistake ? firstMistake.question.correctAnswer : "",
+      explanation: firstMistake ? firstMistake.question.explanation : "",
+      correct,
+      total,
+      mistakes: Math.max(total - correct, 0),
+      question: firstMistake ? firstMistake.question : null
+    };
+  }
+
+  return null;
+}
+
+function getActivityAiAllowedRequests(context) {
+  if (context.phase === "before_answer") {
+    return ["hint"];
+  }
+  if (context.activity === "result") {
+    return ["next_step", "explain"];
+  }
+  if (context.activity === "conversation") {
+    return ["explain", "example"];
+  }
+  return ["explain", "example", "memory"];
+}
+
+function buildOfflineActivityCoaching(context, requestType) {
+  const question = context.question;
+  const word = context.word || (question && question.word) || null;
+  const example = word && word.example ? word.example : {};
+  let title = "Focused coaching";
+  let guidance = context.instruction || context.prompt;
+  let memoryTip = "Connect the complete Chinese expression to one clear idea.";
+  let nextAction = "Return to the activity and make one focused attempt.";
+
+  if (context.phase === "before_answer" && question) {
+    title = "One hint—without the answer";
+    guidance = getQuizModePresentation(question.mode).coach;
+    memoryTip =
+      question.mode === "listening"
+        ? "Replay once and listen for the complete syllable shape before translating."
+        : question.mode === "grammar"
+          ? "Compare the relationship and word order in every complete sentence."
+          : "Cover the choices for a moment and retrieve the meaning first.";
+    nextAction = "Choose the option only after you can explain your reason.";
+  } else if (context.phase === "after_answer" && question) {
+    title = "Why the verified answer fits";
+    guidance = question.explanation || context.explanation;
+    memoryTip = question.word
+      ? "Say " +
+        question.word.hanzi +
+        ", " +
+        question.word.pinyin +
+        ", and its meaning as one memory chunk."
+      : "Read the corrected sentence aloud and notice the changed relationship.";
+    nextAction = "Explain the correction in your own words, then choose Next.";
+  } else if (context.activity === "result") {
+    title = context.mistakes ? "Repair first, then move forward" : "Ready to advance";
+    guidance = context.mistakes
+      ? context.mistakes +
+        " answers need repair. Start with the exact mistake list instead of repeating the whole set."
+      : "This session is clear. Continue the course or practise a different set of words.";
+    memoryTip = context.targetVocabulary.length
+      ? "Group the missed words into one short situation: " +
+        context.targetVocabulary.slice(0, 4).join("、") +
+        "."
+      : "Change the question direction next time to make recall more flexible.";
+    nextAction = context.mistakes
+      ? "Choose Retry weak questions now."
+      : "Choose Continue course.";
+  } else if (context.activity === "conversation") {
+    title = "Keep the conversation moving";
+    guidance =
+      context.explanation ||
+      "Listen for the partner’s intent, then answer with one complete, natural sentence.";
+    memoryTip = "Reuse one phrase from the partner before adding your own information.";
+    nextAction = "Say the reply aloud once, then send or select it.";
+  } else if (word) {
+    title = requestType === "memory" ? "A memory link" : "Use this word naturally";
+    guidance =
+      word.hanzi +
+      " (" +
+      word.pinyin +
+      ") means “" +
+      word.meaning +
+      ".” Learn it as part of a situation, not as an isolated translation.";
+    memoryTip =
+      "Picture one specific situation where you would need “" +
+      word.hanzi +
+      ".”";
+    nextAction = "Say the example once, then continue to the next word or stage.";
+  }
+
+  return {
+    title,
+    guidance,
+    example: {
+      hanzi: example.hanzi || "",
+      pinyin: example.pinyin || "",
+      translation: example.meaning || ""
+    },
+    memoryTip,
+    nextAction,
+    confidence: "high"
+  };
+}
+
+function renderActivityAiCoaching(coaching, context, sourceLabel) {
+  const verifiedPrefix =
+    context.phase === "after_answer" && context.correctAnswer
+      ? "Verified answer: " + context.correctAnswer + ". "
+      : "";
+  const hasExample = Boolean(
+    coaching.example &&
+      (coaching.example.hanzi ||
+        coaching.example.pinyin ||
+        coaching.example.translation)
+  );
+
+  elements.activityAiStatus.textContent = sourceLabel;
+  elements.activityAiResponseTitle.textContent = coaching.title;
+  elements.activityAiGuidance.textContent = verifiedPrefix + coaching.guidance;
+  elements.activityAiExample.classList.toggle("hidden", !hasExample);
+  elements.activityAiExampleHanzi.textContent = coaching.example?.hanzi || "";
+  elements.activityAiExamplePinyin.textContent = coaching.example?.pinyin || "";
+  elements.activityAiExampleTranslation.textContent =
+    coaching.example?.translation || "";
+  elements.activityAiMemory.textContent = coaching.memoryTip;
+  elements.activityAiNext.textContent = coaching.nextAction;
+  elements.activityAiLoading.classList.add("hidden");
+  elements.activityAiResponse.classList.remove("hidden");
+}
+
+function openActivityAiCoach() {
+  activityAiContext = getActivityAiContext();
+  elements.activityAiResponse.classList.add("hidden");
+  elements.activityAiError.classList.add("hidden");
+
+  if (!elements.activityAiCoach.open) {
+    elements.activityAiCoach.showModal();
+  }
+
+  if (!activityAiContext) {
+    elements.activityAiTitle.textContent = "AI coach unlocks after this test";
+    elements.activityAiContext.textContent =
+      "Finish the scored test first so coaching cannot reveal an answer.";
+    elements.activityAiActions.classList.add("hidden");
+    elements.activityAiProvider.textContent = tutorCapability.privacyMessage;
+    return;
+  }
+
+  const allowed = getActivityAiAllowedRequests(activityAiContext);
+  elements.activityAiActions.classList.remove("hidden");
+  elements.activityAiRequestButtons.forEach(function (button) {
+    button.classList.toggle(
+      "hidden",
+      !allowed.includes(button.dataset.aiCoachRequest)
+    );
+  });
+  elements.activityAiTitle.textContent = "Ask Lóng about this activity";
+  elements.activityAiContext.textContent =
+    activityAiContext.title + " · " + LEVELS[selectedLevel].label;
+  elements.activityAiProvider.textContent = tutorCapability.enabled
+    ? tutorCapability.privacyMessage
+    : "AI is unavailable, so the verified offline coach is being used.";
+  requestActivityAiCoaching(activityAiContext.defaultRequest);
+}
+
+async function requestActivityAiCoaching(requestType) {
+  const context = activityAiContext || getActivityAiContext();
+  if (!context) {
+    return;
+  }
+
+  const allowed = getActivityAiAllowedRequests(context);
+  const normalizedRequest = allowed.includes(requestType)
+    ? requestType
+    : context.defaultRequest;
+  const offline = buildOfflineActivityCoaching(context, normalizedRequest);
+  const cacheKey = JSON.stringify({
+    level: selectedLevel,
+    activity: context.activity,
+    phase: context.phase,
+    requestType: normalizedRequest,
+    prompt: context.prompt,
+    learnerAnswer: context.learnerAnswer,
+    correctAnswer: context.correctAnswer
+  });
+
+  elements.activityAiRequestButtons.forEach(function (button) {
+    button.classList.toggle(
+      "selected",
+      button.dataset.aiCoachRequest === normalizedRequest
+    );
+  });
+  elements.activityAiError.classList.add("hidden");
+
+  if (activityAiCache.has(cacheKey)) {
+    renderActivityAiCoaching(
+      activityAiCache.get(cacheKey),
+      context,
+      tutorCapability.enabled ? "AI COACH · CACHED" : "OFFLINE COACH"
+    );
+    return;
+  }
+
+  if (!tutorCapability.enabled) {
+    activityAiCache.set(cacheKey, offline);
+    renderActivityAiCoaching(offline, context, "OFFLINE COACH");
+    return;
+  }
+
+  if (activityAiController) {
+    activityAiController.abort();
+  }
+  activityAiController = new AbortController();
+  const requestId = activityAiRequestId + 1;
+  activityAiRequestId = requestId;
+  renderActivityAiCoaching(
+    offline,
+    context,
+    "VERIFIED COACH · AI REFINING"
+  );
+  elements.activityAiLoading.classList.remove("hidden");
+
+  try {
+    const response = await fetch("/api/tutor/activity", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: activityAiController.signal,
+      body: JSON.stringify({
+        activity: context.activity,
+        phase: context.phase,
+        requestType: normalizedRequest,
+        level: selectedLevel,
+        title: context.title,
+        prompt: context.prompt,
+        instruction: context.instruction,
+        targetVocabulary: context.targetVocabulary,
+        learnerAnswer: context.learnerAnswer || "",
+        correctAnswer: context.correctAnswer || "",
+        explanation: context.explanation || "",
+        correct: context.correct,
+        total: context.total,
+        mistakes: context.mistakes,
+        learnerPreferences: getActivityAiPreferences()
+      })
+    });
+    const payload = await response.json().catch(function () {
+      return {};
+    });
+
+    if (!response.ok || !payload.coaching) {
+      throw new Error(payload.error || "AI coaching is temporarily unavailable.");
+    }
+
+    if (requestId !== activityAiRequestId || !elements.activityAiCoach.open) {
+      return;
+    }
+
+    const coaching = {
+      ...offline,
+      ...payload.coaching,
+      example: {
+        ...offline.example,
+        ...(payload.coaching.example || {})
+      }
+    };
+    activityAiCache.set(cacheKey, coaching);
+    if (activityAiCache.size > 20) {
+      activityAiCache.delete(activityAiCache.keys().next().value);
+    }
+    renderActivityAiCoaching(
+      coaching,
+      context,
+      "AI COACH · " + (payload.model || tutorCapability.model || "READY").toUpperCase()
+    );
+  } catch (error) {
+    if (error && error.name === "AbortError") {
+      return;
+    }
+    elements.activityAiError.textContent =
+      "Local AI took too long or could not respond. Verified coaching remains available instantly.";
+    elements.activityAiError.classList.remove("hidden");
+    renderActivityAiCoaching(offline, context, "OFFLINE FALLBACK");
+  } finally {
+    if (requestId === activityAiRequestId) {
+      activityAiController = null;
+    }
+  }
+}
+
 async function loadTutorCapability() {
   try {
     const response = await fetch("/api/tutor/status");
@@ -13506,13 +17647,24 @@ async function loadTutorCapability() {
     const status = await response.json();
     tutorCapability = {
       enabled: status.enabled === true,
-      provider: status.provider === "ollama" ? "ollama" : "disabled",
+      provider: ["ollama", "qwen"].includes(status.provider)
+        ? status.provider
+        : "disabled",
       model: typeof status.model === "string" ? status.model : null,
-      mode: status.mode === "local-ai" ? "local-ai" : "offline-only",
+      mode: ["local-ai", "hosted-ai"].includes(status.mode)
+        ? status.mode
+        : "offline-only",
+      dataPath: ["local", "remote"].includes(status.dataPath)
+        ? status.dataPath
+        : "offline",
       message:
         typeof status.message === "string"
           ? status.message
-          : "Offline structure checks are available."
+          : "Offline structure checks are available.",
+      privacyMessage:
+        typeof status.privacyMessage === "string"
+          ? status.privacyMessage
+          : "No learner sentence is sent to an AI provider."
     };
   } catch (error) {
     tutorCapability = {
@@ -13520,8 +17672,10 @@ async function loadTutorCapability() {
       provider: "disabled",
       model: null,
       mode: "offline-only",
+      dataPath: "offline",
       message:
-        "The optional AI tutor is unavailable. Offline structure checks still work."
+        "The optional AI tutor is unavailable. Offline structure checks still work.",
+      privacyMessage: "No learner sentence is sent to an AI provider."
     };
   }
 }
@@ -13759,6 +17913,9 @@ function resetProgress() {
 
   progress = cloneDefaultProgress();
   localStorage.removeItem(LEVELS[selectedLevel].storageKey);
+  if (window.CFZSessionConductor) {
+    window.CFZSessionConductor.clear();
+  }
   activeUnit = null;
   renderAll();
   showView("learn-view");
@@ -13788,6 +17945,7 @@ function showView(viewId, options) {
       "goal-setup-view",
       "learner-start-view",
       "level-setup-view",
+      "onboarding-plan-view",
       "assessment-view",
       "personalization-view",
       "path-ready-view"
@@ -13845,6 +18003,8 @@ function showView(viewId, options) {
   if (viewId === "learn-view") {
     renderPathWorldSummary();
   }
+
+  renderConnectedSessionUI();
 
   if (settings.scroll !== false) {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -14034,6 +18194,19 @@ function loadProgress() {
       sessionHistory: Array.isArray(migrated.sessionHistory)
         ? migrated.sessionHistory.slice(-SESSION_HISTORY_LIMIT)
         : [],
+      recentPracticeWordIds: Array.isArray(migrated.recentPracticeWordIds)
+        ? migrated.recentPracticeWordIds
+            .filter(function (wordId) {
+              return typeof wordId === "string";
+            })
+            .slice(-30)
+        : [],
+      guidedUnitProgress:
+        migrated.guidedUnitProgress &&
+        typeof migrated.guidedUnitProgress === "object" &&
+        !Array.isArray(migrated.guidedUnitProgress)
+          ? migrated.guidedUnitProgress
+          : {},
       bonusXp: Number.isFinite(migrated.bonusXp) ? migrated.bonusXp : 0,
       dailyActivity:
         migrated.dailyActivity && typeof migrated.dailyActivity === "object"

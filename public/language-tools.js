@@ -17,6 +17,13 @@
       .replace(/\s+/gu, "");
   }
 
+  function normalizeMeaning(value) {
+    return String(value || "")
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/[^a-z0-9\u3400-\u9fff]/gu, "");
+  }
+
   function uniqueVocabulary(words) {
     const byHanzi = new Map();
 
@@ -356,6 +363,7 @@
     compareTranscript,
     countSentences,
     getMatchedTargets,
+    normalizeMeaning,
     normalizeText,
     segmentVocabulary
   };

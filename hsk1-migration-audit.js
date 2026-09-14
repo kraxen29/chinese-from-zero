@@ -160,12 +160,15 @@ assert(
 );
 assert(
   indexSource.includes("progress-migration.js?v=0.73.0") &&
-    indexSource.includes("script.js?v=0.73.0"),
+    indexSource.includes("script.js?v=0.93.0") &&
+    indexSource.indexOf("progress-migration.js?v=0.73.0") <
+      indexSource.indexOf("script.js?v=0.93.0"),
   "The browser migration script is not loaded before the app."
 );
 assert(
-  serviceWorkerSource.includes('const CACHE_VERSION = "cfz-shell-v73-0"') &&
-    serviceWorkerSource.includes("/progress-migration.js?v=0.73.0"),
+  serviceWorkerSource.includes('const CACHE_VERSION = "cfz-shell-v93-0"') &&
+    serviceWorkerSource.includes("/progress-migration.js?v=0.73.0") &&
+    serviceWorkerSource.includes("/script.js?v=0.93.0"),
   "The offline shell does not contain the migration update."
 );
 

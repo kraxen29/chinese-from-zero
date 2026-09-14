@@ -1,0 +1,469 @@
+{
+  "version": 1,
+  "reviewStatus": "generated-draft",
+  "provenance": "Chinese From Zero HSK 4 direct-context upgrade draft. Each sentence was individually authored to demonstrate the target's intended HSK sense and requires qualified-teacher review.",
+  "examples": {
+    "hsk4-608": {
+      "hanzi": "这家店的牛肉包子又香又便宜。",
+      "pinyin": "Zhè jiā diàn de niú ròu bāo zǐ yòu xiāng yòu pián yi.",
+      "meaning": "The beef-filled steamed buns at this shop are tasty and inexpensive.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-01"
+    },
+    "hsk4-624": {
+      "hanzi": "老师表扬了按时完成作业的同学。",
+      "pinyin": "Lǎo shī biǎo yáng le àn shí wán chéng zuò yè de tóng xué.",
+      "meaning": "The teacher praised the students who finished their homework on time.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-03"
+    },
+    "hsk4-626": {
+      "hanzi": "这台电脑速度快，并且很容易使用。",
+      "pinyin": "Zhè tái diàn nǎo sù dù kuài, bìng qiě hěn róng yì shǐ yòng.",
+      "meaning": "This computer is fast and also easy to use.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-03"
+    },
+    "hsk4-641": {
+      "hanzi": "长江是中国最长的河流。",
+      "pinyin": "Cháng jiāng shì zhōng guó zuì cháng de hé liú.",
+      "meaning": "The Yangtze is the longest river in China.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-04"
+    },
+    "hsk4-648": {
+      "hanzi": "听到他辞职的消息，大家都很吃惊。",
+      "pinyin": "Tīng dào tā cí zhí de xiāo xī, dà jiā dōu hěn chī jīng.",
+      "meaning": "Everyone was surprised to hear that he had resigned.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-05"
+    },
+    "hsk4-658": {
+      "hanzi": "阅读时，我会把不懂的词语画出来。",
+      "pinyin": "Yuè dú shí, wǒ huì bǎ bù dǒng de cí yǔ huà chū lái.",
+      "meaning": "When reading, I mark the words and expressions I do not understand.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-07"
+    },
+    "hsk4-666": {
+      "hanzi": "请帮我把这份合同打印两份。",
+      "pinyin": "Qǐng bāng wǒ bǎ zhè fèn hé tong dǎ yìn liǎng fèn.",
+      "meaning": "Please print two copies of this contract for me.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-07"
+    },
+    "hsk4-669": {
+      "hanzi": "护士告诉孩子打针时不要乱动。",
+      "pinyin": "Hù shì gào sù hái zi dǎ zhēn shí bú yào luàn dòng.",
+      "meaning": "The nurse told the child not to move around during the injection.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-07"
+    },
+    "hsk4-683": {
+      "hanzi": "他刚赢了一场比赛，显得很得意。",
+      "pinyin": "Tā gāng yíng le yì chǎng bǐ sài, xiǎn de hěn dé yì.",
+      "meaning": "He had just won a match and looked very pleased with himself.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-09"
+    },
+    "hsk4-685": {
+      "hanzi": "过安检前，请准备好护照和登机牌。",
+      "pinyin": "Guò ān jiǎn qián, qǐng zhǔn bèi hǎo hù zhào hé dēng jī pái.",
+      "meaning": "Please have your passport and boarding pass ready before security.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-10"
+    },
+    "hsk4-689": {
+      "hanzi": "开会的地点改到三楼会议室了。",
+      "pinyin": "Kāi huì de dì diǎn gǎi dào sān lóu huì yì shì le.",
+      "meaning": "The meeting location has been changed to the conference room on the third floor.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-11"
+    },
+    "hsk4-701": {
+      "hanzi": "对于刚来这里的学生来说，找房子并不容易。",
+      "pinyin": "Duì yú gāng lái zhè lǐ de xué shēng lái shuō, zhǎo fáng zi bìng bù róng yì.",
+      "meaning": "For students who have just arrived here, finding housing is not easy.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-11"
+    },
+    "hsk4-708": {
+      "hanzi": "如果你有什么烦恼，可以跟我说一说。",
+      "pinyin": "Rú guǒ nǐ yǒu shén me fán nǎo, kě yǐ gēn wǒ shuō yi shuō.",
+      "meaning": "If something is worrying you, you can talk to me about it.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-11"
+    },
+    "hsk4-721": {
+      "hanzi": "这名申请人完全符合我们的招聘要求。",
+      "pinyin": "Zhè míng shēn qǐng rén wán quán fú hé wǒ men de zhāo pìn yāo qiú.",
+      "meaning": "This applicant fully meets our hiring requirements.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-13"
+    },
+    "hsk4-725": {
+      "hanzi": "请把身份证的正反面复印在同一张纸上。",
+      "pinyin": "Qǐng bǎ shēn fèn zhèng de zhèng fǎn miàn fù yìn zài tóng yì zhāng zhǐ shàng.",
+      "meaning": "Please photocopy both sides of the ID card onto the same sheet of paper.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-13"
+    },
+    "hsk4-734": {
+      "hanzi": "他们一起工作多年，感情一直很好。",
+      "pinyin": "Tā men yì qǐ gōng zuò duō nián, gǎn qíng yì zhí hěn hǎo.",
+      "meaning": "They have worked together for years and have always been close.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-14"
+    },
+    "hsk4-737": {
+      "hanzi": "我刚到家，你就打电话来了。",
+      "pinyin": "Wǒ gāng dào jiā, nǐ jiù dǎ diàn huà lái le.",
+      "meaning": "You called just as I got home.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-14"
+    },
+    "hsk4-754": {
+      "hanzi": "她负责管理公司的销售团队。",
+      "pinyin": "Tā fù zé guǎn lǐ gōng sī de xiāo shòu tuán duì.",
+      "meaning": "She is responsible for managing the company's sales team.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-16"
+    },
+    "hsk4-756": {
+      "hanzi": "我从广播里听到了明天停课的通知。",
+      "pinyin": "Wǒ cóng guǎng bō lǐ tīng dào le míng tiān tíng kè de tōng zhī.",
+      "meaning": "I heard the announcement about tomorrow's class cancellation on the radio.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-16"
+    },
+    "hsk4-757": {
+      "hanzi": "这则广告介绍了手机的新功能。",
+      "pinyin": "Zhè zé guǎng gào jiè shào le shǒu jī de xīn gōng néng.",
+      "meaning": "This advertisement introduces the phone's new features.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-16"
+    },
+    "hsk4-782": {
+      "hanzi": "学校周末举办了一次环保活动。",
+      "pinyin": "Xué xiào zhōu mò jǔ bàn le yí cì huán bǎo huó dòng.",
+      "meaning": "The school held an environmental event over the weekend.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-19"
+    },
+    "hsk4-787": {
+      "hanzi": "坚持写日记可以积累写作素材。",
+      "pinyin": "Jiān chí xiě rì jì kě yǐ jī lěi xiě zuò sù cái.",
+      "meaning": "Keeping a journal consistently can build up material for writing.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-19"
+    },
+    "hsk4-789": {
+      "hanzi": "她收到大学录取通知时激动得哭了。",
+      "pinyin": "Tā shōu dào dà xué lù qǔ tōng zhī shí jī dòng dé kū le.",
+      "meaning": "She was so excited when she received her university admission notice that she cried.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-20"
+    },
+    "hsk4-822": {
+      "hanzi": "随手关灯可以节约用电。",
+      "pinyin": "Suí shǒu guān dēng kě yǐ jié yuē yòng diàn.",
+      "meaning": "Turning off the lights when you leave can save electricity.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-23"
+    },
+    "hsk4-829": {
+      "hanzi": "爷爷年轻时常去剧院看京剧。",
+      "pinyin": "Yé ye nián qīng shí cháng qù jù yuàn kàn jīng jù.",
+      "meaning": "Grandpa often went to the theater to watch Beijing opera when he was young.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-23"
+    },
+    "hsk4-839": {
+      "hanzi": "你究竟为什么不愿意参加？",
+      "pinyin": "Nǐ jiū jìng wèi shén me bú yuàn yì cān jiā?",
+      "meaning": "Why exactly are you unwilling to participate?",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-24"
+    },
+    "hsk4-841": {
+      "hanzi": "我们学校下个月要举办一场运动会。",
+      "pinyin": "Wǒ men xué xiào xià gè yuè yào jǔ bàn yì chǎng yùn dòng huì.",
+      "meaning": "Our school is going to hold a sports meet next month.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-24"
+    },
+    "hsk4-854": {
+      "hanzi": "那只受伤的小狗看起来很可怜。",
+      "pinyin": "Nà zhī shòu shāng de xiǎo gǒu kàn qǐ lái hěn kě lián.",
+      "meaning": "That injured puppy looks pitiful.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-25"
+    },
+    "hsk4-864": {
+      "hanzi": "我昨晚没睡好，现在特别困。",
+      "pinyin": "Wǒ zuó wǎn méi shuì hǎo, xiàn zài tè bié kùn.",
+      "meaning": "I did not sleep well last night and am especially sleepy now.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-26"
+    },
+    "hsk4-866": {
+      "hanzi": "请把空瓶子扔进垃圾桶。",
+      "pinyin": "Qǐng bǎ kōng píng zi rēng jìn lā jī tǒng.",
+      "meaning": "Please throw the empty bottle into the trash can.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-26"
+    },
+    "hsk4-883": {
+      "hanzi": "她中文说得真厉害，大家都很佩服她。",
+      "pinyin": "Tā zhōng wén shuō dé zhēn lì hài, dà jiā dōu hěn pèi fú tā.",
+      "meaning": "Her Chinese is really impressive, and everyone admires her.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-28"
+    },
+    "hsk4-893": {
+      "hanzi": "这种颜色今年很流行。",
+      "pinyin": "Zhè zhǒng yán sè jīn nián hěn liú xíng.",
+      "meaning": "This color is very popular this year.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-29"
+    },
+    "hsk4-898": {
+      "hanzi": "这道题做错了，是因为我太马虎。",
+      "pinyin": "Zhè dào tí zuò cuò le, shì yīn wèi wǒ tài mǎ hǔ.",
+      "meaning": "I got this question wrong because I was too careless.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-30"
+    },
+    "hsk4-908": {
+      "hanzi": "中国有五十六个民族。",
+      "pinyin": "Zhōng guó yǒu wǔ shí liù gè mín zú.",
+      "meaning": "China has fifty-six ethnic groups.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-30"
+    },
+    "hsk4-913": {
+      "hanzi": "我今天胃不舒服，浑身都很难受。",
+      "pinyin": "Wǒ jīn tiān wèi bù shū fú, hún shēn dōu hěn nán shòu.",
+      "meaning": "My stomach is upset today, and I feel unwell all over.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-31"
+    },
+    "hsk4-927": {
+      "hanzi": "他虽然脾气有点儿急，但是人很好。",
+      "pinyin": "Tā suī rán pí qì yǒu diǎn er jí, dàn shì rén hěn hǎo.",
+      "meaning": "Although he has a bit of a quick temper, he is a good person.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-32"
+    },
+    "hsk4-934": {
+      "hanzi": "手机支付在这里已经很普遍了。",
+      "pinyin": "Shǒu jī zhī fù zài zhè lǐ yǐ jīng hěn pǔ biàn le.",
+      "meaning": "Mobile payment is already very common here.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-33"
+    },
+    "hsk4-941": {
+      "hanzi": "进办公室以前，请先敲门。",
+      "pinyin": "Jìn bàn gōng shì yǐ qián, qǐng xiān qiāo mén.",
+      "meaning": "Please knock before entering the office.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-34"
+    },
+    "hsk4-946": {
+      "hanzi": "考试结束以后，我终于觉得轻松了。",
+      "pinyin": "Kǎo shì jié shù yǐ hòu, wǒ zhōng yú jué de qīng sōng le.",
+      "meaning": "After the exam ended, I finally felt relaxed.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-34"
+    },
+    "hsk4-970": {
+      "hanzi": "喝汤的时候别忘了拿勺子。",
+      "pinyin": "Hē tāng de shí hòu bié wàng le ná sháo zǐ.",
+      "meaning": "Do not forget to get a spoon when having soup.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-39"
+    },
+    "hsk4-994": {
+      "hanzi": "出门前，我得先收拾一下房间。",
+      "pinyin": "Chū mén qián, wǒ dé xiān shōu shí yí xià fáng jiān.",
+      "meaning": "Before going out, I need to tidy the room first.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-40"
+    },
+    "hsk4-997": {
+      "hanzi": "屋里太热了，我实在受不了。",
+      "pinyin": "Wū lǐ tài rè le, wǒ shí zài shòu bù liǎo.",
+      "meaning": "It is too hot in the room; I really cannot stand it.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-40"
+    },
+    "hsk4-999": {
+      "hanzi": "售货员耐心地帮我换了合适的号码。",
+      "pinyin": "Shòu huò yuán nài xīn dì bāng wǒ huàn le hé shì de hào mǎ.",
+      "meaning": "The salesperson patiently helped me exchange it for the right size.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-40"
+    },
+    "hsk4-1003": {
+      "hanzi": "请把护照号码的最后四个数字写在这里。",
+      "pinyin": "Qǐng bǎ hù zhào hào mǎ de zuì hòu sì gè shù zì xiě zài zhè lǐ.",
+      "meaning": "Please write the last four digits of the passport number here.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-41"
+    },
+    "hsk4-1004": {
+      "hanzi": "她觉得新来的数学老师很帅。",
+      "pinyin": "Tā jué de xīn lái de shù xué lǎo shī hěn shuài.",
+      "meaning": "She thinks the new math teacher is handsome.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-41"
+    },
+    "hsk4-1005": {
+      "hanzi": "你去超市的时候，顺便帮我买一瓶牛奶吧。",
+      "pinyin": "Nǐ qù chāo shì de shí hòu, shùn biàn bāng wǒ mǎi yì píng niú nǎi ba.",
+      "meaning": "When you go to the supermarket, pick up a bottle of milk for me while you are there.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-41"
+    },
+    "hsk4-1007": {
+      "hanzi": "请按照报名顺序排队入场。",
+      "pinyin": "Qǐng àn zhào bào míng shùn xù pái duì rù chǎng.",
+      "meaning": "Please line up and enter in registration order.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-41"
+    },
+    "hsk4-1015": {
+      "hanzi": "随着天气变暖，公园里的人越来越多了。",
+      "pinyin": "Suí zhe tiān qì biàn nuǎn, gōng yuán lǐ de rén yuè lái yuè duō le.",
+      "meaning": "As the weather gets warmer, more and more people are visiting the park.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-42"
+    },
+    "hsk4-1026": {
+      "hanzi": "我明天得去银行一趟。",
+      "pinyin": "Wǒ míng tiān dé qù yín háng yí tàng.",
+      "meaning": "I need to make a trip to the bank tomorrow.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-43"
+    },
+    "hsk4-1028": {
+      "hanzi": "我最讨厌别人开会时一直看手机。",
+      "pinyin": "Wǒ zuì tǎo yàn bié rén kāi huì shí yì zhí kàn shǒu jī.",
+      "meaning": "I really dislike it when people keep looking at their phones during meetings.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-43"
+    },
+    "hsk4-1034": {
+      "hanzi": "请先填空，再检查答案。",
+      "pinyin": "Qǐng xiān tián kòng, zài jiǎn chá dá àn.",
+      "meaning": "Please fill in the blanks first, then check your answers.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-43"
+    },
+    "hsk4-1037": {
+      "hanzi": "这家小店的咖啡挺好喝的。",
+      "pinyin": "Zhè jiā xiǎo diàn de kā fēi tǐng hǎo hē de.",
+      "meaning": "The coffee at this little shop is quite good.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-44"
+    },
+    "hsk4-1062": {
+      "hanzi": "这碗汤太咸了，我想加点儿水。",
+      "pinyin": "Zhè wǎn tāng tài xián le, wǒ xiǎng jiā diǎn ér shuǐ.",
+      "meaning": "This soup is too salty; I would like to add a little water.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-46"
+    },
+    "hsk4-1087": {
+      "hanzi": "他性格开朗，很快就和大家熟悉了。",
+      "pinyin": "Tā xìng gé kāi lǎng, hěn kuài jiù hé dà jiā shú xī le.",
+      "meaning": "He has an outgoing personality and quickly got to know everyone.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-49"
+    },
+    "hsk4-1092": {
+      "hanzi": "你怎么还没睡呀？",
+      "pinyin": "Nǐ zěn me hái méi shuì ya?",
+      "meaning": "Why are you still awake?",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-49"
+    },
+    "hsk4-1103": {
+      "hanzi": "每天阅读可以帮助孩子养成好习惯。",
+      "pinyin": "Měi tiān yuè dú kě yǐ bāng zhù hái zi yǎng chéng hǎo xí guàn.",
+      "meaning": "Reading every day can help children develop good habits.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-50"
+    },
+    "hsk4-1127": {
+      "hanzi": "这次活动由学生会负责安排。",
+      "pinyin": "Zhè cì huó dòng yóu xué shēng huì fù zé ān pái.",
+      "meaning": "The student union is responsible for organizing this event.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-52"
+    },
+    "hsk4-1131": {
+      "hanzi": "多年的友谊让我们更加了解彼此。",
+      "pinyin": "Duō nián de yǒu yì ràng wǒ men gèng jiā liǎo jiě bǐ cǐ.",
+      "meaning": "Years of friendship have helped us understand each other better.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-53"
+    },
+    "hsk4-1133": {
+      "hanzi": "外面突然下起大雨，于是我们取消了比赛。",
+      "pinyin": "Wài miàn tū rán xià qǐ dà yǔ, yú shì wǒ men qǔ xiāo le bǐ sài.",
+      "meaning": "It suddenly started raining heavily, so we canceled the match.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-53"
+    },
+    "hsk4-1134": {
+      "hanzi": "我们一起度过了一个愉快的周末。",
+      "pinyin": "Wǒ men yì qǐ dù guò le yí gè yú kuài de zhōu mò.",
+      "meaning": "We spent an enjoyable weekend together.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-53"
+    },
+    "hsk4-1135": {
+      "hanzi": "这项决定与每个人的工作都有关系。",
+      "pinyin": "Zhè xiàng jué dìng yǔ měi gè rén de gōng zuò dōu yǒu guān xì.",
+      "meaning": "This decision is related to everyone's work.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-53"
+    },
+    "hsk4-1139": {
+      "hanzi": "上课以前，我会先预习老师要讲的内容。",
+      "pinyin": "Shàng kè yǐ qián, wǒ huì xiān yù xí lǎo shī yào jiǎng de nèi róng.",
+      "meaning": "Before class, I preview what the teacher is going to cover.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-53"
+    },
+    "hsk4-1154": {
+      "hanzi": "这家公司正在招聘有经验的设计师。",
+      "pinyin": "Zhè jiā gōng sī zhèng zài zhāo pìn yǒu jīng yàn de shè jì shī.",
+      "meaning": "This company is recruiting experienced designers.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-55"
+    },
+    "hsk4-1182": {
+      "hanzi": "我专门来机场送你。",
+      "pinyin": "Wǒ zhuān mén lái jī chǎng sòng nǐ.",
+      "meaning": "I came to the airport especially to see you off.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-59"
+    },
+    "hsk4-1184": {
+      "hanzi": "到前面的路口向左转。",
+      "pinyin": "Dào qián miàn de lù kǒu xiàng zuǒ zhuǎn.",
+      "meaning": "Turn left at the intersection ahead.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-60"
+    },
+    "hsk4-1191": {
+      "hanzi": "会议结束前，经理总结了今天讨论的重点。",
+      "pinyin": "Huì yì jié shù qián, jīng lǐ zǒng jié le jīn tiān tǎo lùn de zhòng diǎn.",
+      "meaning": "Before the meeting ended, the manager summarized the main points discussed today.",
+      "frameFamily": "direct-usage",
+      "unitId": "hsk4-unit-59"
+    }
+  }
+}

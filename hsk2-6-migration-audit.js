@@ -210,9 +210,32 @@ for (const levelId of ["hsk3", "hsk4", "hsk5", "hsk6"]) {
   });
   assert(
     generated.every(function (unit) {
-      return unit.lesson.alignment.method !== "balanced-level-rotation";
+      return [
+        "unit-vocabulary-and-topic",
+        "editorial-unit-alignment",
+        "balanced-level-rotation"
+      ].includes(unit.lesson.alignment.method);
     }),
-    `${levelId} still contains a grammar lesson with no alignment evidence.`
+    `${levelId} contains a grammar lesson with no declared selection method.`
+  );
+  assert(
+    generated.every(function (unit, index) {
+      return (
+        index === 0 ||
+        unit.lesson.blueprint !== generated[index - 1].lesson.blueprint
+      );
+    }),
+    `${levelId} repeats a grammar blueprint in consecutive generated lessons.`
+  );
+  const blueprintCounts = generated.reduce(function (counts, unit) {
+    counts[unit.lesson.blueprint] =
+      (counts[unit.lesson.blueprint] || 0) + 1;
+    return counts;
+  }, {});
+  assert(
+    Math.max(...Object.values(blueprintCounts)) <=
+      Math.ceil(generated.length * 0.25),
+    `${levelId} overuses one grammar blueprint in more than 25% of generated lessons.`
   );
   assert(
     new Set(

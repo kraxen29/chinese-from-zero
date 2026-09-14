@@ -1,0 +1,467 @@
+/* Version 0.82.0 — HSK 1 Unit 3 Numbers and Small Amounts reference experience */
+.ui-v78 .gold-lesson.gold-quantity-unit {
+  --quantity-cinnabar: #bd583b;
+  --quantity-cinnabar-dark: #743323;
+  --quantity-gold: #e6b951;
+  --quantity-jade: #14775a;
+  --quantity-ink: #173c32;
+  border-color: rgba(163, 92, 44, 0.22);
+  background:
+    radial-gradient(circle at 92% 7%, rgba(242, 190, 72, 0.34), transparent 24%),
+    radial-gradient(circle at 3% 76%, rgba(29, 133, 97, 0.16), transparent 27%),
+    linear-gradient(150deg, #fffaf0 0%, #f6efdd 53%, #f3f1df 100%);
+}
+
+.ui-v78 .gold-lesson.gold-quantity-unit::before {
+  background: linear-gradient(90deg, #9d422d, #e29549 34%, #e7bd55 63%, #177c5b);
+}
+
+.ui-v78 .gold-quantity-unit .gold-lesson-seal {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.2), transparent 46%),
+    linear-gradient(145deg, #d06c43, #8b3e2a);
+  box-shadow: 0 7px 0 #683022, 0 15px 30px rgba(116, 51, 35, 0.23);
+}
+
+.ui-v78 .gold-quantity-unit .gold-lesson-progress span {
+  background: linear-gradient(90deg, #bd583b, #e6b951 54%, #20916c);
+}
+
+.ui-v78 .gold-quantity-intro {
+  display: grid;
+  padding: 3px 3px 17px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: end;
+}
+
+.ui-v78 .gold-quantity-intro small,
+.ui-v78 .gold-quantity-workspace header small,
+.ui-v78 .gold-quantity-choice > small {
+  color: var(--quantity-cinnabar-dark);
+  font-size: 0.67rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.ui-v78 .gold-quantity-intro h3 {
+  max-width: 680px;
+  margin: 5px 0 7px;
+  color: var(--quantity-ink);
+  font-size: clamp(1.26rem, 2.6vw, 1.9rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.ui-v78 .gold-quantity-intro p {
+  max-width: 700px;
+  margin: 0;
+  color: #68736a;
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.ui-v78 .gold-quantity-progress {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.ui-v78 .gold-quantity-progress span {
+  display: grid;
+  min-width: 102px;
+  padding: 8px 11px;
+  border: 1px solid rgba(157, 84, 42, 0.15);
+  border-radius: 14px;
+  color: #775440;
+  background: rgba(255, 250, 235, 0.84);
+  font-size: 0.62rem;
+  text-align: center;
+}
+
+.ui-v78 .gold-quantity-progress b {
+  color: var(--quantity-ink);
+  font-size: 0.88rem;
+}
+
+.ui-v78 .gold-quantity-workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ui-v78 .gold-quantity-exact,
+.ui-v78 .gold-quantity-amount {
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+  border: 1px solid rgba(130, 79, 44, 0.14);
+  border-radius: 23px;
+  background: rgba(255, 252, 243, 0.9);
+  box-shadow: 0 13px 28px rgba(86, 63, 39, 0.07);
+}
+
+.ui-v78 .gold-quantity-exact::after,
+.ui-v78 .gold-quantity-amount::after {
+  position: absolute;
+  z-index: 0;
+  right: -31px;
+  top: -31px;
+  width: 95px;
+  height: 95px;
+  border: 13px double rgba(187, 89, 56, 0.05);
+  border-radius: 50%;
+  content: "";
+}
+
+.ui-v78 .gold-quantity-workspace header {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  margin-bottom: 12px;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.ui-v78 .gold-quantity-workspace header > span,
+.ui-v78 .gold-quantity-choice button > span {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 3px double rgba(125, 69, 39, 0.2);
+  border-radius: 50%;
+  color: var(--quantity-cinnabar-dark);
+  background: linear-gradient(145deg, #fff1bd, #e7bd59);
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.ui-v78 .gold-quantity-workspace header strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--quantity-ink);
+  font-size: 0.9rem;
+}
+
+.ui-v78 .gold-quantity-clues,
+.ui-v78 .gold-amount-clues {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 7px;
+}
+
+.ui-v78 .gold-quantity-clues button,
+.ui-v78 .gold-amount-clues button {
+  display: grid;
+  width: 100%;
+  min-height: 64px;
+  padding: 9px;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: center;
+  border: 1px solid rgba(117, 78, 51, 0.13);
+  border-radius: 15px;
+  color: var(--quantity-ink);
+  background: rgba(255, 255, 255, 0.83);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.ui-v78 .gold-quantity-clues button > span,
+.ui-v78 .gold-amount-clues button > span {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  color: #fff8df;
+  background: linear-gradient(145deg, #bd583b, #803623);
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-weight: 900;
+}
+
+.ui-v78 .gold-quantity-clues button small,
+.ui-v78 .gold-amount-clues button small {
+  display: block;
+  color: #a24d34;
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.ui-v78 .gold-quantity-clues button strong,
+.ui-v78 .gold-amount-clues button strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.ui-v78 .gold-quantity-clues button > b,
+.ui-v78 .gold-amount-clues button > b {
+  color: var(--quantity-cinnabar);
+}
+
+.ui-v78 .gold-quantity-clues button:hover,
+.ui-v78 .gold-amount-clues button:hover,
+.ui-v78 .gold-quantity-options button:hover,
+.ui-v78 .gold-amount-options button:hover,
+.ui-v78 .gold-quantity-choice button:hover {
+  border-color: rgba(189, 88, 59, 0.42);
+  box-shadow: 0 7px 18px rgba(116, 51, 35, 0.1);
+  transform: translateY(-1px);
+}
+
+.ui-v78 .gold-quantity-clues button.selected,
+.ui-v78 .gold-amount-clues button.selected {
+  border-color: var(--quantity-cinnabar);
+  background: #fff0df;
+  box-shadow: 0 0 0 3px rgba(189, 88, 59, 0.1);
+}
+
+.ui-v78 .gold-quantity-clues button.matched,
+.ui-v78 .gold-amount-clues button.matched,
+.ui-v78 .gold-quantity-options button.matched,
+.ui-v78 .gold-amount-options button.matched {
+  border-color: rgba(20, 119, 90, 0.35);
+  background: #eef6dc;
+  opacity: 1;
+}
+
+.ui-v78 .gold-quantity-options,
+.ui-v78 .gold-amount-options {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  margin-top: 9px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.ui-v78 .gold-quantity-options button,
+.ui-v78 .gold-amount-options button {
+  min-height: 68px;
+  padding: 8px;
+  border: 1px solid rgba(117, 78, 51, 0.13);
+  border-radius: 14px;
+  color: var(--quantity-ink);
+  background: #f7f5e8;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.ui-v78 .gold-quantity-options strong {
+  display: block;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 1.48rem;
+}
+
+.ui-v78 .gold-quantity-options small,
+.ui-v78 .gold-amount-options small,
+.ui-v78 .gold-amount-options em {
+  display: block;
+  margin-top: 2px;
+  color: #65786f;
+  font-size: 0.64rem;
+  font-style: normal;
+}
+
+.ui-v78 .gold-amount-options {
+  grid-template-columns: 1fr;
+}
+
+.ui-v78 .gold-amount-options button {
+  min-height: 59px;
+  text-align: left;
+}
+
+.ui-v78 .gold-amount-options strong {
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 0.9rem;
+}
+
+.ui-v78 .gold-quantity-feedback {
+  position: relative;
+  z-index: 1;
+  min-height: 35px;
+  margin: 10px 0 0;
+  padding: 9px 11px;
+  border-radius: 12px;
+  color: #784532;
+  background: #fff0da;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.ui-v78 .gold-quantity-notes {
+  display: grid;
+  margin-top: 11px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ui-v78 .gold-quantity-notes article {
+  display: grid;
+  padding: 12px;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 9px;
+  border: 1px solid rgba(20, 119, 90, 0.13);
+  border-radius: 15px;
+  background: #f1f6e5;
+}
+
+.ui-v78 .gold-quantity-notes article > span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--quantity-jade);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.ui-v78 .gold-quantity-notes strong {
+  color: var(--quantity-ink);
+  font-size: 0.77rem;
+}
+
+.ui-v78 .gold-quantity-notes p {
+  margin: 3px 0;
+  color: #69766e;
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.ui-v78 .gold-quantity-notes small {
+  color: var(--quantity-jade);
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-weight: 900;
+}
+
+.ui-v78 .gold-quantity-choice {
+  margin: 0 0 14px;
+  padding: 15px;
+  border: 1px solid rgba(180, 86, 53, 0.15);
+  border-radius: 19px;
+  background: linear-gradient(130deg, #fff5df, #f2f3df);
+}
+
+.ui-v78 .gold-quantity-choice > div {
+  display: grid;
+  margin-top: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ui-v78 .gold-quantity-choice button {
+  display: grid;
+  min-height: 72px;
+  padding: 9px;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  border: 1px solid rgba(117, 74, 50, 0.14);
+  border-radius: 15px;
+  color: var(--quantity-ink);
+  background: rgba(255, 255, 255, 0.83);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.ui-v78 .gold-quantity-choice button > span {
+  width: 42px;
+  height: 42px;
+  font-size: 0.95rem;
+}
+
+.ui-v78 .gold-quantity-choice button strong,
+.ui-v78 .gold-quantity-choice button small {
+  display: block;
+}
+
+.ui-v78 .gold-quantity-choice button strong {
+  font-size: 0.78rem;
+}
+
+.ui-v78 .gold-quantity-choice button small {
+  margin-top: 3px;
+  color: #65756d;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.ui-v78 .gold-quantity-choice > p {
+  margin: 9px 0 0;
+  color: #6d776f;
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.ui-v78 .gold-quantity-unit .gold-unit-result-score {
+  border-color: #f0d07d;
+  background:
+    radial-gradient(circle at 36% 24%, rgba(255, 255, 255, 0.22), transparent 28%),
+    linear-gradient(145deg, #cf6944, #843926);
+  box-shadow: 0 10px 0 #652d20, 0 18px 34px rgba(116, 51, 35, 0.22);
+}
+
+.ui-v78 .gold-quantity-unit .gold-unit-evidence article > span,
+.ui-v78 .gold-quantity-unit .gold-result-next > span {
+  color: var(--quantity-cinnabar-dark);
+  background: #f0d27f;
+}
+
+@media (max-width: 760px) {
+  .ui-v78 .gold-quantity-workspace,
+  .ui-v78 .gold-quantity-notes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .ui-v78 .gold-quantity-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .ui-v78 .gold-quantity-progress {
+    justify-content: flex-start;
+  }
+
+  .ui-v78 .gold-quantity-progress span {
+    flex: 1 1 112px;
+  }
+
+  .ui-v78 .gold-quantity-exact,
+  .ui-v78 .gold-quantity-amount {
+    padding: 13px;
+    border-radius: 18px;
+  }
+
+  .ui-v78 .gold-quantity-choice > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-v78 .gold-quantity-clues button,
+  .ui-v78 .gold-amount-clues button,
+  .ui-v78 .gold-quantity-options button,
+  .ui-v78 .gold-amount-options button,
+  .ui-v78 .gold-quantity-choice button {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,490 @@
+/* Version 0.95.0 — a focused, premium learner dashboard. */
+
+body.ui-v95:has(#today-view:not(.hidden)) .main-content {
+  background:
+    radial-gradient(circle at 84% 4%, rgba(var(--studio-personal-accent-rgb), 0.08), transparent 24rem),
+    linear-gradient(180deg, #f3efe6, #f8f6f0 42rem);
+}
+
+.ui-v95 #today-view {
+  width: min(100%, 1180px);
+}
+
+/* Retire the legacy duplicate dashboard that followed the current Home. */
+.ui-v95 #today-view > :not(.jade-village-home) {
+  display: none !important;
+}
+
+.ui-v95 #today-view .jade-village-home {
+  display: grid;
+  gap: 22px;
+}
+
+/* The hero combines identity, live progress, and the personal coach. */
+
+.ui-v95 #today-view .village-welcome {
+  display: grid;
+  min-height: 286px;
+  padding: 30px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  grid-template-rows: auto 1fr;
+  gap: 22px 28px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 26px 26px 26px 8px;
+  background:
+    radial-gradient(circle at 75% 5%, rgba(var(--studio-personal-accent-rgb), 0.28), transparent 23rem),
+    linear-gradient(135deg, #111827 0%, #18243a 58%, #253451 100%);
+  box-shadow: 0 24px 62px rgba(17, 24, 39, 0.18);
+}
+
+.ui-v95 #today-view .village-welcome::after {
+  right: -54px;
+  bottom: -92px;
+  width: 300px;
+  height: 300px;
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+.ui-v95 #today-view .village-welcome-art {
+  display: block !important;
+  opacity: 0.16;
+  object-position: center 56%;
+  filter: grayscale(0.55) saturate(0.7) contrast(1.08);
+  mix-blend-mode: luminosity;
+}
+
+.ui-v95 #today-view .village-light-wash {
+  display: block !important;
+  background:
+    linear-gradient(90deg, rgba(17, 24, 39, 0.96) 0%, rgba(17, 24, 39, 0.72) 58%, rgba(17, 24, 39, 0.42)),
+    linear-gradient(180deg, transparent, rgba(17, 24, 39, 0.35));
+}
+
+.ui-v95 #today-view .village-greeting-bar {
+  position: relative;
+  z-index: 2;
+  display: block;
+  padding: 2px 0 0;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.ui-v95 #today-view .village-greeting-bar span {
+  color: #ff9c91;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+}
+
+.ui-v95 #today-view .village-greeting-bar h2 {
+  max-width: 700px;
+  margin-top: 8px;
+  font-size: clamp(2.45rem, 4.5vw, 3.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.052em;
+}
+
+.ui-v95 #today-view .village-status-ribbon {
+  position: relative;
+  z-index: 2;
+  display: grid !important;
+  inset: auto;
+  width: min(100%, 620px);
+  padding: 0;
+  grid-column: 1;
+  grid-row: 2;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-self: end;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ui-v95 #today-view .village-status-ribbon > div,
+.ui-v95 #today-view .village-status-ribbon > div:nth-child(3) {
+  display: grid;
+  min-height: 66px;
+  padding: 11px 13px;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+}
+
+.ui-v95 #today-view .village-status-ribbon span {
+  display: block;
+  grid-row: 1 / 3;
+  color: #ff9c91;
+  font-size: 1rem;
+}
+
+.ui-v95 #today-view .village-status-ribbon strong {
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+.ui-v95 #today-view .village-status-ribbon small {
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ui-v95 #today-view .long-guide-bubble {
+  position: relative;
+  z-index: 2;
+  display: grid !important;
+  inset: auto;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 22px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 15px;
+  align-content: center;
+  align-self: stretch;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px 18px 18px 6px;
+  color: #fff;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.035));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+}
+
+.ui-v95 #today-view .long-guide-bubble .long-dragon-portrait {
+  width: 58px;
+  height: 58px;
+  border-radius: 15px 15px 15px 5px;
+  box-shadow: 0 0 0 4px rgba(var(--studio-personal-accent-rgb), 0.2);
+}
+
+.ui-v95 #today-view .long-guide-bubble span {
+  margin-bottom: 7px;
+  color: #b8d8cf;
+  font-size: 0.57rem;
+  letter-spacing: 0.15em;
+}
+
+.ui-v95 #today-view .long-guide-bubble strong {
+  overflow: visible;
+  color: #fff;
+  font-size: 1.12rem;
+  line-height: 1.18;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.ui-v95 #today-view .long-guide-bubble p {
+  display: block;
+  overflow: visible;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.74rem;
+  line-height: 1.52;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+/* One lesson action plus a compact, useful momentum rail. */
+
+.ui-v95 #today-view .village-mission-area {
+  display: grid;
+  width: min(100%, 1040px);
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 18px;
+  align-items: start;
+}
+
+.ui-v95 #today-view .adaptive-today-plan {
+  width: 100%;
+  padding: 26px 28px 28px;
+  grid-column: 1;
+  grid-row: 1;
+  border-radius: 22px 22px 22px 7px;
+  background:
+    linear-gradient(90deg, rgba(var(--studio-personal-accent-rgb), 0.82) 0 3px, transparent 3px),
+    radial-gradient(circle at 100% 0%, rgba(var(--studio-personal-accent-rgb), 0.07), transparent 24rem),
+    #fff;
+  box-shadow: 0 16px 48px rgba(25, 42, 39, 0.085);
+}
+
+.ui-v95 #today-view .adaptive-plan-heading {
+  display: grid;
+  padding-bottom: 16px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+}
+
+.ui-v95 #today-view .adaptive-plan-heading h2 {
+  font-size: clamp(2rem, 3.1vw, 2.65rem);
+}
+
+.ui-v95 #today-view .adaptive-plan-score {
+  display: grid !important;
+  min-width: 94px;
+  padding: 11px 13px;
+  justify-items: end;
+  border: 1px solid rgba(24, 57, 49, 0.1);
+  border-radius: 13px;
+  background: #f7f8f3;
+}
+
+.ui-v95 #today-view .adaptive-plan-score strong {
+  color: var(--studio-personal-accent-dark);
+  font-size: 0.78rem;
+}
+
+.ui-v95 #today-view .adaptive-plan-score span {
+  color: var(--studio-muted);
+  font-size: 0.58rem;
+}
+
+.ui-v95 #today-view .adaptive-plan-score::after {
+  display: none;
+}
+
+.ui-v95 #today-view .adaptive-plan-progress {
+  display: block !important;
+  height: 5px;
+  margin: 15px 0 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(24, 57, 49, 0.09);
+}
+
+.ui-v95 #today-view .adaptive-plan-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--studio-personal-accent), #d1a33c);
+}
+
+.ui-v95 #today-view .adaptive-plan-list {
+  margin-top: 18px;
+}
+
+.ui-v95 #today-view .adaptive-mission-card.focus-mission {
+  min-height: 142px;
+  background:
+    radial-gradient(circle at 96% 8%, rgba(var(--studio-personal-accent-rgb), 0.08), transparent 17rem),
+    linear-gradient(145deg, #fbfcf7, #fffaf3);
+}
+
+.ui-v95 #today-view .village-momentum {
+  position: relative;
+  display: grid !important;
+  padding: 19px;
+  grid-column: 2;
+  grid-row: 1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(24, 57, 49, 0.12);
+  border-radius: 20px 20px 20px 7px;
+  background: #17233a;
+  box-shadow: 0 16px 44px rgba(17, 24, 39, 0.13);
+}
+
+.ui-v95 #today-view .village-momentum::before {
+  display: block;
+  margin: 1px 2px 7px;
+  color: #9fb7b0;
+  content: "LEARNING MOMENTUM";
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+}
+
+.ui-v95 #today-view .village-momentum::after {
+  position: absolute;
+  right: -20px;
+  bottom: -34px;
+  color: rgba(255, 255, 255, 0.035);
+  content: "进";
+  font-family: Georgia, "Noto Serif SC", serif;
+  font-size: 8rem;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.ui-v95 #today-view .village-momentum > div {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 70px;
+  padding: 13px 14px;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 11px;
+  align-items: center;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 13px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.ui-v95 #today-view .village-momentum strong {
+  grid-row: 1 / 3;
+  color: #fff;
+  font-size: 1.45rem;
+}
+
+.ui-v95 #today-view .village-momentum span {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.63rem;
+  line-height: 1.25;
+}
+
+@media (max-width: 900px) {
+  .ui-v95 #today-view .village-welcome {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+
+  .ui-v95 #today-view .village-greeting-bar,
+  .ui-v95 #today-view .village-status-ribbon,
+  .ui-v95 #today-view .long-guide-bubble {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .ui-v95 #today-view .long-guide-bubble {
+    min-height: 92px;
+  }
+
+  .ui-v95 #today-view .village-mission-area {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ui-v95 #today-view .adaptive-today-plan,
+  .ui-v95 #today-view .village-momentum {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .ui-v95 #today-view .village-momentum {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ui-v95 #today-view .village-momentum::before {
+    grid-column: 1 / -1;
+  }
+
+  .ui-v95 #today-view .village-momentum > div {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .ui-v95 #today-view .village-momentum strong {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .ui-v95 #today-view .jade-village-home {
+    gap: 15px;
+  }
+
+  .ui-v95 #today-view .village-welcome {
+    padding: 21px 17px;
+    gap: 15px;
+    border-radius: 20px 20px 20px 6px;
+  }
+
+  .ui-v95 #today-view .village-greeting-bar h2 {
+    font-size: 2rem;
+  }
+
+  .ui-v95 #today-view .village-status-ribbon {
+    gap: 5px;
+  }
+
+  .ui-v95 #today-view .village-status-ribbon > div,
+  .ui-v95 #today-view .village-status-ribbon > div:nth-child(3) {
+    min-height: 57px;
+    padding: 9px 7px;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .ui-v95 #today-view .village-status-ribbon span {
+    display: none;
+  }
+
+  .ui-v95 #today-view .long-guide-bubble {
+    min-height: 76px;
+    padding: 13px;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .ui-v95 #today-view .long-guide-bubble .long-dragon-portrait {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ui-v95 #today-view .long-guide-bubble p {
+    display: none;
+  }
+
+  .ui-v95 #today-view .long-guide-bubble strong {
+    font-size: 0.86rem;
+  }
+
+  .ui-v95 #today-view .adaptive-today-plan {
+    padding: 19px 16px 20px;
+  }
+
+  .ui-v95 #today-view .adaptive-plan-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .ui-v95 #today-view .adaptive-plan-score {
+    min-width: 0;
+    padding: 0;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    justify-items: start;
+    gap: 8px;
+    border: 0;
+    background: transparent;
+  }
+
+  .ui-v95 #today-view .village-momentum {
+    padding: 15px;
+    gap: 6px;
+  }
+
+  .ui-v95 #today-view .village-momentum > div {
+    min-height: 64px;
+    padding: 10px 5px;
+  }
+
+  .ui-v95 #today-view .village-momentum strong {
+    font-size: 1.18rem;
+  }
+
+  .ui-v95 #today-view .village-momentum span {
+    font-size: 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-v95 #today-view .village-welcome-art,
+  .ui-v95 #today-view .long-dragon-portrait {
+    animation: none;
+  }
+}

@@ -3424,6 +3424,42 @@ h4 {
   border-color: var(--lime);
 }
 
+.conversation-entry-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.conversation-entry-actions .button {
+  width: 100%;
+}
+
+.conversation-skill .ai-conversation-button {
+  color: #f7ffe0;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(217, 245, 109, 0.48);
+  box-shadow: none;
+}
+
+.conversation-skill .ai-conversation-button:hover:not(:disabled) {
+  color: #143e31;
+  background: #efffb1;
+}
+
+.conversation-skill .ai-conversation-button:disabled {
+  color: rgba(255, 255, 255, 0.46);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+.ai-conversation-status {
+  display: block;
+  margin-top: 11px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
 .test-skill {
   background:
     radial-gradient(circle at 96% 5%, rgba(242, 107, 74, 0.2), transparent 180px),
@@ -4002,6 +4038,95 @@ h4 {
 #next-conversation-btn {
   width: 100%;
   margin-top: 14px;
+}
+
+.ai-conversation-turn {
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-conversation-turn::before {
+  position: absolute;
+  top: -60px;
+  right: -50px;
+  width: 170px;
+  height: 170px;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(216, 244, 110, 0.32), transparent 68%);
+}
+
+.ai-conversation-compose {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.ai-conversation-compose > span {
+  color: var(--green-dark);
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ai-conversation-compose textarea {
+  width: 100%;
+  min-height: 104px;
+  padding: 14px 15px;
+  color: var(--ink);
+  resize: vertical;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #bdd6c6;
+  border-radius: 18px;
+  outline: none;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.55;
+  box-shadow: inset 0 1px 0 rgba(14, 66, 49, 0.04);
+}
+
+.ai-conversation-compose textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px rgba(30, 139, 100, 0.12);
+}
+
+.ai-conversation-compose textarea:disabled {
+  opacity: 0.65;
+}
+
+.ai-conversation-compose small,
+.ai-conversation-privacy {
+  color: var(--ink-soft);
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+
+#send-ai-conversation-btn {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.ai-conversation-privacy {
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.ai-conversation-error {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  color: #8a3b2b;
+  background: #fff0ea;
+  border: 1px solid #efc0b3;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+#ai-conversation-strength {
+  color: var(--green-dark);
+  font-weight: 750;
 }
 
 .conversation-complete {
@@ -18923,6 +19048,14 @@ body.ui-v35:has(#today-view:not(.hidden)) {
   line-height: 1.45;
 }
 
+.ui-v39 .gold-word-source {
+  margin-top: 4px;
+  color: #71847b;
+  font-size: 0.56rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
 .ui-v39 .gold-word-usage {
   display: flex;
   gap: 8px;
@@ -24666,6 +24799,22 @@ body.ui-v35:has(#today-view:not(.hidden)) {
   background: #eef8ed;
 }
 
+.gold-ai-practice-hint,
+.gold-ai-practice-goal {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  color: #3c574d;
+  line-height: 1.45;
+  background: rgba(238, 248, 237, 0.72);
+}
+
+.gold-ai-practice-goal {
+  border-left: 3px solid #d5a735;
+  background: #fff8df;
+}
+
 .gold-ai-again {
   min-height: 44px;
   color: #0d6649;
@@ -24772,5 +24921,228 @@ body.ui-v35:has(#today-view:not(.hidden)) {
   .audio-live-status[data-state="loading"]::before,
   .audio-live-status[data-state="playing"]::before {
     animation: none;
+  }
+}
+
+/* Version 0.87.0 — bounded AI conversation partner */
+
+.ui-v36 .skill-gym-grid .conversation-skill .ai-conversation-button {
+  color: #f7ffe0;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(217, 245, 109, 0.48);
+  box-shadow: none;
+}
+
+.ui-v36 .skill-gym-grid .conversation-skill .ai-conversation-button:hover:not(:disabled) {
+  color: #143e31;
+  background: #efffb1;
+}
+
+.ui-v36 .skill-gym-grid .conversation-skill .ai-conversation-button:disabled {
+  color: rgba(255, 255, 255, 0.46);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+@media (min-width: 620px) {
+  .conversation-entry-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Version 0.87.1 — floating conversation coach rail */
+
+.conversation-coach-rail {
+  position: fixed;
+  top: 116px;
+  right: 22px;
+  z-index: 88;
+  width: 236px;
+  color: #173f33;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(216, 244, 94, 0.34), transparent 120px),
+    rgba(255, 253, 242, 0.96);
+  border: 1px solid rgba(55, 111, 82, 0.2);
+  border-radius: 22px;
+  box-shadow: 0 18px 46px rgba(25, 72, 55, 0.17);
+  backdrop-filter: blur(16px);
+}
+
+.conversation-coach-rail summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 62px;
+  padding: 10px 12px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.conversation-coach-rail summary::-webkit-details-marker {
+  display: none;
+}
+
+.conversation-coach-rail summary > span {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  color: #e2f96d;
+  place-items: center;
+  background: linear-gradient(145deg, #1b7457, #0d4b39);
+  border-radius: 13px;
+  box-shadow: 0 6px 14px rgba(13, 75, 57, 0.2);
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.conversation-coach-rail summary div {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.conversation-coach-rail summary strong,
+.conversation-coach-rail summary small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-coach-rail summary strong {
+  font-size: 0.8rem;
+}
+
+.conversation-coach-rail summary small {
+  color: #677c73;
+  font-size: 0.67rem;
+}
+
+.conversation-coach-rail summary > b {
+  margin-left: auto;
+  color: #1d7155;
+  transition: transform 180ms ease;
+}
+
+.conversation-coach-rail[open] summary > b {
+  transform: rotate(45deg);
+}
+
+.conversation-rail-body {
+  padding: 0 13px 13px;
+  border-top: 1px solid rgba(55, 111, 82, 0.12);
+}
+
+.conversation-rail-body dl {
+  display: grid;
+  gap: 0;
+  margin: 8px 0;
+}
+
+.conversation-rail-body dl > div {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 8px;
+  padding: 7px 2px;
+  border-bottom: 1px solid rgba(55, 111, 82, 0.09);
+}
+
+.conversation-rail-body dt,
+.conversation-rail-body dd {
+  margin: 0;
+  font-size: 0.69rem;
+}
+
+.conversation-rail-body dt {
+  color: #75887f;
+  font-weight: 750;
+}
+
+.conversation-rail-body dd {
+  color: #174a39;
+  font-weight: 900;
+  text-align: right;
+}
+
+.conversation-rail-privacy {
+  margin: 10px 2px;
+  color: #667b72;
+  font-size: 0.65rem;
+  line-height: 1.45;
+}
+
+.conversation-rail-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.conversation-rail-actions button {
+  min-height: 36px;
+  padding: 7px 8px;
+  color: #174a39;
+  background: #f7fbef;
+  border: 1px solid #bcd3c5;
+  border-radius: 11px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.conversation-rail-actions button:hover:not(:disabled) {
+  background: #e8f69b;
+  border-color: #9ebd77;
+}
+
+.conversation-rail-actions button.active {
+  color: #f8ffe5;
+  cursor: default;
+  background: linear-gradient(145deg, #208662, #126044);
+  border-color: #126044;
+}
+
+.conversation-rail-actions button.unavailable {
+  color: #84948c;
+  cursor: not-allowed;
+  background: #edf1eb;
+  border-color: #d6ded8;
+  opacity: 0.72;
+}
+
+@media (max-width: 1179px) {
+  .conversation-coach-rail {
+    top: auto;
+    right: 12px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    width: min(310px, calc(100vw - 24px));
+    max-height: min(72vh, 520px);
+    overflow-y: auto;
+  }
+
+  .conversation-coach-rail:not([open]) {
+    width: 184px;
+  }
+
+  .conversation-coach-rail:not([open]) summary {
+    min-height: 54px;
+    padding: 8px 10px;
+  }
+
+  .conversation-coach-rail:not([open]) summary > span {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .conversation-coach-rail:not([open]) summary strong {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conversation-coach-rail summary > b {
+    transition: none;
   }
 }

@@ -1,5 +1,385 @@
 # Changelog
 
+## Version 0.96.0 - Competitive Home Refinement
+
+- Removed repeated HSK wording from the hero and replaced it with a personal
+  returning-learner greeting.
+- Added an exact lesson/unit and explored-word position, backed by the real
+  course progress bar instead of an unexplained session line.
+- Turned Lóng's coach card into a live review, skill-focus, or baseline insight.
+- Lightened the momentum rail and reduced the wide-screen product navigation
+  while retaining one primary `Continue learning` decision.
+- Added `competitive-home-refinement-v1.css` and advanced the release/offline
+  shell to `0.96.0` / `cfz-shell-v96-0`.
+
+## Version 0.95.0 - Premium Learner Home
+
+- Rebuilt Home as a connected learning dashboard with a richer course hero,
+  live streak/XP/path signals, and a dedicated personal-coach panel.
+- Restored useful learner evidence without restoring the previous maze of
+  competing buttons: Continue learning remains the single primary action.
+- Added a compact momentum rail for lessons cleared, words explored, and review
+  load, with responsive horizontal cards on smaller screens.
+- Reintroduced the Jade Village artwork as a restrained editorial texture and
+  strengthened the dark-ink, jade, and cinnabar visual identity.
+- Added `premium-home-v1.css` and advanced the release/offline shell to
+  `0.95.0` / `cfz-shell-v95-0`.
+
+## Version 0.94.0 - Professional Interface Refinement
+
+- Reduced the homepage recommendation from a billboard-sized panel to a compact,
+  scan-friendly next-lesson card.
+- Reworked lesson navigation into a restrained utility row and renamed the
+  activity entry point from `AI coach` to `Ask AI`.
+- Fixed the hidden lesson-seal grid column that squeezed HSK lesson headings and
+  instructions into an unreadable strip.
+- Removed sticky navigation overlap, tightened typography and spacing, and added
+  responsive phone rules in `professional-interface-v1.css`.
+- Advanced the package and offline shell to `0.94.0` / `cfz-shell-v94-0`.
+
+## Version 0.93.0 - Activity-Aware AI Coach
+
+- Added one consistent AI coach to foundation lessons, HSK units, vocabulary,
+  listening, grammar, conversation, and results
+- Added context-specific hint, explanation, example, memory, and next-step
+  requests without turning the activity into an open-ended chatbot
+- Protected assessment integrity by withholding verified answers before a
+  response and locking coaching during scored HSK tests
+- Anchored post-answer coaching to the app's verified curriculum answer and
+  explanation
+- Added immediate deterministic coaching while Ollama or Qwen refines the
+  response, plus a resilient fallback when the model is unavailable or slow
+- Added bounded request validation, rate limiting, prompt-injection resistance,
+  structured output, escaped rendering, and no-store API responses
+- Added a responsive, non-obstructive coaching dialog and advanced the app and
+  offline shell to `0.93.0` / `cfz-shell-v93-0`
+
+## Version 0.92.0 - Clear Learning Flow
+
+- Reduced Home to one obvious `Continue learning` action for the first
+  unfinished course lesson
+- Removed the returning-learner gateway and the floating guided-session dock
+  from the active learning flow
+- Added persistent Back and Home controls to unit lessons, vocabulary quizzes,
+  and results
+- Made correct and selected-wrong answers unmistakable and added a full-width
+  `Next word` action immediately below feedback
+- Removed immediate same-session replay of missed vocabulary; mistakes now stay
+  in the later-review queue
+- Added recent-word protection for interrupted sessions and persisted the
+  current guided-word position
+- Simplified results to the score, exact correction workshop, and plainly named
+  `Practice different words` / `Continue course` choices
+- Added responsive phone layouts and advanced the app and offline shell to
+  `0.92.0` / `cfz-shell-v92-0`
+
+## Version 0.91.0 - Scholar Canvas
+
+- Fixed the inherited two-column Home rule that left half of the learning
+  picture and alternatives area empty
+- Added a layered rice-paper field with subtle ink rings, grid texture, and
+  focus-colored editorial details
+- Rebuilt the learning picture as a balanced evidence-and-weekly-route layout
+  on wide screens
+- Turned the milestone card into a sticky dark route observatory, keeping useful
+  context in the previously empty desktop space
+- Expanded the application canvas on displays at least 1,700 pixels wide and
+  moved the navigation dock safely outside the widened frame
+- Preserved single-column tablet and phone layouts and reduced-motion support
+- Advanced the app to `0.91.0` and the offline shell to `cfz-shell-v91-0`
+
+## Version 0.90.0 - Personalized Studio Atmosphere
+
+- Added evidence-driven accent themes for vocabulary, listening, grammar,
+  speaking, and character-focused study plans
+- Added morning, afternoon, and evening ambient lighting without changing the
+  core Inkstone Studio identity
+- Restored Lóng as a compact personal coach whose visible label, guidance, and
+  accessible description follow the learner's current focus
+- Added restrained gateway, dashboard, route, progress, coach, and answer-state
+  animation with a complete reduced-motion fallback
+- Added responsive coach layouts that preserve the primary plan and navigation
+  hierarchy on phones
+- Added personalization and animation assertions to `npm run audit:theme`
+- Advanced the app to `0.90.0` and the offline shell to `cfz-shell-v90-0`
+
+## Version 0.89.0 - Inkstone Studio Signature Theme
+
+- Introduced an original deep-ink, porcelain, and cinnabar visual system across
+  the gateway, Home, course path, lesson, Practice, quiz, Scan, and Progress
+  experiences
+- Reframed the Home screen as a compact study dashboard with one dominant plan,
+  concise learner status, three direct destination cards, and a visible next
+  milestone
+- Rebuilt path and exercise surfaces around clearer hierarchy, stronger answer
+  states, restrained imagery, and consistent action colors
+- Moved wide-screen navigation to the left of the study canvas and refined the
+  phone layout into a compact bottom dock
+- Updated the app icon, browser theme color, and install surface to match the
+  new product identity
+- Added reduced-motion coverage and a dedicated `npm run audit:theme` contract
+- Advanced the app version to `0.89.0` and the offline shell to
+  `cfz-shell-v89-0`
+
+## Version 0.88.0 - Repetition Control and Contextual Practice
+
+- Rebalanced generated HSK 3–6 lesson blueprints across the full pattern set
+  and added an adjacent-unit cooldown
+- Tightened vocabulary-evidence scoring so generic English overlaps no longer
+  force weak grammar matches
+- Expanded runtime contextual coverage from 403 to all 5,000 words and distinct
+  Chinese examples from 324 to 4,931
+- Completed example coverage for all 300 HSK 3 words; the final 24 newly
+  authored examples remain `generated-draft` pending qualified review
+- Merged the ManyThings snapshot with the current OPUS Tatoeba release to
+  retain 2,757 unique attributed corpus examples
+- Replaced all 66 HSK 4 gap-completion scaffolds with individually authored,
+  direct-use examples for the intended HSK sense, leaving no generic HSK 4
+  scaffold while retaining the honest `generated-draft` review status
+- Retained 1,846 reproducible HSK 5–6 gap-completion scaffolds and 17
+  individually authored HSK 6 listening drafts, all marked `generated-draft`
+- Ensured every generated HSK 3–6 unit has two different unit-linked listening lines
+- Kept all attributed Tatoeba-derived examples as `corpus-draft` content;
+  none is represented as teacher-verified
+- Replaced generic generated listening lines with unit-linked example sentences
+  where reviewed or attributed context is available
+- Excluded same-gloss multiple-choice distractors and added comparison notes for
+  within-level words that share a broad English gloss
+- Made ordinary practice prefer words absent from the previous two sessions,
+  while preserving review, SRS, test, and trial selection
+- Added `npm run audit:repetition` and advanced the offline shell to
+  `cfz-shell-v88-0`
+
+## Version 0.87.2 - Release Readiness Hardening
+
+- Repaired stale offline audit contracts and advanced the app shell to
+  `cfz-shell-v87-2`
+- Precached the visual identity artwork used by onboarding, lessons, progress,
+  and the Jade Village journey instead of leaving installed sessions incomplete
+- Reflowed all six lesson stages into a visible mobile grid on narrow screens
+- Moved persistent navigation beside the learning canvas on wide screens
+- Shortened layered view transitions while preserving reduced-motion support
+- Added `npm run audit:release` for the release shell and responsive fixes
+
+## Version 0.87.1 - Floating Conversation Coach Rail
+
+- Added a collapsible floating rail that keeps conversation mode, HSK level,
+  turn progress, successful replies, provider, learner focus, and privacy visible
+- Added one-tap switching between curated Guided roleplay and optional AI live
+  conversation without leaving the current conversation destination
+- Opens as a side rail on wide screens and collapses into a compact coach tab
+  on smaller screens so it does not cover the learning prompt
+- Advanced the offline app shell to `cfz-shell-v87-1`
+
+## Version 0.87.0 - Bounded AI Conversation Partner
+
+- Added an optional five-turn live Mandarin roleplay using the same local
+  Ollama or hosted Qwen provider foundation as the sentence coach
+- Preserved every curated HSK 1–6 guided conversation as the reliable offline
+  fallback instead of replacing official learning content with generated text
+- Added HSK level, scenario, recent dialogue, learning goal, skill focus,
+  interest, and support mode as bounded conversation context
+- Added concise evaluation, one focused retry, a continued partner reply, up
+  to three useful new words, and an end-of-session review focus
+- Enforced the retry limit and five-turn completion in application code rather
+  than trusting the model to control learning rules
+- Kept raw dialogue temporary: it is not written to SQLite or curriculum files
+- Added rate-limited `POST /api/tutor/conversation`, exact JSON schemas,
+  private server credentials, provider errors, and deterministic model mocks
+- Advanced the offline app shell to `cfz-shell-v87-0`
+
+## Version 0.86.0 - Chinese Tutor provider foundation
+
+- Upgraded the optional sentence coach from an Ollama-only integration to one
+  validated contract that supports local Ollama and hosted Qwen
+- Added server-only Qwen configuration with an HTTPS endpoint, private bearer
+  credential, JSON response mode, usage metadata, timeouts, and safe errors
+- Added the learner's goal, focus skill, interest, and preferred support level
+  as bounded coaching context without changing official answers or scores
+- Expanded each follow-up task with a hint and observable success criterion
+- Added provider-specific privacy copy so learners can distinguish local and
+  hosted processing before requesting feedback
+- Preserved offline checks, SQLite privacy boundaries, HSK curriculum data,
+  lesson completion rules, and all non-AI learning paths
+- Advanced the offline app shell to `cfz-shell-v86-0`
+
+## Version 0.85.2 - Guided-session mobile QA
+
+- Removed the repeated `Start start` wording from generated session actions
+- Changed the mobile session dock from a floating overlay to an in-flow guide
+  so it cannot cover quiz answers at 390 × 844
+- Changed the Recall step to test vocabulary, listening, reading, and character
+  targets from a different prompt direction than the first activity
+- Advanced the offline app shell to `cfz-shell-v85-2`
+
+## Version 0.85.0 - Connected guided session
+
+- Replaced the collection-of-features feeling with one persistent five-step
+  learning route: Learn, Recall, Use, Repair, and Review
+- Added separate beginner and levelled wording so a true beginner receives an
+  Understand/Recognise route while an existing learner targets current evidence
+- Connected lesson, quiz, conversation, and repair completion events to the
+  session conductor; unrelated activities cannot falsely advance the route
+- Added a visible Step 1–5 route on Home and a compact session dock inside
+  focused learning activities
+- Changed lesson, conversation, and quiz result actions to continue the next
+  guided step when a connected session is active
+- Persisted the active route locally so leaving an activity or refreshing does
+  not erase the learner’s place
+- Kept activity scores, mistakes, review scheduling, and recommendations tied
+  to the existing learning evidence rather than invented progress
+- Added responsive and reduced-motion styling, offline caching, and
+  `npm run audit:session`
+- Advanced the offline app shell to `cfz-shell-v85-0`
+
+## Version 0.84.0 - Natural personalized journey
+
+- Simplified Home from a dense system dashboard into one recommended lesson,
+  one honest learner snapshot, and one short weekly route
+- Moved recommendation evidence and alternate activities behind expandable
+  controls so detail is available without competing with the primary action
+- Added a six-skill learning compass driven by practice evidence, with early
+  placement signals clearly labelled instead of displayed as confident scores
+- Added a dynamic Today, Next session, and This week route based on the current
+  recommendation, repair activity, learner path, and next curriculum unit
+- Reduced visual duplication by hiding secondary activity-system explanations,
+  repeated rewards, and the repeated attention panel from the default view
+- Compressed the hero, tools, status, mission, route, and momentum hierarchy for
+  a more natural mobile-first learning flow
+- Added responsive and reduced-motion treatment, offline caching, and
+  `npm run audit:journey-interface`
+- Advanced the offline app shell to `cfz-shell-v84-0`
+
+## Version 0.83.0 - HSK 1 Unit 4 Clock and Calendar Pavilion
+
+- Rebuilt HSK 1 Unit 4 around reading clocks, distinguishing clock time from
+  duration, forming dates, and answering an age question
+- Preserved the official ten-word order and existing six-stage lesson loop
+- Corrected the awkward `六点三十分` clock model to the clearer `六点二十分`
+- Added phrase grouping and specific listening targets for clock time, duration,
+  and largest-to-smallest date order
+- Expanded Clock Pavilion to four visual clock matches and three usage notes
+  covering 点/分, 分钟, and 几/多少
+- Added two role-switch rounds and four editable date-and-time schedule choices
+- Preserves first clock, sentence-order, and dialogue mistakes in the evidence
+  result and lets learners retry only the earliest weak stage
+- Added editorial records for 22 examples and deliberate distractors while
+  keeping pinyin, date conventions, age usage, translations, and naturalness in
+  the qualified-teacher verification queue
+- Added a responsive Clock and Calendar Pavilion visual layer, reduced-motion
+  support, offline caching, and `npm run audit:hsk1-unit4`
+- Migrates previous Unit 4 progress to the new pattern stage
+- Advanced the offline app shell to `cfz-shell-v83-0`
+
+## Version 0.82.0 - HSK 1 Unit 3 Quantity Forge
+
+- Rebuilt HSK 1 Unit 3 around useful numbers and small amounts while
+  preserving its official ten-word order and six-stage lesson loop
+- Repaired the obsolete zero-based objective so the lesson explicitly teaches
+  一 through 九 and 一点儿
+- Added phrase grouping and focused listening guidance to three number and
+  amount models
+- Replaced passive pattern confirmation with a two-part Quantity Forge:
+  three exact-value matches and three 一点儿 phrase matches
+- Added visible guidance distinguishing exact counts from small uncounted
+  amounts
+- Added two role-switch rounds and four editable number-and-amount production
+  starting points
+- Preserves first number, amount, sequence, and dialogue mistakes in the result
+  and lets learners retry only weak steps
+- Added an editorial review manifest for 20 examples and deliberate distractors
+  while keeping pinyin, tone guidance, measure words, and naturalness in the
+  qualified-teacher review queue
+- Added a responsive Quantity Forge visual layer, reduced-motion support,
+  offline caching, and `npm run audit:hsk1-unit3`
+- Migrates older Unit 3 lesson progress to the new pattern stage instead of
+  allowing completed legacy progress to skip the new activity
+- Advanced the offline app shell to `cfz-shell-v82-0`
+
+## Version 0.81.0 - HSK 1 Unit 2 People and Family
+
+- Rebuilt HSK 1 Unit 2 as a distinct Jade photo-album experience while
+  preserving its official ten-word order and six-stage lesson loop
+- Added phrase grouping and listening targets to all three introductions
+- Replaced passive pattern confirmation with four relationship-map challenges
+  covering family, teacher, classmate, and student introductions
+- Added learner-facing guidance for direct role identification and the natural
+  omission of 的 in close-family expressions
+- Added both sides of the 谁 roleplay and four editable personal-production
+  starting points
+- Preserves first relationship-map, sentence-building, and dialogue mistakes
+  after correction and includes them in exact result repairs
+- Lets learners retry only weak map, build, or dialogue stages without erasing
+  original evidence
+- Added an editorial review manifest for 13 examples and deliberate distractors
+  while keeping social nuance and qualified-teacher verification pending
+- Added a responsive People and Family visual layer, reduced-motion support,
+  offline caching, and `npm run audit:hsk1-unit2`
+- Advanced the offline app shell to `cfz-shell-v81-0`
+
+## Version 0.80.0 - HSK 1 Unit 1 reference lesson
+
+- Rebuilt HSK 1 Unit 1 as the reference-quality lesson without changing its
+  official ten-word order or six-stage learning loop
+- Added meaningful phrase grouping and listening targets to every model phrase
+- Added two role-switch rounds and a shortcut for producing an introduction
+  with the learner's saved name
+- Preserves the first sentence-order and roleplay attempts after correction
+- Added a lesson result that separates listening, vocabulary, grammar, and
+  production evidence instead of presenting an invented HSK score
+- Shows the learner's usable Chinese, exact repairs, ten-word review queue, and
+  one adaptive next step
+- Added targeted retry of weak lesson stages without erasing the original error
+  evidence
+- Added an explicit editorial review manifest for 14 authored examples while
+  keeping qualified-teacher verification visibly pending
+- Added a responsive Jade lesson/result layer, reduced-motion support, offline
+  caching, and `npm run audit:hsk1-unit1`
+- Advanced the offline app shell to `cfz-shell-v80-0`
+
+## Version 0.79.0 - Varied Foundation journeys
+
+- Upgraded Foundation Lessons 2-4 to the same evidence-based quality boundary
+  as the first greeting lesson
+- Gave each lesson a distinct route, visual identity, checkpoint title, and
+  listening target instead of repeating generic stage labels
+- Added personal name entry to Lesson 2, a number echo and quantity choice to
+  Lesson 3, and statement transformation plus role switching to Lesson 4
+- Expanded Lessons 2-4 from two to three checked activities each
+- Added a learner-built usable sentence to every result
+- Requires personal production input and honest self-checks before completion,
+  including on completed-lesson replays
+- Preserves first mistakes, weak-question retries, spaced-review words, honest
+  speaking limitations, and one-time completion rewards across all four lessons
+- Advanced the offline app shell to `cfz-shell-v79-0`
+
+## Version 0.78.0 - Foundation first-win checkpoint
+
+- Rebuilt Foundation Lesson 1 as Listen, Understand, Build, Repeat, Answer,
+  Produce, and Checkpoint
+- Added first-answer, repeat-attempt, audio-play, and production self-check
+  evidence without claiming automatic pronunciation or tone scoring
+- Replaced the generic completion handoff with an evidence-based result showing
+  exact mistakes, corrections, explanations, review words, and the next mission
+- Added a weak-question retry that preserves the learner's original errors
+- Made completed-lesson replays follow the same evidence gates and reopen the
+  checkpoint without duplicating the first-completion reward
+- Added a responsive, reduced-motion-safe Foundation visual layer and offline
+  cache coverage
+- Added `npm run audit:foundation` and the focused Version 0.78 testing matrix
+
+## Version 0.77.0 - Focused first-time journey
+
+- Replaced the dense first-run preference wizard with a clear Purpose,
+  Starting point, and Daily plan route
+- Added an immersive Jade Village introduction and dragon-coach mission preview
+- Lets learners choose a realistic daily duration and preferred Chinese context
+  before seeing their first activity
+- Preserves quick choices when learners optionally open advanced preferences
+- Makes the route-ready screen lead with the exact first lesson and mission time
+- Added mobile, reduced-motion, offline-cache, state, and encoding checks through
+  `npm run audit:onboarding`
+
 ## Version 0.76.0 - Local AI Content Studio readiness
 
 - Configured the local authoring workflow for `qwen2.5:3b`

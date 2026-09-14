@@ -546,6 +546,72 @@ app.post("/api/tutor/correct", tutorLimiter, async function (request, response) 
   }
 });
 
+app.post("/api/tutor/activity", tutorLimiter, async function (request, response) {
+  const validation = validateTutorActivityRequest(request.body);
+
+  if (!validation.valid) {
+    response.status(400).set({ "Cache-Control": "no-store" }).json({
+      error: validation.error
+    });
+    return;
+  }
+
+  try {
+    const result = await tutorService.coachActivity(validation.value);
+    response.status(200).set({ "Cache-Control": "no-store" }).json(result);
+  } catch (error) {
+    const errorCode = String(error && error.code ? error.code : "");
+    const statusCode =
+      errorCode === "AI_TUTOR_TIMEOUT"
+        ? 504
+        : errorCode === "AI_TUTOR_INVALID_RESPONSE"
+          ? 502
+          : 503;
+
+    response.status(statusCode).set({ "Cache-Control": "no-store" }).json({
+      error:
+        error && error.message
+          ? error.message
+          : "The optional AI activity coach is currently unavailable.",
+      code: errorCode || "AI_TUTOR_UNAVAILABLE"
+    });
+  }
+});
+
+app.post(
+  "/api/tutor/conversation",
+  tutorLimiter,
+  async function (request, response) {
+    const validation = validateTutorConversationRequest(request.body);
+
+    if (!validation.valid) {
+      response.status(400).json({ error: validation.error });
+      return;
+    }
+
+    try {
+      const result = await tutorService.continueConversation(validation.value);
+      response.status(200).set({ "Cache-Control": "no-store" }).json(result);
+    } catch (error) {
+      const errorCode = String(error && error.code ? error.code : "");
+      const statusCode =
+        errorCode === "AI_TUTOR_TIMEOUT"
+          ? 504
+          : errorCode === "AI_TUTOR_INVALID_RESPONSE"
+            ? 502
+            : 503;
+
+      response.status(statusCode).set({ "Cache-Control": "no-store" }).json({
+        error:
+          error && error.message
+            ? error.message
+            : "The optional AI conversation partner is currently unavailable.",
+        code: errorCode || "AI_TUTOR_UNAVAILABLE"
+      });
+    }
+  }
+);
+
 app.post("/api/brain/analyze", brainAnalyzeLimiter, function (request, response) {
   const body = request.body && typeof request.body === "object" ? request.body : {};
   const text = typeof body.text === "string" ? body.text.trim() : "";
@@ -1428,6 +1494,22 @@ function validateTutorRequest(body) {
   const targetVocabulary = Array.isArray(value.targetVocabulary)
     ? value.targetVocabulary
     : [];
+  const learnerPreferences =
+    value.learnerPreferences && typeof value.learnerPreferences === "object"
+      ? value.learnerPreferences
+      : {};
+  const preferenceRules = {
+    goal: ["everyday", "hsk", "both"],
+    focusSkill: [
+      "balanced",
+      "listening",
+      "speaking",
+      "grammar",
+      "characters"
+    ],
+    interest: ["daily-life", "travel", "food", "culture", "work"],
+    supportMode: ["guided", "adaptive", "independent"]
+  };
 
   if (!text || text.length > 600) {
     return {
@@ -1463,6 +1545,20 @@ function validateTutorRequest(body) {
     };
   }
 
+  if (
+    Object.keys(preferenceRules).some(function (key) {
+      return (
+        Object.prototype.hasOwnProperty.call(learnerPreferences, key) &&
+        !preferenceRules[key].includes(learnerPreferences[key])
+      );
+    })
+  ) {
+    return {
+      valid: false,
+      error: "learnerPreferences contains an unsupported option"
+    };
+  }
+
   return {
     valid: true,
     value: {
@@ -1471,7 +1567,242 @@ function validateTutorRequest(body) {
       grammarFocus,
       targetVocabulary: targetVocabulary.map(function (word) {
         return word.trim();
-      })
+      }),
+      learnerPreferences: {
+        goal: learnerPreferences.goal || "both",
+        focusSkill: learnerPreferences.focusSkill || "balanced",
+        interest: learnerPreferences.interest || "daily-life",
+        supportMode: learnerPreferences.supportMode || "adaptive"
+      }
+    }
+  };
+}
+
+function validateTutorConversationRequest(body) {
+  const value = body && typeof body === "object" ? body : {};
+  const text = typeof value.text === "string" ? value.text.trim() : "";
+  const level = String(value.level || "").trim().toLowerCase();
+  const attempt = value.attempt === "retry" ? "retry" : "first";
+  const turnNumber = Number(value.turnNumber);
+  const maxTurns = Number(value.maxTurns);
+  const scenario =
+    value.scenario && typeof value.scenario === "object" ? value.scenario : {};
+  const messages = Array.isArray(value.messages) ? value.messages : [];
+  const targetVocabulary = Array.isArray(value.targetVocabulary)
+    ? value.targetVocabulary
+    : [];
+
+  if (!text || text.length > 300) {
+    return { valid: false, error: "text must contain 1 to 300 characters" };
+  }
+
+  if (!/^hsk[1-6]$/.test(level)) {
+    return {
+      valid: false,
+      error: "level must be hsk1, hsk2, hsk3, hsk4, hsk5, or hsk6"
+    };
+  }
+
+  if (
+    !Number.isInteger(turnNumber) ||
+    turnNumber < 1 ||
+    turnNumber > 5 ||
+    !Number.isInteger(maxTurns) ||
+    maxTurns < 1 ||
+    maxTurns > 5 ||
+    turnNumber > maxTurns
+  ) {
+    return {
+      valid: false,
+      error: "turnNumber and maxTurns must describe a session of 1 to 5 turns"
+    };
+  }
+
+  const scenarioFields = ["title", "description", "partnerName", "partnerRole"];
+  if (
+    scenarioFields.some(function (field) {
+      return (
+        typeof scenario[field] !== "string" ||
+        !scenario[field].trim() ||
+        scenario[field].trim().length > (field === "description" ? 240 : 100)
+      );
+    })
+  ) {
+    return {
+      valid: false,
+      error: "scenario must contain short title, description, partnerName, and partnerRole strings"
+    };
+  }
+
+  if (
+    messages.length > 10 ||
+    messages.some(function (message) {
+      return (
+        !message ||
+        typeof message !== "object" ||
+        !["partner", "learner"].includes(message.role) ||
+        typeof message.text !== "string" ||
+        !message.text.trim() ||
+        message.text.trim().length > 300
+      );
+    })
+  ) {
+    return {
+      valid: false,
+      error: "messages must contain no more than 10 bounded conversation turns"
+    };
+  }
+
+  if (
+    targetVocabulary.length > 8 ||
+    targetVocabulary.some(function (word) {
+      return typeof word !== "string" || !word.trim() || word.trim().length > 30;
+    })
+  ) {
+    return {
+      valid: false,
+      error: "targetVocabulary must contain no more than 8 short vocabulary strings"
+    };
+  }
+
+  const preferencesValidation = validateTutorRequest({
+    text,
+    level,
+    learnerPreferences: value.learnerPreferences || {}
+  });
+
+  if (!preferencesValidation.valid) {
+    return preferencesValidation;
+  }
+
+  return {
+    valid: true,
+    value: {
+      text,
+      level,
+      attempt,
+      turnNumber,
+      maxTurns,
+      scenario: scenarioFields.reduce(function (result, field) {
+        result[field] = scenario[field].trim();
+        return result;
+      }, {}),
+      messages: messages.map(function (message) {
+        return { role: message.role, text: message.text.trim() };
+      }),
+      targetVocabulary: targetVocabulary.map(function (word) {
+        return word.trim();
+      }),
+      learnerPreferences: preferencesValidation.value.learnerPreferences
+    }
+  };
+}
+
+function validateTutorActivityRequest(body) {
+  const value = body && typeof body === "object" ? body : {};
+  const allowedActivities = [
+    "lesson",
+    "vocabulary",
+    "listening",
+    "grammar",
+    "conversation",
+    "result"
+  ];
+  const allowedPhases = ["study", "before_answer", "after_answer", "complete"];
+  const allowedRequests = ["hint", "explain", "example", "memory", "next_step"];
+  const level = String(value.level || "").trim().toLowerCase();
+  const targetVocabulary = Array.isArray(value.targetVocabulary)
+    ? value.targetVocabulary
+    : [];
+  const boundedTextFields = {
+    title: 160,
+    prompt: 600,
+    instruction: 300,
+    learnerAnswer: 300,
+    correctAnswer: 500,
+    explanation: 900
+  };
+
+  if (!allowedActivities.includes(value.activity)) {
+    return { valid: false, error: "activity is not supported" };
+  }
+
+  if (!allowedPhases.includes(value.phase)) {
+    return { valid: false, error: "phase is not supported" };
+  }
+
+  if (!allowedRequests.includes(value.requestType)) {
+    return { valid: false, error: "requestType is not supported" };
+  }
+
+  if (!/^hsk[1-6]$/.test(level)) {
+    return {
+      valid: false,
+      error: "level must be hsk1, hsk2, hsk3, hsk4, hsk5, or hsk6"
+    };
+  }
+
+  const invalidTextField = Object.keys(boundedTextFields).find(function (field) {
+    return (
+      Object.prototype.hasOwnProperty.call(value, field) &&
+      (typeof value[field] !== "string" ||
+        value[field].trim().length > boundedTextFields[field])
+    );
+  });
+  if (invalidTextField) {
+    return {
+      valid: false,
+      error: invalidTextField + " is invalid or too long"
+    };
+  }
+
+  if (
+    targetVocabulary.length > 12 ||
+    targetVocabulary.some(function (word) {
+      return typeof word !== "string" || !word.trim() || word.trim().length > 40;
+    })
+  ) {
+    return {
+      valid: false,
+      error: "targetVocabulary must contain no more than 12 short strings"
+    };
+  }
+
+  const preferencesValidation = validateTutorRequest({
+    text: value.prompt || value.title || value.activity,
+    level,
+    learnerPreferences: value.learnerPreferences || {}
+  });
+  if (!preferencesValidation.valid) {
+    return preferencesValidation;
+  }
+
+  return {
+    valid: true,
+    value: {
+      activity: value.activity,
+      phase: value.phase,
+      requestType: value.requestType,
+      level,
+      title: String(value.title || "").trim(),
+      prompt: String(value.prompt || "").trim(),
+      instruction: String(value.instruction || "").trim(),
+      targetVocabulary: targetVocabulary.map(function (word) {
+        return word.trim();
+      }),
+      learnerAnswer: String(value.learnerAnswer || "").trim(),
+      correctAnswer:
+        value.phase === "after_answer"
+          ? String(value.correctAnswer || "").trim()
+          : "",
+      explanation:
+        value.phase === "after_answer"
+          ? String(value.explanation || "").trim()
+          : "",
+      correct: Math.max(Number(value.correct) || 0, 0),
+      total: Math.max(Number(value.total) || 0, 0),
+      mistakes: Math.max(Number(value.mistakes) || 0, 0),
+      learnerPreferences: preferencesValidation.value.learnerPreferences
     }
   };
 }

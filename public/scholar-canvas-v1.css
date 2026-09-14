@@ -1,0 +1,486 @@
+/* Version 0.91.0 — dimensional scholar-canvas home experience. */
+
+body.ui-v91:has(#today-view:not(.hidden)) .app-frame {
+  background: #f4f0e6;
+}
+
+.ui-v91:has(#today-view:not(.hidden)) .main-content {
+  position: relative;
+  background:
+    radial-gradient(circle at 78% 5%, rgba(var(--studio-personal-accent-rgb), 0.08), transparent 25rem),
+    radial-gradient(circle at 12% 58%, rgba(8, 127, 105, 0.055), transparent 30rem),
+    repeating-linear-gradient(90deg, transparent 0 71px, rgba(25, 45, 41, 0.018) 72px),
+    repeating-linear-gradient(0deg, transparent 0 71px, rgba(25, 45, 41, 0.014) 72px),
+    #f4f0e6;
+}
+
+.ui-v91 #today-view {
+  position: relative;
+  isolation: isolate;
+}
+
+.ui-v91 #today-view::before {
+  position: absolute;
+  top: 560px;
+  right: -90px;
+  z-index: 0;
+  width: 470px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(20, 58, 49, 0.055);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 34px rgba(20, 58, 49, 0.018),
+    0 0 0 80px rgba(var(--studio-personal-accent-rgb), 0.014),
+    inset 0 0 90px rgba(20, 58, 49, 0.025);
+  content: "";
+  pointer-events: none;
+}
+
+.ui-v91 #today-view::after {
+  position: absolute;
+  top: 650px;
+  right: 76px;
+  z-index: 0;
+  color: rgba(20, 58, 49, 0.035);
+  content: "習";
+  font-family: Georgia, "Noto Serif SC", serif;
+  font-size: 8rem;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+  transform: rotate(-7deg);
+}
+
+.ui-v91 .jade-village-home {
+  position: relative;
+  z-index: 1;
+}
+
+/* Correct the inherited two-column rule that left half of the learning card empty. */
+
+.ui-v91 .adaptive-plan-list {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.ui-v91 .adaptive-plan-list > * {
+  grid-column: 1 / -1;
+}
+
+.ui-v91 .village-mission-area {
+  gap: 24px;
+}
+
+.ui-v91 .adaptive-today-plan {
+  overflow: hidden;
+  border-color: rgba(24, 57, 49, 0.13);
+  background:
+    linear-gradient(90deg, rgba(var(--studio-personal-accent-rgb), 0.76) 0 3px, transparent 3px),
+    radial-gradient(circle at 100% 0%, rgba(var(--studio-personal-accent-rgb), 0.055), transparent 27rem),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(250, 247, 239, 0.96));
+  box-shadow:
+    0 24px 70px rgba(25, 42, 39, 0.09),
+    0 2px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.ui-v91 .adaptive-plan-heading > div > span {
+  display: inline-flex;
+  width: fit-content;
+  padding: 6px 9px;
+  border-radius: 999px;
+  color: var(--studio-personal-accent-dark);
+  background: rgba(var(--studio-personal-accent-rgb), 0.085);
+}
+
+.ui-v91 .adaptive-plan-score {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(var(--studio-personal-accent-rgb), 0.09), transparent 65%),
+    #fff;
+}
+
+.ui-v91 .adaptive-plan-score::after {
+  position: absolute;
+  right: -12px;
+  bottom: -20px;
+  color: rgba(var(--studio-personal-accent-rgb), 0.09);
+  content: "成";
+  font-family: Georgia, "Noto Serif SC", serif;
+  font-size: 3.1rem;
+  font-weight: 900;
+}
+
+.ui-v91 .learning-coach-brief {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(24, 57, 49, 0.14);
+  background:
+    radial-gradient(circle at 94% 8%, rgba(var(--studio-personal-accent-rgb), 0.09), transparent 19rem),
+    linear-gradient(145deg, #fffdf8, #f5f4eb);
+}
+
+.ui-v91 .learning-coach-brief::after {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(var(--studio-personal-accent-rgb), 0.13);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.ui-v91 .learning-coach-brief > header,
+.ui-v91 .learning-coach-brief > header > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ui-v91 .learning-compass-skill {
+  min-height: 92px;
+  padding: 13px 14px;
+  border-color: rgba(24, 57, 49, 0.1);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.ui-v91 .learning-compass-skill.priority {
+  border-color: rgba(var(--studio-personal-accent-rgb), 0.34);
+  background:
+    linear-gradient(135deg, rgba(var(--studio-personal-accent-rgb), 0.095), transparent 70%),
+    rgba(255, 255, 255, 0.84);
+  box-shadow: inset 3px 0 0 var(--studio-personal-accent);
+}
+
+.ui-v91 .learning-compass-track {
+  height: 6px;
+  background: rgba(24, 57, 49, 0.1);
+}
+
+.ui-v91 .learning-compass-track i,
+.ui-v91 .learning-compass-skill.priority .learning-compass-track i {
+  background: linear-gradient(90deg, var(--studio-personal-accent-dark), #d1a33c);
+}
+
+/* A persistent route observatory gives the wide canvas a useful focal point. */
+
+.ui-v91 .village-route-preview {
+  overflow: hidden;
+  min-height: 540px;
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 24px 24px 24px 7px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(var(--studio-personal-accent-rgb), 0.3), transparent 17rem),
+    linear-gradient(150deg, #111827, #20314a);
+  box-shadow: 0 26px 70px rgba(17, 24, 39, 0.2);
+  isolation: isolate;
+}
+
+.ui-v91 .village-route-preview::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--studio-personal-accent), transparent 76%);
+  content: "";
+}
+
+.ui-v91 .village-route-preview::after {
+  position: absolute;
+  right: -24px;
+  bottom: -38px;
+  z-index: -1;
+  color: rgba(255, 255, 255, 0.035);
+  content: "路";
+  font-family: Georgia, "Noto Serif SC", serif;
+  font-size: 10rem;
+  font-weight: 900;
+  line-height: 1;
+  transform: rotate(-8deg);
+}
+
+.ui-v91 .route-preview-art {
+  display: block;
+  z-index: -2;
+  opacity: 0.14;
+  background:
+    linear-gradient(180deg, rgba(17, 24, 39, 0.2), #111827 92%),
+    url("assets/remake/jade-village-route.jpg") center 35% / cover;
+  filter: grayscale(1) contrast(1.15);
+  animation: scholar-route-drift 18s ease-in-out infinite alternate;
+}
+
+.ui-v91 .village-route-preview header {
+  position: relative;
+  max-width: none;
+  padding: 0 0 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.ui-v91 .village-route-preview header > span {
+  color: #ff9b8f;
+}
+
+.ui-v91 .village-route-preview header h2 {
+  margin-top: 8px;
+  color: #fff;
+  font-size: clamp(1.8rem, 2.8vw, 2.45rem);
+  line-height: 1;
+}
+
+.ui-v91 .village-route-preview header p {
+  color: rgba(255, 255, 255, 0.62);
+  line-height: 1.55;
+}
+
+.ui-v91 .route-preview-progress {
+  border: 0;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ui-v91 .route-preview-button {
+  min-height: 48px;
+  margin-top: auto;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #111827;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.ui-v91 .route-preview-button:hover:not(:disabled) {
+  border-color: #fff;
+  color: #111827;
+  background: #fff;
+}
+
+.ui-v91 .village-momentum > div {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(var(--studio-personal-accent-rgb), 0.045), transparent 70%),
+    rgba(255, 255, 255, 0.78);
+}
+
+.ui-v91 .village-momentum > div::after {
+  position: absolute;
+  right: 7px;
+  bottom: -11px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(var(--studio-personal-accent-rgb), 0.1);
+  border-radius: 50%;
+  content: "";
+}
+
+@media (min-width: 1050px) {
+  .ui-v91 .learning-coach-brief {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(250px, 0.88fr);
+    gap: 18px 22px;
+  }
+
+  .ui-v91 .learning-coach-brief > header {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(24, 57, 49, 0.1);
+  }
+
+  .ui-v91 .learning-week-route {
+    margin-top: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    align-content: start;
+  }
+
+  .ui-v91 .learning-week-route::before {
+    top: 21px;
+    bottom: 21px;
+    left: 21px;
+    width: 2px;
+    height: auto;
+  }
+
+  .ui-v91 .learning-week-route article {
+    min-height: 82px;
+    padding: 12px 12px 12px 42px;
+  }
+
+  .ui-v91 .learning-week-route article::before {
+    position: absolute;
+    top: 19px;
+    left: 16px;
+    width: 11px;
+    height: 11px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #aeb9b4;
+    box-shadow: 0 0 0 1px rgba(24, 57, 49, 0.12);
+    content: "";
+  }
+
+  .ui-v91 .learning-week-route article.current::before {
+    background: var(--studio-personal-accent);
+    box-shadow: 0 0 0 4px rgba(var(--studio-personal-accent-rgb), 0.11);
+  }
+}
+
+@media (min-width: 901px) {
+  .ui-v91 .village-route-preview {
+    position: sticky;
+    top: 98px;
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+  }
+
+  .ui-v91 .route-preview-nodes {
+    min-height: 0;
+    padding: 25px 0 18px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+
+  .ui-v91 .route-preview-nodes::before {
+    position: absolute;
+    top: 44px;
+    bottom: 38px;
+    left: 21px;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.13);
+    content: "";
+  }
+
+  .ui-v91 .route-preview-node,
+  .ui-v91 .route-preview-node:nth-child(2) {
+    position: relative;
+    align-self: auto;
+    grid-template-columns: 44px minmax(0, 1fr);
+    justify-items: start;
+    align-items: center;
+    gap: 11px;
+    text-align: left;
+  }
+
+  .ui-v91 .route-preview-node > span,
+  .ui-v91 .route-preview-node.current > span {
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px 12px 12px 4px;
+    color: rgba(255, 255, 255, 0.72);
+    background: #26354b;
+  }
+
+  .ui-v91 .route-preview-node.current > span {
+    color: #fff;
+    background: var(--studio-personal-accent);
+  }
+
+  .ui-v91 .route-preview-node strong {
+    max-width: none;
+    padding: 0;
+    color: rgba(255, 255, 255, 0.8);
+    background: transparent;
+  }
+}
+
+@media (min-width: 1700px) {
+  body.ui-v91 .app-frame,
+  body.ui-v91:has(#today-view:not(.hidden)) .app-frame {
+    width: min(100%, 1500px);
+    max-width: 1500px;
+  }
+
+  .ui-v91 .main-content,
+  .ui-v91:has(#today-view:not(.hidden)) main {
+    padding-right: 46px;
+    padding-left: 46px;
+  }
+
+  .ui-v91 .village-mission-area {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 28px;
+  }
+
+  .ui-v91 .bottom-nav,
+  .ui-v91.journey-system-active .bottom-nav {
+    right: auto;
+    left: calc(50% + 762px);
+  }
+}
+
+@media (max-width: 1049px) {
+  .ui-v91 .learning-coach-brief {
+    display: block;
+  }
+}
+
+@media (max-width: 900px) {
+  .ui-v91 #today-view::before,
+  .ui-v91 #today-view::after {
+    display: none;
+  }
+
+  .ui-v91 .village-route-preview {
+    position: relative;
+    top: auto;
+    min-height: 0;
+  }
+
+  .ui-v91 .route-preview-art {
+    opacity: 0.1;
+  }
+}
+
+@media (max-width: 620px) {
+  .ui-v91:has(#today-view:not(.hidden)) .main-content {
+    background:
+      radial-gradient(circle at 86% 0%, rgba(var(--studio-personal-accent-rgb), 0.07), transparent 18rem),
+      #f4f0e6;
+  }
+
+  .ui-v91 .adaptive-today-plan {
+    box-shadow: 0 14px 38px rgba(25, 42, 39, 0.08);
+  }
+
+  .ui-v91 .learning-coach-brief::after {
+    display: none;
+  }
+
+  .ui-v91 .learning-compass-skill {
+    min-height: 0;
+  }
+
+  .ui-v91 .village-route-preview {
+    padding: 21px 18px;
+  }
+
+  .ui-v91 .village-route-preview header h2 {
+    font-size: 1.85rem;
+  }
+}
+
+@keyframes scholar-route-drift {
+  from { transform: scale(1.02) translate3d(-0.5%, 0, 0); }
+  to { transform: scale(1.08) translate3d(1%, -0.6%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-v91 *,
+  .ui-v91 *::before,
+  .ui-v91 *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

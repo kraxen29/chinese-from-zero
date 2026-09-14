@@ -1,0 +1,70 @@
+/* Version 0.87.2 — focused release-readiness polish. */
+
+/* Keep view changes responsive without removing the Jade Village character. */
+html.motion-ready .ui-v58 .polish-reveal {
+  transition-duration: 300ms;
+  transition-delay: calc(var(--reveal-order, 0) * 30ms);
+}
+
+.ui-v58 .app-view.view-entering {
+  animation-duration: 280ms;
+}
+
+.ui-v36 .app-view:not(.hidden) > * {
+  animation-duration: 300ms;
+}
+
+/* Show all six lesson stages without hiding the active step off-screen. */
+@media (max-width: 620px) {
+  .ui-v39 .gold-lesson-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-right: 0;
+    margin-left: 0;
+    padding: 2px 0 7px;
+    overflow-x: visible;
+  }
+
+  .ui-v39 .gold-lesson-steps li {
+    width: auto;
+  }
+
+  .ui-v58 .main-content {
+    padding-bottom: calc(116px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Move persistent navigation beside the app on wide screens so it never
+   covers the current learning card. */
+@media (min-width: 1240px) {
+  .ui-v58 .bottom-nav,
+  .ui-v58.journey-system-active .bottom-nav {
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    left: calc(50% + 532px);
+    width: 84px;
+    max-width: 84px;
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 7px;
+    transform: translateY(-50%);
+  }
+
+  .ui-v58 .bottom-nav .nav-button,
+  .ui-v58.journey-system-active .bottom-nav .nav-button {
+    min-height: 58px;
+  }
+
+  .ui-v58 .main-content {
+    padding-bottom: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready .ui-v58 .polish-reveal,
+  .ui-v58 .app-view.view-entering,
+  .ui-v36 .app-view:not(.hidden) > * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

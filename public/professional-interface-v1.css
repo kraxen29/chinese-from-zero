@@ -1,0 +1,243 @@
+/* Version 0.94.0 — restrained, professional learning surfaces. */
+
+/* Home keeps one recommendation, but no longer treats it like a billboard. */
+
+.ui-v94 #today-view .village-welcome {
+  min-height: 166px;
+  padding: 24px 28px;
+  gap: 14px;
+  border-radius: 20px 20px 20px 7px;
+}
+
+.ui-v94 #today-view .village-greeting-bar h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.ui-v94 #today-view .long-guide-bubble {
+  width: min(100%, 760px);
+  min-height: 54px;
+  padding: 10px 13px;
+  border-radius: 13px;
+}
+
+.ui-v94 #today-view .village-mission-area {
+  gap: 18px;
+}
+
+.ui-v94 #today-view .adaptive-today-plan {
+  width: min(100%, 860px);
+  padding: 24px 28px 26px;
+  border-radius: 20px 20px 20px 7px;
+  box-shadow:
+    0 16px 44px rgba(25, 42, 39, 0.075),
+    inset 0 1px rgba(255, 255, 255, 0.9);
+}
+
+.ui-v94 #today-view .adaptive-plan-heading {
+  max-width: none;
+  padding-bottom: 15px;
+}
+
+.ui-v94 #today-view .adaptive-plan-heading > div > span {
+  padding: 4px 8px;
+  font-size: 0.58rem;
+  letter-spacing: 0.11em;
+}
+
+.ui-v94 #today-view .adaptive-plan-heading h2 {
+  margin: 8px 0 5px;
+  font-size: clamp(2rem, 3.5vw, 2.65rem);
+  line-height: 1;
+}
+
+.ui-v94 #today-view .adaptive-plan-heading p {
+  max-width: 620px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.ui-v94 #today-view .adaptive-plan-list {
+  margin-top: 16px;
+}
+
+.ui-v94 #today-view .adaptive-mission-card.focus-mission {
+  min-height: 132px;
+  padding: 20px 22px;
+  gap: 20px;
+  border-width: 1px 1px 1px 4px;
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 96% 5%, rgba(var(--studio-personal-accent-rgb), 0.065), transparent 19rem),
+    rgba(255, 254, 248, 0.94);
+  box-shadow: 0 9px 24px rgba(24, 57, 49, 0.065);
+}
+
+.ui-v94 #today-view .adaptive-mission-title-row {
+  margin-bottom: 5px;
+}
+
+.ui-v94 #today-view .focus-mission .adaptive-mission-copy h3 {
+  max-width: 620px;
+  margin-bottom: 7px;
+  color: var(--studio-ink);
+  font-size: clamp(1.3rem, 2.25vw, 1.72rem);
+  line-height: 1.12;
+}
+
+.ui-v94 #today-view .focus-mission .adaptive-mission-copy p {
+  color: var(--studio-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.ui-v94 #today-view .focus-mission .adaptive-mission-action {
+  min-width: 164px;
+  min-height: 46px;
+  padding-inline: 18px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  box-shadow: 0 8px 18px rgba(153, 49, 42, 0.14);
+}
+
+/* Navigation is a quiet utility row and stays in document flow. */
+
+.ui-v94 .simple-learning-nav {
+  position: relative;
+  top: auto;
+  min-height: 48px;
+  margin-bottom: 12px;
+  padding: 5px;
+  justify-content: flex-start;
+  gap: 6px;
+  border-radius: 11px;
+  background: rgba(250, 249, 245, 0.94);
+  box-shadow: 0 5px 16px rgba(17, 24, 39, 0.055);
+}
+
+.ui-v94 .simple-learning-nav .ai-coach-open {
+  margin-left: auto;
+}
+
+.ui-v94 .simple-back-button,
+.ui-v94 .simple-home-button,
+.ui-v94 .quiz-home-button,
+.ui-v94 .ai-coach-open {
+  min-height: 36px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 0.7rem;
+}
+
+.ui-v94 .ai-coach-open {
+  border-color: rgba(24, 57, 49, 0.14);
+  color: #31534b;
+  background: rgba(255, 255, 255, 0.82);
+  font-weight: 800;
+}
+
+.ui-v94 .ai-coach-open::before {
+  content: none;
+}
+
+.ui-v94 .ai-coach-open:hover,
+.ui-v94 .ai-coach-open:focus-visible {
+  border-color: rgba(8, 127, 105, 0.36);
+  color: #075c4e;
+  background: #eef7f3;
+}
+
+/* A hidden lesson seal must not leave its old icon column behind. */
+
+.ui-v94 #unit-view:has(.gold-lesson:not(.hidden)) .gold-lesson-title-lockup {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.ui-v94 #unit-view:has(.gold-lesson:not(.hidden)) .gold-lesson-header {
+  min-height: 0;
+  gap: 18px;
+}
+
+.ui-v94 #unit-view:has(.gold-lesson:not(.hidden)) .gold-lesson-header h2,
+.ui-v94 #unit-view:has(.gold-lesson:not(.hidden)) #gold-lesson-instruction {
+  width: auto;
+  max-width: 68ch;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.ui-v94 #unit-view:has(.gold-lesson:not(.hidden)) .gold-lesson {
+  margin-top: 0;
+}
+
+.ui-v94 #unit-view:has(.gold-lesson:not(.hidden)) .gold-lesson-content {
+  min-height: 300px;
+}
+
+@media (min-width: 1400px) {
+  .ui-v94 #today-view .adaptive-today-plan {
+    width: min(100%, 940px);
+  }
+}
+
+@media (max-width: 620px) {
+  .ui-v94 #today-view .village-welcome {
+    min-height: 150px;
+    padding: 20px 17px;
+  }
+
+  .ui-v94 #today-view .adaptive-today-plan {
+    padding: 19px 16px 20px;
+    border-radius: 17px 17px 17px 5px;
+  }
+
+  .ui-v94 #today-view .adaptive-plan-heading h2 {
+    font-size: 1.9rem;
+  }
+
+  .ui-v94 #today-view .adaptive-mission-card.focus-mission {
+    min-height: 0;
+    padding: 17px;
+    gap: 15px;
+  }
+
+  .ui-v94 #today-view .focus-mission .adaptive-mission-copy h3 {
+    font-size: 1.28rem;
+  }
+
+  .ui-v94 #today-view .focus-mission .adaptive-mission-action {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .ui-v94 .simple-learning-nav {
+    top: auto;
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .ui-v94 .simple-back-button,
+  .ui-v94 .simple-home-button,
+  .ui-v94 .ai-coach-open {
+    padding-inline: 9px;
+    font-size: 0.67rem;
+  }
+
+  .ui-v94 #unit-view:has(.gold-lesson:not(.hidden)) .gold-lesson-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .ui-v94 #unit-view:has(.gold-lesson:not(.hidden)) #gold-lesson-stage-count {
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-v94 *,
+  .ui-v94 *::before,
+  .ui-v94 *::after {
+    scroll-behavior: auto !important;
+  }
+}
